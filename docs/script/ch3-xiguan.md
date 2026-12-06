@@ -119,6 +119,27 @@ Yiming Chen              yimingc    2035
 <dimitri> 我的。别碰，键帽会掉
 ```
 
+> [A] 你们组就这几个人？
+> [B] 键盘怎么坏的
+
+**[A]**
+```
+<yaox> 你们组就这几个人？
+<dimitri> 最后那年六个。白板上写着
+<dimitri> 最多的时候四十个。开会要订最大的那间
+<dimitri> 后来一年少几个。没人被赶走，就是活没了
+```
+
+**[B]**
+```
+<yaox> 键盘怎么坏的
+<dimitri> 摔的。2031 年，on-call 最后一次半夜叫我
+<dimitri> 我跳起来，键盘掉地上了
+<dimitri> 结果是 agent 来问我，以后还要不要叫我
+```
+
+**（回到主线）**
+
 （这三个人和这三样东西，第五章名单上屏时各回来一次：山羊、游泳、冰淇淋。）
 
 ## 3-2 第 1 天夜里：工牌、窗边那张桌子、打印机
@@ -166,7 +187,7 @@ Yiming Chen              yimingc    2035
 <yaox> 写着 Credits，是一串名字
 <dimitri> ……
 <yaox> 里面有 Asha Raman
-<yaox> 生日卡上那个 P 是她吗
+<yaox> 生日卡上那个 A 是她吗
 <dimitri> 是
 <dimitri> 她做前端
 <dimitri> 后来搬走了
