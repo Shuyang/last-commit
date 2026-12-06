@@ -154,7 +154,7 @@ Tom "Tommy" Brandt
 ```
 
 > [A] 背面那些签名是什么
-> [B] 帽子是谁戴上去的
+> [B] 它头上是不是戴着顶帽子
 
 **[A]**
 ```
@@ -169,7 +169,8 @@ Tom "Tommy" Brandt
 
 **[B]**
 ```
-<yaox> 帽子是谁戴上去的
+<yaox> 它头上是不是戴着顶帽子
+<dimitri> 派对帽。你眼神不错
 <dimitri> 每次大版本上线，就有人爬上去给它戴帽子
 <dimitri> 最后一顶帽子是最后一次上线戴的
 <dimitri> 后来就没有"上线"这回事了
@@ -320,16 +321,10 @@ Tom "Tommy" Brandt
 【对白】下一次和老季说话时（2-8 楼梯口开盖），先说这个，再问门的事：
 
 ```
-<yaox> 步道上有只狐狸
-<dimitri> 灰的？
-<yaox> 灰的。看了我一眼，没跑
+<yaox> 步道上有只狐狸。灰的，看了我一眼，没跑
 <dimitri> 那是这儿的。它们比公司来得早
 <dimitri> 以前有个 channel 叫 #foxwatch，四百多人。Olu 建的
 <dimitri> 他给每一只都起了数据库的名字。耳朵缺一块的那只叫 Redis
-<dimitri> 谁拍到狐狸，那个下午就没人干活了
-<dimitri> 别喂。牌子上写着
-<yaox> 牌子还在
-<dimitri> 牌子比公司活得久
 ```
 
 ---
@@ -370,24 +365,17 @@ primary: oncall-agent · humans paged only if it gives up
 
 ```
 <ranger-bot> 恭喜！遗址 #A-0291 网络覆盖率已恢复至 94%。
-<ranger-bot> 您的贡献已被记录。
-<dimitri> 94
-<dimitri> 不错
+<dimitri> 94。不错
 <yaox> 剩下 6% 是哪
 <dimitri> 有些地方本来就没有信号
 <yaox> 比如地下室
 <dimitri> ……
-<dimitri> 比如地下室
-<yaox> B23 地下室有灯
-<yaox> 绿色的，在闪
+<yaox> B23 地下室有灯。绿色的，在闪
 <dimitri> 可能是应急灯
-<yaox> 应急灯不闪
-<dimitri> 有的会
-<yaox> 还有风扇的声音
+<yaox> 应急灯不闪。还有风扇的声音
 <dimitri> ……
 <yaox> 这栋楼别的地方都是黑的。只有它亮着
-<dimitri> 遗址系统会保留一部分供电
-<dimitri> 消防，监测，那些
+<dimitri> 遗址系统会保留一部分供电。消防，监测，那些
 <dimitri> 别下去。地下室有积水，不安全
 ```
 

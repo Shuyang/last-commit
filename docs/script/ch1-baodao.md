@@ -333,10 +333,7 @@ users: ranger-bot, dimitri (away)
 <dimitri> 别进 B21 大厅，那排展示架会倒
 <yaox> 已经倒了
 <dimitri> 那就别进去扶
-<dimitri> 你要去 B22 B23 那边的话，信号会断
-<yaox> 为什么
-<dimitri> AP 装在路灯杆上。大部分都死了
-<dimitri> 你现在能连上，是因为广场那几根还活着
+<dimitri> 再往北信号会断。AP 装在路灯杆上，大部分都死了
 <dimitri> 走远了你就是一个人
 ```
 
@@ -346,39 +343,29 @@ users: ranger-bot, dimitri (away)
 **[A]**
 ```
 <yaox> 能修吗
-<dimitri> ……
 <dimitri> 你会修？
 <yaox> 会一点
-<dimitri> 现在还有人会修东西
 <dimitri> 你长大的时候，这些东西已经没人修了吧
 <yaox> 所以我才学
-<dimitri> 好
-<dimitri> 明天我告诉你哪根杆子最好修
+<dimitri> 好。明天我告诉你哪根杆子最好修
 ```
 
 **[B]**
 ```
 <yaox> 一个人也行
-<dimitri> 我知道。我说的是，那样我就找不到你了
-<dimitri> 如果你掉进哪个坑里的话
+<dimitri> 我知道。我说的是，你掉进哪个坑里我就找不到你了
 <dimitri> 不是关心你，是我不想写事故报告
 <yaox> 谁会看事故报告
-<dimitri> bot
-<dimitri> 它会说"感谢您的反馈"
+<dimitri> bot。它会说"感谢您的反馈"
 ```
 
 （两个分支都会在第二章开头接到"修 AP"的任务。）
 
 **（回到主线）**
 ```
-<dimitri> 我话多
-<dimitri> 你看，太阳都被我说下去了
-<dimitri> 回 RV 吧
-<dimitri> 跟着地上的太阳能小灯走
+<dimitri> 我话多。你看，太阳都被我说下去了
+<dimitri> 回 RV 吧。跟着地上的太阳能小灯走
 ```
-
-（username 那一段挪到了 1-10 睡前：这里已经聊了很久，而睡前那段原来只有几行。）
-
 
 ## 1-9 傍晚
 
@@ -404,9 +391,7 @@ users: ranger-bot, dimitri (away)
 
 ```
 battery: 12%  ▮▯▯▯▯▯▯▯▯▯
-<ranger-bot> 今日日落：20:31。明日日出：05:47。
-<ranger-bot> 夜间请勿在园区内独自行走。
-<ranger-bot> 晚安。
+<ranger-bot> 今日日落：20:31。明日日出：05:47。晚安。
 <dimitri> 还醒着？
 ```
 
@@ -420,7 +405,6 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 <dimitri> 太安静了，耳朵会自己找声音
 <yaox> 有虫子的声音
 <dimitri> 那你运气好
-<dimitri> 冬天连虫子都没有
 ```
 
 **[B]**
@@ -434,12 +418,9 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 （`yao` 和 `yaox` 按玩家实际输入替换。）
 
 ```
-<dimitri> 对了
-<dimitri> 你叫 yaox？
+<dimitri> 对了。你叫 yaox？
 <yaox> 我想叫 yao。被占了
-<dimitri> 哈
 <dimitri> 老规矩。username 全公司不重名，永不回收
-<dimitri> 怕新人收到上一个人的邮件
 <dimitri> 全公司二十来万个。yao 不知道是哪个 office 的谁
 <dimitri> 我们组有个人叫 Olu，用户名就是 olu。三个字母，被人羡慕了二十年
 <dimitri> 光在这个园区待过的就有四千多人
@@ -450,7 +431,6 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 <dimitri> 电还有多少
 <yaox> 12%
 <dimitri> 那合上吧
-<dimitri> 晚安
 <dimitri> 明天见
 ```
 
