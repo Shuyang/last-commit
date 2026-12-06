@@ -388,9 +388,9 @@ const ART = {
     return tex(c)
   },
 
-  // 2-x: "DON'T UNPLUG —P" on the big screen's plug, bleached
+  // 2-x: "DON'T UNPLUG —A" on the big screen's plug, bleached
   stickyPlug() {
-    return sticky(["DON'T", 'UNPLUG', '—P'], { seed: 3, bleach: 0.35, size: 58 })
+    return sticky(["DON'T", 'UNPLUG', '—A'], { seed: 3, bleach: 0.35, size: 58 })
   },
   // 3-1: the sixth desk
   stickyTodo() {
@@ -434,7 +434,7 @@ const ART = {
     fill(g, RED, 0, 0, 420, 86)
     text(g, 'HUMAN ESCALATION · 2035', 24, 46, { size: 27, weight: '800', color: CREAM })
     text(g, 'primary: oncall-agent · humans paged only if it gives up', 24, 70, { size: 13, color: '#f6d8c8' })
-    const rows = [['08/03 – 08/09', 'Kenji W. / Lan S.'], ['08/10 – 08/16', 'Olu A. / Priya R.'], ['08/17 – 08/23', 'Lan S. / Kenji W.'], ['08/24 – 08/30', 'Dimitri V. / ']]
+    const rows = [['08/03 – 08/09', 'Kenji W. / Lan S.'], ['08/10 – 08/16', 'Olu A. / Asha R.'], ['08/17 – 08/23', 'Lan S. / Kenji W.'], ['08/24 – 08/30', 'Dimitri V. / ']]
     rows.forEach(([d, n], i) => {
       const y = 152 + i * 84
       if (i === 3) {
@@ -444,15 +444,15 @@ const ART = {
       text(g, d, 24, y - 24, { font: MONO, size: 20, color: DEEP, weight: '700' })
       text(g, n, 24, y + 8, { size: 27, color: INK })
       if (i === 3) {
-        // Priya R. crossed out, then written back in by hand
+        // Asha R. crossed out, then written back in by hand
         g.font = `27px ${PRINT}`
         const x0 = 24 + g.measureText(n).width
-        text(g, 'Priya R.', x0, y + 8, { size: 27, color: '#6f6a5e' })
-        const w = g.measureText('Priya R.').width
+        text(g, 'Asha R.', x0, y + 8, { size: 27, color: '#6f6a5e' })
+        const w = g.measureText('Asha R.').width
         g.strokeStyle = '#2a4a8a'
         g.lineWidth = 3
         g.beginPath(); g.moveTo(x0 - 4, y + 1); g.lineTo(x0 + w + 6, y - 3); g.stroke()
-        text(g, 'Priya R.', x0 + w + 14, y + 6, { font: HAND, size: 30, color: '#2a4a8a', rot: -0.04 })
+        text(g, 'Asha R.', x0 + w + 14, y + 6, { font: HAND, size: 30, color: '#2a4a8a', rot: -0.04 })
       }
       g.strokeStyle = '#b9ad8c'
       g.lineWidth = 2
@@ -640,7 +640,7 @@ const ART = {
       g.fillRect(rnd() * 1280, rnd() * 500, 2 + rnd() * 9, 2 + rnd() * 9)
     }
     const inks = ['#2d3a6b', '#1f1f1f', '#6b2d3a', '#2d5a3a', '#3a3a3a', '#7a3a8a']
-    const crowd = ['Priya ☺', 'D. Volkov', 'mei', 'J.R. was here', 'Sam K', 'ana', 'tomás', 'Kofi', 'yuki', 'Ravi', 'L.', 'happy bday Dan', 'oncall forever', 'Nadia', 'Ben + Ollie', 'Jay', 'wip', 'Hana', 'M.', 'Theo', 'rest well', 'Marcus', 'Zhou', 'rm -rf regrets', 'B23 ♥', 'ship it']
+    const crowd = ['Asha ☺', 'D. Volkov', 'mei', 'J.R. was here', 'Sam K', 'ana', 'tomás', 'Kofi', 'yuki', 'Ravi', 'L.', 'happy bday Dan', 'oncall forever', 'Nadia', 'Ben + Ollie', 'Jay', 'wip', 'Hana', 'M.', 'Theo', 'rest well', 'Marcus', 'Zhou', 'rm -rf regrets', 'B23 ♥', 'ship it']
     // the washed-out layers
     for (let i = 0; i < 110; i++) {
       text(g, crowd[i % crowd.length], 20 + rnd() * 1180, 40 + rnd() * 440, {
@@ -699,7 +699,7 @@ const ART = {
       text(g, n, 380, y, { font: HAND, size: 20, color: inks[i], align: 'right', rot: (rnd() - 0.5) * 0.08 })
     })
     scribble(g, 36, 256, 250, '#2a4a8a', rnd, 8, 1.8)
-    text(g, '—P', 380, 268, { font: HAND, size: 28, color: '#2a4a8a', align: 'right', weight: '700' })
+    text(g, '—A', 380, 268, { font: HAND, size: 28, color: '#2a4a8a', align: 'right', weight: '700' })
     age(g, 400, 280, rnd, { specks: 60, edge: 0.1 })
     return tex(c)
   },
@@ -824,7 +824,7 @@ const ART = {
     return tex(c)
   },
 
-  // 1-3: Alex's note under the pebble
+  // 1-3: Ian's note under the pebble
   benchNote() {
     const [c, g] = make(300, 410)
     const rnd = mulberry32(529)

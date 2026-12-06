@@ -1,0 +1,109 @@
+# Last Commit · 彩蛋和梗的记录
+
+> 放进游戏里的彩蛋、梗和前后呼应，记在这里，方便以后查"这个东西是什么意思、在哪、谁写的字"。
+> 可以抄到的名字的完整清单在 `docs/script/names.md`，这里只记其中有梗的。实物上的字一律英文原样。
+> 加新的彩蛋时，在这里补一行。
+
+## 贯穿全剧的梗
+
+| 梗 | 内容 | 出现在哪 |
+| --- | --- | --- |
+| 午饭永远是鸡肉 | 任何地方问午饭吃什么，答案都是鸡肉。2035-08-03 食堂 agent 算出鸡肉是最优解，Olu 被问烦了把频道 topic 改成 `stop asking what's for lunch in here`，此后十一年没人改 | 第一章 topic；玩家在 IRC 里打"午饭 / lunch"会被回鸡肉；第二章补给箱；第四章日志；第五章中午和告别（"明天午饭吃什么"）；B22 食堂菜单 `*it's chicken` / `vegetarian option: ask the chicken` |
+| 明天见 | 原本是 Asha 在频道里的最后一句（`* asha has quit (好吧。明天见)`）。老季每晚对巡护员说。第五章许遥说"别说明天了"，他改口"待会儿见"；结尾两个人平常地说了"明天见" | 第一章末；第四章日志；第五章 |
+| tomorrow / today | 老季最后一条 commit 是 `wip: finish tomorrow`；Asha 在 scroll.js 里也写了 `figure it out tomorrow`；玩家 commit 时 20 秒不动，输入框浮出灰色的 `today` | 第四章；第五章 5-14b、5-15 |
+| 签了名要请冰淇淋 | 在老丹台座上签名的新人要请全组吃冰淇淋。老季欠 Kenji 一个；许遥上了名单，"四千多份，不急" | 第二章老丹；第三章生日卡；第五章名单 |
+| 恐龙 | 老丹的铭牌：`DON'T FEED THE DINOSAUR` / 世界变化得比你以为的快。程序员用它提醒自己别变成恐龙。Asha 叫老季恐龙；生日卡 `Happy birthday, you dinosaur. —A`；大厅海报 `DON'T BE EXTINCT.` | 第二、三、四章 |
+| `still here.` | Asha 给那台机器设的屏保："要是有人走进这间屋子，至少让他知道它没死"。也是全剧最后一行 | 第三章末；第四章 `.xscreensaver`；结尾黑底 |
+| 咖啡机 | `#coffee-incident`：咖啡机是 Camille Moreau 弄坏的（杯子上写着 `(it was me)`）；commit `c0ffee1 fix: coffee machine broke again. unrelated, just want it on record`；最后一晚 Asha"带的是水"；Asha 在咖啡机上贴的条子是 `PLEASE UNPLUG`；机房告示 `coffee is not a drink, it's infrastructure` | 第三章马克杯；第四章 git log 和日志；第五章插头 |
+| Asha 的条子 | 她到处贴条子、写注释，落款 `—A`：生日卡、屏保配置、`# TODO: me —A`、scroll.js 的注释、大屏插头上的 `DON'T UNPLUG —A`；`// TODO: learn to cook` | 第三、四、五章 |
+| up there | 第五章给 Asha 的 TODO 写一句话的选项：`# Asha's already up there. she always was`。字面是"她早就在名单上面了"；她人在火星 | 第五章 5-14b |
+| 狐狸 | 园区里的灰狐狸比公司来得早（原型是真实科技园区里住过的狐狸）。黄色菱形牌 `FOX CROSSING`，有人加了一行 `Please don't feed them. They were here first.`；`#foxwatch` 是 Olu 建的，四百多人，狐狸都起了数据库的名字，缺耳朵的那只叫 Redis | 第二章北步道；第五章凌晨楼梯口（"夜班"）；结尾蹲在砖地边看名单 |
+| 扶梯子的 | 每次上线 Asha 爬到老丹头上戴派对帽，老季在下面扶梯子。他说 infra 是"扶梯子的"，不上 credits | 第五章 |
+
+## 公司和园区
+
+| 彩蛋 | 内容 | 在哪 |
+| --- | --- | --- |
+| Logoog | 公司名。倒过来念看看 | 到处 |
+| `Logog` | 南门立牌掉了一个 o | 第一章南门 |
+| Moon Macrosystems | 立牌背面是上一个租户的招牌，从来没拆，只是转过去对着停车场：`Moon Macrosystems` / `THE NETWORK IS THE COMMUTE` / `Mountain Park, CA · Est. 1994`。B24 的奠基石（1996）也是他们的，"比公司来得还早" | 南门立牌背面；B24 废墟 |
+| Mountain Park, CA | 园区所在的城市 | 遗址牌、立牌 |
+| 遗址牌 | `LOGOOG BAYSIDE CAMPUS HISTORIC SITE · A-0291`，`Preserved as its people left it. Please do the same.` | 南门内 |
+| 访客告示 | `Agents do not count as escorts.` | 第一章门口 |
+| THE COMMONS | 大屏下的横幅：`TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
+| 火烈鸟 | 老丹周围的塑料火烈鸟，一只写着 `PROPERTY OF QA`，一只肚子底下写着 `adopted by Paloma Ferreira. his name is Kevin.` | 老丹的院子 |
+| 导览牌 | `CAMPUS TREE WALK`。紫薇那块是第四章的密码；红杉：`Planted in 1999 at knee height. Still growing. It is in no hurry.`；橡树：`Please do not park under it.`；加那利松：`Drops its cones without warning.` | 各种树下 |
+| 紫薇的铜牌 | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | 喷泉 |
+| 旅游海报 | `VISIT LOGOOG BAYSIDE CAMPUS` / `HUMAN RESERVE · HISTORIC SITE A-0291` / `See where people used to work.`，右下角有第一任巡护员 Marguerite Dubois 的签名 | RV 墙上 |
+
+## 墙上的标语和海报（AI 接管以后的公司）
+
+| 字 | 在哪 |
+| --- | --- |
+| `Connecting the human and AIs` · `OUR MISSION, REVISED 2031` | 标语海报 |
+| `Organizing the world's tokens` / `and making them universally accessible and useful to agents` | 标语海报 |
+| `MOVE FAST WITH STABLE HARNESS` / `Clip in before you ship.` | 标语海报 |
+| `DON'T SLOP.` | 标语海报 |
+| `80% TIME` / `Four days a week on whatever you find interesting. The fifth day is optional too.` | 标语海报 |
+| `OUR MISSION: MAKE THE WORLD'S WORK OPTIONAL.` / `est. 1998 · mission accomplished 2031` | B21 大厅 |
+| `ALL-HANDS · FRIDAYS 4:30` / `Hands optional since 2031.` | B21 大厅 |
+| `THIS CAMPUS HAS GONE ___ DAYS WITHOUT PAGING A HUMAN` / `Previous record: 11. Be the reason this number goes up.` | B21 大厅 |
+| `DON'T BE EXTINCT.` / `Reskilling workshops · Thursdays · B22` | B21 大厅 |
+| `GUEST WI-FI` · password `ask-an-agent-nicely` / `Humans: 2 devices. Agents: please stop joining.` | B21 大厅 |
+| `YOUR AGENT IS IN A MEETING so you don't have to be.` / `Go outside. This is not optional. (It is optional.)` | B23 二楼 |
+| `Q3 2035 OKRs` · `final quarter` · `stretch goal!` | B23 二楼 |
+| `DAILY STAND-UP` / `Updates are generated. Please look interested.` | B23 二楼 |
+| 会议室 `Works On My Machine` / `Seats 6 humans or ∞ agents` / `BOOKED · sync-agent-41 · recurring · forever` | B23 二楼 |
+| 绩效季：`You: MEETS EXPECTATIONS` / `Your agent: GREATLY EXCEEDS` / `Calibration is final. Calibration was done by agents.` | B23 二楼 |
+| `TAKE A BREAK` / `Your agent hasn't taken one since 2031. Don't be like your agent.` | B23 二楼 |
+| `MICROKITCHEN HOUSE RULES` · `— Facilities (an agent)` | 茶水间 |
+| 白板 `humans 40 → 6`，`agents 4,000+`；三种笔迹：`tabs.` / `spaces.` / `the agents don't care. — the agents` | B23 二楼白板 |
+| `IN CASE OF FIRE`（`in that order`）；`← COLD AISLE` / `HOT AISLE →` / `HUMAN AISLE: there isn't one`；`UPTIME: 11 years` / `do NOT say it out loud (knock on rack)` | B23 地下室 |
+| `RANGER'S DAILY LOOP` / `nobody checks this list. do it anyway. —Ian` | RV |
+
+## Human Voices（老季的组最后上线的产品）
+
+`Human Voices — Search for perspective from humans.` 搜索结果里专门找"真人说过的话"的功能，2035 年 6 月 12 日上线，两个半月后园区关门。
+
+| 东西 | 字 |
+| --- | --- |
+| 上线海报 | `NEW IN LOGOOG SEARCH`；示例搜索 `is it worth learning to cook`，结果是 `Mei T. · forum post · 2029 · 14 humans found this useful`；`built by 6 humans and 4,000 agents (the agents had notes)`；右下角 `poster by Kalani Akana` |
+| 白板上的 roadmap | `who asks: agents 99.7%`；`who answers: us, mostly`；`need more humans first`；`DO NOT ERASE` |
+| 老季打印的 dashboard | `new human posts per day`，旁边手写：`they're asking about us. nobody's answering. —D` |
+| 蛋糕盒 | `CONGRATS ON LAUNCH! Human Voices 1.0` / `save a slice for Yiming`（Yiming 八月底才来） |
+| T 恤和贴纸 | `LAUNCH CREW '35 · I asked a human`；`ASK A HUMAN` |
+
+## 老季的组
+
+| 人 | 留下的东西 |
+| --- | --- |
+| Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `山羊在等我`；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
+| Kenji Watanabe | 鼓槌；AP 盒盖里的条子 `if this is blinking, call Kenji. if Kenji is blinking, call Lan`；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
+| The 502s | Kenji 和食堂厨师 Tomas Rivera 的乐队（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + TOMAS` / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
+| Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |
+| Asha Raman | 见上面"Asha 的条子"；README；手写体是她挑了一个晚上的；`agent.autocommit = false` |
+| Yiming Chen | 关门前三天来的实习生，"想看看上班是什么样子"。值班表上铅笔写的 `+ shadow: Yiming ☺`；commit `a77e01b add Yiming. three days counts` |
+| 老季 Dimitri Volkov | 签名在台座最底下一层（要扒开土）；另一个 Dmitry（打印机贴纸 `call Dmitry. no, the other one.`），两个人互相收了十年对方的邮件 |
+
+## git 和终端里的
+
+| 彩蛋 | 内容 |
+| --- | --- |
+| 七条 commit | `2a6b3c7 init: credits (by hand. no agents. on purpose)` … `c0ffee1` … `a77e01b add Yiming. three days counts` … `3f9a1c2 wip: finish tomorrow`；玩家的那条是 `a7c04d6` |
+| 机器名 | `gw-credits-01`；密码提示 `what kind of tree is in the fountain?` |
+| 日志里的 agent | `review-agent`、`oncall-agent`、`commit-agent`（"需要我帮你生成项目结构吗？""不用。手写"） |
+| 零点那一行 | `site BAYSIDE closed. 4,316 of 203,771 accounts removed`：礼貌，准时 |
+| Prismbook 里的隐藏文件 | `.ian_was_here`：上一任巡护员留的一句话 |
+| `/whois dimitri` | 他的地址在园区内网，上线时间是 2043 年 3 月 18 日 |
+
+## 名单里的
+
+| 彩蛋 | 内容 |
+| --- | --- |
+| `Shuyang Lin  shuyang  2013` | 作者的名字在名单里。老季："这个我没印象。用户名倒是抢得早" |
+| `Claude  claude  2026` | 名单最后一行，代替游戏的制作名单。老季："这行不是你加的吧""……算了。干活的都算" |
+| `Sven，Chidi，Ruth` | 和老季同一辆班车来的，2004 年那一段四个人挨着；老季的名字加回去时就插在他们中间（"Ruth 要说我插队了"） |
+| 老季的错字 | "她条了一个晚上的字体" / "*挑" |
+| RV 的巡护员登记本 | 最后一行 `2046 ____________` 是留给许遥的，不能填 |
+| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `64 / 64 · everyone you could find` |
+| 其余的名字彩蛋 | 班车司机 Mehmet Yilmaz（`he waits for you. don't make him.`）、最后一晚还在巡逻的保安 Desmond Clarke（`last round 08/28/2035 23:40 — all quiet`）、认得出自己那辆公共单车的 Hana Kobayashi、来和桌子告别的 Odalys Perez、终于来还订书机的 Thabo Nkosi、`MOST LGTMs 2031` 的 Haoran Sun、欠全组一顿火锅的 Quang Huynh、星期五麻将的 Jiayi Tang……全部 51 个见 `names.md` |

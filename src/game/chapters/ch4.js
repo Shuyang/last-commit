@@ -74,7 +74,7 @@ export default async function chapter4() {
         G().flag('vinesCleared')
         await popup(block('4-2', 0).split('\n'), null, 'note')
         G().note('喷泉里那棵树：紫薇 / crape myrtle')
-        things.get('tree').text = ['林遥挠了挠树干。叶子好像真的动了一下。也可能是风。']
+        things.get('tree').text = ['许遥挠了挠树干。叶子好像真的动了一下。也可能是风。']
         objective('回去登录（终端：ssh dimitri@10.0.3.1）')
         await term('login')
       }
@@ -124,7 +124,7 @@ export default async function chapter4() {
       { nodes: [at(0, 2)], date: '2046-07-27', clock: '10:20', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 2, aps: { ...G().aps, b22: 'on' } }, caption: '他说，大部分时候，等一等就好了。' },
       { nodes: [at(2, 4)], date: '2046-07-29', clock: '11:10', shot: { pos: [-41, 1.3, 28.5], look: [-44, 0.9, 26], drift: [0, 0, 0.05] }, patch: { time: 'day', smoke: 0.5, aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' } } },
       { nodes: [at(4, 6)], date: '2046-07-30', clock: '15:30', shot: { pos: [DINO.x - 8, 1.3, DINO.z + 7], look: [DINO.x - 3, 5, DINO.z], drift: [0.08, 0, 0] }, patch: { time: 'day', smoke: 0 } },
-      // 8/1 dusk: Lin Yao walks back to B23 (not playable)
+      // 8/1 dusk: Yao Xu walks back to B23 (not playable)
       { nodes: [at(6, 7)], date: '2046-08-01', clock: '19:30', shot: { pos: [0, 1.6, -12], look: [0, 1.8, -36], drift: [0, 0, -0.18] }, patch: { time: 'dusk', smoke: 0 } },
     ], { pace: 1300 })
     G().note('他说，大部分时候，等一等就好了。')
@@ -146,7 +146,7 @@ export default async function chapter4() {
     objective('')
     hint('切回 IRC（Alt+1）')
     await toTab('irc')
-    G().set({ inputLocked: '[林遥看着这句话，没有马上回。]' })
+    G().set({ inputLocked: '[许遥看着这句话，没有马上回。]' })
     await irc('4-10')
     await sleep(3000)
     await new Promise((r) => {

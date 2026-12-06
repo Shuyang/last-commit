@@ -21,15 +21,15 @@ export async function bootAndLdap() {
     await sleep(500)
   }
   await sleep(900)
-  G().set({ screen: 'ldap', ldap: { value: 'linyao', error: null } })
+  G().set({ screen: 'ldap', ldap: { value: 'yao', error: null } })
   const first = await waitFor('ldap')
   const taken = (n) => [`✗ username "${n}" is already taken.`, '  Per Logoog policy, usernames are never reused, even after deletion.', '  Try another:']
-  G().set({ ldap: { value: 'liny', error: taken(first) } })
+  G().set({ ldap: { value: 'yaox', error: taken(first) } })
   let second
   while (true) {
     second = await waitFor('ldap')
     if (second !== first) break
-    G().set({ ldap: { value: 'liny', error: taken(second) } })
+    G().set({ ldap: { value: 'yaox', error: taken(second) } })
   }
   G().set({ firstNick: first, nick: second, screen: 'boot', bootLines: [`✓ Welcome, ${second}.`, '  Your username has been created. It will always be yours.', ''] })
   await sleep(1800)
@@ -103,7 +103,7 @@ export default async function chapter1() {
   setupChapter(1, {
     date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
     charging: false, aps: { ...DEFAULT_APS }, bus: 'here', teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
-    flags: {}, names: [], notes: [], nick: 'liny', firstNick: 'linyao', dimitriHere: false,
+    flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: false,
   })
   if (cp(0)) {
     // 1-1 the shuttle
@@ -274,7 +274,7 @@ export default async function chapter1() {
 
   }
   if (cp(6)) {
-    // 1-10 night falls once Lin Yao is inside the RV
+    // 1-10 night falls once Yao Xu is inside the RV
     if (G().where !== 'rv') await arrive('rv')
     objective('')
     await caption('窗外的天慢慢黑下来。', 2500)

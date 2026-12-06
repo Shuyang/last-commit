@@ -36,7 +36,7 @@ function creditsList() {
   for (const l of humansBody()) {
     out.push(l)
     if (r.dimitri && l.startsWith('Chidi Okafor')) out.push(humanRow('Dimitri Volkov', 'dimitri', 2004))
-    if (r.todo === 'priya' && l.startsWith('Priya Raman')) out.push("# Priya's already up there. she always was")
+    if (r.todo === 'priya' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
   }
   const later = []
   for (const n of (r.added || []).filter((x) => !/Dimitri/.test(x))) {
@@ -49,10 +49,10 @@ function creditsList() {
     while (i > 0 && !(Number(out[i].slice(-4)) <= y)) i--
     out.splice(i + 1, 0, humanRow(n, '', y)) // found by hand: no username
   }
-  // names without a year follow Yiming; Lin Yao is last
+  // names without a year follow Yiming; Yao Xu is last
   for (const n of later) out.push(n)
-  if (r.linyao) out.push(humanRow('Yao Lin', G().nick, 2046))
-  // Shuyang 12-06: no separate game credits; one more row after Lin Yao
+  if (r.linyao) out.push(humanRow('Yao Xu', G().nick, 2046))
+  // Shuyang 12-06: no separate game credits; one more row after Yao Xu
   out.push(humanRow('Claude', 'claude', 2026))
   return out
 }
@@ -63,10 +63,10 @@ const HOLDS = [
   [/^Xiulan Wang/, 3.5, true],
   [/^Lan Shen/, 3], [/^Olu Adeyemi/, 3], [/^Kenji Watanabe/, 3],
   [/^Shuyang Lin/, 2.5],
-  [/^Priya Raman/, 5, true],
+  [/^Asha Raman/, 5, true],
   [/^Jiahe Xu/, 3.5, true],
   [/^Yiming Chen/, 4],
-  [/^Yao Lin/, 5],
+  [/^Yao Xu/, 5],
 ]
 
 // The names as a montage (Shuyang 12-06: no fast-forward). Each cut: black, the sky a little darker,
@@ -102,7 +102,7 @@ async function typed(lines, ff, slow = 1) {
   for (const l of lines) {
     const ms = Math.max(700, (Math.max(1600, 900 + l.length * 90) * slow) / ff)
     if (/^\* \w+ has quit/.test(l)) {
-      // he signs off, like Priya did in 2035: in the chat too, and off the member list
+      // he signs off, like Asha did in 2035: in the chat too, and off the member list
       G().addMessage?.({ nick: null, text: l.slice(2), kind: 'sys' })
       G().set({ dimitriHere: false, away: { ...G().away, dimitri: true } })
     }

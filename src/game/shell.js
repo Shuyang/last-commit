@@ -51,7 +51,7 @@ function randomName(rnd) {
 }
 const FIXED = [
   ['Gordon Hartley', 1999], ['Aiko Nakamura', 1999], ['Sven Lindqvist', 2004], ['Chidi Okafor', 2004], ['Ruth Abernathy', 2004],
-  ['Camille Moreau', 2005], ['Lan Shen', 2011], ['Olu Adeyemi', 2014], ['Kenji Watanabe', 2016], ['Priya Raman', 2016], ['Shuyang Lin', 2013],
+  ['Camille Moreau', 2005], ['Lan Shen', 2011], ['Olu Adeyemi', 2014], ['Kenji Watanabe', 2016], ['Asha Raman', 2016], ['Shuyang Lin', 2013],
 ]
 let humansCache = null
 // One line of humans.txt: name, LDAP username (blank when nobody could recover it), start year.
@@ -65,7 +65,7 @@ export function humanRow(name, user, year) {
 // 2010. Six styles mixed by start year; a taken one falls to the next style, never a digit.
 const fold = (x) => x.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase()
 const KNOWN_USERS = {
-  'Shuyang Lin': 'shuyang', 'Priya Raman': 'priya', 'Dimitri Volkov': 'dimitri', 'Yiming Chen': 'yimingc', 'Gordon Hartley': 'gordon',
+  'Shuyang Lin': 'shuyang', 'Asha Raman': 'asha', 'Dimitri Volkov': 'dimitri', 'Yiming Chen': 'yimingc', 'Gordon Hartley': 'gordon',
   'Aiko Nakamura': 'aiko', 'Sven Lindqvist': 'sven', 'Chidi Okafor': 'chidi', 'Ruth Abernathy': 'ruth', 'Camille Moreau': 'cmoreau',
   'Lan Shen': 'lans', 'Olu Adeyemi': 'olu', 'Kenji Watanabe': 'kwatanabe', Claude: 'claude',
 }
@@ -152,12 +152,12 @@ export function humansBody() {
   }
   rows.sort((a, b) => a[1] - b[1])
   rows.push(['Yiming Chen', 2035])
-  const taken = new Set([...Object.values(KNOWN_USERS), 'linyao', G().firstNick, G().nick].filter(Boolean))
+  const taken = new Set([...Object.values(KNOWN_USERS), 'yao', G().firstNick, G().nick].filter(Boolean))
   humansCache = rows.map(([n, y]) => humanRow(n, usernameFor(n, y, taken), y))
   return humansCache
 }
 const HEADER = ['# humans.txt', '# Logoog Bayside Campus · Mountain Park, CA · 1999 – 2035', '# everyone who ever worked here', '# in order of start date', '']
-const TODO = ['', '# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find', '#       badge wall, signatures, mugs, lockers. people leave their names behind', '#       -- P, 08/28 22:10', '# TODO: me  —P']
+const TODO = ['', '# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find', '#       badge wall, signatures, mugs, lockers. people leave their names behind', '#       -- A, 08/28 22:10', '# TODO: me  —A']
 
 export function inList(name) {
   const body = humansBody().join('\n').toLowerCase()
@@ -273,14 +273,14 @@ export function diffLines() {
     if (r.linyao) {
       o.push('@@ -2001,3 +2002,4 @@')
       o.push(' ' + humansBody()[humansBody().length - 1])
-      o.push('+' + humanRow('Yao Lin', G().nick, 2046))
+      o.push('+' + humanRow('Yao Xu', G().nick, 2046))
     }
     o.push('@@ -2004,6 +2006,' + (6 + (r.added || []).length) + ' @@')
     o.push(' # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
     for (const a of r.added || []) o.push(`+${a}`)
-    if (r.todo === 'priya') o.push('-# TODO: me  —P', "+# Priya's already up there. she always was")
-    else if (r.todo === 'delete') o.push('-# TODO: me  —P')
-    else o.push(' # TODO: me  —P')
+    if (r.todo === 'priya') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
+    else if (r.todo === 'delete') o.push('-# TODO: me  —A')
+    else o.push(' # TODO: me  —A')
   }
   if (r.scroll === 'loop') {
     o.push('diff --git a/scroll.js b/scroll.js')
@@ -352,7 +352,7 @@ async function git(args) {
       else {
         const l = LOG().find((x) => x.startsWith(h))
         if (!l || !h) return out(`fatal: ambiguous argument '${rest[0] || ''}': unknown revision`)
-        out(`commit ${h}...\nAuthor: ${/coffee|init|font|scroll|import/.test(l) ? 'Priya Raman <priya@logoog.com>' : 'Dimitri Volkov <dimitri@logoog.com>'}\n\n    ${l.slice(8)}`)
+        out(`commit ${h}...\nAuthor: ${/coffee|init|font|scroll|import/.test(l) ? 'Asha Raman <asha@logoog.com>' : 'Dimitri Volkov <dimitri@logoog.com>'}\n\n    ${l.slice(8)}`)
       }
       emit('term', `git show ${h}`)
       return
@@ -373,7 +373,7 @@ async function git(args) {
       return out(['user.name=Dimitri Volkov', 'user.email=dimitri@logoog.com', 'core.editor=vim', 'agent.autocommit=false'].join('\n'))
     case 'commit':
       if (s.commitHandler) return s.commitHandler(rest)
-      return out('[林遥的手停在键盘上。还不是时候。]')
+      return out('[许遥的手停在键盘上。还不是时候。]')
     default:
       return out(`git: '${sub || ''}' is not a git command. See 'git --help'.`)
   }
@@ -393,10 +393,10 @@ async function catHumans() {
   out(`... (${body.length - 70} more lines) ...`)
   const r = G().repo || {}
   for (const l of body.slice(-10)) out(l)
-  if (r.linyao) out(humanRow('Yao Lin', G().nick, 2046))
+  if (r.linyao) out(humanRow('Yao Xu', G().nick, 2046))
   for (const l of TODO.slice(0, 4)) out(l)
   for (const a of added) out(a)
-  if (r.todo === 'priya') out("# Priya's already up there. she always was")
+  if (r.todo === 'priya') out("# Asha's already up there. she always was")
   else if (r.todo !== 'delete') out(TODO[4])
   G().termSet({ busy: false, stop: false })
   emit('term', 'cat humans.txt')
@@ -461,7 +461,7 @@ export async function remoteShell(line) {
     case 'vi':
     case 'nano':
       if (s.vimHandler) return s.vimHandler(args[0] ? resolve(cwd, args[0]).split('/').pop() : '')
-      return out('[林遥看着光标。现在还不知道该改什么。]')
+      return out('[许遥看着光标。现在还不知道该改什么。]')
     case 'exit':
     case 'logout':
       s.termSet({ handler: null, cwd: '~', prompt: `${s.nick}@prismbook:~$` })

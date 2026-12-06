@@ -33,7 +33,7 @@ export const RV = { x: -45, z: 26, rot: 0.08 }
 export const PLAZA_RADIUS = 11
 export const WORLD_HALF = 70
 
-// Alex's note, left on the service-window ledge of the guard booth at the south gate.
+// Ian's note, left on the service-window ledge of the guard booth at the south gate.
 export const NOTE = {
   position: [3.12, 1.09, 50.85],
   rotationY: 0.25,

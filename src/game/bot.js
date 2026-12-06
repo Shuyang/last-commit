@@ -11,7 +11,7 @@ export async function freeLine(text) {
   text = text.trim()
   if (!text) return
   if (text.startsWith('/')) return slash(text)
-  say('liny', text)
+  say('yaox', text)
   // running gag: lunch is always chicken (also during scripted scenes)
   const lunch = /午饭|午餐|中饭|中午吃|吃什么|lunch/i.test(text)
   if (s.freeInput) {
@@ -72,7 +72,7 @@ function slash(text) {
       const who = (rest[0] || '').toLowerCase()
       const ws = ircNodes('2-9')
       const pick = who === 'dimitri' ? ws[0] : who === s.nick ? ws[1] : null
-      if (pick) for (const l of pick.lines) sys(`${l.nick} ${l.text}`.replace(/\bliny\b/g, s.nick))
+      if (pick) for (const l of pick.lines) sys(`${l.nick} ${l.text}`.replace(/\byaox\b/g, s.nick))
       else if (who === 'ranger-bot') sys('[ranger-bot] (bot@reserve-gw): Historic Site Ranger Assistant')
       else sys(`${who}: No such nick/channel`)
       if (who === 'dimitri') s.flag('whoisDimitri')

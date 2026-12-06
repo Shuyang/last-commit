@@ -190,10 +190,10 @@ export function registerThings() {
   thing({
     id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 2, prompt: '看墙上的值班表',
     onUse: async () => {
-      await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Priya R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
+      await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
       if (!G().flags.oncallNames) {
         const before = G().names.length
-        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Mei T.', 'Fatima A.', 'Marcus Lee', 'Priya R.']) G().addName(n, '值班表')
+        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Mei T.', 'Fatima A.', 'Marcus Lee', 'Asha R.']) G().addName(n, '值班表')
         G().flag('oncallNames')
         await popup([`获得 ${G().names.length - before} 个名字`])
       }
@@ -249,7 +249,7 @@ export function registerThings() {
   const lb = (x, y, z) => rp('lobby', x, y, z)
   thing({ id: 'lobbyexit', where: 'lobby', pos: lb(7.9, 1.2, 0), range: 2.2, prompt: '出去', onUse: () => enterRoom('outside', [-10.8, -8], -90) })
   thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', text: () => examine('5-3c', '前台') })
-  thing({ id: 'plug', where: 'lobby', pos: lb(-7.85, 0.45, 3), range: 2, prompt: '看插头', text: ['插头上贴着一张便利贴，字迹被晒得发白：', "DON'T UNPLUG —P"] })
+  thing({ id: 'plug', where: 'lobby', pos: lb(-7.85, 0.45, 3), range: 2, prompt: '看插头', text: ['插头上贴着一张便利贴，字迹被晒得发白：', "DON'T UNPLUG —A"] })
   thing({ id: 'breaker', where: 'lobby', pos: lb(3, 1.5, -5.85), range: 2.2, prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
   thing({ id: 'cable', where: 'lobby', pos: lb(-7.8, 1.0, -1.6), range: 2, prompt: '看大屏后面的线', text: (s) => (s.flags.lobbyCable ? ['胶带缠得很结实。'] : ['大屏后面的线被老鼠咬过。']) })
   thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', when: (s) => s.flags.screenOn, text: ['黑底，手写体的名字，慢慢地、慢慢地往上移。'] })

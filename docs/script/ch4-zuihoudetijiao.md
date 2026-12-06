@@ -1,9 +1,9 @@
 # 第四章 · 签名
 
-> 完整对白草稿 v0.3（12-06：章名从「最后的提交」改为「签名」，英文 Signature；「最后的提交」现在是第五章的名字。文件名不变）。约 **15 分钟**。时间：2046 年 7 月 24 日深夜 – 8 月 2 日凌晨。
-> 格式同前。林遥性别中立。终端画面用代码块，`$` 后面是玩家输入的命令。
+> 英文标题：Signature。约 **15 分钟**。时间：2046 年 7 月 24 日深夜 – 8 月 2 日凌晨。
+> 格式同前。许遥性别中立。终端画面用代码块，`$` 后面是玩家输入的命令。
 
-**本章目标：** 登录那台机器；读到 humans.txt、普丽娅的 README、十一年前的最后一条 commit；老季沉默；在沉默的几天里，林遥第一次"听见"普丽娅；章末老季回来。
+**本章目标：** 登录那台机器；读到 humans.txt、Asha 的 README、十一年前的最后一条 commit；老季沉默；在沉默的几天里，许遥第一次"听见" Asha；章末老季回来。
 
 ---
 
@@ -13,12 +13,12 @@
 | --- | --- | --- | --- |
 | 第 1 夜 | 7/24 | 登录失败（4-1） | 2 分钟 |
 | 第 2 天 | 7/25 | 烟里出门找紫薇的名字（喷泉边的导览牌）；登录，读完文件；读完就地开盖（4-2 到 4-7） | 9 分钟 |
-| 跳跃 | 7/26 – 8/1 | 老季沉默；烟散，林遥搬回 RV；AP 一根根自己变绿；最后一个镜头：8/1 傍晚，林遥又走去 B23（4-8） | 半分钟 |
+| 跳跃 | 7/26 – 8/1 | 老季沉默；烟散，许遥搬回 RV；AP 一根根自己变绿；最后一个镜头：8/1 傍晚，许遥又走去 B23（4-8） | 半分钟 |
 | 8/2 凌晨 | | 读 campus-watch.log；"你还在吗"（4-9、4-10） | 4 分钟 |
 
 - 沉默的日子全部放进时间跳跃，没有可玩的"空白日"。跳跃是**一段连续的画面**，不是一天一张日期卡（见 4-8）。
 - 本章不补名字、不用 `vim`。补名字整合到第五章。
-- 时间线（12-06 改）：沉默多一天，到 8/1；章末是 8/2 凌晨。这样第五章从凌晨到入夜整章是同一天，中间不再丢掉一个白天。
+- 时间线：沉默到 8/1；章末是 8/2 凌晨。第五章从凌晨到入夜整章是同一天。
 
 ## 4-0 终端系统（本章解锁）
 
@@ -31,7 +31,7 @@
 | `git log` / `git show` / `git diff` | 看历史 |
 | `vim humans.txt` | 简化编辑器：只能在 TODO 下方插入笔记本里的名字（**第五章才开放**） |
 | `git add` / `git status` | 准备提交 |
-| `git commit` | **本章不可用**。输入后提示：`[林遥的手停在键盘上。还不是时候。]` |
+| `git commit` | **本章不可用**。输入后提示：`[许遥的手停在键盘上。还不是时候。]` |
 | `help` | 列出以上命令 |
 | 其他 | `command not found` |
 
@@ -41,11 +41,11 @@
 
 ## 4-1 第一夜：登录
 
-【场景】接第三章末尾。林遥坐在折叠床上，Prismbook 插上墙上的插座：`charging · 34%`。（全剧第一次在室内稳定充电。）
+【场景】接第三章末尾。许遥坐在折叠床上，Prismbook 插上墙上的插座：`charging · 34%`。（全剧第一次在室内稳定充电。）
 
 【可交互：机器】桌上的键盘缺了一半键帽，按下去没反应（老季那把坏掉的机械键盘在 B23 二楼，第三章见过）。晃一下鼠标，屏保 `still here.` 消失，露出登录界面。
 
-【可交互：Prismbook】林遥开盖，在 Prismbook 的终端里连过去（**之后所有终端操作都在 Prismbook 上进行**，所以终端同样受电量和 Wi-Fi 限制）：
+【可交互：Prismbook】许遥开盖，在 Prismbook 的终端里连过去（**之后所有终端操作都在 Prismbook 上进行**，所以终端同样受电量和 Wi-Fi 限制）：
 
 ```
 $ ssh dimitri@10.0.3.1
@@ -64,15 +64,17 @@ dimitri@10.0.3.1's password: _
 
 （大多数玩家此时不知道答案：第一章只描写了树的样子。这一夜他们进不去。）
 
+（**第一夜就输对了**（留意过导览牌，或者认得紫薇）：直接登录，不惩罚认真看的玩家。下面这段开盖和 4-2 出门找牌子整段跳过；许遥读到天亮，从 4-3 接着走，其余不变。）
+
 【打开盖子】
 ```
-<liny> 登录要密码
-<liny> 提示是喷泉里那棵树是什么树
-<liny> 你知道吗
+<yaox> 登录要密码
+<yaox> 提示是喷泉里那棵树是什么树
+<yaox> 你知道吗
 * dimitri is away
 ```
 
-【场景】林遥躺下。风扇声。机器的绿灯一闪一闪，映在天花板上。淡出。
+【场景】许遥躺下。风扇声。机器的绿灯一闪一闪，映在天花板上。淡出。
 
 ---
 
@@ -104,13 +106,13 @@ Blooms all summer, up to a hundred days.
 Smooth bark. Scratch the trunk gently and the leaves seem to shiver.
 
 The only crape myrtle on campus.
-Planted in the central plaza by the new hires of 2012.
+Planted in 1999. The fountain was built around it.
 ```
 
-（"由员工集体种植"：喷泉里那棵是这棵树的种子掉进去长的。老季第一章说"那是我们种的。不对，是种子自己长的。差不多。"现在对上了。）
+（全园只有这一棵，就是喷泉正中的那棵。老季第一章说"那棵树比我来得早"。牌子最下面一行小字和树下的小铜牌是找名字的彩蛋，见 `names.md`。）
 
 【可选：回广场摸一下喷泉里的紫薇】
-> 林遥挠了挠树干。叶子好像真的动了一下。也可能是风。
+> 许遥挠了挠树干。叶子好像真的动了一下。也可能是风。
 
 【场景】回到地下室，登录：
 
@@ -162,7 +164,7 @@ $ cat README.md
 
 No agents. 这个我们自己写。
 
-—— Priya
+—— Asha
 ```
 
 <!-- EN:
@@ -183,13 +185,13 @@ Not for anyone. Just playing.
 
 No agents. We write this one ourselves.
 
-— Priya
+— Asha
 -->
 
 ```
 $ cat ../.xscreensaver
 # screensaver for gw-credits-01
-# if anyone ever walks into this room, at least let them know it's not dead. —P
+# if anyone ever walks into this room, at least let them know it's not dead. —A
 text: still here.
 ```
 
@@ -218,15 +220,15 @@ Lan Shen                 lans       2011
 Olu Adeyemi              olu        2014
 ...
 Kenji Watanabe           kwatanabe  2016
-Priya Raman              priya      2016
+Asha Raman               asha       2016
 ...
 （约 2,000 行）
 ...
 # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find
 #       badge wall, signatures, mugs, lockers. people leave their names behind
-#       -- P, 08/28 22:10
+#       -- A, 08/28 22:10
 
-# TODO: me  —P
+# TODO: me  —A
 ```
 
 【可交互：笔记本自动比对】
@@ -234,7 +236,7 @@ Priya Raman              priya      2016
 
 （格式：名字、用户名、入职年份。目录里导出的人都有用户名，样子很杂：早年几乎都是名（`gordon`、`sven`），也有人用缩写（`jxu`、`lsw`）；后来人多了，越来越多的人带上姓（`lans`、`kwatanabe`、`yimingc`），偶尔有外号（`moose`、`pixel`）。全小写字母，没有数字。规则见 GDD §6.2。手抄来的名字找不到用户名，就只有名字和年份。）
 
-（N = 玩家第二、三章捡到但不在 humans.txt 里的名字数。设计上，第二、三章所有收集点的名字**都**不在名单里——它们正是"剩下的人"。Yiming是唯一例外：他已经在名单最后一个日期 2035 里，普丽娅亲手加的。）
+（N = 玩家到这时抄到、但不在 humans.txt 里的名字数。老季组里的人（Lan、Kenji、Olu、Asha）和 Yiming 已经在目录导出的那两千行里，不算；不在名单里的是组外手抄的名字和所有外包的人，清单见 `names.md`。值班表上的 `Dimitri V.` 也不在名单里：玩家要到 4-5 才知道为什么。）
 
 ---
 
@@ -254,7 +256,7 @@ e4d1f9a switch to handwritten font
 2a6b3c7 init: credits (by hand. no agents. on purpose)
 ```
 
-（一共七条 commit，全是人手写的。项目只活了三天。这台机器上 `git config` 里有一行 `agent.autocommit = false`，是普丽娅特意关掉的。）
+（一共七条 commit，全是人手写的。项目只活了三天。这台机器上 `git config` 里有一行 `agent.autocommit = false`，是 Asha 特意关掉的。）
 
 ```
 $ git show 3f9a1c2
@@ -284,7 +286,7 @@ $ git show a77e01b
 
 ```
 commit a77e01b...
-Author: Priya Raman <priya@logoog.com>
+Author: Asha Raman <asha@logoog.com>
 Date:   Tue Aug 28 21:03:55 2035 -0700
 
     add Yiming. three days counts
@@ -296,7 +298,7 @@ Date:   Tue Aug 28 21:03:55 2035 -0700
 
 ## 4-6 `scroll.js`
 
-（可选阅读，但第五章修 bug 要用。玩家现在读，能提前看到 bug 所在。）
+（可选阅读。第五章要回来改这个文件，现在读能提前看到那个没写完的地方。）
 
 ```
 $ cat scroll.js
@@ -305,7 +307,7 @@ $ cat scroll.js
 ```js
 // scroll.js — end credits
 // written for a screen nobody will watch. so, no need to care about performance.
-// (first time in my life writing code that doesn't have to be fast. feels great.) —P
+// (first time in my life writing code that doesn't have to be fast. feels great.) —A
 
 const SPEED = 0.2  // px per frame. I know it's slow. it's supposed to be.
 
@@ -330,26 +332,26 @@ function scroll(names) {
 }
 ```
 
-（"bug"：没有循环。滚完一遍就结束。第五章修法：把 `while` 改成循环，或者照普丽娅的注释"回到第一个"。玩家二选一：**回到第一个**（`i = (i + 1) % names.length`）或**停在黑屏**（保持原样）。两种都能"完成"。不影响结局，但会显示在最终的 diff 里。）
+（这不是 bug，是一个 Asha 没来得及做的决定：名单放完以后怎么办。第五章玩家替她定，二选一：**回到第一个**（`i = (i + 1) % names.length`）或**停在黑屏**（代码不动，只把那两行"明天再想"的注释换成定下来的话）。两种都算做完，都会出现在最终的 diff 里，也决定结尾名单放完之后屏上的样子。）
 
-（注意：这里普丽娅也写了 "figure it out tomorrow"。明天不只是老季一个人说的。老季不知道这一行。第五章玩家可以把这件事告诉他，有一段额外对话。）
+（注意：这里 Asha 也写了 "figure it out tomorrow"。明天不只是老季一个人说的。老季不知道这一行。第五章玩家可以把这件事告诉他，有一段额外对话。）
 
 ---
 
 ## 4-7 读完之后：对话
 
-【场景】看完 `git show` 之后，就在原地、当时就开盖。不淡出，不跳到"那天晚上"：地下室里看不到天，林遥也不会等到晚上才问。
+【场景】看完 `git show` 之后，就在原地、当时就开盖。不淡出，不跳到"那天晚上"：地下室里看不到天，许遥也不会等到晚上才问。
 
 ```
-<liny> 我进来了
-<liny> 密码是紫薇
-<liny> 我看到 humans.txt 了
-<liny> 还有你最后的那条 commit
+<yaox> 我进来了
+<yaox> 密码是紫薇
+<yaox> 我看到 humans.txt 了
+<yaox> 还有你最后的那条 commit
 * dimitri is away
-<liny> 老季
-<liny> 你删了你自己
-<liny> "finish tomorrow"
-<liny> 那是哪个明天
+<yaox> 老季
+<yaox> 你删了你自己
+<yaox> "finish tomorrow"
+<yaox> 那是哪个明天
 ```
 
 （没有回复。输入框里浮出一行灰字：`给老季留一句话（可以不留）`。玩家可以打一句，任何内容都不会有回复；也可以直接合盖。**只问一次，不要让玩家对着空输入框干等。** 打的内容会被记住，第五章老季会说"你那几天说的话我都看了"。）
@@ -379,9 +381,9 @@ function scroll(names) {
 上方三分之二是四个无对话的镜头，随 AQI 一起变清：
 
 1. 烟薄了。B22 路口那根 AP 的灯自己从黄变绿。屏幕角落浮出一句笔记：`他说，大部分时候，等一等就好了。`
-2. RV 门口：毯子叠好放在台阶上（林遥搬回来了）。天是蓝的。
+2. RV 门口：毯子叠好放在台阶上（许遥搬回来了）。天是蓝的。
 3. 老丹。派对帽重新是彩色的。
-4. 8 月 1 日傍晚，北步道，镜头朝着 B23 慢慢往前（林遥又走过去了。不可操作）。
+4. 8 月 1 日傍晚，北步道，镜头朝着 B23 慢慢往前（许遥又走过去了。不可操作）。
 
 【可选】见 4-7：给老季留的那一句话，在跳跃开始之前留。
 
@@ -398,7 +400,7 @@ ircd.conf  campus-watch.log
 $ cat campus-watch.log
 ```
 
-（日志从 2009 年开始，非常长。默认跳到最后一个月：2035 年 8 月。以下是玩家能读到的片段。这是**玩家第一次"听见"普丽娅**。）
+（日志从 2009 年开始，非常长。默认跳到最后一个月：2035 年 8 月。以下是玩家能读到的片段。这是**玩家第一次"听见" Asha**。）
 
 ```
 [2035-08-03 09:00] <review-agent> 昨日已合并 312 个 PR，0 个需要人工 review
@@ -412,14 +414,14 @@ $ cat campus-watch.log
 [2035-08-03 12:03] <lan> 食堂 agent 算过了，鸡肉是最优解
 [2035-08-03 12:03] <olu> 能不能别在频道里问午饭了
 [2035-08-03 12:04] * olu changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
-[2035-08-03 14:12] <priya> 今天的会取消了
-[2035-08-03 14:12] <priya> 以后的会也取消了
-[2035-08-03 14:12] <priya> 永久取消
+[2035-08-03 14:12] <asha> 今天的会取消了
+[2035-08-03 14:12] <asha> 以后的会也取消了
+[2035-08-03 14:12] <asha> 永久取消
 [2035-08-03 14:13] <kenji> 我等这句话等了十年
 [2035-08-03 14:13] <lan> 我等了十五年
 [2035-08-03 14:14] <dimitri> 那下午做什么
-[2035-08-03 14:14] <priya> D 你是认真的吗
-[2035-08-03 14:14] <priya> 你是一只恐龙
+[2035-08-03 14:14] <asha> D 你是认真的吗
+[2035-08-03 14:14] <asha> 你是一只恐龙
 ```
 
 ```
@@ -431,48 +433,48 @@ $ cat campus-watch.log
 ```
 [2035-08-25 11:20] * yiming has joined #campus-watch
 [2035-08-25 11:20] <yiming> 大家好！我是新来的实习生
-[2035-08-25 11:21] <priya> 欢迎！你知道公司下周关门吗
+[2035-08-25 11:21] <asha> 欢迎！你知道公司下周关门吗
 [2035-08-25 11:21] <yiming> 知道
-[2035-08-25 11:21] <priya> 那你为什么来
+[2035-08-25 11:21] <asha> 那你为什么来
 [2035-08-25 11:22] <yiming> 想看看上班是什么样子
-[2035-08-25 11:22] <priya> ……
-[2035-08-25 11:22] <priya> 好。下午带你去恐龙那里签名
+[2035-08-25 11:22] <asha> ……
+[2035-08-25 11:22] <asha> 好。下午带你去恐龙那里签名
 ```
 
 ```
-[2035-08-26 01:15] <priya> D 你还醒着吗
+[2035-08-26 01:15] <asha> D 你还醒着吗
 [2035-08-26 01:15] <dimitri> on-call 习惯
-[2035-08-26 01:16] <priya> 我有个想法
-[2035-08-26 01:16] <priya> 很蠢
+[2035-08-26 01:16] <asha> 我有个想法
+[2035-08-26 01:16] <asha> 很蠢
 [2035-08-26 01:16] <dimitri> 说
-[2035-08-26 01:18] <priya> 我们给所有人做一个 credits
-[2035-08-26 01:18] <priya> 像电影那样
-[2035-08-26 01:18] <priya> 这几年代码都是 agent 写的。我们最后手写一点东西吧
-[2035-08-26 01:18] <priya> 给我们自己
+[2035-08-26 01:18] <asha> 我们给所有人做一个 credits
+[2035-08-26 01:18] <asha> 像电影那样
+[2035-08-26 01:18] <asha> 这几年代码都是 agent 写的。我们最后手写一点东西吧
+[2035-08-26 01:18] <asha> 给我们自己
 [2035-08-26 01:19] <commit-agent> 需要我帮你生成项目结构吗？
-[2035-08-26 01:19] <priya> 不用。手写
+[2035-08-26 01:19] <asha> 不用。手写
 [2035-08-26 01:19] <commit-agent> 好的。
 [2035-08-26 01:19] <dimitri> 有什么用
-[2035-08-26 01:19] <priya> 没有用
-[2035-08-26 01:19] <priya> 这就是重点
+[2035-08-26 01:19] <asha> 没有用
+[2035-08-26 01:19] <asha> 这就是重点
 [2035-08-26 01:21] <dimitri> 好
 [2035-08-26 01:21] <dimitri> 我帮你搭机器
 ```
 
 ```
-[2035-08-28 22:58] <priya> 下楼了。带咖啡
-[2035-08-28 22:58] <priya> 咖啡机又坏了
-[2035-08-28 22:58] <priya> 带的是水
-[2035-08-28 23:43] * priya has quit (好吧。明天见)
+[2035-08-28 22:58] <asha> 下楼了。带咖啡
+[2035-08-28 22:58] <asha> 咖啡机又坏了
+[2035-08-28 22:58] <asha> 带的是水
+[2035-08-28 23:43] * asha has quit (好吧。明天见)
 [2035-08-28 23:58] * dimitri has quit (Connection reset by peer)
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. 4,316 of 203,771 accounts removed
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
-[2046-05-15 10:12] * alex has joined #campus-watch
+[2046-05-15 10:12] * ian has joined #campus-watch
 ```
 
-（注意几件事，剧本不让林遥说出来：
-1. `明天见` 是普丽娅十一年前最后一句话。老季每晚对林遥说的"明天见"，是她的。
+（注意几件事，剧本不让许遥说出来：
+1. `明天见` 是 Asha 十一年前在这个频道里的最后一句话。老季每晚对许遥说的"明天见"，是她的。
 2. 两人在地下室的最后一个小时（22:58–23:43）没有在 IRC 上说话：他们就坐在一起。那一小时发生了什么，只有第五章老季能讲。
 3. 零点那一行，是 AI 按规定删除目录的记录。一行，礼貌，准时。
 4. 中间空了八年。）
@@ -491,7 +493,7 @@ $ cat campus-watch.log
 <dimitri> 你还在吗
 ```
 
-（只有这一句。玩家此时**不能回复**：输入框被一行字挡住 `[林遥看着这句话，没有马上回。]`。按任意键，画面淡出。）
+（只有这一句。玩家此时**不能回复**：输入框被一行字挡住 `[许遥看着这句话，没有马上回。]`。按任意键，画面淡出。）
 
 **—— 第四章 完 ——**
 
@@ -502,10 +504,10 @@ $ cat campus-watch.log
 | 内容 | 回收了什么 | 之后 |
 | --- | --- | --- |
 | 植物导览牌 → 紫薇 | 第一章喷泉、导览牌 | — |
-| README "三天也算" | 第三章Yiming | 第五章林遥引用 |
-| `—P` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
-| `-Dimitri Volkov` | 第二章"我的名字在最底下" | 第五章是否加回；名单蒙太奇镜头 03 |
-| `# TODO: me —P` | — | 第五章那一行怎么办；名单蒙太奇镜头 06 |
+| README "三天也算" | 第三章 Yiming | 第五章许遥引用 |
+| `—A` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
+| `-Dimitri Volkov` | 第二章"我的名字在最底下" | 第五章是否加回；名单里 `Dimitri Volkov` 那一行 |
+| `# TODO: me —A` | — | 第五章那一行怎么办 |
 | scroll.js 的"明天再想" | — | 第五章：明天不是老季一个人说的 |
-| 日志里的"明天见"和 `* priya has quit (好吧。明天见)` | 第一章起老季的口头禅 | 第五章"待会儿见"；告别时的 `* dimitri has quit (明天见)`；`today` |
+| 日志里的"明天见"和 `* asha has quit (好吧。明天见)` | 第一章起老季的口头禅 | 第五章"待会儿见"；告别时两个人互道"明天见"；`today` |
 | 沉默时 AP 自己恢复 | 第三章"等一等就好了" | 第五章老季"那件事等了十一年，没有好" |

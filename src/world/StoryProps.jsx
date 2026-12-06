@@ -132,7 +132,7 @@ function Gate() {
         <B p={[0, 2.6, 0]} s={[2.6, 0.18, 2.6]} c="#8d8a80" />
         <B p={[-1.11, 1.55, 0]} s={[0.02, 0.9, 1.6]} c="#3a4a52" />
         <Paper p={[-1.125, 1.75, 0.45]} rot={[0, -Math.PI / 2, 0]} s={[0.3, 0.42]} art="boothNotice" lines={['VISITORS MUST BE ESCORTED', 'BY A BADGED EMPLOYEE']} opts={{ w: 256, h: 360, bg: '#efe6c6', fg: '#555', size: 30, align: 'center', pad: 120 }} />
-        {/* service-window ledge: Alex left the note here */}
+        {/* service-window ledge: Ian left the note here */}
         <B p={[-1.25, 1.06, 0]} s={[0.32, 0.05, 1.7]} c="#9a958a" />
         <B p={[-1.25, 0.95, -0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
         <B p={[-1.25, 0.95, 0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
@@ -143,7 +143,7 @@ function Gate() {
   )
 }
 
-// The driverless shuttle that drops Lin Yao off in 1-1, then drives away.
+// The driverless shuttle that drops Yao Xu off in 1-1, then drives away.
 function Shuttle() {
   const bus = useGame((s) => s.bus) // null | 'here' | 'leaving'
   const ref = useRef()
@@ -426,7 +426,7 @@ function BasementDoor() {
       <B p={[0.06, 1.1, 0]} s={[0.1, 2.2, 1.1]} c={open ? '#3a3f42' : '#7f8784'} />
       <B p={[0.12, 1.3, -0.8]} s={[0.04, 0.16, 0.1]} c="#222" />
       <B p={[0.145, 1.36, -0.8]} s={[0.01, 0.04, 0.06]} c={open ? '#3f6' : '#111'} e={open ? '#3f6' : null} />
-      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Priya R.', '08/17 – 08/23  Lan S. / Kenji W.', '08/24 – 08/30  Dimitri V. / Priya R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
+      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Asha R.', '08/17 – 08/23  Lan S. / Kenji W.', '08/24 – 08/30  Dimitri V. / Asha R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
       <Paper p={[0.12, 2.0, 0]} rot={[0, Math.PI / 2, 0]} s={[0.8, 0.2]} art="basementSign" lines={['B23 · LEVEL B1 · SERVER ROOM · AUTHORIZED PERSONNEL ONLY']} opts={{ w: 512, h: 128, bg: '#c33', fg: '#fff', size: 34, align: 'center', pad: 40 }} />
     </group>
   )

@@ -305,7 +305,7 @@ function useScroll(on, lines) {
     g.fillStyle = '#efe8d6'
     g.textAlign = 'center'
     const lh = 88
-    g.font = '400 58px Noteworthy, "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive' // Priya's handwritten font (git log e4d1f9a)
+    g.font = '400 58px Noteworthy, "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive' // Asha's handwritten font (git log e4d1f9a)
     if (lines.length < 3) {
       // a status line ("No Signal") sits still, with the blue of an idle input
       g.fillStyle = '#0b1a3a'

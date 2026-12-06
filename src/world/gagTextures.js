@@ -420,7 +420,7 @@ export const GAGS = {
       T(g, s, 86, y - 3, 24, INK, { align: 'left', maxW: 290 })
     })
     T(g, 'nobody checks this list.', 200, 506, 22, '#2a4a8a', { font: HAND, rot: -0.03 })
-    T(g, 'do it anyway.  —A', 200, 536, 22, '#2a4a8a', { font: HAND, rot: -0.03 })
+    T(g, 'do it anyway.  —Ian', 200, 536, 22, '#2a4a8a', { font: HAND, rot: -0.03 })
     tapeCorners(g, 400)
     return done(c, g, { seed: 20 })
   },
@@ -1036,7 +1036,7 @@ Object.assign(GAGS, {
     'Smooth bark. Scratch the trunk gently',
     'and the leaves seem to shiver.',
     'The only crape myrtle on campus.',
-    'Planted in the central plaza by the new hires of 2012.',
+    'Planted in 1999. The fountain was built around it.',
   ], 401),
   treeTagOak: () => treeTag(2, 'Coast Live Oak', 'Quercus agrifolia', ['Evergreen. It was here before the campus,', 'and before the orchard before that.', 'Please do not park under it.'], 402),
   treeTagRedwood: () => treeTag(3, 'Coast Redwood', 'Sequoia sempervirens', ['Planted in 1999 at knee height.', 'Still growing. It is in no hurry.'], 403),

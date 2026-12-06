@@ -35,7 +35,7 @@ export default async function chapter5() {
   G().set({
     vimHandler: async (file) => {
       const out = (t) => G().termPrint(t)
-      if (!G().flags.vimReady) return out(`"${file}" [readonly]  —— 林遥还没想好要往里写什么。先去把剩下的名字找齐。`)
+      if (!G().flags.vimReady) return out(`"${file}" [readonly]  —— 许遥还没想好要往里写什么。先去把剩下的名字找齐。`)
       if (file === 'humans.txt') {
         out('"humans.txt" 2,013L')
         out('  # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
@@ -47,16 +47,16 @@ export default async function chapter5() {
         for (const n of names) out(`+${n}`)
         // the afternoon goes by in here (no sky in the basement)
         out('')
-        out('（林遥一个一个敲进去，对了三遍。）')
+        out('（许遥一个一个敲进去，对了三遍。）')
         G().set({ clock: '18:05' })
-        // 5-3b: the cursor stops on Priya's last line
+        // 5-3b: the cursor stops on Asha's last line
         const [c1, c2, c3] = n3b()
         out('')
         out(block('5-14b', 0))
         const k1 = await termChoose('这一行怎么办？', opt(c1))
         G().set({ repo: { ...G().repo, todo: ['priya', 'keep', 'delete'][k1] } })
-        if (k1 === 0) out("+# Priya's already up there. she always was")
-        if (k1 === 2) out('-# TODO: me  —P')
+        if (k1 === 0) out("+# Asha's already up there. she always was")
+        if (k1 === 2) out('-# TODO: me  —A')
         let asked = false
         let k2
         while (true) {
@@ -76,9 +76,9 @@ export default async function chapter5() {
         }
         G().set({ repo: { ...G().repo, dimitri: k2 === 0 } })
         if (k2 === 0) out('+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
-        const k3 = await termChoose('要不要加上林遥自己？', opt(c3))
+        const k3 = await termChoose('要不要加上许遥自己？', opt(c3))
         G().set({ repo: { ...G().repo, linyao: k3 === 0 } })
-        if (k3 === 0) out('+' + humanRow('Yao Lin', G().nick, 2046))
+        if (k3 === 0) out('+' + humanRow('Yao Xu', G().nick, 2046))
         out(':wq')
         out(`"humans.txt" written`)
         didNames = true

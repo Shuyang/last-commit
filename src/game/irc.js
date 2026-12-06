@@ -20,10 +20,10 @@ export async function online() {
 
 function subst(text) {
   const { nick, firstNick } = G()
-  return text.replace(/linyao/g, firstNick).replace(/\bliny\b/g, nick)
+  return text.replace(/\byao\b/g, firstNick).replace(/\byaox\b/g, nick)
 }
 
-const PLAYER = 'liny'
+const PLAYER = 'yaox'
 
 export function say(nick, text, extra = {}) {
   G().addMessage({ nick: nick === PLAYER ? G().nick : nick, text: subst(text), kind: 'msg', mine: nick === PLAYER, ...extra })

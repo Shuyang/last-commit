@@ -259,7 +259,7 @@ export async function timeSkip(groups) {
       if (!k) hint('那几天晚上的聊天。按 Enter 读下一行')
       const day = (g.date || '').slice(5)
       let mins = 19 * 60 + 5
-      // same pace as every other chat: Lin Yao's lines wait for Enter, Enter on empty skips ahead
+      // same pace as every other chat: Yao Xu's lines wait for Enter, Enter on empty skips ahead
       await play(g.nodes, {
         manual: true,
         // evening of that day, always moving forward a few minutes per line
@@ -297,7 +297,7 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
   await fade(1, 600)
   if (title) await card(title, sub || null, 2600)
   const { nick, firstNick } = G()
-  const sub2 = (t) => t.replace(/linyao/g, firstNick).replace(/\bliny\b/g, nick)
+  const sub2 = (t) => t.replace(/\byao\b/g, firstNick).replace(/\byaox\b/g, nick)
   for (const g of groups) {
     if (g.patch) G().set(g.patch)
     const d = g.date ? new Date(g.date + 'T12:00:00') : null
@@ -313,9 +313,9 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     if (!lines.length) await wait(g.hold || 3500)
     await wait(600)
     for (const l of lines) {
-      const who = l.nick === 'liny' ? nick : l.nick
+      const who = l.nick === 'yaox' ? nick : l.nick
       const text = sub2(l.text || '')
-      const row = { nick: who, text, kind: l.kind || 'msg', stamp: l.stamp || null, mine: l.nick === 'liny' }
+      const row = { nick: who, text, kind: l.kind || 'msg', stamp: l.stamp || null, mine: l.nick === 'yaox' }
       G().set({ ticker: [...G().ticker.slice(-5), row] })
       // the chat log keeps them too
       G().addMessage(l.kind === 'msg' || !l.kind ? { nick: who, text, kind: 'msg', mine: row.mine } : { nick: who, text, kind: l.kind })

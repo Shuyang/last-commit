@@ -160,7 +160,7 @@ export function signaturesTexture() {
   g.fillStyle = '#a7a397'
   g.fillRect(0, 0, 1024, 256)
   const rnd = mulberry32(46)
-  const names = ['Priya ☺', 'D. Volkov', 'mei', 'J.R. was here', 'Sam K', 'ana', 'tomás', 'Zhou', 'Kofi', 'yuki 2026', 'Ravi', 'L.', 'happy bday Dan', 'oncall forever', 'Nadia', 'Ben + Ollie', 'Jay', 'wip', 'Hana', 'M.', 'Theo', 'rest well']
+  const names = ['Asha ☺', 'D. Volkov', 'mei', 'J.R. was here', 'Sam K', 'ana', 'tomás', 'Zhou', 'Kofi', 'yuki 2026', 'Ravi', 'L.', 'happy bday Dan', 'oncall forever', 'Nadia', 'Ben + Ollie', 'Jay', 'wip', 'Hana', 'M.', 'Theo', 'rest well']
   const inks = ['#2d3a6b', '#1f1f1f', '#6b2d3a', '#2d5a3a', '#3a3a3a']
   for (let i = 0; i < 60; i++) {
     const n = names[i % names.length]

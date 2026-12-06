@@ -53,7 +53,7 @@ export default async function chapter3() {
     })()
     await waitUse('printer', '看打印机', { early: true })
     printed = true
-    // the night chat quotes the TODO note and the "—P" on the birthday card: see both before leaving
+    // the night chat quotes the TODO note and the "—A" on the birthday card: see both before leaving
     // the night chat (3-2a) talks about all of them in one go: see every desk first (12-06)
     const DESK_NAMES = { strawhat: '草帽', drumsticks: '鼓槌', swimbook: '游泳教材', badge: '工牌', keyboard: '键盘' }
     const left = []
@@ -129,7 +129,7 @@ export default async function chapter3() {
     await closeLid()
     await arrive('basement')
     objective('')
-    G().set({ time: 'night', clock: '20:30' }) // night falls while Lin Yao is underground
+    G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
     await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，只有零星几盏小灯还亮着。最里面，一台老式的塔式机器，侧面的绿灯一秒亮，一秒灭。', '旁边一张折叠床，床上叠着一条毯子。'])
     objective('看看最里面那台塔式机器')
     await waitUse('tower', '看显示器', { early: true })

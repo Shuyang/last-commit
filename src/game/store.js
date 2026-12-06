@@ -28,8 +28,8 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   smoke: 0, // 0 clear .. 4 thick
   where: 'outside', // outside | rv | lobby | office | basement | roof
   // player
-  nick: 'liny',
-  firstNick: 'linyao',
+  nick: 'yaox',
+  firstNick: 'yao',
   frozen: false,
   locked: false,
   afterLid: false,

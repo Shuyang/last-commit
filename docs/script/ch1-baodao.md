@@ -1,12 +1,12 @@
 # 第一章 · 报到
 
-> 完整对白草稿 v0.3（12-06 节奏修订：充电等到下午，老季傍晚才上线；username 那段挪到睡前）。约 **10 分钟**。主线路线：南门（门卫亭窗台的便签）→ RV → 广场喷泉 → B21 门口 → 回 RV。1-9 是可选的。时间：2046 年 6 月 14 日（星期四），清晨到深夜。
+> 约 **10 分钟**。主线路线：南门（门卫亭窗台的便签）→ RV → 广场喷泉 → B21 门口 → 回 RV。1-9 是可选的。时间：2046 年 6 月 14 日（星期四），清晨到深夜。
 > 格式说明：
 > - `【场景】` 写镜头和玩家能做的事。
 > - 代码块里是 Prismbook 上的 IRC 画面，一行一条消息。
 > - `> [A]` 是玩家可选的回复，选完后按顺序接对应分支，分支结束回到主线。
-> - IRC 昵称 / 用户名由玩家在 1-5 自己设定。剧本里统一写成 `liny`（第二次提示的默认值），实际显示玩家设定的名字。
-- 林遥没有旁白、没有语音，也尽量不出现性别指向（不用"他/她"，外观和服装中性）。林遥的"内心"只通过打的字表现。
+> - IRC 昵称 / 用户名由玩家在 1-5 自己设定。剧本里统一写成 `yaox`（第二次提示的默认值），实际显示玩家设定的名字。
+- 许遥没有旁白、没有语音，也尽量不出现性别指向（不用"他/她"，外观和服装中性）。许遥的"内心"只通过打的字表现。
 
 ---
 
@@ -22,7 +22,7 @@ Please take your belongings with you.
 Have a pleasant day.
 ```
 
-【场景】玩家获得控制。林遥站在南门外，身后的小巴关门开走（不出现在画面里，只有声音），引擎声渐远，直到听不见。只剩风和虫鸣。
+【场景】玩家获得控制。许遥站在南门外，身后的小巴关门开走（不出现在画面里，只有声音），引擎声渐远，直到听不见。只剩风和虫鸣。
 
 南门的闸机全部抬起，没有电。门卫亭的窗玻璃上贴着一张褪色的 A4 纸：`VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.`
 
@@ -38,7 +38,7 @@ Have a pleasant day.
 【可交互：看地上的 o】
 > 一个字母。很重，搬不动。
 
-（不给林遥加任何评论。玩家自己笑或不笑。）
+（不给许遥加任何评论。玩家自己笑或不笑。）
 
 ## 1-3 门卫亭窗台上的便签
 
@@ -81,11 +81,11 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 
 ## 1-4 RV
 
-【场景】园区西侧边缘，B25 旁边的旧停车场。停车线还在，车早就没了，只有一辆白色的 RV trailer 停在最靠边的车位上，轮胎瘪了，用四个千斤顶撑着。车身侧面一道褪色的橙色条纹，门边贴着一张贴纸：`HERITAGE WARDEN · TEMPORARY QUARTERS`。
+【场景】园区西侧边缘，B25 旁边的旧停车场。停车线还在，车早就没了，只有一辆白色的 RV trailer 停在最靠边的车位上，轮胎瘪了，用四个千斤顶撑着。车身侧面一道褪色的橙色条纹，门边贴着一张贴纸：`HISTORIC SITE RANGER · TEMPORARY QUARTERS`。
 
 门没锁，推开吱呀一声。里面很窄：一张可以翻下来当床的长椅、一张小桌子、一个单头电炉、一个空水壶、挂钩上一件荧光背心。窗帘是格子的，有一边脱轨了。桌上是 **Prismbook**，合着。
 
-（这里是林遥整个夏天的家。之后每晚回这里睡觉、充电，除非剧情另有安排。）
+（这里是许遥整个夏天的家。之后每晚回这里睡觉、充电，除非剧情另有安排。）
 
 【可交互：拿起 Prismbook】
 > 外壳是关园前那几年流行的磨砂灰。底部贴纸：`Prismbook · Logoog · 2033`。键盘上的 E 键被磨得发亮。
@@ -104,7 +104,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 
 ## 1-5 第一次开盖
 
-【场景】打开 Prismbook（教学：按 `B` 打开，`Esc` 合上。UI 和提示里一律说「打开 / 合上 Prismbook」，不说「盖子」，12-06 Shuyang）。
+【场景】打开 Prismbook（教学：按 `B` 打开，`Esc` 合上。UI 和提示里一律说「打开 / 合上 Prismbook」，不说「盖子」）。
 
 【画面】开机画面，一个棱镜形状的 logo，然后：
 
@@ -121,31 +121,31 @@ wifi: Logoog-Campus-Guest  ▂▄▆_
 Logoog Directory · New User
 Choose your LDAP username (lowercase letters, 3–10 chars):
 
-> linyao▌
+> yao▌
 ```
 
-（输入框里预填 `linyao`，玩家可以直接回车，也可以删掉改成任何名字。）
+（输入框里预填 `yao`，玩家可以直接回车，也可以删掉改成任何名字。）
 
 【无论玩家输入什么，第一次都返回】
 
 ```
-✗ username "linyao" is already taken.
+✗ username "yao" is already taken.
   Per Logoog policy, usernames are unique company-wide
   and are never reused, even after deletion.
   Try another:
 
-> liny▌
+> yaox▌
 ```
 
-（被占用的提示里显示玩家刚输入的名字。第二次预填 `liny`，玩家仍然可以改成任何名字。这一次无论输入什么都通过——除非和第一次输入完全相同，那样仍然提示已被占用。）
+（被占用的提示里显示玩家刚输入的名字。第二次预填 `yaox`，玩家仍然可以改成任何名字。这一次通过。仍然提示已被占用的只有两种：和第一次输入完全相同；或者是剧本里已经有主的名字（`dimitri`、`ranger-bot`、`asha`、`lans`、`olu`、`kwatanabe`、`yimingc`、`shuyang`、`claude` 等，GDD §6.2 的固定列表）。）
 
 ```
-✓ Welcome, liny.
+✓ Welcome, yaox.
   Your username has been created. It will always be yours.
 
 ```
 
-（"永远属于你"是关园以前写的系统文案。第四章玩家会看到 `4,316 of 203,771 accounts removed`，第五章林遥会把自己加进名单——这里只是先让玩家"有一个名字"。不解释。）
+（"永远属于你"是关园以前写的系统文案。第四章玩家会看到 `4,316 of 203,771 accounts removed`，第五章许遥会把自己加进名单——这里只是先让玩家"有一个名字"。不解释。）
 
 （第一章晚些时候，老季可以对这件事有一句话，见 1-8 末尾。）
 
@@ -160,8 +160,8 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 （running gag：午饭的答案永远是鸡肉。全游戏任何地方问"午饭吃什么"，答案都是鸡肉，没有例外。玩家在 IRC 里自己输入含"午饭 / 吃什么 / lunch"的话时，ranger-bot 回 `今日午餐：鸡肉。祝您用餐愉快。`；老季在线时改由他回 `鸡肉。永远是鸡肉`。不进主线对白。）
 
 ```
-* liny has joined #campus-watch
-<ranger-bot> 欢迎，liny。
+* yaox has joined #campus-watch
+<ranger-bot> 欢迎，yaox。
 <ranger-bot> 您已登记为 Logoog Bayside Campus Historic Site（#A-0291）志愿巡护员，任期：2046-06-14 至 2046-08-31。
 <ranger-bot> 感谢您对人类文化遗产保护的贡献。
 <ranger-bot> 今日巡查清单：
@@ -196,7 +196,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 【可交互：看树】
 > 一棵开花的树。树干光溜溜的，像被人摸了很多年。
 
-（树种此处不点名。第四章密码答案在树旁边的植物导览牌上：**紫薇 / crape myrtle**。紫薇夏天开花，正好贯穿整个游戏的夏天。）
+（树种此处不点名。第四章密码答案在树旁边的植物导览牌上：**紫薇 / crape myrtle**。紫薇夏天开花，正好贯穿整个游戏的夏天。这棵树 1999 年建园时就种在喷泉正中的花池里，喷泉是围着它修的；现在树根把池心的石座撑裂了。）
 
 【可交互：喷泉边的植物导览牌】
 > "CAMPUS TREE WALK · STOP 1"
@@ -229,7 +229,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 【场景】回到任意 Wi-Fi 能覆盖的地方（此时只有广场附近；RV 在信号边缘，只有两格，勉强够用），打开盖子。傍晚约 18:40，光是金色的，影子很长。这段聊天很长，聊的过程中天慢慢往下暗，聊完太阳刚落（20:15 左右）。
 
 ```
-<liny> !checkin
+<yaox> !checkin
 <ranger-bot> 已打卡。今日清单完成 3/3。做得好。
 * dimitri has joined #campus-watch
 <dimitri> 哦
@@ -243,17 +243,17 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 **[A]**
 ```
-<liny> 你是？
+<yaox> 你是？
 <dimitri> 老季。以前在这儿上班
 <dimitri> 现在算是……志愿陪聊
 ```
 
 **[B]**
 ```
-<liny> Ian 说的那个老头？
+<yaox> Ian 说的那个老头？
 <dimitri> Ian 走了？
 <dimitri> 说我什么了
-<liny> 人还行。话多
+<yaox> 人还行。话多
 <dimitri> 前半句我接受
 <dimitri> 我叫老季。以前在这儿上班。现在算是……志愿陪聊
 ```
@@ -276,14 +276,14 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 **[A]**
 ```
-<liny> 我不怕安静
+<yaox> 我不怕安静
 <dimitri> 都这么说
 <dimitri> 第三个星期你再告诉我
 ```
 
 **[B]**
 ```
-<liny> 为什么会有志愿陪聊这种东西
+<yaox> 为什么会有志愿陪聊这种东西
 <dimitri> 跟为什么会有志愿巡护员一样
 <dimitri> 总得有人干点什么
 <dimitri> 而且我在家也是坐着
@@ -291,7 +291,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 **[C]**
 ```
-<liny> 嗯
+<yaox> 嗯
 <dimitri> 我看出来了，你不话多
 <dimitri> 正好。我一个人说够两个人的
 ```
@@ -299,12 +299,11 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 **（回到主线）**
 ```
 <dimitri> 喷泉还是坏的？
-<liny> 坏的。里面长了一棵树
+<yaox> 坏的。中间那棵树开花了
 <dimitri> 还活着啊
-<dimitri> 那是我们种的
-<dimitri> 不对，是掉进去的种子自己长的
-<dimitri> 差不多
-<liny> 你们是谁
+<dimitri> 那棵树比我来得早
+<dimitri> 我们以前中午都坐在池子边上吃饭
+<yaox> 你们是谁
 <dimitri> 以前在这儿上班的人
 <dimitri> 很多很多人
 ```
@@ -313,12 +312,12 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 ```
 <dimitri> 你今天走到哪儿了
-<liny> 广场。B21 门口
+<yaox> 广场。B21 门口
 <dimitri> 别进 B21 大厅，那排展示架会倒
-<liny> 已经倒了
+<yaox> 已经倒了
 <dimitri> 那就别进去扶
 <dimitri> 你要去 B22 B23 那边的话，信号会断
-<liny> 为什么
+<yaox> 为什么
 <dimitri> AP 装在路灯杆上。大部分都死了
 <dimitri> 你现在能连上，是因为广场那几根还活着
 <dimitri> 走远了你就是一个人
@@ -329,24 +328,24 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 **[A]**
 ```
-<liny> 能修吗
+<yaox> 能修吗
 <dimitri> ……
 <dimitri> 你会修？
-<liny> 会一点
+<yaox> 会一点
 <dimitri> 现在还有人会修东西
-<dimitri> 你出生的时候，这些东西已经没人修了吧
-<liny> 所以我才学
+<dimitri> 你长大的时候，这些东西已经没人修了吧
+<yaox> 所以我才学
 <dimitri> 好
 <dimitri> 明天我告诉你哪根杆子最好修
 ```
 
 **[B]**
 ```
-<liny> 一个人也行
+<yaox> 一个人也行
 <dimitri> 我知道。我说的是，那样我就找不到你了
 <dimitri> 如果你掉进哪个坑里的话
 <dimitri> 不是关心你，是我不想写事故报告
-<liny> 谁会看事故报告
+<yaox> 谁会看事故报告
 <dimitri> bot
 <dimitri> 它会说"感谢您的反馈"
 ```
@@ -370,9 +369,9 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 【可选对话：在 Wi-Fi 边缘打开盖子】
 ```
-<liny> 信号快没了
+<yaox> 信号快没了
 <dimitri> 你在哪
-<liny> 南边。步道
+<yaox> 南边。步道
 <dimitri> 那里是信号的尽头。我们以前叫它
 <dimitri> * dimitri 的消息未送达（网络不可用）
 ```
@@ -384,7 +383,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 【教学提示】`回 RV 休息`。弹出两个选项：「直接回去」（淡出，切到 RV 里）/「自己走回去」（沿太阳能小灯走，约 1 分钟；可选的 1-9 只在这条路上触发）。默认高亮「直接回去」。
 
-【场景】进 RV 后，窗外的天慢慢黑下来。林遥把长椅翻下来当床，荧光背心卷成枕头。玩家最后一次打开盖子。
+【场景】进 RV 后，窗外的天慢慢黑下来。许遥把长椅翻下来当床，荧光背心卷成枕头。玩家最后一次打开盖子。
 
 ```
 battery: 12%  ▮▯▯▯▯▯▯▯▯▯
@@ -399,39 +398,39 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 
 **[A]**
 ```
-<liny> 醒着
+<yaox> 醒着
 <dimitri> 第一个晚上都睡不着
 <dimitri> 太安静了，耳朵会自己找声音
-<liny> 有虫子的声音
+<yaox> 有虫子的声音
 <dimitri> 那你运气好
 <dimitri> 冬天连虫子都没有
 ```
 
 **[B]**
 ```
-<liny> 快睡了
+<yaox> 快睡了
 <dimitri> 好
 ```
 
 **（回到主线）**
 
-（`linyao` 和 `liny` 按玩家实际输入替换。）
+（`yao` 和 `yaox` 按玩家实际输入替换。）
 
 ```
 <dimitri> 对了
-<dimitri> 你叫 liny？
-<liny> 我想叫 linyao。被占了
+<dimitri> 你叫 yaox？
+<yaox> 我想叫 yao。被占了
 <dimitri> 哈
 <dimitri> 老规矩。username 全公司不重名，永不回收
 <dimitri> 怕新人收到上一个人的邮件
-<dimitri> 全公司二十来万个。linyao 不知道是哪个 office 的谁
+<dimitri> 全公司二十来万个。yao 不知道是哪个 office 的谁
 <dimitri> 光这个园区就有四千多个还占着位置
 <dimitri> 人都走了，名字还占着
-<liny> 那我的呢
+<yaox> 那我的呢
 <dimitri> 你的也会一直占着
 <dimitri> 恭喜。你现在是这里的人了
 <dimitri> 电还有多少
-<liny> 12%
+<yaox> 12%
 <dimitri> 那合上吧
 <dimitri> 晚安
 <dimitri> 明天见
@@ -441,7 +440,7 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 
 【场景】合盖的"咔"一声。画面渐黑。虫鸣持续几秒，然后也停了。
 
-（`明天见` 是老季的口头禅。第五章林遥会说"别说明天了"；全剧最后一句话也是它。这里不做任何强调。）
+（`明天见` 是老季的口头禅。第五章许遥会说"别说明天了"；全剧最后一句话也是它。这里不做任何强调。）
 
 **—— 第一章 完 ——**
 
@@ -456,9 +455,9 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 | 屏幕上倒映着天空 | 1-7 | 第五章名单放完（停在黑屏的那一版）：映出来的是星星 |
 | 喷泉边的植物导览牌 | 1-6 | 第四章拨开落叶读到答案 |
 | 2035 年的硬币 | 1-6 | 只是氛围，最后一个人许的愿 |
-| "我们……很多很多人" | 1-8 | humans.txt 的主题；第五章名单蒙太奇镜头 07 |
+| "我们……很多很多人" | 1-8 | humans.txt 的主题；第五章的名单 |
 | "明天见" | 1-10 | 第二章 2-8；第五章"待会儿见"、告别、`today` |
-| "username 永不回收……你现在是这里的人了" | 1-10 | 第五章林遥把自己加进名单 |
+| "username 永不回收……你现在是这里的人了" | 1-10 | 第五章许遥把自己加进名单 |
 | 午饭永远是鸡肉 | 1-5 topic | 第二、四、五章 |
 | 信号的尽头 | 1-9 | 未回收，故意的 |
 | `irc.campus.logoog.internal` | 1-5 | 第二章 `/whois` 发现 server 在园区内 |

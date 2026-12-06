@@ -25,7 +25,7 @@ function localShell(line) {
     case 'help':
       return termWrite('ls  whoami  date  ssh <host>  clear  help')
     case 'ls':
-      return termWrite('Downloads  Notes  .alex_was_here')
+      return termWrite('Downloads  Notes  .ian_was_here')
     case 'whoami':
       return termWrite(s.nick)
     case 'date':
@@ -33,7 +33,7 @@ function localShell(line) {
     case 'clear':
       return G().termSet({ lines: [] })
     case 'cat':
-      if (args[0] === '.alex_was_here') return termWrite('如果你能看到这个，说明你会用终端。那你比我强。—A')
+      if (args[0] === '.ian_was_here') return termWrite('如果你能看到这个，说明你会用终端。那你比我强。—Ian')
       return termWrite(`cat: ${args[0] || ''}: No such file or directory`)
     case 'ssh':
       return ssh(args[0])
@@ -51,7 +51,7 @@ export function termComplete(text) {
   if (s.term.handler) return {}
   return completeWith(text, {
     cmds: ['ls', 'whoami', 'date', 'ssh', 'clear', 'help', 'cat'],
-    args: { ssh: ['dimitri@10.0.3.1', '10.0.3.1'], cat: ['.alex_was_here'] },
-    files: ['Downloads', 'Notes', '.alex_was_here'],
+    args: { ssh: ['dimitri@10.0.3.1', '10.0.3.1'], cat: ['.ian_was_here'] },
+    files: ['Downloads', 'Notes', '.ian_was_here'],
   })
 }

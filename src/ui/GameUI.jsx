@@ -419,7 +419,7 @@ export function GameUI() {
         // '<nick> text' captions are lines typed in IRC (the ending's asides): show the nick like the chat does
         const m = /^<([^>]+)>\s?(.*)$/.exec(s.caption)
         return m
-          ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'liny' ? (s.nick || m[1]) : m[1]}&gt;</span> {m[2]}</div>
+          ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'yaox' ? (s.nick || m[1]) : m[1]}&gt;</span> {m[2]}</div>
           : <div className="caption">{s.caption}</div>
       })()}
       {s.toast && <div className="toast">{s.toast}</div>}
