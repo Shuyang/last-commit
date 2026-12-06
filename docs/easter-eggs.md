@@ -20,6 +20,7 @@
 | 狐狸 | 园区里的灰狐狸比公司来得早（原型是真实科技园区里住过的狐狸）。黄色菱形牌 `FOX CROSSING`，有人加了一行 `Please don't feed them. They were here first.`；`#foxwatch` 是 Olu 建的，四百多人，狐狸都起了数据库的名字，缺耳朵的那只叫 Redis | 第二章北步道；第五章凌晨楼梯口（"夜班"）；结尾蹲在砖地边看名单 |
 | 喷泉里的硬币 | 第一章：池底最新的一枚是 2035 年的。第五章上午路过喷泉，老季说 Asha 每次上线前往里面扔一枚 | 第一章喷泉；`ambient.md` 的 `a-coin` |
 | 咖喱 | 第二章老季说"有个同事"嫌食堂的咖喱不算咖喱；第五章才知道那是 Asha | `ambient.md`；第五章 5-11 |
+| Prismbook | 2013 年的 Chromebook 式笔记本，底部贴纸 `Prismbook · Logoog · 2013`，开机画面 `Prismbook OS 3.2 (unsupported since 2021)`，开机 logo 是一个棱镜 | RV 桌上；全程 |
 | 扶梯子的 | 每次上线 Asha 爬到老丹头上戴派对帽，老季在下面扶梯子。他说 infra 是"扶梯子的"，不上 credits | 第五章 |
 
 ## 公司和园区

@@ -88,7 +88,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 （这里是许遥整个夏天的家。之后每晚回这里睡觉、充电，除非剧情另有安排。）
 
 【可交互：拿起 Prismbook】
-> 外壳是关园前那几年流行的磨砂灰。底部贴纸：`Prismbook · Logoog · 2033`。键盘上的 E 键被磨得发亮。
+> 铝合金的外壳，边角磕掉了漆。底部贴纸：`Prismbook · Logoog · 2013`。比许遥还大七岁。键盘上的 E 键被磨得发亮。
 > 按电源键。没有反应。
 
 【场景】教学提示：`看看车顶`。玩家出门，从车尾的小铁梯爬上车顶，太阳能板上积了一层灰和几片叶子。
@@ -109,7 +109,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 【画面】开机画面，一个棱镜形状的 logo，然后：
 
 ```
-Prismbook OS 3.2 (unsupported)
+Prismbook OS 3.2 (unsupported since 2021)
 battery: 31%  ▮▮▮▯▯▯▯▯▯▯
 wifi: Logoog-Campus-Guest  ▂▄▆_
 
