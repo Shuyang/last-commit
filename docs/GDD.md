@@ -32,7 +32,7 @@
   - 楼梯间 on-call 值班表：四周全是这个组的人（Kenji / Lan，Olu / Priya，Lan / Kenji，Dimitri / Priya + shadow: Yiming）。
   - AP 盒盖里 Kenji 贴的条子（第二章蒙太奇第一拍）：`if this is blinking, call Kenji. if Kenji is blinking, call Lan`。
   - `#foxwatch` 是 Olu 建的，狐狸都起了数据库的名字。
-  - 加那利松上的刻字：`LAST PAGE · 2033` / `L.S.  K.W.  O.A.  P.R.  D.V.`（最后一次有人半夜被 page；老季跟 Kenji 赌一个冰淇淋它还会响，没响，所以"我还欠他一个冰淇淋"）。不再有许嘉禾 / Jiahe Xu / `J.X. ♥ Y.C.`。
+  - 加那利松上的刻字：`KENJI + TOMAS` / `THE 502s · 2019`（Kenji 和他的朋友、食堂厨师 Tomas Rivera 的乐队，每周五在大屏底下演；被老季抓到罚请冰淇淋。Tomas 是手抄的名字，没有用户名）。不再有许嘉禾 / Jiahe Xu / `J.X. ♥ Y.C.`，也不是全组的缩写。
   - 组外的名字只留给"很多很多人"这个主题：台座上的 Fatima、Tommy，台座最底下的 Marisol Vega、T. Hughes，保洁 Julian Morales（12-06 Shuyang，替换 Xiulan Wang：特别友好热情的 Latino 小哥，笑容很有感染力，记得所有人的名字；老季三十一年只知道他叫 Julian，不知道他姓什么。外包员工不在目录里，所以名单上没有用户名，年份 2004）。
 - **狐狸**（12-06 Shuyang）：园区里住着灰狐狸，比公司来得早，员工很喜欢（`#foxwatch`，`FOX CROSSING` 牌子）。全剧出现三次，都很短：第二章北步道（2-6f）、第五章凌晨楼梯口、结尾蹲在砖地边看名单。
 - 建筑编号：**B21、B22、B23、B24、B25**（不是 B1–B5）。北步道北端、B23 正门上方横跨一座钢架，挂着户外大屏 THE COMMONS，朝南顺着步道对着广场和喷泉（12-06 从 B21 大厅挪到室外）；钢架脚下、B23 门前是一片红砖铺地，砖地南缘是看这块屏最好的位置（结局的观看点；从喷泉看屏太小）；B23 地下一层是机房；B24 已坍塌。

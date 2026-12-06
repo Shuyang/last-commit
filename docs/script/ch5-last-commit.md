@@ -339,12 +339,13 @@
 <dimitri> 老丹台座最底下。要把土扒开
 <dimitri> ……那一层有我
 <dimitri> 还有，南边步道那几棵加那利松
-<dimitri> 有一棵树干上刻着字。我们组刻的
-<dimitri> 2033 年，最后一次有人半夜被 page。Kenji 接的，三分钟就好了
-<dimitri> 之后它再也没响过。我们五个人去树上刻了个日子
-<dimitri> Lan 说组长带头破坏公物，罚自己请全组吃冰淇淋
-<dimitri> 我跟 Kenji 赌一个冰淇淋，一年之内它还会响
-<dimitri> 那棵树上没有新名字。你去看一眼就行
+<dimitri> 有一棵树干上刻着字。Kenji 刻的，和他朋友 Tomas
+<dimitri> Tomas 是食堂的厨师。他俩组了个乐队，叫 The 502s
+<dimitri> Kenji 打鼓，Tomas 弹 bass。每个星期五在大屏底下演
+<dimitri> 难听。但是很响
+<dimitri> 刻树被我抓到了，罚他俩请全组吃冰淇淋
+<dimitri> 冰淇淋是 Tomas 从食堂拿的。我说这不算
+<dimitri> 他姓 Rivera。食堂的人目录里没有，得你抄下来
 ```
 
 三处，顺序随意，路上先碰到哪个算哪个：
@@ -357,19 +358,19 @@ Mon–Fri 06:00   Julian Morales
 ```
 
 - **老丹台座最底下**：扒开土（按住 E），最底下一层签名，最早的几年：`Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004`。拍下来。
-- **加那利松上的刻字**（12-06 Shuyang：改成老季他们组的）：
+- **加那利松上的刻字**（12-06 Shuyang：组里一个人加上他的朋友）：
 
 ```
-LAST PAGE · 2033
-L.S.  K.W.  O.A.  P.R.  D.V.
+KENJI + TOMAS
+THE 502s · 2019
 ```
 
 【可交互：树干】
 > 刻得很深，已经长进树皮里了。
-> 五个人的缩写。四个已经在名单上了。
-> 最后一个是 D.V.。名单上的他删得掉，树上的删不掉。
+> Kenji 已经在名单上了。Tomas 不在。
+> （拍下来了。名单上写 Tomas Rivera。）
 
-（这一处不给新名字，给的是老季自己：他和他的组在一起。后面"要不要把老季加回去"的选择，玩家是看过这棵树再做的。生日卡上 Lan 写的 `2 years without a single page` 就是从这一天算起。）
+（502 是 Bad Gateway。Tomas Rivera 是食堂的厨师，不在公司目录里，所以是手抄的名字：没有用户名，年份 2019。这棵树给名单一个新名字，也让鼓槌的主人在办公室以外多活了一下。）
 
 【拍下保洁排班表后开盖】
 
@@ -739,8 +740,9 @@ Gordon Hartley           gordon     1999
 | `Lan Shen` | `<dimitri> Lan。屏上是英文，老丹背后是汉字` / `<dimitri> 山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
-| `Kenji Watanabe` | `<dimitri> Kenji。pager 到现在也没响` / `<dimitri> 我还欠他一个冰淇淋` |
+| `Kenji Watanabe` | `<dimitri> Kenji。The 502s 的鼓手` / `<dimitri> 我还欠他一个冰淇淋` |
 | `Priya Raman` | `<dimitri> ……Priya` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
+| `Tomas Rivera` | `<dimitri> Tomas。食堂的，弹 bass 的` / `<dimitri> 这十一年的鸡肉都没他做的好吃` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Priya 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
 | `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
 | `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |
