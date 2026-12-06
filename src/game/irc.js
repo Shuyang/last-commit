@@ -1,0 +1,182 @@
+import { G, useGame } from './store.js'
+import { emit, waitFor } from './events.js'
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// Wait until the lid is open and there is signal (for live conversations).
+// While waiting, the HUD shows why (lidCue): lid closed, no signal, or the terminal tab.
+export async function online() {
+  let cue = null
+  // a montage plays the days' chats wherever the player happened to stand: no signal check there
+  // (playtest blocker: Continue into the ch4 montage, no signal at that spot, lid locked open)
+  while (!(G().lid && (G().signal > 0 || G().montage) && G().tab !== 'term')) {
+    const s = G()
+    const want = !s.lid ? 'msg' : s.signal <= 0 && !s.montage ? 'signal' : 'tab'
+    if (want !== cue) G().set({ lidCue: (cue = want) })
+    await waitFor('tick')
+  }
+  if (cue) G().set({ lidCue: null })
+}
+
+function subst(text) {
+  const { nick, firstNick } = G()
+  return text.replace(/linyao/g, firstNick).replace(/\bliny\b/g, nick)
+}
+
+const PLAYER = 'liny'
+
+export function say(nick, text, extra = {}) {
+  G().addMessage({ nick: nick === PLAYER ? G().nick : nick, text: subst(text), kind: 'msg', mine: nick === PLAYER, ...extra })
+}
+
+function sys(text, extra = {}) {
+  G().addMessage({ text: subst(text), kind: 'sys', ...extra })
+}
+
+// Enter on an empty input line skips the wait before the next message.
+let hurried = false
+export function hurry() {
+  hurried = true
+}
+
+async function pause(ms, opts) {
+  const step = 100
+  let t = 0
+  hurried = false
+  while (t < ms) {
+    if (hurried && !opts.auto) {
+      hurried = false
+      return
+    }
+    if (!opts.auto) await online()
+    await sleep(step)
+    t += step * (G().fastForward ? 4 : 1) * (opts.speed || 1)
+  }
+}
+
+function delayFor(text) {
+  return Math.min(2600, Math.max(650, 450 + text.length * 55))
+}
+
+async function playLine(l, opts) {
+  if (l.kind === 'raw') {
+    const t = l.text.trim()
+    if (!t) return
+    const b = t.match(/^battery:\s*(\d+)%/)
+    if (b) {
+      // while plugged in (RV, wired basement) the script's number would contradict the HUD:
+      // show the real charge instead of forcing it down
+      if (G().charging) {
+        const n = Math.round(G().battery)
+        const k = Math.round(n / 10)
+        sys(`battery: ${n}%  ${'▮'.repeat(k)}${'▯'.repeat(10 - k)}  charging`, { status: true })
+      } else {
+        G().set({ battery: Number(b[1]) })
+        sys(t, { status: true })
+      }
+      return
+    }
+    if (/^charging/.test(t)) return
+    sys(t)
+    return
+  }
+  const stamp = opts.stamp ? opts.stamp() : l.stamp
+  if (l.kind === 'msg' && l.text.startsWith('* ')) {
+    await pause(600, opts)
+    sys(l.text.slice(2), { stamp })
+    return
+  }
+  if (l.kind === 'act') {
+    await pause(500, opts)
+    if (/is away/.test(l.text)) G().set({ away: { ...G().away, [l.nick]: true } })
+    if (/is back/.test(l.text)) G().set({ away: { ...G().away, [l.nick]: false } })
+    if (l.nick === 'dimitri' && /has joined/.test(l.text)) G().set({ dimitriHere: true })
+    const nick = l.nick === PLAYER ? G().nick : l.nick
+    G().addMessage({ kind: 'act', nick, text: subst(l.text), stamp })
+    return
+  }
+  if (l.nick === PLAYER && /^\d+%$/.test(l.text.trim()) && G().charging) {
+    // "how much battery?" answered with what the HUD actually shows
+    l = { ...l, text: `${Math.round(G().battery)}%` }
+  }
+  if (l.nick === PLAYER) {
+    if (opts.auto) {
+      await pause(delayFor(l.text) * 0.8, opts)
+      say(PLAYER, l.text, { stamp })
+      return
+    }
+    if (!opts.manual) await online()
+    G().set({ suggest: subst(l.text) })
+    await waitFor('sent')
+    G().set({ suggest: null })
+    say(PLAYER, l.text, { stamp })
+    await sleep(250)
+    return
+  }
+  await pause(delayFor(l.text), opts)
+  if (l.nick === 'dimitri' && G().away.dimitri && !/is away/.test(l.text)) G().set({ away: { ...G().away, dimitri: false } })
+  say(l.nick, l.text, { stamp })
+}
+
+// Play a list of parsed script nodes. Returns the keys picked at each choice.
+export async function play(nodes, opts = {}) {
+  const picked = []
+  for (const n of nodes) {
+    if (n.type === 'irc') {
+      for (const l of n.lines) await playLine(l, opts)
+    } else if (n.type === 'block') {
+      if (opts.blocks) for (const t of n.text.split('\n')) await playLine({ kind: 'raw', text: t }, opts)
+    } else if (n.type === 'choice') {
+      const key = await choose(n, opts)
+      picked.push(key)
+      const branch = n.branches[key] || []
+      const opt = n.options.find((o) => o.key === key)
+      const silent = /^[（(]/.test(opt.text)
+      if (silent) await pause(opts.silentWait ?? 9000, opts)
+      else {
+        // the chosen option is the player's first line; send it right away
+        const first = branch[0]?.type === 'irc' ? branch[0].lines[0] : null
+        const rest = first && first.nick === PLAYER ? [{ ...branch[0], lines: branch[0].lines.slice(1) }, ...branch.slice(1)] : branch
+        if (first && first.nick === PLAYER && first.kind === 'act') G().addMessage({ kind: 'act', nick: G().nick, text: subst(first.text) })
+        else say(PLAYER, first && first.nick === PLAYER ? first.text : opt.text)
+        await sleep(300)
+        const sub = await play(rest, opts)
+        picked.push(...sub)
+        continue
+      }
+      const sub = await play(branch, opts)
+      picked.push(...sub)
+    }
+  }
+  return picked
+}
+
+export async function choose(n, opts = {}) {
+  if (opts.auto) return n.options[0].key
+  await online()
+  const key = await new Promise((resolve) => {
+    G().set({ choice: { options: n.options.filter((o) => !opts.only || opts.only.includes(o.key)), resolve } })
+  })
+  G().set({ choice: null })
+  emit('chose', key)
+  return key
+}
+
+// Wait for the player to type anything (or not) in the IRC box.
+export function freeText(ms) {
+  return new Promise((resolve) => {
+    let done = false
+    const t = ms ? setTimeout(() => finish(null), ms) : null
+    const finish = (v) => {
+      if (done) return
+      done = true
+      clearTimeout(t)
+      G().set({ freeInput: null })
+      resolve(v)
+    }
+    G().set({ freeInput: (text) => finish(text) })
+  })
+}
+
+export const ircUtil = { say, sys, sleep }
+export { useGame }

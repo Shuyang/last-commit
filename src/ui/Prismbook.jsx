@@ -1,0 +1,293 @@
+import { useEffect, useRef, useState } from 'react'
+import { G, useGame } from '../game/store.js'
+import { emit } from '../game/events.js'
+import { t, useT } from '../game/i18n.js'
+import { freeLine } from '../game/bot.js'
+import { hurry } from '../game/irc.js'
+import { termLine, termComplete } from '../game/terminal.js'
+import { Battery, setLid } from './GameUI.jsx'
+
+const NICK_COLORS = { dimitri: '#f0a860', 'ranger-bot': '#7fb8c8', 'warden-bot': '#7fb8c8' }
+
+function Line({ m, nick }) {
+  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{m.text}</div>
+  if (m.kind === 'act') return <div className="irc-act">{m.stamp && <span className="stamp">{m.stamp} </span>}* {m.nick && !m.text.startsWith(m.nick) ? `${m.nick} ` : ''}{m.text}</div>
+  const col = m.mine ? '#c8e6a0' : NICK_COLORS[m.nick] || '#ddd'
+  return (
+    <div className="irc-msg">
+      {m.stamp && <span className="stamp">{m.stamp} </span>}
+      <span className="nick" style={{ color: col }}>&lt;{m.nick}&gt;</span> {m.text}
+    </div>
+  )
+}
+
+function Irc() {
+  useT()
+  const s = useGame()
+  const [text, setText] = useState('')
+  const list = useRef()
+  const input = useRef()
+  useEffect(() => {
+    if (list.current) list.current.scrollTop = list.current.scrollHeight
+  }, [s.messages.length, s.choice, s.suggest])
+  useEffect(() => {
+    input.current?.focus()
+  })
+  const online = s.signal > 0 || s.montage
+  // Enter on an empty line fast-forwards; so that a run of those presses doesn't also send the
+  // next prefilled reply unread, a reply can only be sent a moment after it appears
+  const suggestAt = useRef(0)
+  useEffect(() => {
+    if (s.suggest) suggestAt.current = performance.now()
+  }, [s.suggest])
+  useEffect(() => {
+    const key = (e) => {
+      const st = G()
+      if (!st.choice || !online) return
+      const n = Number(e.key)
+      const opts = st.choice.options
+      if (n >= 1 && n <= opts.length) {
+        e.preventDefault()
+        st.choice.resolve(opts[n - 1].key)
+      }
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [online])
+
+  const submit = (e) => {
+    e.preventDefault()
+    if (!online) return
+    if (s.suggest) {
+      if (performance.now() - suggestAt.current < 700) return
+      emit('sent')
+      return
+    }
+    if (s.inputLocked || s.choice) return
+    const v = text
+    if (!v.trim()) return hurry()
+    setText('')
+    freeLine(v)
+  }
+
+  let box
+  if (!online) box = <div className="irc-input off">{t('offline')}</div>
+  else if (s.choice)
+    box = (
+      <div className="irc-choices">
+        {s.choice.options.map((o, i) => (
+          <button key={o.key} onClick={() => s.choice.resolve(o.key)}>
+            <kbd>{i + 1}</kbd> {o.text}
+          </button>
+        ))}
+      </div>
+    )
+  else if (s.inputLocked) box = <div className="irc-input off">{s.inputLocked}</div>
+  else
+    box = (
+      <form onSubmit={submit} className="irc-form">
+        <span className="me">&lt;{s.nick}&gt;</span>
+        <input
+          ref={input}
+          value={s.suggest ?? text}
+          readOnly={!!s.suggest}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={s.inputHint || t('typeHere')}
+          className={s.suggest ? 'suggest' : ''}
+        />
+        {s.suggest && <span className="send">{t('sendHint')}</span>}
+      </form>
+    )
+  return (
+    <div className="pane irc">
+      <div className="topic">#campus-watch · {s.topic}</div>
+      <div className="irc-log" ref={list}>
+        {s.messages.map((m, i) => (
+          <Line key={i} m={m} />
+        ))}
+      </div>
+      {box}
+    </div>
+  )
+}
+
+function Term() {
+  const s = useGame()
+  const [text, setText] = useState('')
+  const list = useRef()
+  const input = useRef()
+  useEffect(() => {
+    if (list.current) list.current.scrollTop = list.current.scrollHeight
+  }, [s.term.lines.length])
+  useEffect(() => {
+    input.current?.focus()
+  })
+  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  useEffect(() => {
+    const t = setTimeout(() => input.current?.select(), 30)
+    return () => clearTimeout(t)
+  }, [s.ldap.value, s.ldap.error])
+  const submit = (e) => {
+    e.preventDefault()
+    const v = text
+    setText('')
+    if (G().term.raw) return G().term.raw(v)
+    termLine(v)
+  }
+  const hint = s.term.hint
+  return (
+    <div className="pane term" onClick={() => input.current?.focus()}>
+      <div className="term-log" ref={list}>
+        {s.term.lines.map((l, i) => (
+          <div key={i}>{l || ' '}</div>
+        ))}
+        <form onSubmit={submit} className="term-form">
+          <span>{s.term.prompt}&nbsp;</span>
+          <span className="term-in">
+            <input ref={input} type={s.term.secret ? 'password' : 'text'} value={text} onKeyDown={(e) => { if (e.key !== 'Tab') return; e.preventDefault(); if (hint && !text) { setText(hint); emit('typing'); return } const r = termComplete(text); if (r.text != null) { setText(r.text); emit('typing') } else if (r.list) { G().termPrint(`${G().term.prompt} ${text}`); G().termPrint(r.list) } }} onChange={(e) => { setText(e.target.value); emit('typing') }} spellCheck={false} autoComplete="off" />
+            {hint && !text && <span className="ghost">{hint}</span>}
+          </span>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+function Notes() {
+  useT()
+  const s = useGame()
+  return (
+    <div className="pane notes">
+      {s.objective && (
+        <section>
+          <h4>{t('objective')}</h4>
+          <p>{s.objective}</p>
+        </section>
+      )}
+      {s.checklist.length > 0 && (
+        <section>
+          <h4>{t('checklist')}</h4>
+          {s.checklist.map((c, i) => (
+            <p key={i}>{c.done ? '[x]' : '[ ]'} {c.text}{c.note ? ` —— ${c.note}` : ''}</p>
+          ))}
+        </section>
+      )}
+      {s.notes.length > 0 && (
+        <section>
+          {s.notes.map((n, i) => (
+            <p key={i}>· {n}</p>
+          ))}
+        </section>
+      )}
+      {s.names.length > 0 && (
+        <section>
+          <h4>{t('names')} · {t('nameCount', s.names.length)}</h4>
+          <p className="names">{s.names.map((n) => n.name).join(' · ')}</p>
+        </section>
+      )}
+    </div>
+  )
+}
+
+function Boot() {
+  const s = useGame()
+  return (
+    <div className="pane boot">
+      <div className="prism-logo">◭</div>
+      {s.bootLines.map((l, i) => (
+        <div key={i}>{l || ' '}</div>
+      ))}
+    </div>
+  )
+}
+
+function Ldap() {
+  const s = useGame()
+  const [v, setV] = useState(s.ldap.value)
+  const input = useRef()
+  useEffect(() => setV(s.ldap.value), [s.ldap.value, s.ldap.error])
+  useEffect(() => {
+    input.current?.focus()
+  })
+  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  useEffect(() => {
+    const t = setTimeout(() => input.current?.select(), 30)
+    return () => clearTimeout(t)
+  }, [s.ldap.value, s.ldap.error])
+  const submit = (e) => {
+    e.preventDefault()
+    const name = v.trim().toLowerCase()
+    if (!/^[a-z]{3,10}$/.test(name)) {
+      G().set({ ldap: { ...s.ldap, warn: 'Lowercase letters only, 3–10 chars.' } })
+      return
+    }
+    emit('ldap', name)
+  }
+  return (
+    <div className="pane boot ldap">
+      <div className="prism-logo">◭</div>
+      <div>Logoog Directory · New User</div>
+      {s.ldap.error ? (
+        s.ldap.error.map((l, i) => <div key={i} className={i === 0 ? 'err' : ''}>{l}</div>)
+      ) : (
+        <div>Choose your LDAP username (lowercase letters, 3–10 chars):</div>
+      )}
+      <form onSubmit={submit}>
+        &gt; <input ref={input} value={v} maxLength={10} onChange={(e) => setV(e.target.value)} spellCheck={false} />
+      </form>
+      {s.ldap.warn && <div className="warn">{s.ldap.warn}</div>}
+    </div>
+  )
+}
+
+export function Prismbook() {
+  useT()
+  const s = useGame()
+  useEffect(() => {
+    const k = (e) => {
+      // e.code, not e.key: on a Mac, Option+1 types "¡"
+      const d = { Digit1: 1, Digit2: 2, Digit3: 3 }[e.code]
+      if (e.altKey && d) {
+        const tab = ['irc', 'term', 'notes'][d - 1]
+        if (tab === 'term' && !G().termOpen) return
+        G().set({ tab })
+        e.preventDefault()
+      }
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [])
+  const main = s.screen === 'main'
+  return (
+    <div className="prism-wrap">
+      <div className="prism">
+        <div className="prism-bar">
+          {main && (
+            <div className="tabs">
+              {['irc', ...(s.termOpen ? ['term'] : []), 'notes'].map((tab, i) => (
+                <button key={tab} className={s.tab === tab ? 'on' : ''} onClick={() => s.set({ tab })}>
+                  {t(tab)} <small>Alt+{tab === 'notes' ? 3 : i + 1}</small>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="right">
+            <span className="wifi">{s.signal > 0 ? 'Logoog-Campus-Guest ' + '▂▄▆█'.slice(0, s.signal) : t('noSignal')}</span>
+            <Battery v={s.battery} charging={s.charging && s.where === 'rv'} />
+            <span className="clock">{s.clock}</span>
+          </div>
+        </div>
+        {s.screen === 'boot' && <Boot />}
+        {s.screen === 'ldap' && <Ldap />}
+        {main && s.tab === 'irc' && <Irc />}
+        {main && s.tab === 'term' && <Term />}
+        {main && s.tab === 'notes' && <Notes />}
+        <div className="prism-foot">
+          {main && <span className="keys">{t('ircKeys')}</span>}
+          {s.lidLocked ? '' : <span><kbd>Esc</kbd> {t('closeLid')}</span>}
+        </div>
+      </div>
+      <div className="prism-base" />
+    </div>
+  )
+}

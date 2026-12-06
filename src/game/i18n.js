@@ -1,0 +1,52 @@
+import { useGame } from './store.js'
+
+// UI strings. Dialogue comes from docs/script (Chinese); English dialogue files can be
+// added later as docs/script/en/*.md with the same structure.
+const S = {
+  zh: {
+    subtitle: '人类保护区 · Logoog Bayside Campus Historic Site (#A-0291) · Mountain Park, CA · 2046',
+    newGame: '新游戏', cont: '继续', chapters: '选择章节', back: '返回',
+    clickResume: '点击继续', paused: '暂停',
+    move: '移动', run: '跑', look: '环顾', use: '查看 / 使用', lidKey: '打开 Prismbook（Esc 合上）', pause: '暂停', closeLid: '合上盖子', cueMsg: '新消息 · 按 B 打开 Prismbook', cueOpen: '按 B 打开 Prismbook', cueClose: '按 Esc 合上盖子', cueSignal: '没有信号 · 走回广场附近', cueTab: 'Alt+1 切回聊天', cueTerm: 'Alt+2 切到终端', tabComplete: 'Tab 补全',
+    hold: '按住', loading: '载入中……', ircKeys: 'Enter 发送 / 快进 · 数字键选择 · Alt+数字键 切换页面', offline: '（离线）', noSignal: '没有信号', sendHint: 'Enter 发送',
+    typeHere: '输入消息，Enter 发送（/help）', irc: 'IRC', term: '终端', notes: '笔记',
+    objective: '目标', checklist: '今日清单', names: '收集到的名字', nameCount: (n) => `${n} 个名字`,
+    noPower: 'Prismbook 没电了。', lowBattery: '电量低', charging: '充电中',
+    close: 'E / 点击 关闭', lite: '画面卡的话，在网址后加 ?lite',
+    langNote: '', lang: 'English',
+    ch: ['', '第一章 · 报到', '第二章 · 巡园', '第三章 · 习惯', '第四章 · 签名', '第五章 · 最后的提交', '第五章 · 最后的提交'],
+    choose: '选一个（按数字键）', inputLocked: '……',
+    sound: '声音开 / 关', soundOn: '声音：开', soundOff: '声音：关',
+  },
+  en: {
+    subtitle: 'Human Reserve · Logoog Bayside Campus Historic Site (#A-0291) · Mountain Park, CA · 2046',
+    newGame: 'New game', cont: 'Continue', chapters: 'Chapters', back: 'Back',
+    clickResume: 'Click to resume', paused: 'Paused',
+    move: 'move', run: 'run', look: 'look', use: 'examine / use', lidKey: 'open Prismbook (Esc closes)', pause: 'pause', closeLid: 'close lid', cueMsg: 'New message · press B to open the Prismbook', cueOpen: 'Press B to open the Prismbook', cueClose: 'Press Esc to close the lid', cueSignal: 'No signal · head back toward the plaza', cueTab: 'Alt+1 back to chat', cueTerm: 'Alt+2 to the terminal', tabComplete: 'Tab completes',
+    hold: 'Hold', loading: 'Loading…', ircKeys: 'Enter send / skip ahead · number keys to choose · Alt+number switch tabs', offline: '(offline)', noSignal: 'no signal', sendHint: 'Enter to send',
+    typeHere: 'Type a message, Enter to send (/help)', irc: 'IRC', term: 'Terminal', notes: 'Notes',
+    objective: 'Objective', checklist: "Today's checklist", names: 'Names collected', nameCount: (n) => `${n} names`,
+    noPower: 'The Prismbook is dead.', lowBattery: 'low battery', charging: 'charging',
+    close: 'E / click to close', lite: 'If it runs slowly, add ?lite to the URL',
+    langNote: 'Story text is Chinese-only for now; English dialogue is not translated yet.', lang: '中文',
+    ch: ['', 'Chapter 1 · Onboarding', 'Chapter 2 · Rounds', 'Chapter 3 · Routine', 'Chapter 4 · Signature', 'Chapter 5 · Last Commit', 'Chapter 5 · Last Commit'],
+    choose: 'Pick one (number keys)', inputLocked: '…',
+    sound: 'sound on / off', soundOn: 'Sound on', soundOff: 'Sound off',
+  },
+}
+
+export function t(key, ...args) {
+  const lang = useGame.getState().lang
+  const v = S[lang]?.[key] ?? S.zh[key] ?? key
+  return typeof v === 'function' ? v(...args) : v
+}
+
+// story text helper: tr('中文', 'English')
+export function tr(zh, en) {
+  return useGame.getState().lang === 'en' && en ? en : zh
+}
+
+export function useT() {
+  useGame((s) => s.lang) // re-render on language change
+  return t
+}

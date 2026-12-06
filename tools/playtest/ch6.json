@@ -1,0 +1,2 @@
+[["wait",5000],["auto",true],["lid",true],["until","msg","愉快",60000],["wait",4000],["lid",false],["until","where","basement",120000],["wait",3000],
+["lid",true],["set",{"tab":"term"}],["term","git diff --staged"],["wait",6000],["term","git commit"],["wait",23000],["until","term","今天",5000],["term","今天"],["until","ending","commit",10000],["until","rolling","still",60000]]

@@ -1,0 +1,298 @@
+// 第一章 · 报到 (docs/script/ch1-baodao.md)
+import { G } from '../store.js'
+import { cp, setupChapter } from '../run.js'
+import { arrive, caption, card, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, things, unwant, waitFor, waitUse } from '../director.js'
+import { player } from '../events.js'
+import { block, examine } from '../../story/script.js'
+import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
+import { closeLid, cutToRv, lieDown, openLid, pick } from './common.js'
+
+const check = (i, note) => {
+  const c = [...G().checklist]
+  if (c[i]) c[i] = { ...c[i], done: true, note }
+  G().set({ checklist: c })
+}
+
+export async function bootAndLdap() {
+  G().set({ screen: 'boot', bootLines: [] })
+  const push = (l) => G().set({ bootLines: [...G().bootLines, l] })
+  for (const l of block('1-5', 0).split('\n')) {
+    push(l)
+    await sleep(500)
+  }
+  await sleep(900)
+  G().set({ screen: 'ldap', ldap: { value: 'linyao', error: null } })
+  const first = await waitFor('ldap')
+  const taken = (n) => [`✗ username "${n}" is already taken.`, '  Per Logoog policy, usernames are never reused, even after deletion.', '  Try another:']
+  G().set({ ldap: { value: 'liny', error: taken(first) } })
+  let second
+  while (true) {
+    second = await waitFor('ldap')
+    if (second !== first) break
+    G().set({ ldap: { value: 'liny', error: taken(second) } })
+  }
+  G().set({ firstNick: first, nick: second, screen: 'boot', bootLines: [`✓ Welcome, ${second}.`, '  Your username has been created. It will always be yours.', ''] })
+  await sleep(1800)
+  for (const l of ['connecting to irc.campus.logoog.internal ...', 'joined #campus-watch', `topic: ${G().topic}`]) {
+    push(l)
+    await sleep(700)
+  }
+  await sleep(800)
+  G().set({ screen: 'main', tab: 'irc' })
+  G().addMessage({ kind: 'sys', text: `topic: ${G().topic}` })
+}
+
+// The roof repair has no fixed order (Shuyang 12-06): the panel, the wire and the tape
+// can be done in any order, before or after looking at the Prismbook. The work itself is
+// in the things' onUse (things.js); this only keeps the objective and compass current.
+// Item flags survive a quit (run.js ITEM_FLAGS), so Continue skips what's done.
+function repairStep() {
+  const f = G().flags
+  const parts = []
+  if (!f.panelClean) parts.push({ id: 'panel', text: '擦掉太阳能板上的灰' })
+  if (f.cableFixed) return parts
+  if (!f.wireSeen) parts.push({ id: 'wire', text: '看看车顶的线' })
+  else if (!f.tapeTaken) parts.push({ id: 'rvdrawer', text: '车里的抽屉里有电工胶带' })
+  else parts.push({ id: 'wire', text: G().where === 'roof' ? '用胶带把线接上' : '回到车顶，把线接上' })
+  return parts
+}
+
+async function solarRepair() {
+  const panel = things.get('panel')
+  const wire = things.get('wire')
+  panel.hold = wire.hold = true
+  let key = ''
+  let mark = null
+  let hinted = false
+  while (!G().flags.cableFixed || !G().flags.panelClean) {
+    const parts = repairStep()
+    const k = parts.map((p) => p.id + p.text).join() + G().where
+    if (k !== key) {
+      key = k
+      objective(parts.map((p) => p.text).join(' · '))
+      if (!hinted && G().where !== 'roof' && !G().flags.panelClean && !G().flags.wireSeen) {
+        hint('看看车顶。梯子在车尾，罗盘会指过去')
+        hinted = true
+      }
+      clearTarget(mark)
+      const t = things.get(parts[parts.length - 1].id)
+      mark = setTarget(t.pos[0], t.pos[2], 'use', t.where || 'outside')
+      // a drawer opened earlier but left with the tape: shut it, so the prompt is to take it
+      if (parts.some((p) => p.id === 'rvdrawer') && G().flags.rvDrawer) G().flag('rvDrawer', false)
+    }
+    await waitFor('tick')
+  }
+  clearTarget(mark)
+  panel.hold = wire.hold = false
+  G().set({ charging: true })
+}
+
+async function edgeOfWifi() {
+  // 1-9: optional, at the edge of the Wi-Fi on the south walk
+  while (G().time === 'blue') {
+    await waitFor('tick')
+    const s = G()
+    if (s.lid && s.signal === 1 && s.where === 'outside' && G().screen === 'main') {
+      await irc('1-9', { auto: false })
+      return
+    }
+  }
+}
+
+export default async function chapter1() {
+  setupChapter(1, {
+    date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
+    charging: false, aps: { ...DEFAULT_APS }, bus: 'here', teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
+    flags: {}, names: [], notes: [], nick: 'liny', firstNick: 'linyao', dimitriHere: false,
+  })
+  if (cp(0)) {
+    // 1-1 the shuttle
+    await card('第一章 · 报到', '2046 年 6 月 14 日 · 星期四')
+    await popup(block('1-1', 0).split('\n'), '小巴车厢内的屏幕', 'screen')
+    await fade(0, 1600)
+    setTimeout(() => G().set({ bus: 'leaving' }), 1200)
+    setTimeout(() => G().set({ bus: null }), 14000)
+
+    // 1-2, 1-3
+    objective('门卫亭的窗台上好像压着一张纸')
+    await waitUse('note')
+    G().set({ time: 'morning', clock: '07:30' })
+
+  }
+  if (cp(1)) {
+    // 1-4 the RV
+    objective('去 RV（园区西边的旧停车场，B25 旁边）')
+    // straight up the ladder counts too
+    const f0 = () => G().flags
+    if (!f0().wireSeen && !f0().panelClean && !f0().used_1_rvprism) {
+      const m = setTarget(things.get('rvdoor').pos[0], things.get('rvdoor').pos[2], 'go', 'outside')
+      while (G().where !== 'rv' && G().where !== 'roof') await waitFor('tick')
+      clearTarget(m)
+    }
+    // the Prismbook first if they came in through the door; the roof work can happen any time
+    if (!f0().used_1_rvprism && G().where === 'rv') {
+      objective('桌上是 Prismbook')
+      const look = await Promise.race([
+        waitUse('rvprism', '拿起 Prismbook', { replace: true }),
+        (async () => { while (G().where === 'rv') await waitFor('tick') })(),
+      ])
+      if (look === 'rvprism') await popup(examine('1-4', '拿起 Prismbook'))
+      else unwant('rvprism')
+    }
+    await solarRepair()
+
+    objective('等它充一会儿电')
+    hint('坐到车里的长椅上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
+    const rvbed = things.get('rvbed')
+    let waited = false
+    const sitWait = (async () => {
+      await waitUse('rvbed', '坐下等', { replace: true })
+      if (waited) return
+      G().set({ sitting: true })
+      await fade(1, 1200)
+      // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
+      G().set({ time: 'day', clock: '16:40' })
+      await card('下午', null, 2000)
+      G().set({ sitting: false })
+      await fade(0, 1200)
+    })()
+    const walkWait = (async () => {
+      for (let i = 0; i < 200 && !waited; i++) await waitFor('tick')
+      if (!waited) G().set({ time: 'day', clock: '16:40' })
+    })()
+    await Promise.race([sitWait, walkWait])
+    waited = true
+    unwant('rvbed')
+    G().set({ battery: 31 })
+    objective('拿上 Prismbook')
+    if (G().where !== 'rv') hint('回 RV 拿上 Prismbook')
+    await waitUse('rvprism', '拿起 Prismbook', { replace: true })
+    G().set({ hasPrism: true, prismOn: true })
+    void rvbed
+
+  }
+  if (cp(2)) {
+    // 1-5 first boot
+    objective('打开 Prismbook 的盖子')
+    await openLid('按 B 打开盖子，Esc 合上', 'open')
+    await bootAndLdap()
+    await irc('1-5', { to: 1 })
+    G().set({
+      checklist: [
+        { text: '广场：记录喷泉状态', done: false },
+        { text: 'B21：确认正门是否关闭', done: false },
+        { text: '回到本频道打卡', done: false },
+      ],
+    })
+    hint('可以在输入框里打字。合上盖子，去完成清单。盖子合上时你是离线的。')
+    objective('合上盖子（Esc），去完成清单')
+    await closeLid()
+
+  }
+  if (cp(3)) {
+    // 1-6, 1-7
+    // the objective drops each item as it's done
+    const left = ['检查广场喷泉', '检查 B21 正门']
+    const show = () => objective(left.length ? left.join(' · ') : '')
+    const done = (x) => { left.splice(left.indexOf(x), 1); show() }
+    show()
+    // B21 first, so the compass ends up on the fountain: nearer, and listed first (playtest)
+    await Promise.all([
+      (async () => {
+        await waitUse('b21door', null, { early: true })
+        check(1, '关闭。没锁。门后有东西。')
+        done('检查 B21 正门')
+      })(),
+      (async () => {
+        await waitUse(['tree', 'coins'], '看看喷泉', { early: true })
+        // the checklist item is the fountain: say what got noted (testers: it ticked off on "看树" alone)
+        await popup(['（记下了：喷泉是干的，池子里长了一棵树。）'])
+        check(0)
+        done('检查广场喷泉')
+      })(),
+    ])
+
+  }
+  if (cp(4)) {
+    // 1-8 meeting Dimitri
+    // check in from wherever there is signal (testers were sent back to the RV with full Wi-Fi)
+    objective('打开 Prismbook（B），在频道里打卡：输入 !checkin，或直接按 Enter')
+    if (G().signal <= 0) hint('这里没有信号。回广场附近再打卡。')
+    G().set({ clock: '18:40', time: 'dusk' })
+    await irc('1-8', { to: 1 })
+    check(2)
+    // the long first talk: the sky goes down while they talk (老季: "太阳都被我说下去了")
+    G().set({ timeEase: 0.05, time: 'blue' })
+    let talking = true
+    ;(async () => {
+      let m = 18 * 60 + 40
+      while (talking && m < 20 * 60 + 15) {
+        await sleep(G().fastForward ? 300 : 3000)
+        m += 3
+        G().set({ clock: `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` })
+      }
+    })()
+    await irc('1-8', { from: 1 })
+    talking = false
+    G().set({ clock: '20:15', timeEase: null })
+
+  }
+  if (cp(5)) {
+    // 1-9 dusk
+    // late enough that the garden lights read as a trail (testers: 19:40 was still bright gold)
+    G().set({ time: 'blue' })
+    objective('天快黑了，回 RV 吧')
+    if (G().lid) await closeLid()
+    const how = await pick('回 RV 休息', ['直接回去', '自己走回去（沿着太阳能小灯，约 1 分钟）'])
+    if (how === 0) {
+      await cutToRv({ clock: '20:05' })
+    } else {
+      hint('信号只覆盖广场附近。走出范围，聊天就离线。')
+      hint('地上的太阳能小灯会一路亮到 RV。')
+      edgeOfWifi()
+      // the compass follows the garden lights, a few ahead of the nearest one
+      let done = false
+      ;(async () => {
+        let m = null
+        while (!done) {
+          let near = 0
+          let bd = Infinity
+          SOLAR_PATH.forEach(([x, z], i) => {
+            const d = Math.hypot(x - player.x, z - player.z)
+            if (d < bd) { bd = d; near = i }
+          })
+          const [tx, tz] = SOLAR_PATH[Math.min(SOLAR_PATH.length - 1, near + 2)]
+          if (!m || m.x !== tx) { clearTarget(m); m = setTarget(tx, tz, 'go') }
+          if (near >= SOLAR_PATH.length - 2 || G().where === 'rv') break
+          await sleep(500)
+        }
+        clearTarget(m)
+      })()
+      await arrive('rv')
+      done = true
+    }
+
+  }
+  if (cp(6)) {
+    // 1-10 night falls once Lin Yao is inside the RV
+    if (G().where !== 'rv') await arrive('rv')
+    objective('')
+    await caption('窗外的天慢慢黑下来。', 2500)
+    G().set({ time: 'night', clock: '21:30' })
+    objective('把长椅翻下来，躺下')
+    await waitUse('rvbed', '躺下', { replace: true })
+    lieDown()
+    objective('')
+    await openLid()
+    await irc('1-10')
+    G().set({ inputLocked: G().battery < 20 ? 'battery low · input disabled' : 'night mode · input disabled', toast: null })
+    await closeLid()
+    G().set({ inputLocked: null, insectsInDark: true })
+    await fade(1, 2500)
+    await sleep(3000)
+    G().set({ insectsInDark: false })
+    await sleep(1500)
+    await card('—— 第一章 完 ——', null, 2600)
+    G().set({ sitting: false, lying: false })
+  }
+}

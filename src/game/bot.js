@@ -1,0 +1,84 @@
+import { G } from './store.js'
+import { say } from './irc.js'
+import { block, ircNodes } from '../story/script.js'
+
+// What happens when the player types freely into #campus-watch.
+// ranger-bot only knows three commands. Dimitri answers only in scripted scenes.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+export async function freeLine(text) {
+  const s = G()
+  text = text.trim()
+  if (!text) return
+  if (text.startsWith('/')) return slash(text)
+  say('liny', text)
+  // running gag: lunch is always chicken (also during scripted scenes)
+  const lunch = /午饭|午餐|中饭|中午吃|吃什么|lunch/i.test(text)
+  if (s.freeInput) {
+    s.freeInput(text)
+    if (lunch) chicken(s)
+    return
+  }
+  await sleep(700)
+  const bot = (l) => say('ranger-bot', l)
+  if (lunch) return chicken(s, true)
+  if (text === '!help') {
+    bot('!checkin  打卡')
+    bot('!weather  天气与空气质量')
+    bot('!help     显示本帮助')
+    bot('如需其他帮助，请联系您所在地区的服务中心。')
+  } else if (text === '!checkin') {
+    const c = G().checklist
+    const done = c.filter((x) => x.done).length
+    bot(c.length ? `已打卡。今日清单完成 ${done}/${c.length}。${done === c.length ? '做得好。' : ''}` : '已打卡。')
+  } else if (text === '!weather') {
+    bot(G().weather || '今日天气：晴，最高 27°C。空气质量：良（AQI 41）。')
+  } else if (/^[!]/.test(text) || !s.dimitriLive) {
+    bot('抱歉，我只能处理以下指令：!checkin !weather !help')
+  }
+}
+
+async function chicken(s, now) {
+  if (!now) await sleep(900)
+  const en = G().lang === 'en'
+  if (s.dimitriLive || G().dimitriLive) say('dimitri', en ? "Chicken. It's always chicken." : '鸡肉。永远是鸡肉。')
+  else say('ranger-bot', en ? "Today's lunch: chicken. Enjoy your meal." : '今日午餐：鸡肉。祝您用餐愉快。')
+}
+
+function sys(text) {
+  G().addMessage({ kind: 'sys', text })
+}
+
+function slash(text) {
+  const [cmd, ...rest] = text.slice(1).split(/\s+/)
+  const s = G()
+  switch (cmd) {
+    case 'help':
+      for (const l of block('2-9', 0).split('\n').slice(1)) sys(l)
+      break
+    case 'away':
+      sys('You have been marked as being away')
+      break
+    case 'me':
+      s.addMessage({ kind: 'act', nick: s.nick, text: `${s.nick} ${rest.join(' ')}` })
+      break
+    case 'names':
+      sys(`#campus-watch: @ranger-bot ${s.dimitriHere === false ? '' : 'dimitri '}${s.nick}`)
+      break
+    case 'topic':
+      sys(`topic: ${s.topic}`)
+      break
+    case 'whois': {
+      const who = (rest[0] || '').toLowerCase()
+      const ws = ircNodes('2-9')
+      const pick = who === 'dimitri' ? ws[0] : who === s.nick ? ws[1] : null
+      if (pick) for (const l of pick.lines) sys(`${l.nick} ${l.text}`.replace(/\bliny\b/g, s.nick))
+      else if (who === 'ranger-bot') sys('[ranger-bot] (bot@reserve-gw): Historic Site Ranger Assistant')
+      else sys(`${who}: No such nick/channel`)
+      if (who === 'dimitri') s.flag('whoisDimitri')
+      break
+    }
+    default:
+      sys(`unknown command: /${cmd}`)
+  }
+}

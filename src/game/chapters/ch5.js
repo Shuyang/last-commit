@@ -1,0 +1,350 @@
+// 第五章 · 最后的提交, first half (docs/script/ch5-last-commit.md 5-11 … 5-15); ch6.js plays 5-16 … 5-19
+import { G } from '../store.js'
+import { cp, setupChapter } from '../run.js'
+import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
+import { choose, freeText, say } from '../irc.js'
+import { block, ircNodes, section } from '../../story/script.js'
+import { PINE_CARVED } from '../../world/vegetation.js'
+import { humanRow, inList, remoteShell, termChoose } from '../shell.js'
+import { closeLid, newDay, openLid, pick, termStep, toTab, todo } from './common.js'
+import { B23_STAIRS } from '../../world/StoryProps.jsx'
+import { BASEMENT_COT } from './ch4.js'
+
+const term = termStep
+// 5-12: the fox sits on the walk below the B23 stair exit, facing it (the exit's top is near (20.25, -42))
+const STAIR_FOX = { pos: [21.5, -36.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
+const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
+
+async function listen(id, opts) {
+  await irc(id, opts)
+}
+
+export default async function chapter5() {
+  setupChapter(5, {
+    date: '2046-08-02', clock: '02:10', time: 'night', battery: 80, fade: 1, where: 'basement', teleport: { pos: BASEMENT_COT, yaw: 160 },
+    termOpen: true, sshAllowed: true, aps: ALL_ON, sitting: true,
+    term: { lines: [], cwd: '~', prompt: `${G().nick}@prismbook:~$`, handler: null },
+  })
+  G().set({ flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, vinesCleared: true, loggedIn: true } })
+  if (!G().names.length) for (const n of block('2-3', 1).split('\n').filter(Boolean)) G().addName(n, '老丹的台座')
+  // vim in the basement machine; set up before the sections so Continue keeps it
+  let didNames = !!G().repo?.edited
+  let didScroll = !!G().repo?.scroll
+  const n3b = () => section('5-14b').nodes.filter((n) => n.type === 'choice')
+  const opt = (n) => n.options.map((o) => o.text)
+  G().set({
+    vimHandler: async (file) => {
+      const out = (t) => G().termPrint(t)
+      if (!G().flags.vimReady) return out(`"${file}" [readonly]  —— 林遥还没想好要往里写什么。先去把剩下的名字找齐。`)
+      if (file === 'humans.txt') {
+        out('"humans.txt" 2,013L')
+        out('  # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
+        if (didNames || G().repo?.edited) return out('（已经改过了。）')
+        const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name)).map((n) => n.name)
+        const k = await termChoose(null, [`插入笔记本里不在名单上的名字（${names.length} 个，Dimitri 另外说）`, ':q'])
+        if (k !== 0) return
+        G().set({ repo: { ...(G().repo || {}), added: [...names] } })
+        for (const n of names) out(`+${n}`)
+        // the afternoon goes by in here (no sky in the basement)
+        out('')
+        out('（林遥一个一个敲进去，对了三遍。）')
+        G().set({ clock: '18:05' })
+        // 5-3b: the cursor stops on Priya's last line
+        const [c1, c2, c3] = n3b()
+        out('')
+        out(block('5-14b', 0))
+        const k1 = await termChoose('这一行怎么办？', opt(c1))
+        G().set({ repo: { ...G().repo, todo: ['priya', 'keep', 'delete'][k1] } })
+        if (k1 === 0) out("+# Priya's already up there. she always was")
+        if (k1 === 2) out('-# TODO: me  —P')
+        let asked = false
+        let k2
+        while (true) {
+          const opts = asked ? [c2.options[0].text, c2.options[2].text] : opt(c2)
+          k2 = await termChoose('要不要把老季加回去？', opts)
+          if (asked && k2 === 1) k2 = 2
+          if (!asked && k2 === 1) {
+            asked = true
+            out('（切到 IRC 问问他。）')
+            G().set({ tab: 'irc' })
+            await play(c2.branches.B || [])
+            await sleep(1200)
+            G().set({ tab: 'term' })
+            continue
+          }
+          break
+        }
+        G().set({ repo: { ...G().repo, dimitri: k2 === 0 } })
+        if (k2 === 0) out('+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
+        const k3 = await termChoose('要不要加上林遥自己？', opt(c3))
+        G().set({ repo: { ...G().repo, linyao: k3 === 0 } })
+        if (k3 === 0) out('+' + humanRow('Yao Lin', G().nick, 2046))
+        out(':wq')
+        out(`"humans.txt" written`)
+        didNames = true
+        G().set({ repo: { ...G().repo, edited: true } })
+        G().emitVim?.('names')
+        return
+      }
+      if (file === 'scroll.js') {
+        out('"scroll.js"')
+        out('  // TODO: what happens after the last name?')
+        out('  //       loop back to the first? or stay on black?')
+        out('  //       ask D. he\'ll say "loop back, so it never crashes". he always thinks about not crashing.')
+        out('  // for now: scrolls once, exits, screen goes black.')
+        out('  // figure it out tomorrow.')
+        if (didScroll || G().repo?.scroll) return out('（已经改过了。）')
+        const k = await termChoose(null, ['回到第一个（"这样不会挂"）', '停在黑屏（电影 credits 本来的样子）'])
+        G().set({ repo: { ...(G().repo || {}), scroll: k === 0 ? 'loop' : 'stop' } })
+        for (const l of block('5-14b', k + 1).split('\n')) out(l)
+        out(':wq')
+        didScroll = true
+        return
+      }
+      out(`"${file}" [New File]`)
+      out(':q')
+    },
+  })
+
+  if (cp(0)) {
+    await card('第五章 · 最后的提交', '2046 年 8 月 2 日 · 凌晨')
+    await fade(0, 1400)
+
+    // 5-11 that night, in the basement: her; the last night; then he goes for water
+    await openLid()
+    G().set({ tab: 'irc' })
+    await listen('5-11')
+    await listen('5-11/第一节')
+    await listen('5-11/第二节') // ends with "* dimitri is away: 倒水"
+    await sleep(1500)
+  }
+  if (cp(1)) {
+    G().set({ away: { ...G().away, dimitri: true } })
+    // nothing answers; go up for some air (the stairwell, where 2-8 had signal)
+    hint('上去透口气。')
+    await closeLid()
+    G().set({ sitting: false, lying: false })
+    objective('上去透口气')
+    if (G().where === 'basement') await arrive('outside')
+    // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
+    G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
+    objective('抬头')
+    await waitUse('lookup', '抬头', { replace: true })
+    await popup(['星星。很多。', '烟散了以后，这是第一次看见。'])
+    objective('')
+  }
+  if (cp(2)) {
+    // 5-12 he's back; 第三节 后来; 第四节 the names and the machine
+    G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
+    await openLid()
+    G().set({ tab: 'irc' })
+    await listen('5-12', { auto: true })
+    await listen('5-12/第三节', { auto: true })
+    const four = ircNodes('5-12/第四节')
+    await play(four.slice(0, 3))
+    G().set({ dimitriLive: true })
+    const typed = await freeText(15000)
+    G().set({ dimitriLive: false })
+    if (typed) {
+      await sleep(1200)
+      say('dimitri', '嗯')
+    }
+    await play(four.slice(3))
+    // 5-13 the decision, still on the stairs; then dawn
+    await sleep(1500)
+    await listen('5-13', { auto: true })
+    await closeLid()
+    G().set({ timeEase: 0.5, time: 'blue', clock: '04:50' })
+    await sleep(3000)
+    await fade(1, 1800)
+    G().set({ fox: null, timeEase: null, flags: { ...G().flags, foxScripted: false } })
+  }
+  if (cp(3, { dark: true })) {
+    // 5-14a names on the way, any order: the custodial sheet, the dino plinth, the carved pine
+    await newDay({ date: '2046-08-02', label: '8 月 2 日 · 上午', clock: '10:00', time: 'morning', where: 'basement', pos: BASEMENT_COT, yaw: 160 })
+    await openLid()
+    G().set({ tab: 'irc' })
+    const a = ircNodes('5-14a').filter((n) => n.type === 'irc')
+    await play([a[0]])
+    const L = ['楼梯间：值班表旁边那张', '老丹台座背面最底下，被土埋住的签名', '南侧步道那棵刻了字的老加那利松']
+    const look = todo(L)
+    await closeLid()
+    const dig = things.get('dinodig')
+    dig.hold = 1.5
+    // anything already found on the way counts (playtest: had to run back for things read early)
+    const gotSheet = (async () => {
+      if (!G().names.some((n) => n.name === 'Xiulan Wang')) {
+        hint('值班表旁边还有一张。')
+        await waitUse('custodial', '看值班表旁边那张', { replace: true })
+        await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note')
+        G().addName('Xiulan Wang', '楼梯间的保洁排班表')
+      }
+      look.done(L[0])
+      ;(async () => {
+        await openLid()
+        G().set({ tab: 'irc' })
+        await play([a[1]])
+      })()
+    })()
+    const gotDino = (async () => {
+      if (G().flags.dinoDig) return look.done(L[1])
+      await waitUse('dinodig', '扒开土', { replace: true })
+      G().flag('dinoDig')
+      await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', '（拍下来了，记在笔记里。）'])
+      for (const n of ['Marisol Vega', 'T. Hughes', 'Dimitri V.']) G().addName(n, '老丹台座最底下')
+      look.done(L[1])
+    })()
+    const gotPine = (async () => {
+      if (G().names.some((n) => n.name === 'Jiahe Xu')) return look.done(L[2])
+      await waitUse('pine', '看树干上刻的字', { replace: true })
+      await popup(['树干上刻着字，已经长进树皮里了：', 'J.X. ♥ Y.C. 2019', '（拍下来了。名单上写 Jiahe Xu。）'])
+      G().addName('Jiahe Xu', '加那利松')
+      look.done(L[2])
+    })()
+    await Promise.all([gotSheet, gotDino, gotPine])
+    G().flag('vimReady')
+    // noon: he changes the subject (chicken)
+    if (G().lid) await closeLid()
+    G().set({ clock: '12:20', time: 'day' })
+    await openLid()
+    G().set({ tab: 'irc' })
+    await play([a[2]])
+    await sleep(1200)
+    await closeLid()
+    const found = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name))
+    G().note(`剩下的人：已找到 ${found.length} 位`)
+    // far from B23: no walk back needed (same choice as ch1)
+    if (G().where !== 'basement' && !near(B23_STAIRS.x, B23_STAIRS.z, 18)) {
+      const k = await pick('回地下室', ['直接回地下室', '自己走回去'])
+      if (k === 0) {
+        await fade(1, 1200)
+        G().set({ clock: '13:10' })
+        teleport('basement', BASEMENT_COT, 160)
+        await card('下午', null, 2000)
+        await fade(0, 1200)
+      }
+    }
+    objective('回地下室。终端里 ssh 连上那台机器，cd credits，vim humans.txt')
+    if (G().where !== 'basement') await Promise.race([arrive('basement'), waitFor('tick', () => G().repo?.edited || G().repo?.scroll)])
+    G().set({ clock: '13:10' })
+  }
+  if (cp(4)) {
+    G().flag('vimReady')
+    // 5-14b names and scroll.js, in the basement
+    G().set({ lidCue: null })
+    hint('终端：vim humans.txt，然后 vim scroll.js')
+    const work = todo(['vim humans.txt 加名字', 'vim scroll.js 修 bug'], '终端：')
+    let n1 = false
+    let n2 = false
+    while (!n1 || !n2) {
+      await waitFor('tick')
+      if (!n1 && (didNames || G().repo?.edited)) { n1 = true; work.done('vim humans.txt 加名字') }
+      if (!n2 && (didScroll || G().repo?.scroll)) { n2 = true; work.done('vim scroll.js 修 bug') }
+    }
+    const fix = G().repo.scroll
+    objective('切回 IRC（Alt+1）')
+    await sleep(800)
+    await toTab('irc')
+    objective('')
+    const b = ircNodes('5-14b').filter((n) => n.type === 'irc')
+    await play([b[0]])
+    await play([fix === 'loop' ? b[1] : b[2]])
+    const tell = await choose({ options: [{ key: 'tell', text: '告诉他 scroll.js 里的那句话' }, { key: 'no', text: '（不说）' }] })
+    if (tell === 'tell') await play([b[3]])
+  }
+  if (cp(5)) {
+    // 5-15 commit, the same afternoon, right away
+    G().set({ clock: '18:10' })
+    let msg = null
+    // an early `git add` counts (playtest: added before the chat, then commit kept refusing)
+    G().set({
+      commitHandler: (rest = []) => {
+        if (msg != null) return G().termPrint('nothing to commit, working tree clean')
+        if (!G().repo?.staged) return G().termPrint('no changes added to commit (use "git add" and/or "git commit -a")')
+        // `git commit -m "msg"` in one go works too (playtest: the message was dropped)
+        const mi = rest.findIndex((a) => a === '-m' || a === '-am')
+        const given = mi >= 0 ? rest.slice(mi + 1).join(' ').replace(/^["']|["']$/g, '').trim() : ''
+        commitLine((m) => { msg = m }, given || null)
+      },
+    })
+    if (!G().repo?.staged) {
+      objective('终端：git add，然后 git commit')
+      hint('切到终端（Alt+2）：git add humans.txt scroll.js')
+      await termStep('git add')
+    }
+    objective('终端：git commit')
+    while (msg == null) await waitFor('tick')
+    G().set({ commitHandler: null })
+    objective('')
+    await sleep(2500)
+    objective('切回 IRC（Alt+1）')
+    await toTab('irc')
+    objective('')
+    const c = ircNodes('5-15')
+    await play([c[0]])
+    const k = await choose(c[1])
+    if (k === 'A') {
+      say(G().nick, msg)
+      await sleep(300)
+      await play([{ ...c[1].branches.A[0], lines: c[1].branches.A[0].lines.slice(1) }, ...c[1].branches.A.slice(1)])
+    } else {
+      await play([{ ...c[1].branches.B[0], lines: c[1].branches.B[0].lines.slice(1) }, ...c[1].branches.B.slice(1)])
+    }
+    await play([c[2]])
+    // the last lines stay until the player closes the lid (playtest: Enter skipped past them)
+    await sleep(2500)
+    hint('合上 Prismbook')
+    await Promise.race([closeLid(), sleep(30000)])
+    G().set({ lidCue: null, vimHandler: null, objective: '', hints: [] })
+    // no end card: up the stairs, straight on to the screen (ch6.js, same chapter for the player)
+    objective('上楼。门口的大屏')
+    if (G().where === 'basement') await arrive('outside')
+    objective('')
+    G().set({ fromCh5: true })
+  }
+}
+
+// `git commit` on the basement machine: the -m line, grey "today" after 20 s, then the real output
+export function commitLine(done, given = null) {
+  const PROMPT = G().term.prompt
+  G().set({ commitPending: true })
+  G().termSet({
+    prompt: `${PROMPT} git commit -m "`,
+    handler: null,
+    raw: (typed, echoed = false) => {
+      const msg = typed.replace(/"+$/, '').trim() || 'today'
+      G().set({ commitPending: false })
+      G().termSet({ raw: null, hint: null, prompt: PROMPT, handler: remoteShell })
+      if (!echoed) G().termPrint(`${PROMPT} git commit -m "${msg}"`) // a one-shot command was echoed already
+      const r = G().repo || {}
+      const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.linyao ? 1 : 0) + (r.todo === 'priya' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
+      const del = (r.todo === 'priya' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
+      const hash = (block('5-15', 2).match(/\[main (\w+)\]/) || [])[1] || 'a7c04d6'
+      G().termPrint(`[main ${hash}] ${msg}`)
+      G().termPrint(` 2 files changed, ${ins} insertions(+), ${del} deletions(-)`)
+      G().set({ repo: { ...r, committed: true, msg, hash, staged: false } })
+      setTimeout(() => {
+        G().termPrint(`${PROMPT} git log --oneline -2`)
+        G().termPrint(`${hash} ${msg}`)
+        G().termPrint(block('4-5', 1).split('\n').filter(Boolean)[0]) // Dimitri's `wip: finish tomorrow`, same hash as ch4's git log
+        done(msg)
+      }, G().fastForward ? 50 : 1800)
+    },
+  })
+  if (given) return G().term.raw(given, true)
+  // grey "today" after 20 s without typing
+  ;(async () => {
+    // wall-clock time, not loop counts: on a slow machine the timer runs once per frame
+    let since = Date.now()
+    const off = on((t) => t === 'typing' && (since = Date.now()))
+    while (G().commitPending) {
+      await sleep(100)
+      if (!G().lid || G().tab !== 'term') {
+        since = Date.now()
+        continue
+      }
+      if (Date.now() - since > 20000 && !G().term.hint) G().termSet({ hint: 'today' })
+    }
+    off()
+  })()
+}

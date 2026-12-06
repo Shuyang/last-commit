@@ -1,0 +1,177 @@
+// 第二章 · 巡园 (docs/script/ch2-xunyuan.md)
+import { G } from '../store.js'
+import { cp, setupChapter } from '../run.js'
+import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse } from '../director.js'
+import { examine, ircNodes } from '../../story/script.js'
+import { DINO } from '../../world/layout.js'
+import { player } from '../events.js'
+
+// 2-6f: sitting in the middle of the north walk, back to the player, facing B23
+const WALK_FOX = { pos: [0.2, -19.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
+import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, RV_IN } from './common.js'
+
+export default async function chapter2() {
+  setupChapter(2, { date: '2046-06-15', battery: 100, // charged overnight in the RV (testers: dropped to 72 under a ⚡)
+    fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 } })
+  if (cp(0)) {
+    await card('第二章 · 巡园', '2046 年 6 月 15 日')
+    await fade(0, 1400)
+
+    // 2-1 which pole
+    // 09:30, full daylight (playtest: 07:40 'morning' read as dusk, and Dimitri sleeps afternoons, not mornings)
+    G().set({ clock: '09:30', time: 'day' })
+    checklist('恐龙：确认结构稳定')
+    objective('早上了。打开 Prismbook（B），看看今天的安排')
+    await openLid('早上了')
+    objective('')
+    await irc('2-1')
+    // the lamp job comes from this chat: put it on the list too (playtest: list said dinosaur, objective said lamp)
+    checklist('B22 那条路的第二根路灯：修好 Wi-Fi', '恐龙：确认结构稳定')
+    await sleep(600)
+
+  }
+  if (cp(1)) {
+    // 2-2 the AP
+    objective('广场往东，通 B22 那条路的第二根路灯')
+    await closeLid()
+    const box = things.get('ap22')
+    // the spare fuse from the fallen lamp may already be in a pocket (any order works)
+    if (!G().flags.ap22Opened) {
+      await waitUse('ap22', '打开保险丝盒', { replace: true })
+      G().flag('ap22Opened')
+      await popup(['保险丝盒果然没锁。', '里面有一只干掉的蜗牛和一根烧黑的保险丝。', G().flags.fuseTaken ? '正好身上有一根，刚从倒掉的那根路灯上拆的。' : '身上没有保险丝。'])
+    }
+    if (!G().flags.fuseTaken) {
+      objective('旁边倒在地上的那根路灯，底部也有保险丝盒')
+      hint('旁边有一根倒掉的路灯')
+      await waitUse('fallenfuse', '拆下保险丝', { replace: true })
+      G().flag('fuseTaken')
+      await popup(['倒掉的路灯，保险丝是好的。拆下来了。'])
+    }
+    objective('把保险丝装回第二根路灯')
+    box.hold = 1.2
+    await waitUse('ap22', '装上保险丝', { replace: true })
+    box.hold = false
+    G().setAp('b22', 'yellow')
+    await sleep(900)
+    G().setAp('b22', 'on')
+    check(0)
+    G().set({ clock: '10:40' })
+    await caption('盒子上的小灯先黄后绿。路灯白天不亮，但 Wi-Fi 多了一格。', 3500)
+    objective('告诉老季')
+    await openLid()
+    await irc('2-2')
+
+  }
+  if (cp(2)) {
+    // 2-3 the dinosaur
+    objective('去 B22 和 B23 中间的院子，看看恐龙')
+    await closeLid()
+    await reach(DINO.x, DINO.z, 9)
+    // the pedestal's back is where the story is; say so (playtest: looking at the skeleton didn't count)
+    objective('台座背面好像写满了签名，绕过去看看')
+    hint('绕到台座背面')
+    await waitUse('signatures', '看台座背面', { early: true })
+    check(G().checklist.length > 1 ? 1 : 0)
+    G().set({ clock: '12:10' })
+    objective('跟老季说说那具恐龙骨架')
+    await openLid()
+    objective('')
+    await irc('2-3')
+
+  }
+  if (cp(3)) {
+    // 2-4 evening: no walk back, cut to the RV at dusk, then talk
+    await closeLid()
+    await cutToRv({ label: '傍晚', time: 'dusk', clock: '19:20' })
+    await openLid()
+    await irc('2-4')
+    await closeLid()
+    await goToBed('躺下休息')
+    await fade(1, 1500)
+
+  }
+  if (cp(4, { dark: true })) {
+    // 2-5a the two weeks in three beats (12-06 pacing pass): a shot, a short chat typed over it,
+    // no day cards, no Enter per line; about 50 s
+    const n = ircNodes('2-5a')
+    const lampShot = (x, z) => ({ pos: [x + 2.2, 3.4, z + 2.2], look: [x, 3.2, z], drift: [0.05, 0, -0.05] })
+    await montage([
+      { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: lampShot(-3, -22), patch: { time: 'day', aps: { ...G().aps, north: 'on' } } },
+      { nodes: [n[1]], date: '2046-06-21', clock: '12:20', shot: { pos: [-4, 1.4, 6], look: [0, 1, 0], drift: [0.1, 0, 0] }, patch: { time: 'day' } },
+      { nodes: [n[2]], date: '2046-06-27', clock: '18:50', shot: { pos: [DINO.x - 6, 1.2, DINO.z + 6], look: [DINO.x, 4, DINO.z], drift: [0.08, 0.02, 0] }, patch: { time: 'dusk', aps: { ...G().aps, north: 'on', b23: 'on' } } },
+    ], { title: '之后的两个星期' })
+  }
+  if (cp(5, { dark: true })) {
+    // 2-6 afternoon: the crack, and a green light in the dark basement window
+    // 6/29 starts on the north walk with B23 ahead (the walk from the RV had nothing in it);
+    // a grey fox suns itself on the walk (2-6f) and trots off under the gantry toward the north wall
+    await newDay({ date: '2046-06-29', label: '6 月 29 日 · 下午', clock: '15:00', time: 'day', where: 'outside', pos: [0.6, -9], yaw: 0, patch: { battery: 70, fox: WALK_FOX, flags: { ...G().flags, foxScripted: true } } })
+    ;(async () => {
+      while (G().fox === WALK_FOX && Math.hypot(player.x - WALK_FOX.pos[0], player.z - WALK_FOX.pos[1]) > 10) await sleep(200)
+      if (G().fox !== WALK_FOX) return
+      G().flag('foxSeen')
+      G().set({ fox: { path: [WALK_FOX.pos, [0, -31], [9, -33.5], [23.5, -34], [23.5, -52]], speed: 2.0, rest: [40, 60], shy: 0 } })
+      await sleep(13000)
+      G().set({ fox: null, flags: { ...G().flags, foxScripted: false } })
+    })()
+    await openLid()
+    await irc('2-6')
+    checklist('B23 北侧：记录外墙裂缝')
+    await closeLid()
+    objective('B23 北侧：记录外墙裂缝')
+    await reach(10, -51, 6)
+    objective('B23 北墙：找到那道裂缝，记录下来')
+    // an actual crack on the wall and an E to record it (playtest: the text fired while running past)
+    await waitUse('crack', '记录裂缝', { replace: true })
+    check(0, '裂缝没有变宽。')
+    await popup(['墙上一道裂缝从二楼窗台斜着往下走。', '和上次的照片比了比：裂缝没有变宽。'])
+    objective('墙根下的通风窗里，有一点绿光')
+    hint('往东看，墙根底下')
+    await waitUse('vent', '走近通风窗', { replace: true })
+    await popup(examine('2-6', '走近通风窗'))
+
+  }
+  if (cp(6)) {
+    // 2-7 the locked door, same afternoon
+    G().set({ clock: '16:10', time: 'day' })
+    objective('地下室的门在哪？B23 东侧楼梯下面')
+    await waitUse('b23stairs', '看门', { early: true })
+    objective('楼梯间墙上贴着东西，看看')
+    await waitUse(['oncall', 'reader'], null, { early: true })
+    await sleep(500)
+
+  }
+  if (cp(7)) {
+    // 2-8 right there at the top of the east stairs, still afternoon: ask Dimitri
+    G().set({ time: 'day', clock: '16:20' }) // still afternoon: "下午四点就说明天见" is the point (12-06)
+    objective('问问老季那张值班表和地下室的门')
+    if (G().signal <= 0) hint('往楼梯口上面走两步，那里有信号')
+    await openLid()
+    objective('')
+    // the fox first, if the player saw it (2-6f)
+    if (G().flags.foxSeen) {
+      await irc('2-6f')
+      await sleep(800)
+    }
+    await irc('2-8', { auto: !!G().flags.foxSeen })
+    await closeLid()
+    // no walk back: fade to that night in the RV
+    await cutToRv({ label: '那天晚上', time: 'night', clock: '22:10' })
+
+  }
+  if (cp(8)) {
+    // 2-9 night in the RV: /whois alone
+    G().set({ time: 'night', clock: '22:10' })
+    if (G().where !== 'rv') teleport('rv', RV_IN, 90)
+    // no new message here, so no "新消息" cue (playtest): just open it, and say how to end the night
+    if (!G().lid) await openLid('睡前再打开 Prismbook 看看', 'open')
+    hint('Prismbook 支持 IRC 命令。试试 /help 或 /whois。合上（Esc）就睡觉。')
+    for (let i = 0; i < 600 && G().lid; i++) await waitFor('tick')
+    if (G().lid) {
+      hint('睡吧')
+      await closeLid()
+    }
+    await endChapter('—— 第二章 完 ——')
+  }
+}

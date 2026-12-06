@@ -1,0 +1,191 @@
+// Campus layout: one place for building footprints, props and colliders.
+// Units are metres. Player starts south of the plaza, looking north (-z).
+
+export const FLOOR_H = 3.3
+
+export const BUILDINGS = [
+  { id: 'B21', x: -24, z: -8, w: 16, d: 28, floors: 3, label: 'B21' },
+  { id: 'B22', x: 22, z: -14, w: 22, d: 16, floors: 4, label: 'B22' },
+  { id: 'B23', x: 0, z: -42, w: 38, d: 14, floors: 3, label: 'B23', roof: 'shed' },
+  { id: 'B24', x: 27, z: 18, w: 14, d: 12, floors: 2, label: 'B24', ruined: true },
+  { id: 'B25', x: -26, z: 24, w: 12, d: 14, floors: 2, label: 'B25', roof: 'shed' },
+]
+
+// Concrete paths (flat slabs on the ground).
+export const PATHS = [
+  { x: 0, z: 0, w: 22, d: 22 }, // central plaza
+  { x: 0, z: 31, w: 5, d: 42 }, // south walk from the gate (z 52) to the plaza
+  { x: 0, z: -24, w: 5, d: 16 }, // north walk to B23
+  { x: -14, z: -2, w: 8, d: 4 }, // to B21
+  { x: 14, z: -6, w: 8, d: 4 }, // to B22
+  { x: 16, z: 12, w: 4, d: 10 }, // to B24
+  { x: 9, z: -28, w: 13, d: 3 }, // to the dinosaur courtyard
+  { x: 22, z: -29.5, w: 14, d: 9 }, // courtyard between B22 and B23
+  { x: -42, z: 24, w: 14, d: 22 }, // old parking lot west of B25
+  { x: -35, z: 12, w: 4, d: 5 }, // lot entrance
+]
+
+// The dinosaur skeleton "老丹" stands in the courtyard between B22 and B23.
+export const DINO = { x: 22, z: -29.5 }
+// Lin Yao's home for the summer: an old RV trailer parked at the edge of the lot.
+export const RV = { x: -45, z: 26, rot: 0.08 }
+
+export const PLAZA_RADIUS = 11
+export const WORLD_HALF = 70
+
+// Alex's note, left on the service-window ledge of the guard booth at the south gate.
+export const NOTE = {
+  position: [3.12, 1.09, 50.85],
+  rotationY: 0.25,
+}
+
+// Things the player can look at and press E on.
+export const INTERACTABLES = [
+  { id: 'note', position: NOTE.position, range: 2.2, prompt: '阅读便签' },
+  { id: 'plaque', position: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, prompt: '看铭牌' },
+  { id: 'signatures', position: [DINO.x + 3.3, 0.8, DINO.z], range: 2.6, prompt: '看底座背面' },
+  { id: 'sign', position: [0, 1.1, 14.5], range: 3.2, prompt: '看立牌' },
+  { id: 'o', position: [2.4, 0.2, 16.2], range: 2.2, prompt: '看地上的字母' },
+  { id: 'rv', position: [RV.x + 1.4, 1.3, RV.z + 0.8], range: 2.6, prompt: '看 RV' },
+]
+
+export const BENCHES = [
+  { x: -5.5, z: 5, r: 0.4 },
+  { x: 5.5, z: 5, r: -0.4 },
+  { x: -6, z: -6, r: Math.PI - 0.3 },
+]
+
+export const LAMPS = [
+  { x: -3, z: 14, tilt: 0 },
+  { x: 3, z: 22, tilt: 0.25 },
+  { x: -3, z: 30, tilt: 0 },
+  { x: 9, z: 9, tilt: 0 },
+  { x: -9, z: -9, tilt: -0.5 },
+  { x: 9, z: -9, tilt: 0 },
+  { x: -3, z: -22, tilt: 0.12 },
+  { x: 12, z: -3.6, tilt: 0 }, // B22 path, the first one
+  { x: 17, z: -3.6, tilt: 0.05 }, // B22 path, the AP that chapter 2 fixes
+  { x: -3, z: 40, tilt: 0.08 },
+  { x: 3, z: 46, tilt: 0 },
+]
+
+// The south gate where the shuttle drops Lin Yao off (and where chapter 6 can end).
+export const GATE = { x: 0, z: 50 }
+
+// Wi-Fi access points live on lamp posts. state comes from the store (aps[id]).
+export const APS = [
+  { id: 'plaza1', x: -9, z: -9, range: 26 },
+  { id: 'plaza2', x: 9, z: 9, range: 26 },
+  { id: 'south', x: -3, z: 14, range: 22 },
+  { id: 'lot', x: -34, z: 12, range: 21 }, // weak one at the lot entrance; the RV gets ~2 bars
+  { id: 'b22', x: 17, z: -3.6, range: 30 }, // dead until chapter 2
+  { id: 'north', x: -3, z: -22, range: 24 },
+  { id: 'b23', x: 0, z: -34, range: 26 }, // B23 front, from chapter 4 (the ircd box powers it)
+]
+export const DEFAULT_APS = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'off', north: 'off', b23: 'off' }
+
+// Interiors are separate little rooms placed far outside the campus.
+// `outside` is where the room is on campus (for Wi-Fi), `exit` where you step out.
+export const ROOMS = {
+  rv: { x: 300, z: 0, w: 2.2, d: 7.4, h: 2.3, outside: [-45, 26], exit: [-42.9, 26.6, -90] },
+  lobby: { x: 300, z: 60, w: 16, d: 12, h: 6, outside: [-24, -8], exit: [-10.8, -8, -90] },
+  basement: { x: 300, z: 120, w: 14, d: 10, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
+  office: { x: 300, z: 180, w: 18, d: 12, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
+}
+
+// Axis-aligned boxes the player cannot walk into: { minX, maxX, minZ, maxZ }.
+export function buildColliders(trees) {
+  const c = []
+  for (const b of footprints()) {
+    c.push({ minX: b.x - b.w / 2, maxX: b.x + b.w / 2, minZ: b.z - b.d / 2, maxZ: b.z + b.d / 2 })
+  }
+  for (const t of trees) {
+    // trunks are thicker than they look from a distance (redwoods flare at the base)
+    const r = (t.kind === 'redwood' ? 1.35 : t.kind === 'pine' ? 0.45 : 0.55) * t.s
+    c.push({ minX: t.x - r, maxX: t.x + r, minZ: t.z - r, maxZ: t.z + r })
+  }
+  for (const b of BENCHES) {
+    c.push({ minX: b.x - 1, maxX: b.x + 1, minZ: b.z - 0.5, maxZ: b.z + 0.5 })
+  }
+  for (const [x, z] of [[8, 22], [-9, 18], [9, 29]]) {
+    c.push({ minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1 })
+  }
+  // Dinosaur plinth and the RV
+  c.push({ minX: DINO.x - 3.4, maxX: DINO.x + 3.4, minZ: DINO.z - 1.4, maxZ: DINO.z + 1.4 })
+  c.push({ minX: RV.x - 1.4, maxX: RV.x + 1.4, minZ: RV.z - 5.2, maxZ: RV.z + 4.4 })
+  // Sign monolith
+  c.push({ minX: -3.2, maxX: 3.2, minZ: 13.4, maxZ: 14.6 })
+  // Broken fountain in the middle of the plaza
+  c.push({ minX: -2.6, maxX: 2.6, minZ: -2.6, maxZ: 2.6 })
+  // B23 basement stairwell (terrain.js PIT): wall on the building side, rail on the lawn side, closed south end
+  c.push({ minX: 18.9, maxX: 19.45, minZ: -47.4, maxZ: -42.5 })
+  c.push({ minX: 21.05, maxX: 21.25, minZ: -47.4, maxZ: -42.5 })
+  c.push({ minX: 18.9, maxX: 21.25, minZ: -47.4, maxZ: -47.2 })
+  // historic-site sign inside the south gate (HistoricSignFable.jsx)
+  c.push({ minX: 3.1, maxX: 6.1, minZ: 45.7, maxZ: 46.9 })
+  // The Commons screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
+  for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
+  return c
+}
+
+// Footprint of the outdoor video wall on its gantry in front of the B23 entrance (legs at x = ±4.75).
+export const PLAZA_SCREEN_BOX = { minX: -5.45, maxX: 5.45, minZ: -31.0, maxZ: -28.1 }
+
+// Full-height glass atrium on the side of each building that faces the plaza.
+export function atriumOf(b) {
+  if (b.ruined) return null
+  const sx = -Math.sign(b.x)
+  if (sx === 0) return { x: b.x, z: b.z + b.d / 2 + 2, w: 9, d: 4, nx: 0, nz: 1 }
+  return { x: b.x + sx * (b.w / 2 + 2), z: b.z, w: 4, d: 9, nx: sx, nz: 0 }
+}
+
+// Enclosed glass sky bridges on the second floor.
+export const BRIDGES = [
+  { x: -17.5, z0: -22, z1: -35 }, // B21 to B23
+  { x: 15, z0: -22, z1: -35 }, // B22 to B23, framing the dinosaur courtyard
+]
+
+function footprints() {
+  const out = []
+  for (const b of BUILDINGS) {
+    out.push(b)
+    const a = atriumOf(b)
+    if (a) out.push(a)
+  }
+  return out
+}
+
+export function insideAnyBuilding(x, z, pad = 0) {
+  return footprints().some((b) => Math.abs(x - b.x) < b.w / 2 + pad && Math.abs(z - b.z) < b.d / 2 + pad)
+}
+
+// The public road the shuttle comes in on, running east–west just outside the south gate.
+export const ROAD = { z: 55, w: 7, len: 420 }
+export const onRoad = (x, z, pad = 0) => Math.abs(z - ROAD.z) < ROAD.w / 2 + pad && Math.abs(x) < ROAD.len / 2
+
+export function onPath(x, z) {
+  if (onRoad(x, z)) return true
+  return PATHS.some((p) => Math.abs(x - p.x) < p.w / 2 && Math.abs(z - p.z) < p.d / 2)
+}
+
+// Doors into the interiors (outside positions).
+// A trail of solar garden lights left by the previous ranger: plaza -> old lot -> RV.
+// They glow at dusk and at night so the way home can be found in the dark.
+export const SOLAR_PATH = (() => {
+  const pts = [[-11.5, 5], [-15, 10.5], [-30, 11], [-35.5, 13], [-38.5, 18], [-41.5, 21]]
+  const out = []
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0] = pts[i]
+    const [x1, z1] = pts[i + 1]
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 4.5))
+    for (let k = 0; k < n; k++) out.push([x0 + ((x1 - x0) * k) / n, z0 + ((z1 - z0) * k) / n])
+  }
+  return out
+})()
+
+export const DOORS = {
+  b21: [-11.9, 1.2, -8],
+  b23: [0, 1.2, -30.9],
+  rv: [-43.7, 1.3, 26.0],
+  rvLadder: [-44.8, 1.6, 21.7],
+}

@@ -1,0 +1,445 @@
+import { steer } from '../game/nav.js'
+import { useEffect, useRef, useState } from 'react'
+import { G, useGame } from '../game/store.js'
+import { emit, player } from '../game/events.js'
+import { compassAim, things, promptFor, use } from '../game/director.js'
+import { t, useT } from '../game/i18n.js'
+import { Prismbook } from './Prismbook.jsx'
+import { toggleMute } from '../game/audio.js'
+import { TitleScreen } from './Title.jsx'
+
+export function lockPointer() {
+  const c = document.querySelector('canvas')
+  try {
+    const r = c?.requestPointerLock?.()
+    if (r && r.catch) r.catch(() => {})
+  } catch (e) {}
+}
+
+let lidClosedAt = 0
+export function setLid(open) {
+  const s = G()
+  if (s.lid === open) return
+  if (open) {
+    if (!s.hasPrism) return
+    if (!s.prismOn) {
+      s.set({ toast: t('noPower') })
+      setTimeout(() => G().toast === t('noPower') && G().set({ toast: null }), 2000)
+      return
+    }
+    if (s.noLid) {
+      s.set({ toast: s.noLid })
+      setTimeout(() => G().set({ toast: null }), 2200)
+      return
+    }
+    s.set({ lid: true })
+    document.exitPointerLock?.()
+  } else {
+    if (s.lidLocked) return
+    s.set({ lid: false, afterLid: true })
+    lidClosedAt = performance.now()
+    lockPointer()
+  }
+  emit('lid', open)
+}
+
+// B in play: open the Prismbook (setLid shows a toast when the story doesn't allow it).
+function tryOpenLid() {
+  const s = G()
+  if (s.phase !== 'play' || s.lid || s.popup || s.shot || s.card || s.fade > 0.9 || s.ending || s.montage) return
+  if (!s.hasPrism) return
+  setLid(true)
+}
+
+function useKeys() {
+  const holdRef = useRef(null)
+  useEffect(() => {
+    const down = (e) => {
+      const s = G()
+      if (s.phase !== 'play') return
+      // B opens the Prismbook, Esc closes it. Esc during play releases the mouse
+      // (the browser does that) and shows the pause / quit menu.
+      if (e.code === 'Tab') {
+        e.preventDefault()
+        return
+      }
+      // a popup is on top of everything (also over the open Prismbook): E / Enter / Space / Esc close it,
+      // and the key never reaches the IRC or terminal input underneath
+      if (s.popup && ['KeyE', 'Enter', 'NumpadEnter', 'Space', 'Escape'].includes(e.code)) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat) {
+          G().set({ popup: null })
+          emit('popupClosed')
+        }
+        return
+      }
+      // Esc right after closing the lid with Esc (a double press or key repeat) must not open the pause menu
+      if (!s.lid && e.code === 'Escape' && (e.repeat || performance.now() - lidClosedAt < 600)) {
+        e.preventDefault()
+        return
+      }
+      if (!s.lid && e.code === 'Escape' && s.afterLid) {
+        // a fresh Esc while waiting for the click: now the player really wants the menu
+        G().set({ afterLid: false })
+        return
+      }
+      if (s.lid) {
+        if (e.code === 'Escape' && !e.repeat) setLid(false)
+        return
+      }
+      if (e.code === 'KeyB') {
+        // never let this "b" land in the IRC / terminal input that gets focus when the lid opens
+        e.preventDefault()
+        if (!e.repeat) tryOpenLid(true)
+        return
+      }
+      if (e.code === 'KeyM' && !e.repeat) {
+        const m = toggleMute()
+        s.set({ toast: m ? t('soundOff') : t('soundOn') })
+        setTimeout(() => G().set({ toast: null }), 1500)
+        return
+      }
+      if (e.code === 'KeyE' && !e.repeat) {
+        const id = s.focus
+        const th = id && things.get(id)
+        if (!th) return
+        if (th.hold) {
+          const t0 = performance.now()
+          const dur = (th.hold === true ? 1.4 : th.hold) * 1000
+          clearInterval(holdRef.current)
+          holdRef.current = setInterval(() => {
+            const k = (performance.now() - t0) / dur
+            if (G().focus !== id) {
+              clearInterval(holdRef.current)
+              G().set({ hold: 0 })
+              return
+            }
+            if (k >= 1) {
+              clearInterval(holdRef.current)
+              G().set({ hold: 0 })
+              use(id)
+            } else G().set({ hold: k })
+          }, 30)
+        } else use(id)
+      }
+    }
+    const up = (e) => {
+      if (e.code === 'KeyE') {
+        clearInterval(holdRef.current)
+        if (G().hold) G().set({ hold: 0 })
+      }
+    }
+    const click = () => {
+      const s = G()
+      if (s.popup) {
+        G().set({ popup: null })
+        emit('popupClosed')
+      }
+    }
+    window.addEventListener('keydown', down, true)
+    window.addEventListener('keyup', up)
+    window.addEventListener('mousedown', click)
+    return () => {
+      window.removeEventListener('keydown', down, true)
+      window.removeEventListener('keyup', up)
+      window.removeEventListener('mousedown', click)
+    }
+  }, [])
+}
+
+function Bars({ n }) {
+  return (
+    <span className={`bars ${n ? '' : 'none'}`}>
+      {[1, 2, 3, 4].map((i) => (
+        <i key={i} className={i <= n ? 'on' : ''} style={{ height: 3 + i * 3 }} />
+      ))}
+    </span>
+  )
+}
+
+export function Battery({ v, charging }) {
+  return (
+    <span className={`batt ${v <= 15 ? 'low' : ''}`}>
+      <span className="cell"><span style={{ width: `${v}%` }} /></span> {v}%{charging ? ' ⚡' : ''}
+    </span>
+  )
+}
+
+// Compass strip at the top: cardinal directions (north = -z, the way you first look
+// into campus), with a marker for where the current objective is.
+const DIRS8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
+const TICKS = Array.from({ length: 24 }, (_, i) => i * 15)
+const SPAN = 75 // degrees visible either side of centre
+function Compass() {
+  const target = useGame((s) => s.target)
+  const ok = useGame((s) => s.phase === 'play' && !s.lid && !s.shot && !s.popup && (s.where === 'outside' || s.where === 'roof' || !!s.target))
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!ok) return
+    let raf
+    const wrap = (d) => ((d + 540) % 360) - 180
+    const loop = () => {
+      const el = ref.current
+      if (el) {
+        const yaw = player.yaw || 0
+        // a heading H (clockwise from north) sits at yaw + H relative to the view
+        el.querySelectorAll('[data-h]').forEach((n) => {
+          const rel = wrap(yaw + Number(n.dataset.h))
+          n.style.left = `${50 + (rel / SPAN) * 48}%`
+          n.style.opacity = Math.abs(rel) > SPAN ? 0 : 1 - Math.max(0, Math.abs(rel) - SPAN * 0.7) / (SPAN * 0.3)
+        })
+        const t = G().target
+        const mark = el.querySelector('.mark')
+        if (t && mark) {
+          // in another place (room / roof)? point at the way there; outdoors, around a building in the way
+          const where = G().where
+          const goal = compassAim(t, where === 'roof' ? 'roof' : where) || t
+          const aim = where === 'outside' ? steer(player.x, player.z, goal.x, goal.z) : goal
+          const dx = aim.x - player.x
+          const dz = aim.z - player.z
+          const dist = Math.hypot(goal.x - player.x, goal.z - player.z)
+          const to = (Math.atan2(-dx, -dz) * 180) / Math.PI
+          const rel = wrap(yaw - to)
+          const hide = dist < (t.kind === 'use' ? 2.5 : 4)
+          mark.style.opacity = hide ? 0 : 1
+          const k = Math.max(-1, Math.min(1, rel / SPAN))
+          mark.style.left = `${50 + k * 40}%`
+          mark.dataset.edge = Math.abs(rel) > SPAN ? (rel > 0 ? 'r' : 'l') : ''
+          mark.querySelector('.dist').textContent = `${Math.round(dist)} m`
+        }
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    loop()
+    return () => cancelAnimationFrame(raf)
+  }, [ok])
+  if (!ok) return null
+  return (
+    <div className="compass" ref={ref}>
+      {TICKS.map((h) => (h % 45 ? <i key={h} className="tick" data-h={h} /> : null))}
+      {DIRS8.map((d, i) => (
+        <b key={d} className={`card-dir ${d.length === 1 ? 'main' : ''} ${d === 'N' ? 'north' : ''}`} data-h={i * 45}>{d}</b>
+      ))}
+      <span className="centre" />
+      {target && (
+        <div className="mark">
+          ◆<span className="dist" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Shown on the black screen while the next chapter's world loads.
+function Loading() {
+  const loading = useGame((s) => s.loading)
+  useT()
+  if (!loading) return null
+  return <div className="loading">{t('loading')}</div>
+}
+
+function Status() {
+  const s = useGame()
+  if (!s.hasPrism || s.lid) return null
+  return (
+    <div className="status">
+      <span className="wifi-label">Wi-Fi</span> <Bars n={s.signal} /> {s.prismOn && <Battery v={s.battery} charging={s.charging && s.where === 'rv'} />}
+    </div>
+  )
+}
+
+function Prompt() {
+  const focus = useGame((s) => s.focus)
+  const hold = useGame((s) => s.hold)
+  useT()
+  const th = focus && things.get(focus)
+  if (!th) return null
+  const text = promptFor(th)
+  return (
+    <div className="prompt">
+      {th.hold ? <>{t('hold')} <kbd>E</kbd> · </> : <kbd>E</kbd>}{' '}
+      {typeof text === 'function' ? text(G()) : text}
+      {hold > 0 && <span className="holdbar"><span style={{ width: `${hold * 100}%` }} /></span>}
+    </div>
+  )
+}
+
+function Popup() {
+  const p = useGame((s) => s.popup)
+  useT()
+  if (!p) return null
+  const cls = p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : 'line-box'
+  return (
+    <div className="popup-wrap">
+      <div className={cls}>
+        {p.title && <h3>{p.title}</h3>}
+        {p.lines.map((l, i) => (
+          <p key={i} className={p.style === 'note' && /^[（(].*[）)]$|：$/.test(l) ? 'note-narr' : undefined}>{l || ' '}</p>
+        ))}
+        <div className="close-hint">{t('close')}</div>
+      </div>
+    </div>
+  )
+}
+
+function Objective() {
+  const o = useGame((s) => s.objective)
+  const hints = useGame((s) => s.hints)
+  const lid = useGame((s) => s.lid)
+  const [shown, setShown] = useState(null)
+  const last = hints[hints.length - 1]
+  useEffect(() => {
+    if (!last) return
+    setShown(last)
+    const id = setTimeout(() => setShown(null), 6000)
+    return () => clearTimeout(id)
+  }, [last, hints.length])
+  return (
+    <>
+      {o && <div className="objective">{o}</div>}
+      {shown && <div className={lid ? 'hint over-lid' : 'hint'}>{shown}</div>}
+    </>
+  )
+}
+
+// An on-screen choice from the story (common.js pick): 1 / 2, Enter takes the first.
+function Pick() {
+  const p = useGame((s) => s.pick)
+  useEffect(() => {
+    if (!p) return
+    const k = (e) => {
+      const n = e.code.startsWith('Digit') ? Number(e.code.slice(5)) - 1 : e.code === 'Enter' ? 0 : -1
+      if (n >= 0 && n < p.options.length) { e.preventDefault(); p.resolve(n) }
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [p])
+  if (!p) return null
+  return (
+    <div className="pick">
+      <div className="pick-q">{p.question}</div>
+      {p.options.map((o, i) => (
+        <button key={i} className={i === 0 ? 'on' : ''} onClick={() => p.resolve(i)}>
+          <kbd>{i + 1}</kbd> {o}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// What the story is waiting on the Prismbook for, always visible until it happens.
+function LidCue() {
+  const lid = useGame((s) => s.lid)
+  const need = useGame((s) => s.needTab)
+  const tab = useGame((s) => s.tab)
+  let cue = useGame((s) => s.lidCue)
+  useT()
+  // a tab the story waits on: open the lid first, then the right tab
+  if (!cue && need) cue = !lid ? 'open' : tab !== need ? (need === 'term' ? 'termtab' : 'tab') : null
+  if (!cue || lid !== (cue === 'close' || cue === 'signal' || cue === 'tab' || cue === 'termtab')) return null
+  const text = { msg: t('cueMsg'), open: t('cueOpen'), close: t('cueClose'), signal: t('cueSignal'), tab: t('cueTab'), termtab: t('cueTerm') }[cue]
+  return <div className={`lidcue ${cue}`}>{text}</div>
+}
+
+function Pause() {
+  const s = useGame()
+  useT()
+  // not over a popup or a card (playtest: the pause menu sat on top of the ch4 'charging' note)
+  if (s.phase !== 'play' || s.locked || s.lid || s.shot || s.popup || s.card || s.fade > 0.9) return null
+  // just closed the Prismbook: the browser won't give the mouse back on Esc, so ask for a click, no menu
+  if (s.afterLid)
+    return (
+      <div className="overlay resume-click" onClick={lockPointer}>
+        <div className="resume-hint">{t('clickResume')}</div>
+      </div>
+    )
+  return (
+    <div className="overlay pause" onClick={lockPointer}>
+      <div className="title-card">
+        <p className="eyebrow">{t('paused')}</p>
+        <button className="btn">{t('clickResume')}</button>
+        <Controls />
+        <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); location.reload() }}>
+          {t('back')}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function Controls() {
+  useT()
+  return (
+    <ul className="controls">
+      <li><kbd>W A S D</kbd> {t('move')}</li>
+      <li><kbd>Shift</kbd> {t('run')}</li>
+      <li><kbd>🖱</kbd> {t('look')}</li>
+      <li><kbd>E</kbd> {t('use')}</li>
+      <li><kbd>M</kbd> {t('sound')}</li>
+      <li><kbd>B</kbd> {t('lidKey')}</li>
+      <li><kbd>Esc</kbd> {t('pause')}</li>
+    </ul>
+  )
+}
+
+export function GameUI() {
+  useKeys()
+  const s = useGame()
+  return (
+    <>
+      {s.phase === 'title' && <TitleScreen />}
+      {s.phase === 'play' && !s.lid && !s.popup && !s.shot && <div className={`crosshair ${s.focus ? 'active' : ''}`} />}
+      {s.phase === 'play' && !s.lid && !s.popup && !s.shot && !s.frozen && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
+      {s.phase === 'play' && !s.shot && <Objective />}
+      {s.phase === 'play' && !s.shot && !s.popup && !s.card && <LidCue />}
+      {s.phase === 'play' && <Pick />}
+      <Compass />
+      <Status />
+      {s.lid && <Prismbook />}
+      <Popup />
+      {s.ticker && s.ticker.length > 0 && (
+        // a montage's chat, typed over the picture (director.montage)
+        <div className="ticker">
+          {s.ticker.map((m, i) => (
+            <div key={s.ticker.length - i + m.text} className={'tk ' + m.kind}>
+              {m.stamp && <span className="stamp">{m.stamp} </span>}
+              {m.kind === 'msg' ? <><span className={'nick ' + (m.mine ? 'me' : m.nick === 'dimitri' ? 'dim' : 'bot')}>&lt;{m.nick}&gt;</span> {m.text}</> : <span className="sys">* {m.nick ? m.nick + ' ' : ''}{m.text}</span>}
+            </div>
+          ))}
+        </div>
+      )}
+      {s.montageDate && <div className="montage-date">{s.montageDate}</div>}
+      {s.caption && (() => {
+        // '<nick> text' captions are lines typed in IRC (the ending's asides): show the nick like the chat does
+        const m = /^<([^>]+)>\s?(.*)$/.exec(s.caption)
+        return m
+          ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'liny' ? (s.nick || m[1]) : m[1]}&gt;</span> {m[2]}</div>
+          : <div className="caption">{s.caption}</div>
+      })()}
+      {s.toast && <div className="toast">{s.toast}</div>}
+      <div className="fade" style={{ opacity: s.fade, pointerEvents: s.fade > 0.95 ? 'auto' : 'none' }} />
+      {s.card && (
+        <div className="card">
+          <h2>{s.card.title}</h2>
+          {s.card.sub && <p>{s.card.sub}</p>}
+        </div>
+      )}
+      <Loading />
+      <Pause />
+      {s.rolling && <Credits lines={s.rolling} />}
+    </>
+  )
+}
+
+function Credits({ lines }) {
+  return (
+    <div className="credits">
+      <div className="roll" style={{ animationDuration: `${lines.length * 1.6 + 12}s` }}>
+        {lines.map((l, i) => (
+          <p key={i}>{l || '\u00a0'}</p>
+        ))}
+      </div>
+    </div>
+  )
+}

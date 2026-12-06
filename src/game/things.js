@@ -1,0 +1,260 @@
+// Everything on campus the player can look at. Text comes from the script where it
+// has it; chapters add onUse handlers or wait on ids with waitUse().
+import { G } from './store.js'
+import { thing, things, teleport, popup, fade } from './director.js'
+import { block, examine } from '../story/script.js'
+import { DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { rp } from '../world/Rooms.jsx'
+import { sfx } from './audio.js'
+import { SSH_NOTE } from './shell.js'
+import { PINE_CARVED } from '../world/vegetation.js'
+import { B23_STAIRS, PLANT_SIGN } from '../world/StoryProps.jsx'
+import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
+
+// which kind of door sits between outside and each interior
+const DOOR_KIND = { rv: 'rv', lobby: 'glass', office: 'glass', basement: 'metal' }
+
+export async function enterRoom(where, pos, yaw) {
+  sfx('door', DOOR_KIND[where === 'outside' ? G().where : where])
+  await fade(1, 350)
+  G().set({ floorY: 0, sitting: false, lying: false })
+  teleport(where, pos, yaw)
+  await new Promise((r) => setTimeout(r, 80))
+  // first time in the RV: look at the Prismbook on the table, not the poster above it
+  if (where === 'rv' && !G().hasPrism) G().set({ face: { at: things.get('rvprism').pos, stand: null, n: Math.random() } })
+  await fade(0, 450)
+}
+
+export function exitRoom(where) {
+  const [x, z, yaw] = ROOMS[where].exit
+  return enterRoom('outside', [x, z], yaw)
+}
+
+export function registerThings() {
+  // ---- chapter 1 route ----
+  thing({ id: 'booth', pos: [GATE.x + 3.3, 1.9, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 3.3, GATE.z + 2.6], prompt: '看门卫亭', text: ['窗玻璃上贴着一张褪色的 A4 纸：', 'VISITORS must be escorted by a badged employee at all times.', 'Agents do not count as escorts.'] })
+  thing({ id: 'graffiti', pos: [GATE.x + 4.4, 1.25, GATE.z + 1.7], range: 4, prompt: '看涂鸦', text: ['门卫亭侧面喷着橙色的漆：RV，一个往西的箭头。', '漆还挺新。大概是上一任看护人喷的。'] })
+  thing({ id: 'sign', pos: [0, 1.1, 14.5], range: 3.2, prompt: '看立牌', text: () => examine('1-2', '看立牌') })
+  thing({ id: 'o', pos: [2.4, 0.2, 16.2], range: 2.2, prompt: '看地上的 o', text: () => examine('1-2', '看地上的 o') })
+  thing({
+    id: 'note', pos: NOTE.position, range: 2.2, prompt: '阅读便签',
+    onUse: async () => {
+      await popup(block('1-3').split('\n'), null, 'note')
+      if (G().flags.noteRead) await popup(examine('1-3', '再看一遍'))
+      G().flag('noteRead')
+    },
+  })
+  thing({ id: 'tree', pos: [0, 2.2, 0], range: 4.5, prompt: '看树', text: () => examine('1-6', '看树') })
+  thing({ id: 'coins', pos: [0.8, 0.3, 1.6], range: 3.5, prompt: '看硬币', text: () => examine('1-6', '看硬币') })
+  thing({
+    id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: '推门',
+    onUse: () => (G().flags.lobbyOpen ? enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90) : (sfx('locked'), popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。']))),
+  })
+  // The Commons screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
+  const SC = PLAZA_SCREEN
+  thing({ id: 'b21screen', pos: [SC.x, 7.2, SC.z + 0.1], range: 16, prompt: '看大屏幕', when: (s) => s.chapter < 6, text: () => examine('1-7', '看大屏幕') })
+  thing({ id: 'screenback', pos: [SC.x + 3.0, 5.7, SC.z - 0.3], range: 7, lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏背面', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })
+  thing({ id: 'screenpanel', pos: [SC.x + 3.45, 0.6, SC.z - 0.9], range: 2.6, prompt: '看那块灯板', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: ['一块拆下来的 LED 灯板，面朝下靠在立柱上，落满了灰。'] })
+  thing({ id: 'screenplug', pos: [SC.x + 5.1, 0.3, SC.z + 1.35], range: 2.4, prompt: '看插头', when: (s) => s.chapter === 6 && !s.flags.screenPlugged, text: () => ['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0)] })
+  thing({ id: 'screenbreaker', pos: [SC.x + 4.85, 1.4, SC.z - 0.1], range: 2.4, prompt: '看 SCREEN SERVICE 柜', when: (s) => s.chapter === 6, text: (s) => (s.flags.screenOn || s.flags.screenBreaker ? ['配电板上 PLAZA SCREEN 那一路的灯是绿的。'] : ['柜门没锁。配电板上，PLAZA SCREEN 那一路的闸是拉下来的。']) })
+  thing({ id: 'fountainrim', pos: [0, 0.5, -2.75], range: 3.2, stand: [0, -3.2], lookAt: [SC.x, 7.2, SC.z], prompt: '坐下', when: (s) => s.chapter === 6 && s.flags.screenOn, text: [] })
+  // 2-6f: the FOX CROSSING sign on the north walk (FoxFable.jsx FOX_SIGN)
+  thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', text: () => examine('2-6f', '小牌子') })
+  // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
+  thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && s.time === 'night', text: [] })
+  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 5,
+    onUse: async () => { await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note'); G().addName('Xiulan Wang', '楼梯间的保洁排班表') } })
+  thing({
+    id: 'plantsign', pos: [PLANT_SIGN.x, 1.15, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
+    text: (s) => (s.flags.vinesCleared ? block('4-2', 0).split('\n') : examine('1-6', '喷泉边的植物导览牌')),
+  })
+
+  // ---- the RV ----
+  thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, door: true, face: false, prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
+  thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, prompt: '出去', onUse: () => exitRoom('rv') })
+  thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下' , text: ['长椅可以翻下来当床。'] })
+  // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them
+  const drawer = (id, flag, x, y, z, lines) => {
+    thing({ id, where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '拉开抽屉', when: (s) => !s.flags[flag], onUse: async () => { sfx('pickup'); G().flag(flag); await popup(lines) } })
+    thing({ id: id + '_shut', where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '关上抽屉', when: (s) => !!s.flags[flag], onUse: () => { sfx('pickup'); G().flag(flag, false) } })
+  }
+  drawer('rvdrawer', 'rvDrawer', -0.05, 0.6, 0.1, ['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。'])
+  // the tape can be taken whenever the drawer is opened (testers saw it first and couldn't take it)
+  things.get('rvdrawer').onUse = async () => {
+    sfx('pickup')
+    G().flag('rvDrawer')
+    if (G().flags.tapeTaken) return popup(['一把螺丝刀，一包没开封的电池（型号不对），还剩几卷电工胶带。'])
+    G().flag('tapeTaken')
+    await popup(['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。', '拿了一卷电工胶带。'])
+  }
+  drawer('rvbench1', 'rvBenchA', -0.4, 0.3, -3.15, ['一条叠好的条纹毯子，一个备用枕套。有樟脑丸的味道。'])
+  drawer('rvbench2', 'rvBenchB', -0.4, 0.3, -2.3, ['几个罐头，两桶泡面，一口露营锅。罐头的保质期还有很多年。'])
+  drawer('rvbench3', 'rvBenchC', -0.4, 0.3, -1.45, ['一支手电筒，一副扑克牌，一本翻旧了的平装书，一卷橙色的绳子。', '上一任看护人留下的。'])
+  thing({ id: 'rvvest', where: 'rv', pos: rp('rv', 1.0, 1.45, 1.0), range: 1.6, prompt: '看背心', text: ['一件荧光背心。背后印着：HISTORIC SITE RANGER · VOLUNTEER'] })
+  thing({ id: 'rvprism', where: 'rv', pos: rp('rv', -0.6, 0.8, 0.1), range: 1.6, prompt: '拿起 Prismbook', when: (s) => !s.hasPrism })
+  thing({
+    id: 'ladder', pos: DOORS.rvLadder, range: 2.4, prompt: '爬上车顶',
+    onUse: async () => {
+      sfx('ladder')
+      await fade(1, 300)
+      G().set({ floorY: 3.45, where: 'roof', teleport: { pos: [-44.9, 22.9], yaw: 180 } })
+      await fade(0, 400)
+    },
+  })
+  thing({
+    id: 'ladderdown', where: 'roof', pos: [-44.8, 4.55, 22.2], range: 2.8, face: false, prompt: '下去',
+    onUse: async () => {
+      sfx('ladder')
+      await fade(1, 300)
+      G().set({ floorY: 0, where: 'outside', teleport: { pos: [-44.8, 19.7], yaw: 0 } })
+      await fade(0, 400)
+    },
+  })
+  // ch1 roof repair, in any order (ch1.js solarRepair only tracks the flags)
+  const fixing = (s) => s.chapter === 1 && !s.flags.cableFixed
+  thing({ id: 'panel', where: 'roof', pos: [RV.x - 0.06, 3.75, RV.z - 0.8], range: 2.8,
+    prompt: (s) => (s.chapter === 1 && !s.flags.panelClean ? '擦掉灰' : '看太阳能板'),
+    onUse: async () => {
+      const s = G()
+      if (s.chapter === 1 && !s.flags.panelClean) {
+        sfx('pickup')
+        G().flag('panelClean')
+        if (s.flags.cableFixed) { G().set({ charging: true }); return popup(['用袖子把灰和叶子擦掉了。', '车里，Prismbook 侧面的小灯亮起橙色。']) }
+        return popup(['用袖子把灰和叶子擦掉了。', '太阳能板擦干净了，能照见天上的云。'])
+      }
+      return popup(s.flags.panelClean || s.chapter > 1 ? ['太阳能板擦干净了，能照见天上的云。'] : ['太阳能板上积了一层灰和几片叶子。'])
+    } })
+  thing({ id: 'wire', where: 'roof', pos: [RV.x + 0.75, 3.7, RV.z + 2.1], range: 2.5,
+    prompt: (s) => (fixing(s) && s.flags.tapeTaken ? '用胶带把线接上' : '看线头'),
+    onUse: async () => {
+      const s = G()
+      if (!fixing(s)) return popup(['接头缠着一圈电工胶带。'])
+      if (s.flags.tapeTaken) {
+        sfx('pickup')
+        G().flag('wireSeen')
+        G().flag('cableFixed')
+        if (!s.flags.panelClean) return popup(['线接上了。', '板子上还盖着灰，没什么电。'])
+        G().set({ charging: true })
+        return popup(['线接上了。', '车里，Prismbook 侧面的小灯亮起橙色。'])
+      }
+      G().flag('wireSeen')
+      return popup(['线头断了，铜丝露在外面。', '得找点东西把它缠上。'])
+    } })
+
+  // ---- chapter 2: the AP on the B22 path ----
+  thing({ id: 'ap22', pos: [17.1, 1.2, -3.6], range: 2.2, prompt: '看保险丝盒', text: (s) => (s.aps.b22 === 'on' ? ['小盒子的灯是绿的。'] : ['杆子中段有一个灰色的小盒子，指示灯是灭的。']) })
+  // the fuse can be taken before the broken box was opened (Shuyang 12-06: no fixed order)
+  thing({ id: 'fallenfuse', pos: [13.7, 0.4, -6.95], range: 3, prompt: (s) => (s.chapter === 2 && !s.flags.fuseTaken && s.aps.b22 !== 'on' ? '拆下保险丝' : '看倒掉的路灯'),
+    onUse: async () => {
+      const s = G()
+      if (s.chapter !== 2 || s.flags.fuseTaken || s.aps.b22 === 'on') return popup(['一根倒掉的路灯。底部也有一个保险丝盒。'])
+      G().flag('fuseTaken')
+      await popup(['倒掉的路灯，底部的保险丝盒里，保险丝是好的。拆下来了。'])
+    } })
+
+  // ---- the dinosaur ----
+  thing({ id: 'dino', pos: [DINO.x, 3.5, DINO.z], range: 7, prompt: '看骨架', text: () => examine('2-3', '看骨架') })
+  thing({ id: 'hat', pos: [DINO.x - 3.5, 5.8, DINO.z], range: 7, prompt: '看派对帽', text: () => examine('2-3', '看派对帽') })
+  thing({ id: 'flamingo', pos: [DINO.x + 1.5, 0.5, DINO.z + 2.8], range: 2.6, prompt: '看火烈鸟', text: () => examine('2-3', '看火烈鸟') })
+  thing({
+    id: 'flamingoUp', pos: [DINO.x - 1.5, 0.15, DINO.z + 2.6], range: 2.2, prompt: '扶起倒下的火烈鸟', when: (s) => !s.flags.flamingoUp,
+    onUse: async () => {
+      await popup(examine('2-3', '扶起倒下的火烈鸟'))
+      G().flag('flamingoUp')
+    },
+  })
+  thing({ id: 'plaque', pos: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, stand: [DINO.x - 5.0, DINO.z], prompt: '看台座正面的铭牌', onUse: () => popup(block('2-3', 0).split('\n'), '老丹', 'plaque') })
+  thing({
+    id: 'signatures', pos: [DINO.x + 3.3, 0.8, DINO.z], range: 2.6, stand: [DINO.x + 5.1, DINO.z], prompt: '看台座背面',
+    onUse: async () => {
+      const names = block('2-3', 1).split('\n').filter(Boolean)
+      // the text ends on "能读清的只有几个：", so the names follow right there
+      await popup([...examine('2-3', '台座背面'), '', ...names.map((n) => '  ' + n)])
+      if (!G().flags.dinoNames) {
+        for (const n of names) G().addName(n, '恐龙的台座')
+        G().flag('dinoNames')
+        await popup([`获得 ${names.length} 个名字`, '（记在 Prismbook 的笔记里）'])
+      }
+    },
+  })
+
+  // ---- B23 ----
+  thing({ id: 'crack', pos: [9.6, 2.2, -49.1], range: 5.5, lookAt: [9.4, 2.6, -49], stand: [9.6, -53], prompt: '看裂缝', when: (s) => s.chapter === 2, text: ['墙上一道裂缝，从二楼窗台斜着往下走。'] })
+  thing({ id: 'vent', pos: [12.3, 0.5, -49.2], range: 2.8, lookAt: [12.3, 0.5, -49], stand: [12.3, -51], prompt: '看通风窗', text: ['一个通风口。里面有风在往外吹，暖的。', '旁边一盏小绿灯，一闪一闪。'] })
+  thing({ id: 'northbench', pos: [9.5, 0.6, -52], range: 2.2, prompt: '坐下', text: ['一张长椅，正对着 B23 的北墙。'] })
+  thing({
+    id: 'b23stairs', pos: [B23_STAIRS.x + 0.35, -0.4, B23_STAIRS.z], range: 2.4, door: true, face: false, prompt: (st) => (st.flags.basementOpen ? '开门' : '看门'),
+    onUse: () => (G().flags.basementOpen ? enterRoom('basement', [ROOMS.basement.x + 5.4, ROOMS.basement.z + 2.6], 90) : (sfx('locked'), popup(examine('2-7', '门')))),
+  })
+  thing({ id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2, prompt: '看读卡器', text: (s) => (s.flags.basementOpen ? ['读卡器亮着绿灯。'] : examine('2-7', '读卡器')) })
+  thing({
+    id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 2, prompt: '看墙上的值班表',
+    onUse: async () => {
+      await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Priya R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
+      if (!G().flags.oncallNames) {
+        const before = G().names.length
+        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Mei T.', 'Fatima A.', 'Marcus Lee', 'Priya R.']) G().addName(n, '值班表')
+        G().flag('oncallNames')
+        await popup([`获得 ${G().names.length - before} 个名字`])
+      }
+    },
+  })
+  thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去', onUse: () => enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180) })
+  thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: '推门',
+    onUse: () => G().flags.b23Open ? enterRoom('office', [ROOMS.office.x + 8.3, ROOMS.office.z + 4.5], 90) : (sfx('locked'), popup(['门锁着。门边的读卡器是黑的。'])) })
+
+  // ---- B23 2F: Dimitri's old team (chapter 3) ----
+  const o = (x, y, z) => rp('office', x, y, z)
+  thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
+    onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
+  thing({ id: 'officeexit', where: 'office', pos: o(8.6, 1.2, 5.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
+  thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, prompt: '看白板', text: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写：', 'team: humans 40 → 22 → 11 → 6 · agents 4,000+'] })
+  thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', text: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
+  thing({ id: 'bdaycard', where: 'office', pos: o(-0.6, 0.8, 2.0), range: 2.3, prompt: '看压在显示器底下的卡片',
+    onUse: async () => {
+      await popup(block('3-1', 0).split('\n'), '生日卡', 'note')
+      if (!G().flags.cardNames) {
+        G().flag('cardNames')
+        const before = G().names.length
+        for (const n of ['Lan Shen', 'Kenji Watanabe', 'Olu Adeyemi', 'Yiming Chen']) G().addName(n, '生日卡')
+        const got = G().names.length - before
+        await popup([got ? `获得 ${got} 个名字` : '这几个名字已经记过了。'])
+      }
+    } })
+  const desk = (id, pos, prompt, lines) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => { await popup(lines); G().flag('desk_' + id) } })
+  desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
+  desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
+  desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。《成人零基础游泳》。'])
+  desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。', 'Yiming Chen · INTERN · 2035-08-25'])
+  desk('keyboard', [0.2, 0.8, 2.35], '看键盘', ['一只坏掉的机械键盘。少了几个键帽。'])
+  desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', [...examine('3-1', '第六张桌子'), '', '// TODO: learn to cook'])
+  thing({ id: 'printer', where: 'office', pos: o(8.2, 1.0, -4.5), range: 2, prompt: '看打印机',
+    onUse: async () => {
+      await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'note')
+      await popup(['"Credits"。电影最后滚的那种？'])
+      G().flag('printer')
+    } })
+
+  // ---- B23 basement (chapters 3-5) ----
+  const bm = (x, y, z) => rp('basement', x, y, z)
+  thing({ id: 'tower', where: 'basement', pos: bm(2.6, 1.3, -3.2), range: 2.2, prompt: '看显示器', text: ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
+  // a sticky note on the monitor bezel with the address (user 12-06: so a reload never strands the player)
+  thing({ id: 'sshnote', where: 'basement', pos: bm(2.17, 1.13, -3.2), range: 1.8, prompt: '看便利贴',
+    onUse: async () => { await popup(['显示器边上贴着一张便利贴：', 'ssh dimitri@10.0.3.1', '(from a laptop on campus Wi-Fi)'], null, 'note'); G().note(SSH_NOTE) } })
+  thing({ id: 'cot', where: 'basement', pos: bm(4.6, 0.5, -3.4), range: 2, prompt: '坐在折叠床上', text: ['一张折叠床，床上叠着一条毯子。'] })
+  thing({ id: 'chair', where: 'basement', pos: bm(2.4, 0.7, -2.4), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
+  thing({ id: 'mug', where: 'basement', pos: bm(3.3, 1.1, -3.5), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
+
+  // ---- B21 lobby (chapter 5) ----
+  const lb = (x, y, z) => rp('lobby', x, y, z)
+  thing({ id: 'lobbyexit', where: 'lobby', pos: lb(7.9, 1.2, 0), range: 2.2, prompt: '出去', onUse: () => enterRoom('outside', [-10.8, -8], -90) })
+  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', text: () => examine('5-3c', '前台') })
+  thing({ id: 'plug', where: 'lobby', pos: lb(-7.85, 0.45, 3), range: 2, prompt: '看插头', text: ['插头上贴着一张便利贴，字迹被晒得发白：', "DON'T UNPLUG —P"] })
+  thing({ id: 'breaker', where: 'lobby', pos: lb(3, 1.5, -5.85), range: 2.2, prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
+  thing({ id: 'cable', where: 'lobby', pos: lb(-7.8, 1.0, -1.6), range: 2, prompt: '看大屏后面的线', text: (s) => (s.flags.lobbyCable ? ['胶带缠得很结实。'] : ['大屏后面的线被老鼠咬过。']) })
+  thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', when: (s) => s.flags.screenOn, text: ['黑底，手写体的名字，慢慢地、慢慢地往上移。'] })
+  thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
+
+  // ---- the pine with names on it ----
+  if (PINE_CARVED) thing({ id: 'pine', pos: [PINE_CARVED.x, 1.4, PINE_CARVED.z], range: 2.2, prompt: '看树干', text: (s) => (s.chapter >= 5 ? ['树干上刻着字，已经长进树皮里了：', 'J.X. ♥ Y.C. 2019'] : ['一棵老松树。树皮一片一片的，像鱼鳞。']) })
+}

@@ -1,0 +1,330 @@
+import { G } from './store.js'
+import { emit, on, player, waitFor } from './events.js'
+import { play } from './irc.js'
+import { ircNodes } from '../story/script.js'
+
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// ---- interactables -------------------------------------------------------
+// The world registers what can be looked at; the story decides what's active.
+// Registries live on globalThis: when a script md or another module changes while the
+// dev server runs, Vite re-executes this file, and a fresh empty Map here made every
+// E prompt vanish (the running chapter still held the old one).
+export const things = (globalThis.__lcThings ||= new Map()) // id -> { id, pos:[x,y,z], range, prompt, where, text, hold, when }
+
+// cards eat Enter: a key meant for the chat must not skip past a title card (playtest)
+if (typeof window !== 'undefined' && !globalThis.__lcCardKey) {
+  globalThis.__lcCardKey = true
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && G().card) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+  }, true)
+}
+
+export function thing(def) {
+  things.set(def.id, { range: 2.2, where: 'outside', ...def })
+}
+
+// ids the story is currently waiting on (shown even if they have no text)
+const wanted = (globalThis.__lcWanted ||= new Map()) // id -> { prompt, replace }
+
+export function isActive(t) {
+  if (wanted.has(t.id)) return true
+  if (t.when && !t.when(G())) return false
+  return !!(t.text || t.onUse)
+}
+
+export function isWanted(id) {
+  return wanted.has(id)
+}
+
+export function promptFor(t) {
+  return wanted.get(t.id)?.prompt || (typeof t.prompt === 'function' ? t.prompt(G()) : t.prompt)
+}
+
+// Wait until the player uses one of the ids. By default the thing's own text/onUse
+// runs first; with replace the story handles it alone.
+// early: a thing the player already looked at earlier in this chapter counts (Shuyang 12-06: let
+// the player do things out of order; usedEarly() flags live in store.flags, so saves keep them).
+export const usedKey = (id) => `used_${G().chapter}_${id}`
+export const usedEarly = (id) => !!G().flags[usedKey(id)]
+export async function waitUse(id, prompt, { replace = false, early = false } = {}) {
+  const ids = Array.isArray(id) ? id : [id]
+  if (early) {
+    const done = ids.find(usedEarly)
+    if (done) return done
+  }
+  for (const i of ids) wanted.set(i, { prompt: prompt || things.get(i)?.prompt || '查看', replace })
+  // one outdoor thing to find: the compass points at it (only shown from afar)
+  const t = things.get(ids[0])
+  const mark = t ? setTarget(t.pos[0], t.pos[2], 'use', t.where || 'outside') : null
+  if (mark) mark.id = ids[0]
+  const used = await waitFor('use', (d) => ids.includes(d))
+  for (const i of ids) wanted.delete(i)
+  clearTarget(mark)
+  return used
+}
+
+// ---- compass target --------------------------------------------------------
+// Where the current objective is, for the compass at the top of the screen.
+let markN = 0
+export function setTarget(x, z, kind = 'go', where = 'outside') {
+  const m = { x, z, kind, where, n: ++markN }
+  marks.push(m)
+  G().set({ target: m })
+  return m
+}
+// several things can be wanted at once (e.g. fountain and B21 door): when one is done,
+// the compass goes back to the one still open
+const marks = []
+export function clearTarget(m) {
+  if (!m) return
+  const i = marks.findIndex((x) => x.n === m.n)
+  if (i >= 0) marks.splice(i, 1)
+  if (G().target?.n === m.n) G().set({ target: marks[marks.length - 1] || null })
+}
+// the outside door of each interior, and the way out from inside
+export const ROOM_DOOR = { rv: 'rvdoor', lobby: 'b21door', office: 'b23door', basement: 'b23stairs', roof: 'ladder' }
+export const ROOM_EXIT = { rv: 'rvexit', lobby: 'lobbyexit', office: 'officeexit', basement: 'basementexit', roof: 'ladderdown' }
+
+// Where the compass should point for a target that may be in another place than the player:
+// out of the room first, then to the door of the room the target is in.
+export function compassAim(t, where) {
+  const tw = t.where || 'outside'
+  if (tw === where) return { x: t.x, z: t.z }
+  if (where !== 'outside') {
+    const ex = things.get(ROOM_EXIT[where])
+    return ex ? { x: ex.pos[0], z: ex.pos[2] } : null
+  }
+  const door = things.get(ROOM_DOOR[tw])
+  return door ? { x: door.pos[0], z: door.pos[2] } : { x: t.x, z: t.z }
+}
+
+export function unwant(id) {
+  wanted.delete(id)
+  // a waitUse that lost a race (e.g. the RV bench while the player walked about) must not leave its compass mark behind
+  for (const m of marks.filter((x) => x.id === id)) clearTarget(m)
+}
+export function clearAllTargets() {
+  marks.length = 0
+  G().set({ target: null })
+}
+
+let busy = false
+// Called by the HUD when E is pressed (or held long enough) on a thing.
+export async function use(id) {
+  if (busy) return
+  const t = things.get(id)
+  const w = wanted.get(id)
+  busy = true
+  // turn to face it (and, for things with something to read, step round to the front: stand)
+  if (t && !t.hold && t.face !== false) G().set({ face: { at: t.lookAt || t.pos, stand: t.stand || null, n: Math.random() } })
+  try {
+    if (t?.stand) await new Promise((r) => setTimeout(r, 480))
+    if (!w || !w.replace) {
+      if (t?.onUse && (!t.when || t.when(G()) || w)) await t.onUse()
+      else if (t?.text) {
+        const lines = typeof t.text === 'function' ? t.text(G()) : t.text
+        if (lines?.length) await popup(lines, t.title)
+      }
+    }
+  } finally {
+    busy = false
+  }
+  if (t) G().flag(usedKey(id))
+  if (w) emit('use', id)
+}
+
+// ---- presentation --------------------------------------------------------
+export function objective(text) {
+  G().set({ objective: text })
+}
+
+export function hint(text) {
+  G().set({ hints: [...G().hints.slice(-4), text] })
+}
+
+export async function popup(lines, title, style) {
+  G().set({ popup: { lines: Array.isArray(lines) ? lines : String(lines).split('\n'), title, style } })
+  await waitFor('popupClosed')
+}
+
+export async function caption(text, ms = 3000) {
+  G().set({ caption: text })
+  await sleep(ms)
+  if (G().caption === text) G().set({ caption: null })
+}
+
+export async function fade(to, ms = 1200) {
+  const from = G().fade
+  const t0 = performance.now()
+  while (true) {
+    const k = Math.min(1, (performance.now() - t0) / ms)
+    G().set({ fade: from + (to - from) * k })
+    if (k >= 1) break
+    await sleep(16)
+  }
+}
+
+export async function card(title, sub, ms = 2800) {
+  // chapter title cards stay a little longer, they were easy to miss
+  if (/^第.章 ·/.test(title)) ms = Math.max(ms, 3800)
+  G().set({ card: { title, sub }, loading: false })
+  await sleep(ms)
+  G().set({ card: null })
+}
+
+export function teleport(where, pos, yaw = 0) {
+  G().set({ where, teleport: { pos, yaw } })
+}
+
+export async function lid(open = true) {
+  if (G().lid === open) return
+  await waitFor('lid', (v) => v === open)
+}
+
+export async function irc(id, opts = {}) {
+  const nodes = ircNodes(id, opts.from, opts.to)
+  if (!opts.auto) await lid(true)
+  // a chat opens on the chat (playtest: the lid reopened on the notes page for !checkin)
+  if (G().tab === 'notes') G().set({ tab: 'irc' })
+  return play(nodes, opts)
+}
+
+export function near(x, z, r) {
+  return Math.hypot(player.x - x, player.z - z) < r
+}
+
+export async function reach(x, z, r = 3) {
+  const m = setTarget(x, z)
+  while (!near(x, z, r) || G().where !== 'outside') await waitFor('tick')
+  clearTarget(m)
+}
+
+export async function arrive(where) {
+  const door = things.get(ROOM_DOOR[where])
+  const m = door && G().where !== where ? setTarget(door.pos[0], door.pos[2], 'go', 'outside') : null
+  while (G().where !== where) await waitFor('tick')
+  clearTarget(m)
+}
+
+export function setScene(patch) {
+  G().set(patch)
+}
+
+export { emit, on, waitFor, play }
+
+// Time skip: the Prismbook screen scrolls through days of chat on its own, cut with a
+// few wordless shots of the campus. groups: [{ nodes, date, shot, patch }]
+export async function timeSkip(groups) {
+  const back = { x: player.x, z: player.z, where: G().where, floorY: G().floorY }
+  // stand up first: a montage that starts in bed showed a tilted RV under the lid (playtest)
+  G().set({ frozen: true, lidLocked: true, inputLocked: '……', montage: true, lying: false, sitting: false })
+  let k = 0
+  let lastDate = null
+  for (const g of groups) {
+    if (g.patch) G().set(g.patch)
+    // every new day gets its own date card, so the days don't blur together
+    if (g.date && g.date !== lastDate) {
+      lastDate = g.date
+      const d = new Date(g.date + 'T12:00:00')
+      await fade(1, 450)
+      G().set({ lid: false, shot: null, date: g.date })
+      await card(`${d.getMonth() + 1} 月 ${d.getDate()} 日`, '星期' + '日一二三四五六'[d.getDay()], 1700)
+      // a day with only a chat: the RV in the evening behind the lid, not wherever the player stood
+      if (!g.shot) {
+        G().set({ shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] } })
+        await fade(0, 400)
+      }
+    }
+    if (g.shot) {
+      await fade(1, 500)
+      G().set({ lid: false, shot: g.shot, clock: g.clock || '10:30' })
+      await fade(0, 600)
+      if (g.caption) caption(g.caption, 3000)
+      await sleep(g.hold || 3800)
+      // a chat that follows stays on this shot, under the lid (playtest: cutting back to the
+      // player's own spot in between was disorienting)
+      if (!g.nodes) {
+        await fade(1, 500)
+        G().set({ shot: null })
+        await fade(0, 400)
+      }
+    }
+    if (g.nodes) {
+      G().set({ lid: true, tab: 'irc', date: g.date || G().date, inputLocked: null, clock: '19:05' })
+      // say what this is: the montage chat reads like a stuck scene otherwise (playtest)
+      if (!k) hint('那几天晚上的聊天。按 Enter 读下一行')
+      const day = (g.date || '').slice(5)
+      let mins = 19 * 60 + 5
+      // same pace as every other chat: Lin Yao's lines wait for Enter, Enter on empty skips ahead
+      await play(g.nodes, {
+        manual: true,
+        // evening of that day, always moving forward a few minutes per line
+        stamp: () => {
+          mins += 3 + ((k++ * 7) % 9)
+          G().set({ clock: `${String(Math.floor(mins / 60) % 24).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}` })
+          return `[${day} ${String(Math.floor(mins / 60) % 24).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}]`
+        },
+      })
+      // the day ends when the player says so
+      G().set({ suggest: '（下一天 →）' })
+      await waitFor('sent')
+      G().set({ suggest: null, inputLocked: '……' })
+    }
+  }
+  G().set({ lid: false, shot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
+}
+
+// Compact time skip (12-06 pacing pass): one title card at most, then shots with their day's chat
+// typed over the picture (store.ticker, bottom left, IRC style), ~1.5 s a line, Enter hurries.
+// No per-day date cards (the date sits small in a corner, store.montageDate), no "next day" step.
+// groups: [{ date, shot, nodes, patch, caption, hold, clock }]
+export async function montage(groups, { title, sub, pace = 1500 } = {}) {
+  const back = { x: player.x, z: player.z, where: G().where, floorY: G().floorY }
+  const ff = G().fastForward ? 6 : 1
+  let hurry = false
+  const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') hurry = true }
+  window.addEventListener('keydown', onKey, true)
+  const wait = async (ms) => {
+    const t0 = Date.now()
+    while (Date.now() - t0 < ms / ff && !hurry) await sleep(40)
+    hurry = false
+  }
+  G().set({ frozen: true, lidLocked: true, lid: false, montage: true, lying: false, sitting: false, ticker: [] })
+  await fade(1, 600)
+  if (title) await card(title, sub || null, 2600)
+  const { nick, firstNick } = G()
+  const sub2 = (t) => t.replace(/linyao/g, firstNick).replace(/\bliny\b/g, nick)
+  for (const g of groups) {
+    if (g.patch) G().set(g.patch)
+    const d = g.date ? new Date(g.date + 'T12:00:00') : null
+    G().set({
+      shot: g.shot || { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] },
+      date: g.date || G().date, clock: g.clock || G().clock, ticker: [],
+      montageDate: d ? `${d.getMonth() + 1} 月 ${d.getDate()} 日` : null,
+    })
+    await sleep(120)
+    await fade(0, 700)
+    if (g.caption) caption(g.caption, 3500)
+    const lines = (g.nodes || []).flatMap((n) => (n.type === 'irc' ? n.lines : []))
+    if (!lines.length) await wait(g.hold || 3500)
+    await wait(600)
+    for (const l of lines) {
+      const who = l.nick === 'liny' ? nick : l.nick
+      const text = sub2(l.text || '')
+      const row = { nick: who, text, kind: l.kind || 'msg', stamp: l.stamp || null, mine: l.nick === 'liny' }
+      G().set({ ticker: [...G().ticker.slice(-5), row] })
+      // the chat log keeps them too
+      G().addMessage(l.kind === 'msg' || !l.kind ? { nick: who, text, kind: 'msg', mine: row.mine } : { nick: who, text, kind: l.kind })
+      if (/is away/.test(text)) G().set({ away: { ...G().away, [l.nick]: true } })
+      await wait(Math.max(pace, 700 + text.length * 45))
+    }
+    if (lines.length) await wait(g.hold || 1200)
+    await fade(1, 600)
+  }
+  window.removeEventListener('keydown', onKey, true)
+  G().set({ ticker: null, montageDate: null, shot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
+}

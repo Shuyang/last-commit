@@ -1,0 +1,112 @@
+import { create } from 'zustand'
+
+// All game state in one place. The director (story) and the UI both read it.
+const ALIAS = { 许嘉禾: 'Jiahe Xu' }
+const canon = (n) => ALIAS[n] || n
+function samePerson(a, b) {
+  a = canon(a)
+  b = canon(b)
+  if (a === b) return true
+  const [ga, ...fa] = a.split(' ')
+  const [gb, ...fb] = b.split(' ')
+  if (ga !== gb || !fa.length || !fb.length) return false
+  const x = fa.join(' ')
+  const y = fb.join(' ')
+  const abbr = (s) => /^[A-Z]\.$/.test(s)
+  if (abbr(x)) return y.startsWith(x[0])
+  if (abbr(y)) return x.startsWith(y[0])
+  return false
+}
+
+export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
+  // flow
+  phase: 'title', // title | play | ending | credits
+  chapter: 1,
+  date: '2046-06-14',
+  clock: '07:10',
+  time: 'morning', // morning | day | dusk | night
+  smoke: 0, // 0 clear .. 4 thick
+  where: 'outside', // outside | rv | lobby | office | basement | roof
+  // player
+  nick: 'liny',
+  firstNick: 'linyao',
+  frozen: false,
+  locked: false,
+  afterLid: false,
+  face: null, // { at:[x,y,z], stand:[x,z]|null }: Player glides to face an item the player used // the lid was just closed and the mouse isn't captured yet: a light "click to continue", not the pause menu
+  // Prismbook
+  hasPrism: false,
+  prismOn: false, // has it booted (battery connected)
+  lid: false,
+  tab: 'irc', // irc | term | notes
+  battery: 31,
+  charging: false,
+  lidCue: null,
+  needTab: null, // 'irc' | 'term': the story is waiting on that Prismbook tab (HUD cue)
+  pick: null, // { question, options, resolve } on-screen choice (common.js pick) // 'msg' | 'open' | 'close' | 'signal' | 'tab': what the story is waiting on the Prismbook for
+  signal: 0, // 0..4 bars, computed by the world
+  aps: {}, // id -> 'on' | 'off' | 'yellow'
+  messages: [], // { nick, text, kind, stamp }
+  suggest: null, // the player's next scripted line, waiting for Enter
+  choice: null, // { options: [{key,text}], resolve }
+  inputLocked: null, // string shown instead of the input
+  freeInput: null, // handler for free typing (bot, /commands)
+  away: { dimitri: false },
+  // terminal
+  term: { lines: [], cwd: '~', prompt: '$', handler: null, input: '', hint: null },
+  termUnlocked: false,
+  // notebook
+  objective: '',
+  hints: [],
+  names: [], // { name, from }
+  notes: [], // free notes the story writes
+  checklist: [],
+  // presentation
+  fade: 0, // 0 visible .. 1 black
+  card: null, // { title, sub } chapter/date card over black
+  caption: null, // bottom caption text
+  popup: null, // { title, lines, style }
+  montage: false,
+  // choices made, for the final diff
+  flags: {},
+  lang: localStorage.getItem('lastcommit.lang') || 'zh',
+  // engine plumbing
+  teleport: null, // { pos:[x,z] or [x,y,z], yaw } consumed by the Player
+  floorY: 0, // ground height for the player (RV roof is higher)
+  shot: null, // { pos:[x,y,z], look:[x,y,z] } camera override for montages
+  fastForward: false,
+  focus: null, // id of the interactable in view
+  hold: 0, // 0..1 progress while holding E
+  screen: 'off', // Prismbook screen: off | boot | ldap | main
+  ldap: { value: '', error: null },
+  bootLines: [],
+  toast: null,
+  sitting: false,
+  topic: '',
+  ending: null,
+  target: null, // { x, z, kind } compass marker for the current objective
+  loading: false,
+
+  set: (patch) => set(patch),
+  flag: (k, v = true) => set((s) => ({ flags: { ...s.flags, [k]: v } })),
+  addMessage: (m) => set((s) => ({ messages: [...s.messages.slice(-300), m] })),
+  // the same person found twice (Fatima A. on the roster, Fatima Al-Sayed on the dino; 许嘉禾 on the
+  // dino, Jiahe Xu on the pine) is one name; the fuller spelling wins
+  addName: (name, from) =>
+    set((s) => {
+      const i = s.names.findIndex((n) => samePerson(n.name, name))
+      if (i < 0) return { names: [...s.names, { name: canon(name), from }] }
+      const old = s.names[i].name
+      if (canon(name).length <= canon(old).length) return {}
+      const names = [...s.names]
+      names[i] = { ...names[i], name: canon(name) }
+      return { names }
+    }),
+  note: (text) => set((s) => (s.notes.includes(text) ? {} : { notes: [...s.notes, text] })),
+  setAp: (id, state) => set((s) => ({ aps: { ...s.aps, [id]: state } })),
+  termPrint: (text) =>
+    set((s) => ({ term: { ...s.term, lines: [...s.term.lines.slice(-600), ...String(text).split('\n')] } })),
+  termSet: (patch) => set((s) => ({ term: { ...s.term, ...patch } })),
+})))
+
+export const G = () => useGame.getState()

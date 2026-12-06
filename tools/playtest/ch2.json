@@ -1,0 +1,12 @@
+[
+ ["wait", 5000], ["auto", true],
+ ["lid", true], ["until","msg","第二根路灯", 60000], ["until","objective","第二根",60000], ["lid", false],
+ ["tp","outside",16,-2], ["use","ap22"], ["until","objective","附近"], ["use","fallenfuse"], ["until","objective","装回"], ["use","ap22"],
+ ["until","objective","告诉老季",20000], ["lid", true], ["until","objective","恐龙",60000], ["lid",false],
+ ["tp","outside",26,-27], ["use","signatures"], ["until","objective","老丹"], ["lid", true], ["until","msg","一直戴着",90000],["until","msg","那时候没人问",90000],
+ ["until","objective","RV",30000], ["lid",false], ["tp","rv",300.5,0.6,90], ["use","rvbed"],
+ ["until","objective","B23 北侧",200000], ["tp","outside",10,-50], ["until","objective","长椅",20000], ["use","northbench"], ["wait",6000], ["use","vent"], ["wait",1500], ["lid",true],
+ ["until","msg","明天见",90000], ["lid",false], ["until","objective","地下室的门",30000], ["tp","outside",21,-46,-90], ["use","b23stairs"], ["use","oncall"],
+ ["until","objective","傍晚",30000], ["lid",true], ["wait",2000], ["emit","noop"], ["until","msg","咖啡机",60000], ["until","objective","RV",90000], ["lid",false], ["tp","rv",300.5,0.6,90], ["use","rvbed"], ["lid",true],
+ ["until","msg","晚安",60000], ["lid",false], ["until","card","第二章 完",30000]
+]

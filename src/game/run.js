@@ -1,0 +1,180 @@
+import { G } from './store.js'
+import { DEFAULT_APS } from '../world/layout.js'
+import { registerThings } from './things.js'
+import { card, clearAllTargets, fade, sleep } from './director.js'
+import { t } from './i18n.js'
+import { player } from './events.js'
+import { remoteShell } from './shell.js'
+
+const KEY = 'lastcommit.save'
+
+export function loadSave() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY))
+    // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
+    // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
+    if (s && (s.v || 2) < 3 && s.chapter === 5 && s.section > 0) {
+      s.section = [0, 2, 3, 4, 5][s.section] ?? s.section
+      s.v = 3
+    }
+    return s
+  } catch {
+    return null
+  }
+}
+
+// ---- checkpoints -------------------------------------------------------------
+// Each chapter is split into numbered sections: `if (cp(n)) { ... }`. Reaching a
+// section saves a snapshot of the game state and where the player stands. Continue
+// skips the earlier sections and restores that snapshot, so quitting never sends the
+// player further back than the start of the current section.
+const SKIP = new Set(['set', 'flag', 'addMessage', 'addName', 'note', 'setAp', 'termPrint', 'termSet',
+  'phase', 'locked', 'focus', 'hold', 'teleport', 'popup', 'card', 'caption', 'choice', 'suggest', 'freeInput',
+  'toast', 'shot', 'target', 'loading', 'lang', 'signal', 'fastForward', 'zoom', 'skyMix', 'creditsJump', 'vimHandler', 'nightEdits', 'emitVim', 'bootLines', 'fade'])
+
+function snapshot() {
+  const s = G()
+  const snap = {}
+  for (const [k, v] of Object.entries(s)) if (!SKIP.has(k) && typeof v !== 'function') snap[k] = v
+  return JSON.parse(JSON.stringify(snap))
+}
+
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened'])
+
+let resume = null // the save being continued, until its section is reached
+
+function saveGame(chapter, section = 0) {
+  const s = G()
+  const data = { v: 3, chapter, section, nick: s.nick, firstNick: s.firstNick, names: s.names, flags: s.flags, notes: s.notes }
+  if (section > 0) Object.assign(data, { snap: snapshot(), pos: [player.x, player.z, player.yaw || 0] })
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data))
+  } catch (e) {
+    console.warn('save failed', e)
+  }
+}
+
+export function cp(n, { dark = false } = {}) {
+  const ch = G().chapter
+  if (resume && resume.chapter === ch && resume.section > 0) {
+    if (n < resume.section) return false
+    if (n === resume.section) {
+      const { snap, pos } = resume
+      resume = null
+      G().set({ ...snap, loading: false, fade: 1, popup: null, card: null, shot: null, lidCue: null, lid: false, needTab: null, pick: null, target: null, teleport: { pos: [pos[0], pos[1]], yaw: pos[2] } })
+      // the remote shell is a function, so it isn't in the snapshot
+      if (G().term?.prompt?.startsWith('dimitri@')) G().termSet({ handler: remoteShell })
+      // sections that open on a black screen fade in by themselves
+      if (!dark) fade(0, 1200)
+      return true
+    }
+  }
+  resume = null
+  saveGame(ch, n)
+  return true
+}
+
+// Between checkpoints, keep the saved spot up to date every few seconds, so Continue
+// puts the player back where they quit (the story resumes from the section start).
+setInterval(() => {
+  const s = G()
+  if (s.phase !== 'play' || resume || s.shot || s.montage || s.frozen || s.fade > 0.5 || s.teleport) return
+  let save
+  try {
+    save = JSON.parse(localStorage.getItem(KEY))
+  } catch {
+    return
+  }
+  if (!save?.snap || save.chapter !== s.chapter) return
+  save.pos = [player.x, player.z, player.yaw || 0]
+  save.snap.where = s.where
+  save.snap.floorY = s.floorY
+  save.snap.sitting = false
+  // things picked up or fixed out of order (12-06 freedom): keep them, so Continue
+  // doesn't ask for them again. Story flags stay at the section start.
+  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
+  if (s.flags.cableFixed) save.snap.charging = s.charging
+  localStorage.setItem(KEY, JSON.stringify(save))
+}, 3000)
+
+// While continuing, chapter intros (title card etc.) are skipped too.
+export const resuming = () => !!(resume && resume.section > 0 && resume.chapter === G().chapter)
+
+const CHAPTERS = {
+  1: () => import('./chapters/ch1.js'),
+  2: () => import('./chapters/ch2.js'),
+  3: () => import('./chapters/ch3.js'),
+  4: () => import('./chapters/ch4.js'),
+  5: () => import('./chapters/ch5.js'),
+  6: () => import('./chapters/ch6.js'),
+}
+
+// Common state at the start of a chapter, so chapter select works on its own.
+export function setupChapter(n, patch = {}) {
+  clearAllTargets()
+  G().set({
+    chapter: n,
+    phase: 'play',
+    hasPrism: n > 1,
+    lying: false,
+    dimitriHere: n > 1, // /names lists him only after he has joined (ch1 1-8)
+    prismOn: n > 1,
+    screen: n > 1 ? 'main' : 'off',
+    charging: n > 1,
+    lid: false,
+    lidCue: null,
+    tab: 'irc',
+    termOpen: n >= 4,
+    aps: { ...DEFAULT_APS, ...(n >= 2 ? {} : {}) },
+    messages: [],
+    checklist: [],
+    hints: [],
+    objective: '',
+    suggest: null,
+    choice: null,
+    inputLocked: null,
+    freeInput: null,
+    smoke: 0,
+    time: 'morning',
+    where: 'outside',
+    floorY: 0,
+    shot: null,
+    sitting: false,
+    frozen: false,
+    noLid: null,
+    lidLocked: false,
+    signalCap: null,
+    battery: 60,
+    topic: "campus watch | leave a message | stop asking what's for lunch in here",
+    away: { dimitri: false },
+    ...patch,
+  })
+}
+
+let running = false
+export async function startGame(ch, save) {
+  if (running) return
+  running = true
+  registerThings()
+  if (save) G().set({ nick: save.nick, firstNick: save.firstNick, names: save.names || [], flags: save.flags || {}, notes: save.notes || [] })
+  resume = save && save.section > 0 && save.snap ? save : null
+  G().set({ phase: 'play', fade: 1, loading: true })
+  for (let c = ch; c <= 6; c++) {
+    if (!resume) saveGame(c)
+    let mod
+    try {
+      mod = await CHAPTERS[c]()
+    } catch (e) {
+      console.error(e)
+      break
+    }
+    if (!mod.default) {
+      await card(t('ch')[c], '（这一章还没做完）', 4000)
+      break
+    }
+    await mod.default()
+  }
+  await fade(1, 1500)
+  await sleep(1500)
+  location.reload()
+}

@@ -1,0 +1,848 @@
+import * as THREE from 'three'
+
+// Office wallpaper of a company where the agents did the work: posters, safety
+// signs, kitchen notices and laptop stickers. Pure decoration (nothing in the
+// story depends on them), English only, same flat poster look as the rest.
+// posterTextures.js merges GAGS into its table, so <Decal art="..."> finds them.
+
+const CREAM = '#f1e6cf'
+const INK = '#2a241c'
+const TEAL = '#3f7f8a'
+const DEEP = '#22424a'
+const RED = '#c9503c'
+const GOLD = '#e9b44c'
+const G4 = ['#3d7fc0', '#d2523c', '#e8b030', '#4f9a5a']
+const SANS = '"Helvetica Neue", Arial, sans-serif'
+const SERIF = 'Georgia, "Times New Roman", serif'
+const HAND = '"Bradley Hand", "Segoe Print", "Comic Sans MS", cursive'
+const MONO = 'Menlo, Consolas, "Courier New", monospace'
+
+function rng(seed) {
+  let s = seed
+  return () => ((s = (s * 16807) % 2147483647) / 2147483647)
+}
+
+function sheet(w, h, bg) {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const g = c.getContext('2d')
+  g.fillStyle = bg
+  g.fillRect(0, 0, w, h)
+  return [c, g]
+}
+
+function done(c, g, { seed = 1, specks = 120, edge = 0.16, bleach = 0.12 } = {}) {
+  const rnd = rng(seed)
+  const w = c.width
+  const h = c.height
+  for (let i = 0; i < specks; i++) {
+    g.fillStyle = `rgba(90,75,50,${rnd() * 0.1})`
+    g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 5)
+  }
+  const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75)
+  v.addColorStop(0, 'rgba(0,0,0,0)')
+  v.addColorStop(1, `rgba(70,50,25,${edge})`)
+  g.fillStyle = v
+  g.fillRect(0, 0, w, h)
+  const b = g.createLinearGradient(w, 0, 0, h)
+  b.addColorStop(0, `rgba(255,248,225,${bleach})`)
+  b.addColorStop(1, 'rgba(255,248,225,0)')
+  g.fillStyle = b
+  g.fillRect(0, 0, w, h)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+
+// One line of text that shrinks until it fits maxW.
+function T(g, s, x, y, size, color, { font = SANS, weight = '700', align = 'center', maxW = 0, rot = 0, alpha = 1 } = {}) {
+  let px = size
+  g.font = `${weight} ${px}px ${font}`
+  while (maxW && g.measureText(s).width > maxW && px > 8) {
+    px -= 1
+    g.font = `${weight} ${px}px ${font}`
+  }
+  g.save()
+  g.globalAlpha = alpha
+  g.fillStyle = color
+  g.textAlign = align
+  g.translate(x, y)
+  if (rot) g.rotate(rot)
+  g.fillText(s, 0, 0)
+  g.restore()
+}
+
+function dots(g, x, y, r) {
+  G4.forEach((c, i) => {
+    g.fillStyle = c
+    g.beginPath(); g.arc(x + i * r * 2.6, y, r, 0, 6.3); g.fill()
+  })
+}
+
+function tapeCorners(g, w) {
+  g.fillStyle = 'rgba(240,228,180,0.75)'
+  for (const [x, r] of [[40, -0.5], [w - 40, 0.5]]) {
+    g.save(); g.translate(x, 14); g.rotate(r); g.fillRect(-34, -11, 68, 22); g.restore()
+  }
+}
+
+// a sticker: rounded slab of colour with a white border
+function sticker(bg, fg, lines, { w = 360, h = 150, sub = '' } = {}) {
+  const [c, g] = sheet(w, h, '#f4f1e8')
+  g.fillStyle = bg
+  g.fillRect(10, 10, w - 20, h - 20)
+  const n = lines.length
+  const size = Math.min(54, (h - 50 - (sub ? 22 : 0)) / n)
+  lines.forEach((l, i) => T(g, l, w / 2, h / 2 - ((n - 1) * size) / 2 + i * size + size * 0.34 - (sub ? 10 : 0), size, fg, { weight: '800', maxW: w - 50 }))
+  if (sub) T(g, sub, w / 2, h - 26, 17, fg, { weight: '600', maxW: w - 50 })
+  return done(c, g, { specks: 30, edge: 0.08 })
+}
+
+export const GAGS = {
+  // ---- lobby -----------------------------------------------------------------
+  gagMission() {
+    const [c, g] = sheet(520, 740, DEEP)
+    // sunrise over a flat horizon, in four bands
+    ;['#e9b44c', '#e39a48', '#d97c42', '#c9503c'].forEach((col, i) => {
+      g.fillStyle = col
+      g.beginPath(); g.arc(260, 400, 250 - i * 52, Math.PI, 0); g.fill()
+    })
+    g.fillStyle = '#2f5e5a'
+    g.fillRect(0, 400, 520, 340)
+    g.fillStyle = '#3a6f68'
+    g.beginPath(); g.moveTo(0, 430); g.lineTo(180, 404); g.lineTo(520, 440); g.lineTo(520, 400); g.lineTo(0, 400); g.fill()
+    T(g, 'OUR MISSION', 260, 86, 30, GOLD, { weight: '800' })
+    T(g, 'MAKE THE', 260, 500, 58, CREAM, { weight: '800' })
+    T(g, "WORLD'S WORK", 260, 562, 58, CREAM, { weight: '800', maxW: 470 })
+    T(g, 'OPTIONAL.', 260, 624, 58, GOLD, { weight: '800' })
+    T(g, 'Logoog · est. 1998 · mission accomplished 2031', 260, 690, 17, '#b9d2c8', { weight: '600', maxW: 470 })
+    dots(g, 222, 716, 7)
+    return done(c, g, { seed: 3, bleach: 0.2 })
+  },
+
+  gagAllHands() {
+    const [c, g] = sheet(520, 740, CREAM)
+    g.fillStyle = RED
+    g.fillRect(0, 0, 520, 210)
+    T(g, 'TGIF', 260, 118, 120, CREAM, { weight: '800' })
+    T(g, 'ALL-HANDS · FRIDAYS 4:30 · ATRIUM', 260, 176, 22, '#f6d8c8', { maxW: 470 })
+    T(g, 'AGENDA', 60, 280, 26, TEAL, { align: 'left', weight: '800' })
+    const rows = [['1', 'Agents present the quarter', '4 sec'], ['2', 'Humans ask questions', '55 min'], ['3', 'Leadership thanks the agents', '1 min'], ['4', 'Chicken', 'until gone']]
+    rows.forEach(([n, a, b], i) => {
+      const y = 348 + i * 78
+      g.fillStyle = G4[i]
+      g.beginPath(); g.arc(84, y - 10, 24, 0, 6.3); g.fill()
+      T(g, n, 84, y, 28, CREAM, { weight: '800' })
+      T(g, a, 124, y - 6, 25, INK, { align: 'left', maxW: 350 })
+      T(g, b, 124, y + 20, 17, '#8a7f66', { align: 'left', weight: '600' })
+    })
+    T(g, 'Hands optional since 2031.', 260, 700, 20, '#8a7f66', { font: SERIF, weight: 'italic 400' })
+    return done(c, g, { seed: 4 })
+  },
+
+  gagPaged() {
+    const [c, g] = sheet(720, 400, '#2f6b4a')
+    g.strokeStyle = CREAM
+    g.lineWidth = 8
+    g.strokeRect(16, 16, 688, 368)
+    T(g, 'THIS CAMPUS HAS GONE', 360, 86, 40, CREAM, { weight: '800', maxW: 640 })
+    ;['7', '3', '4'].forEach((d, i) => {
+      const x = 212 + i * 100
+      g.fillStyle = '#1d2a24'
+      g.fillRect(x, 116, 88, 124)
+      g.fillStyle = '#0f1814'
+      g.fillRect(x, 176, 88, 4)
+      T(g, d, x + 44, 216, 104, '#f6e58a', { weight: '800' })
+    })
+    T(g, 'DAYS WITHOUT PAGING A HUMAN', 360, 300, 36, CREAM, { weight: '800', maxW: 640 })
+    T(g, 'Previous record: 11.   Be the reason this number goes up.', 360, 350, 19, '#bfe0c8', { weight: '600', maxW: 640 })
+    return done(c, g, { seed: 5, bleach: 0.08 })
+  },
+
+  gagExtinct() {
+    const [c, g] = sheet(520, 740, '#c9503c')
+    // three-toed tracks walking up the sheet
+    const track = (x, y, r, s) => {
+      g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s)
+      g.fillStyle = '#a53a2a'
+      for (const a of [-0.5, 0, 0.5]) {
+        g.save(); g.rotate(a)
+        g.beginPath(); g.moveTo(-13, 0); g.lineTo(0, -92); g.lineTo(13, 0); g.closePath(); g.fill()
+        g.restore()
+      }
+      g.beginPath(); g.ellipse(0, 10, 26, 22, 0, 0, 6.3); g.fill()
+      g.restore()
+    }
+    track(150, 640, -0.1, 1.1); track(360, 500, 0.12, 1.0); track(170, 350, -0.08, 0.9); track(350, 220, 0.1, 0.8)
+    T(g, "DON'T BE", 260, 320, 92, CREAM, { weight: '800' })
+    T(g, 'EXTINCT.', 260, 416, 104, '#f6e58a', { weight: '800' })
+    T(g, 'Reskilling workshops · Thursdays · B22', 260, 668, 22, CREAM, { maxW: 460 })
+    T(g, 'People Ops, 2029', 260, 700, 17, '#f0c8b8', { weight: '600' })
+    return done(c, g, { seed: 6, bleach: 0.22 })
+  },
+
+  gagWifi() {
+    const [c, g] = sheet(480, 360, CREAM)
+    g.fillStyle = TEAL
+    g.fillRect(0, 0, 480, 84)
+    T(g, 'GUEST WI-FI', 240, 58, 44, CREAM, { weight: '800' })
+    T(g, 'Network', 40, 136, 20, '#8a7f66', { align: 'left', weight: '600' })
+    T(g, 'LogoogGuest', 40, 170, 32, INK, { align: 'left', font: MONO })
+    T(g, 'Password', 40, 220, 20, '#8a7f66', { align: 'left', weight: '600' })
+    T(g, 'ask-an-agent-nicely', 40, 254, 30, INK, { align: 'left', font: MONO, maxW: 400 })
+    T(g, 'Humans: 2 devices. Agents: please stop joining.', 240, 320, 18, RED, { maxW: 430 })
+    return done(c, g, { seed: 7, specks: 60 })
+  },
+
+  // ---- office ----------------------------------------------------------------
+  gagMeeting() {
+    const [c, g] = sheet(520, 740, '#2d3a6b')
+    // a calendar wall-to-wall with blocks, one free square with a sun in it
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 5; j++) {
+        const free = i === 3 && j === 2
+        g.fillStyle = free ? GOLD : ['#3d4f8c', '#445a9c', '#39497f'][(i * 3 + j) % 3]
+        g.fillRect(50 + i * 86, 60 + j * 62, 76, 52)
+        if (free) { g.fillStyle = '#f6e9c8'; g.beginPath(); g.arc(88 + i * 86, 86 + j * 62, 15, 0, 6.3); g.fill() }
+      }
+    }
+    T(g, 'YOUR AGENT', 260, 462, 66, CREAM, { weight: '800' })
+    T(g, 'IS IN A MEETING', 260, 526, 54, CREAM, { weight: '800', maxW: 460 })
+    T(g, "so you don't have to be.", 260, 590, 34, GOLD, { font: SERIF, weight: 'italic 700', maxW: 460 })
+    T(g, 'Go outside. This is not optional. (It is optional.)', 260, 690, 18, '#b8c2e6', { weight: '600', maxW: 460 })
+    return done(c, g, { seed: 8 })
+  },
+
+  gagOkr() {
+    const [c, g] = sheet(720, 520, CREAM)
+    T(g, 'Q3 2035 OKRs', 40, 70, 46, DEEP, { align: 'left', weight: '800' })
+    T(g, 'final quarter', 680, 70, 22, RED, { align: 'right', font: HAND, rot: -0.05 })
+    const rows = [['Ship it', 'agents', 1, '100%', G4[3]], ['Review it', 'agents', 1, '100%', G4[3]], ['Understand it', 'humans', 0.12, '12%', G4[1]], ['Touch grass', 'humans', 1.0, '140%', G4[2]]]
+    rows.forEach(([k, who, f, pct, col], i) => {
+      const y = 150 + i * 88
+      T(g, k, 40, y, 28, INK, { align: 'left', weight: '800' })
+      T(g, who, 40, y + 26, 18, '#8a7f66', { align: 'left', weight: '600' })
+      g.fillStyle = '#d9cfb6'
+      g.fillRect(260, y - 24, 340, 34)
+      g.fillStyle = col
+      g.fillRect(260, y - 24, 340 * Math.min(1, f), 34)
+      T(g, pct, 690, y + 2, 28, INK, { align: 'right', weight: '800' })
+    })
+    T(g, 'stretch goal!', 470, 452, 22, '#2a4a8a', { font: HAND, rot: -0.06 })
+    return done(c, g, { seed: 9 })
+  },
+
+  gagKitchen() {
+    const [c, g] = sheet(440, 600, '#f6f0e0')
+    g.fillStyle = GOLD
+    g.fillRect(0, 0, 440, 100)
+    T(g, 'MICROKITCHEN', 220, 52, 40, INK, { weight: '800' })
+    T(g, 'HOUSE RULES', 220, 84, 22, '#5a4a1e', { weight: '800' })
+    const rules = [['Label your food.', ''], ["Agents don't eat.", 'Stop blaming them.'], ['The last oat milk', 'is a P0.'], ['Snacks are free.', 'So is the gym. Coincidence.'], ['Clean the espresso machine.', 'It remembers.']]
+    rules.forEach(([a, b], i) => {
+      const y = 158 + i * 84
+      T(g, String(i + 1), 46, y + 6, 44, TEAL, { weight: '800' })
+      T(g, a, 86, y - 6, 24, INK, { align: 'left', weight: '800', maxW: 330 })
+      if (b) T(g, b, 86, y + 22, 20, '#6a6458', { align: 'left', weight: '600', maxW: 330 })
+    })
+    T(g, '— Facilities (an agent)', 400, 578, 18, '#8a7f66', { align: 'right', font: SERIF, weight: 'italic 400' })
+    tapeCorners(g, 440)
+    return done(c, g, { seed: 10 })
+  },
+
+  gagMenu() {
+    const [c, g] = sheet(440, 600, '#27332f')
+    g.strokeStyle = '#8a6a44'
+    g.lineWidth = 14
+    g.strokeRect(7, 7, 426, 586)
+    T(g, 'CAFÉ B22', 220, 78, 46, '#f1e6cf', { font: HAND, weight: '700' })
+    T(g, 'this week', 220, 112, 22, '#b9c9a8', { font: HAND })
+    const days = [['MON', 'Chicken'], ['TUE', 'Chicken (tikka)'], ['WED', 'Wellness chicken'], ['THU', 'Chicken, deconstructed'], ['FRI', "Chef's surprise*"]]
+    days.forEach(([d, m], i) => {
+      const y = 180 + i * 68
+      T(g, d, 50, y, 26, GOLD, { align: 'left', font: HAND, weight: '700' })
+      T(g, m, 132, y, 28, '#f1e6cf', { align: 'left', font: HAND, maxW: 270 })
+      g.fillStyle = 'rgba(241,230,207,0.25)'
+      g.fillRect(50, y + 16, 340, 2)
+    })
+    T(g, "*it's chicken", 390, 540, 22, '#e39a8a', { align: 'right', font: HAND, rot: -0.04 })
+    T(g, 'vegetarian option: ask the chicken', 220, 572, 16, '#8fa39a', { font: HAND, maxW: 380 })
+    return done(c, g, { seed: 11, specks: 220, bleach: 0.05 })
+  },
+
+  gagStandup() {
+    const [c, g] = sheet(560, 360, '#f6f0e0')
+    g.fillStyle = TEAL
+    g.fillRect(0, 0, 18, 360)
+    T(g, 'DAILY STAND-UP', 50, 76, 48, DEEP, { align: 'left', weight: '800', maxW: 480 })
+    T(g, '9:30 · by the whiteboard', 50, 112, 22, '#8a7f66', { align: 'left', weight: '600' })
+    ;[['Standing', 'optional'], ['Attendance', 'optional'], ['Humans', 'optional']].forEach(([a, b], i) => {
+      const y = 180 + i * 52
+      T(g, a, 50, y, 32, INK, { align: 'left', weight: '800' })
+      T(g, b, 510, y, 30, RED, { align: 'right', font: SERIF, weight: 'italic 700' })
+      g.fillStyle = '#d9cfb6'
+      g.fillRect(250, y - 9, 150, 3)
+    })
+    T(g, 'Updates are generated. Please look interested.', 50, 334, 17, '#8a7f66', { align: 'left', weight: '600', maxW: 480 })
+    return done(c, g, { seed: 12 })
+  },
+
+  gagConfRoom() {
+    const [c, g] = sheet(560, 260, '#e9e4d6')
+    g.fillStyle = '#3f6f73'
+    g.fillRect(0, 0, 560, 14)
+    T(g, 'B23 · 2F · 07', 30, 56, 20, '#8a7f66', { align: 'left', weight: '700' })
+    T(g, 'Works On My Machine', 30, 110, 44, INK, { align: 'left', weight: '800', maxW: 500 })
+    T(g, 'Seats 6 humans or ∞ agents', 30, 146, 21, '#6a6458', { align: 'left', weight: '600' })
+    g.fillStyle = '#c9503c'
+    g.fillRect(30, 176, 500, 56)
+    T(g, 'BOOKED  09:00 – 17:00  ·  sync-agent-41', 44, 200, 19, CREAM, { align: 'left', maxW: 470 })
+    T(g, 'recurring · forever', 44, 222, 15, '#f6d8c8', { align: 'left', weight: '600' })
+    return done(c, g, { seed: 13, specks: 50 })
+  },
+
+  gagPerf() {
+    const [c, g] = sheet(520, 740, '#d2a03c')
+    g.fillStyle = '#b98a2c'
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(60 + i * 84, 330); g.lineTo(100 + i * 84, 330 - (i + 1) * 48); g.lineTo(140 + i * 84, 330); g.fill() }
+    T(g, 'PERF', 260, 170, 150, INK, { weight: '800' })
+    T(g, 'SEASON', 260, 250, 70, INK, { weight: '800' })
+    T(g, 'Write your self-review.', 260, 420, 34, INK, { weight: '800', maxW: 460 })
+    T(g, 'Or let it write itself.', 260, 470, 30, '#5a4a1e', { font: SERIF, weight: 'italic 700' })
+    T(g, 'It already did.', 260, 512, 30, '#5a4a1e', { font: SERIF, weight: 'italic 700' })
+    g.fillStyle = CREAM
+    g.fillRect(70, 560, 380, 86)
+    T(g, 'You: MEETS EXPECTATIONS', 260, 598, 24, INK, { weight: '800', maxW: 350 })
+    T(g, 'Your agent: GREATLY EXCEEDS', 260, 630, 22, RED, { weight: '800', maxW: 350 })
+    T(g, 'Calibration is final. Calibration was done by agents.', 260, 700, 16, '#5a4a1e', { weight: '600', maxW: 470 })
+    return done(c, g, { seed: 14 })
+  },
+
+  gagBreak() {
+    const [c, g] = sheet(440, 440, '#8fb3ad')
+    g.fillStyle = '#f1e6cf'
+    g.beginPath(); g.arc(220, 150, 92, 0, 6.3); g.fill()
+    // a mug with steam
+    g.fillStyle = DEEP
+    g.fillRect(176, 118, 76, 76)
+    g.lineWidth = 12
+    g.strokeStyle = DEEP
+    g.beginPath(); g.arc(256, 154, 22, -1.3, 1.3); g.stroke()
+    g.lineWidth = 6
+    g.strokeStyle = '#c9503c'
+    for (const x of [196, 216, 236]) { g.beginPath(); g.moveTo(x, 106); g.bezierCurveTo(x - 10, 94, x + 10, 86, x, 72); g.stroke() }
+    T(g, 'TAKE A BREAK', 220, 306, 52, DEEP, { weight: '800', maxW: 400 })
+    T(g, "Your agent hasn't taken one", 220, 350, 23, INK, { maxW: 400 })
+    T(g, 'since 2031.', 220, 380, 23, INK)
+    T(g, "Don't be like your agent.", 220, 418, 19, '#22424a', { font: SERIF, weight: 'italic 700' })
+    return done(c, g, { seed: 15 })
+  },
+
+  // ---- basement ---------------------------------------------------------------
+  gagFire() {
+    const [c, g] = sheet(480, 640, '#f4efe2')
+    g.fillStyle = '#b8432f'
+    g.fillRect(0, 0, 480, 130)
+    T(g, 'IN CASE OF FIRE', 240, 84, 50, '#f4efe2', { weight: '800', maxW: 430 })
+    ;[['1', 'git commit'], ['2', 'git push'], ['3', 'leave building']].forEach(([n, s], i) => {
+      const y = 230 + i * 120
+      g.fillStyle = '#b8432f'
+      g.beginPath(); g.arc(86, y - 16, 40, 0, 6.3); g.fill()
+      T(g, n, 86, y, 46, '#f4efe2', { weight: '800' })
+      T(g, s, 150, y, 40, INK, { align: 'left', font: MONO, maxW: 300 })
+    })
+    T(g, 'in that order', 420, 590, 24, '#2a4a8a', { align: 'right', font: HAND, rot: -0.05 })
+    return done(c, g, { seed: 16, bleach: 0.04 })
+  },
+
+  gagAisle() {
+    const [c, g] = sheet(800, 300, '#e8b030')
+    g.fillStyle = '#26262a'
+    for (let i = -1; i < 22; i++) { g.beginPath(); g.moveTo(i * 44, 0); g.lineTo(i * 44 + 22, 0); g.lineTo(i * 44 + 2, 26); g.lineTo(i * 44 - 20, 26); g.fill() }
+    for (let i = -1; i < 22; i++) { g.beginPath(); g.moveTo(i * 44, 274); g.lineTo(i * 44 + 22, 274); g.lineTo(i * 44 + 2, 300); g.lineTo(i * 44 - 20, 300); g.fill() }
+    T(g, '←  COLD AISLE', 40, 112, 46, '#26262a', { align: 'left', weight: '800' })
+    T(g, 'HOT AISLE  →', 760, 112, 46, '#26262a', { align: 'right', weight: '800' })
+    T(g, 'HUMAN AISLE', 400, 190, 46, '#26262a', { weight: '800' })
+    T(g, "there isn't one", 400, 236, 30, '#7a2a1e', { font: SERIF, weight: 'italic 700' })
+    return done(c, g, { seed: 17, bleach: 0.04 })
+  },
+
+  gagNoFood() {
+    const [c, g] = sheet(520, 400, '#f4efe2')
+    g.strokeStyle = '#b8432f'
+    g.lineWidth = 16
+    g.beginPath(); g.arc(130, 150, 82, 0, 6.3); g.stroke()
+    g.fillStyle = '#3a342c'
+    g.fillRect(96, 118, 58, 64)
+    g.lineWidth = 9
+    g.strokeStyle = '#3a342c'
+    g.beginPath(); g.arc(158, 150, 18, -1.3, 1.3); g.stroke()
+    g.strokeStyle = '#b8432f'
+    g.lineWidth = 16
+    g.beginPath(); g.moveTo(72, 92); g.lineTo(188, 208); g.stroke()
+    T(g, 'NO FOOD', 250, 120, 50, INK, { align: 'left', weight: '800' })
+    T(g, 'OR DRINK', 250, 172, 50, INK, { align: 'left', weight: '800' })
+    T(g, 'in the server room', 250, 208, 22, '#6a6458', { align: 'left', weight: '600' })
+    T(g, 'coffee is not a drink,', 60, 306, 30, '#2a4a8a', { align: 'left', font: HAND, rot: -0.03 })
+    T(g, "it's infrastructure", 60, 346, 30, '#2a4a8a', { align: 'left', font: HAND, rot: -0.03 })
+    return done(c, g, { seed: 18 })
+  },
+
+  gagUptime() {
+    const [c, g] = sheet(420, 300, '#fbf1a6')
+    T(g, 'UPTIME:', 40, 84, 40, '#3a342c', { align: 'left', font: MONO })
+    T(g, '11 years', 40, 144, 56, '#3a342c', { align: 'left', font: MONO })
+    T(g, 'do NOT say it out loud', 40, 214, 28, '#b8432f', { align: 'left', font: HAND, rot: -0.03, maxW: 350 })
+    T(g, '(knock on rack)', 40, 256, 24, '#6a6458', { align: 'left', font: HAND, rot: -0.03 })
+    tapeCorners(g, 420)
+    return done(c, g, { seed: 19, specks: 50 })
+  },
+
+  // ---- RV ---------------------------------------------------------------------
+  gagLoop() {
+    const [c, g] = sheet(400, 560, '#f6f0e0')
+    g.fillStyle = '#2f5e5a'
+    g.fillRect(0, 0, 400, 86)
+    T(g, "RANGER'S DAILY LOOP", 200, 54, 30, CREAM, { weight: '800', maxW: 360 })
+    const rows = [['Walk the loop', 1], ['Check the fences', 1], ['Count the flamingos', 1], ['Talk to one (1) human', 1], ['Fix something', 0], ['Tell someone you fixed it', 0]]
+    rows.forEach(([s, on], i) => {
+      const y = 148 + i * 60
+      g.strokeStyle = INK
+      g.lineWidth = 3
+      g.strokeRect(36, y - 26, 30, 30)
+      if (on) {
+        g.strokeStyle = '#2a4a8a'
+        g.lineWidth = 5
+        g.beginPath(); g.moveTo(40, y - 12); g.lineTo(50, y - 2); g.lineTo(72, y - 34); g.stroke()
+      }
+      T(g, s, 86, y - 3, 24, INK, { align: 'left', maxW: 290 })
+    })
+    T(g, 'nobody checks this list.', 200, 506, 22, '#2a4a8a', { font: HAND, rot: -0.03 })
+    T(g, 'do it anyway.  —A', 200, 536, 22, '#2a4a8a', { font: HAND, rot: -0.03 })
+    tapeCorners(g, 400)
+    return done(c, g, { seed: 20 })
+  },
+
+  gagPark() {
+    const [c, g] = sheet(400, 560, '#f1e6cf')
+    g.save()
+    g.beginPath(); g.rect(22, 22, 356, 400); g.clip()
+    g.fillStyle = '#f0c27a'
+    g.fillRect(0, 0, 400, 440)
+    g.fillStyle = '#f6dca0'
+    g.beginPath(); g.arc(280, 150, 62, 0, 6.3); g.fill()
+    // far hills, near hills, the campus roofs, long grass
+    g.fillStyle = '#d99a5a'
+    g.beginPath(); g.moveTo(0, 250); g.bezierCurveTo(90, 190, 180, 230, 260, 210); g.bezierCurveTo(320, 196, 360, 220, 400, 206); g.lineTo(400, 440); g.lineTo(0, 440); g.fill()
+    g.fillStyle = '#8a6a4a'
+    g.beginPath(); g.moveTo(0, 300); g.bezierCurveTo(120, 262, 240, 300, 400, 268); g.lineTo(400, 440); g.lineTo(0, 440); g.fill()
+    g.fillStyle = '#e9e0cc'
+    g.fillRect(70, 286, 120, 48); g.fillRect(214, 276, 110, 58)
+    g.fillStyle = '#b9b3a2'
+    g.beginPath(); g.ellipse(130, 286, 62, 16, 0, Math.PI, 0); g.fill()
+    g.beginPath(); g.ellipse(269, 276, 57, 15, 0, Math.PI, 0); g.fill()
+    g.fillStyle = '#3f7f8a'
+    for (let i = 0; i < 5; i++) g.fillRect(80 + i * 22, 298, 14, 26)
+    for (let i = 0; i < 4; i++) g.fillRect(224 + i * 24, 292, 16, 30)
+    g.fillStyle = '#2f5e5a'
+    g.beginPath(); g.moveTo(0, 344); g.bezierCurveTo(140, 322, 260, 350, 400, 330); g.lineTo(400, 440); g.lineTo(0, 440); g.fill()
+    g.fillStyle = '#22424a'
+    for (let i = 0; i < 26; i++) { const x = (i * 53) % 400; g.beginPath(); g.moveTo(x, 440); g.lineTo(x + 6, 376 + (i % 4) * 9); g.lineTo(x + 13, 440); g.fill() }
+    g.restore()
+    T(g, 'VISIT LOGOOG BAYSIDE CAMPUS', 200, 462, 29, DEEP, { weight: '800', maxW: 356 })
+    T(g, 'HUMAN RESERVE · HISTORIC SITE A-0291', 200, 492, 15, RED, { weight: '800', maxW: 356 })
+    T(g, 'See where people used to work.', 200, 530, 20, INK, { font: SERIF, weight: 'italic 700', maxW: 356 })
+    return done(c, g, { seed: 21, bleach: 0.2 })
+  },
+
+  // north walk: a yellow diamond the facilities team put up, and a line someone added
+  foxCrossing() {
+    const [c, g] = sheet(600, 760, '#00000000')
+    g.clearRect(0, 0, 600, 760)
+    g.save(); g.translate(300, 300); g.rotate(Math.PI / 4)
+    g.fillStyle = INK; g.beginPath(); g.roundRect(-205, -205, 410, 410, 26); g.fill()
+    g.fillStyle = '#e8b030'; g.beginPath(); g.roundRect(-190, -190, 380, 380, 18); g.fill()
+    g.restore()
+    // a fox, trotting left: body, tail, legs, head, ears
+    g.fillStyle = INK
+    g.beginPath(); g.ellipse(310, 300, 92, 34, 0, 0, 6.3); g.fill()
+    g.beginPath(); g.moveTo(390, 292); g.quadraticCurveTo(470, 250, 500, 290); g.quadraticCurveTo(470, 330, 392, 312); g.fill()
+    for (const [x, d] of [[250, -16], [278, 14], [350, -14], [378, 16]]) { g.beginPath(); g.moveTo(x - 9, 318); g.lineTo(x + 9, 318); g.lineTo(x + d + 5, 388); g.lineTo(x + d - 6, 388); g.fill() }
+    g.beginPath(); g.moveTo(246, 282); g.lineTo(196, 244); g.lineTo(148, 268); g.lineTo(196, 290); g.lineTo(240, 312); g.fill()
+    g.beginPath(); g.moveTo(196, 250); g.lineTo(200, 208); g.lineTo(222, 248); g.fill()
+    g.beginPath(); g.moveTo(214, 256); g.lineTo(228, 218); g.lineTo(240, 262); g.fill()
+    T(g, 'FOX', 300, 196, 54, INK, { weight: '800' })
+    T(g, 'CROSSING', 300, 462, 48, INK, { weight: '800' })
+    // the rider plate under it
+    g.fillStyle = '#f4efe2'; g.beginPath(); g.roundRect(60, 620, 480, 120, 10); g.fill()
+    g.strokeStyle = INK; g.lineWidth = 5; g.stroke()
+    T(g, "Please don't feed them.", 300, 668, 34, INK, { weight: '800', maxW: 450 })
+    T(g, 'They were here first.', 300, 714, 34, INK, { weight: '800', maxW: 450 })
+    const t = done(c, g, { seed: 91, specks: 0, edge: 0, bleach: 0 })
+    return t
+  },
+
+  // the brown sign inside the gate: the campus is a listed historic site now
+  historicSign() {
+    const [c, g] = sheet(1100, 620, '#5a3a22')
+    g.strokeStyle = '#f1e6cf'; g.lineWidth = 8
+    g.beginPath(); g.roundRect(22, 22, 1056, 576, 26); g.stroke()
+    // a little barrel-vault office block, the way parks draw a lodge
+    g.fillStyle = '#f1e6cf'
+    g.beginPath(); g.moveTo(70, 190); g.lineTo(70, 120); g.quadraticCurveTo(140, 70, 210, 120); g.lineTo(210, 190); g.closePath(); g.fill()
+    g.fillStyle = '#5a3a22'
+    for (let i = 0; i < 3; i++) g.fillRect(86 + i * 40, 136, 28, 14), g.fillRect(86 + i * 40, 160, 28, 14)
+    T(g, 'LOGOOG BAYSIDE CAMPUS', 250, 132, 84, '#f1e6cf', { align: 'left', weight: '800', maxW: 790 })
+    T(g, 'HISTORIC SITE · A-0291', 250, 196, 46, '#e9b44c', { align: 'left', weight: '800', maxW: 790 })
+    g.fillStyle = '#f1e6cf'
+    g.fillRect(70, 236, 960, 5)
+    T(g, 'Mountain Park, California', 70, 300, 44, '#f1e6cf', { align: 'left', font: SERIF, weight: 'italic 700' })
+    T(g, 'A technology campus of the early 21st century.', 70, 362, 32, '#eadbc0', { align: 'left', weight: '600', maxW: 960 })
+    T(g, 'Built 1994–2004 · last workday August 28, 2035.', 70, 406, 32, '#eadbc0', { align: 'left', weight: '600', maxW: 960 })
+    T(g, 'Preserved as its people left it. Please do the same.', 70, 450, 32, '#eadbc0', { align: 'left', weight: '600', maxW: 960 })
+    T(g, 'RANGER ON SITE', 70, 548, 36, '#e9b44c', { align: 'left', weight: '800' })
+    T(g, 'Human Reserve Historic Sites', 1030, 548, 28, '#eadbc0', { align: 'right', weight: '700' })
+    return done(c, g, { seed: 81, specks: 300, edge: 0.2, bleach: 0.18 })
+  },
+
+  // back of the entrance monolith: the previous tenant's sign, never taken down,
+  // just turned to face the car park. Sun-bleached for decades.
+  moonMacro() {
+    const [c, g] = sheet(1280, 344, '#d9d5c8')
+    // the old panel: a paler rectangle with a ghost of its frame
+    g.fillStyle = '#e2ddd0'
+    g.fillRect(26, 22, 1228, 300)
+    g.strokeStyle = 'rgba(110,100,85,0.35)'
+    g.lineWidth = 3
+    g.strokeRect(26, 22, 1228, 300)
+    // mark: a square set on its corner, built from four crescents chasing each other
+    const ink = 'rgba(96,84,128,0.62)'
+    g.save()
+    g.translate(190, 172)
+    g.rotate(Math.PI / 4)
+    for (let k = 0; k < 4; k++) {
+      g.save()
+      g.rotate((k * Math.PI) / 2)
+      g.translate(46, -46)
+      g.fillStyle = ink
+      g.beginPath(); g.arc(0, 0, 40, 0, 6.3); g.fill()
+      g.fillStyle = '#e2ddd0'
+      g.beginPath(); g.arc(15, -10, 33, 0, 6.3); g.fill()
+      g.restore()
+    }
+    g.restore()
+    T(g, 'Moon', 340, 150, 118, ink, { align: 'left', weight: '300', font: '"Gill Sans", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif' })
+    T(g, 'Macrosystems', 340, 252, 96, 'rgba(96,84,128,0.5)', { align: 'left', weight: '300', font: '"Gill Sans", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif', maxW: 620 })
+    T(g, 'THE NETWORK', 1215, 120, 30, 'rgba(96,84,128,0.42)', { align: 'right', weight: '600' })
+    T(g, 'IS THE COMMUTE', 1215, 158, 30, 'rgba(96,84,128,0.42)', { align: 'right', weight: '600' })
+    T(g, 'Mountain Park, CA · Est. 1994', 1215, 276, 26, 'rgba(110,100,85,0.5)', { align: 'right', weight: '500' })
+    // bleaching from the top, rain streaks, four plugged bolt holes
+    const b = g.createLinearGradient(0, 0, 0, 344)
+    b.addColorStop(0, 'rgba(240,236,224,0.55)')
+    b.addColorStop(0.6, 'rgba(240,236,224,0.12)')
+    b.addColorStop(1, 'rgba(120,96,60,0.22)')
+    g.fillStyle = b
+    g.fillRect(0, 0, 1280, 344)
+    const rnd = rng(1994)
+    for (let i = 0; i < 26; i++) {
+      const x = rnd() * 1280
+      g.fillStyle = `rgba(110,92,64,${0.05 + rnd() * 0.1})`
+      g.fillRect(x, 20 + rnd() * 60, 3 + rnd() * 8, 80 + rnd() * 240)
+    }
+    g.fillStyle = 'rgba(70,62,50,0.7)'
+    for (const [x, y] of [[48, 44], [1232, 44], [48, 300], [1232, 300]]) { g.beginPath(); g.arc(x, y, 6, 0, 6.3); g.fill() }
+    return done(c, g, { seed: 94, specks: 420, edge: 0.2, bleach: 0.2 })
+  },
+
+  // B23 stairwell: the custodial rota, a sun-faded printout in a plastic sleeve
+  custodial() {
+    const [c, g] = sheet(420, 560, '#e6e1d0')
+    g.fillStyle = '#b9c4bd'
+    g.fillRect(0, 0, 420, 92)
+    T(g, 'CUSTODIAL · B23', 210, 46, 34, '#4d5a55', { weight: '800', maxW: 380 })
+    T(g, 'AUG 2035', 210, 78, 22, '#66726c', { weight: '700' })
+    g.strokeStyle = 'rgba(90,96,90,0.45)'
+    g.lineWidth = 2
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(28, 150 + i * 62); g.lineTo(392, 150 + i * 62); g.stroke() }
+    g.beginPath(); g.moveTo(190, 110); g.lineTo(190, 460); g.stroke()
+    T(g, 'Mon–Fri 06:00', 30, 190, 21, '#5d665f', { align: 'left', weight: '600', maxW: 150 })
+    T(g, 'Xiulan Wang', 204, 192, 28, '#4a524c', { align: 'left', weight: '700', maxW: 190 })
+    T(g, 'Sat–Sun', 30, 252, 21, '#8a918a', { align: 'left', weight: '600', alpha: 0.7 })
+    T(g, '—', 204, 252, 24, '#8a918a', { align: 'left', alpha: 0.7 })
+    T(g, 'floors · bins · restrooms · B1 landing', 210, 500, 18, '#7a827b', { weight: '600', maxW: 380, alpha: 0.8 })
+    T(g, 'thank you, Xiulan!', 300, 420, 26, '#4a6a9a', { font: '"Bradley Hand", "Segoe Print", cursive', weight: '600', rot: -0.08, alpha: 0.8, maxW: 220 })
+    g.fillStyle = 'rgba(255,255,255,0.22)'
+    g.fillRect(0, 0, 420, 560)
+    return done(c, g, { seed: 71, specks: 160, edge: 0.22, bleach: 0.3 })
+  },
+
+  // the sticky note by the basement machine: the address, in Dimitri's block capitals
+  sshNote() {
+    const [c, g] = sheet(420, 420, '#f2d95c')
+    g.fillStyle = 'rgba(255,255,255,0.18)'
+    g.fillRect(0, 0, 420, 70)
+    g.fillStyle = 'rgba(120,90,20,0.18)'
+    g.beginPath(); g.moveTo(420, 330); g.lineTo(420, 420); g.lineTo(330, 420); g.closePath(); g.fill()
+    const MONO = '"Courier New", Courier, monospace'
+    const ink = (t, y, size, col) => { for (const dx of [-1.2, 0, 1.2]) T(g, t, 210 + dx, y, size, col, { font: MONO, weight: '700', maxW: 392 }) }
+    ink('ssh', 132, 92, '#22222b')
+    ink('dimitri@10.0.3.1', 222, 64, '#22222b')
+    g.strokeStyle = '#b8432f'
+    g.lineWidth = 6
+    g.beginPath(); g.moveTo(24, 248); g.lineTo(396, 242); g.stroke()
+    ink('(from a laptop on', 318, 34, '#3f3b2c')
+    ink('campus Wi-Fi)', 362, 34, '#3f3b2c')
+    return done(c, g, { seed: 44, specks: 40, edge: 0.1 })
+  },
+
+  // ---- mottos (Shuyang's lines, 12-06) -------------------------------------------
+  sloganConnect() {
+    const [c, g] = sheet(1880, 400, DEEP)
+    g.fillStyle = '#2f5e5a'
+    g.fillRect(0, 300, 1880, 100)
+    // one person, a line, a great many agents
+    g.fillStyle = GOLD
+    g.beginPath(); g.arc(150, 150, 34, 0, 6.3); g.fill()
+    g.beginPath(); g.arc(150, 262, 62, Math.PI, 0); g.fill()
+    g.strokeStyle = CREAM
+    g.lineWidth = 6
+    g.setLineDash([4, 16])
+    g.beginPath(); g.moveTo(230, 200); g.lineTo(1500, 200); g.stroke()
+    g.setLineDash([])
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) {
+      g.fillStyle = G4[(i + j) % 4]
+      g.fillRect(1540 + i * 48, 90 + j * 48, 30, 30)
+    }
+    g.fillStyle = DEEP
+    g.fillRect(300, 110, 1170, 180)
+    T(g, 'Connecting the human and AIs', 885, 232, 92, CREAM, { weight: '800', maxW: 1130 })
+    T(g, 'LOGOOG · OUR MISSION, REVISED 2031', 885, 356, 26, '#b9d2c8', { weight: '700' })
+    return done(c, g, { seed: 61, specks: 300, bleach: 0.2 })
+  },
+
+  sloganTokens() {
+    const [c, g] = sheet(1880, 400, CREAM)
+    // shelves of little token blocks, filed by colour
+    const rnd = rng(62)
+    for (let r = 0; r < 4; r++) {
+      let x = 40
+      while (x < 1840) {
+        const w = 14 + rnd() * 46
+        g.fillStyle = G4[r]
+        g.globalAlpha = 0.25 + rnd() * 0.6
+        g.fillRect(x, 28 + r * 26, w, 18)
+        g.fillRect(1880 - x - w, 296 + r * 22, w, 15)
+        x += w + 6
+      }
+    }
+    g.globalAlpha = 1
+    T(g, "Organizing the world's tokens", 940, 222, 104, INK, { weight: '800', maxW: 1760 })
+    T(g, 'and making them universally accessible and useful to agents', 940, 270, 28, '#6a6152', { weight: '600' })
+    return done(c, g, { seed: 62, specks: 300 })
+  },
+
+  sloganHarness() {
+    const [c, g] = sheet(520, 740, '#c9503c')
+    // a climber's harness: belt, two leg loops, a locking carabiner
+    g.strokeStyle = CREAM
+    g.lineWidth = 16
+    g.beginPath(); g.ellipse(260, 250, 130, 46, 0, 0, 6.3); g.stroke()
+    g.beginPath(); g.ellipse(196, 356, 56, 40, 0.3, 0, 6.3); g.stroke()
+    g.beginPath(); g.ellipse(324, 356, 56, 40, -0.3, 0, 6.3); g.stroke()
+    g.lineWidth = 10
+    g.beginPath(); g.moveTo(212, 292); g.lineTo(200, 320); g.moveTo(308, 292); g.lineTo(320, 320); g.stroke()
+    g.strokeStyle = GOLD
+    g.lineWidth = 12
+    g.beginPath(); g.ellipse(260, 150, 26, 44, 0, 0, 6.3); g.stroke()
+    g.beginPath(); g.moveTo(260, 106); g.lineTo(260, 20); g.stroke()
+    T(g, 'MOVE FAST', 260, 500, 82, CREAM, { weight: '800', maxW: 470 })
+    T(g, 'WITH STABLE', 260, 570, 60, GOLD, { weight: '800', maxW: 470 })
+    T(g, 'HARNESS', 260, 640, 82, CREAM, { weight: '800', maxW: 470 })
+    T(g, 'Clip in before you ship.', 260, 700, 22, '#f6d9c9', { weight: '600' })
+    return done(c, g, { seed: 63, bleach: 0.2 })
+  },
+
+  sloganSlop() {
+    const [c, g] = sheet(1500, 300, '#e8b030')
+    g.fillStyle = INK
+    g.fillRect(0, 0, 1500, 22)
+    g.fillRect(0, 278, 1500, 22)
+    // a bucket, tipped, with nothing coming out of it
+    g.save(); g.translate(170, 150); g.rotate(-0.35)
+    g.beginPath(); g.moveTo(-58, -56); g.lineTo(58, -56); g.lineTo(42, 62); g.lineTo(-42, 62); g.closePath(); g.fill()
+    g.strokeStyle = INK; g.lineWidth = 8
+    g.beginPath(); g.arc(0, -56, 58, Math.PI, 0); g.stroke()
+    g.restore()
+    T(g, "DON'T SLOP.", 830, 200, 170, INK, { weight: '800', maxW: 1100 })
+    for (const [x, r] of [[40, 0], [1460, 0]]) { g.fillStyle = '#f4efe2'; g.beginPath(); g.arc(x, 50, 12, 0, 6.3); g.arc(x, 250, 12, 0, 6.3); g.fill() }
+    return done(c, g, { seed: 64, specks: 260, edge: 0.2, bleach: 0.25 })
+  },
+
+  slogan80() {
+    const [c, g] = sheet(520, 740, '#22424a')
+    // a pie chart: four fifths yours
+    g.fillStyle = GOLD
+    g.beginPath(); g.moveTo(260, 230); g.arc(260, 230, 150, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.6); g.closePath(); g.fill()
+    g.fillStyle = '#3f7f8a'
+    g.beginPath(); g.moveTo(260, 230); g.arc(260, 230, 150, -Math.PI / 2 + Math.PI * 1.6, Math.PI * 1.5); g.closePath(); g.fill()
+    T(g, '80%', 286, 268, 96, DEEP, { weight: '800' })
+    T(g, '80% TIME', 260, 490, 92, CREAM, { weight: '800', maxW: 470 })
+    T(g, 'Four days a week on whatever', 260, 548, 26, '#b9d2c8', { weight: '600', maxW: 470 })
+    T(g, 'you find interesting.', 260, 582, 26, '#b9d2c8', { weight: '600' })
+    T(g, 'The fifth day is optional too.', 260, 640, 28, GOLD, { weight: '700', maxW: 470 })
+    dots(g, 222, 704, 7)
+    return done(c, g, { seed: 65, bleach: 0.2 })
+  },
+
+  // ---- Human Voices: what Dimitri's team shipped last ---------------------------
+  hvPoster() {
+    const [c, g] = sheet(700, 1000, '#f4efe2')
+    const bubble = (x, y, r, col) => {
+      g.fillStyle = col
+      g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill()
+      g.beginPath(); g.moveTo(x - r * 0.5, y + r * 0.7); g.lineTo(x - r * 0.9, y + r * 1.35); g.lineTo(x + r * 0.1, y + r * 0.95); g.fill()
+    }
+    bubble(250, 190, 84, G4[0]); bubble(380, 170, 70, G4[2]); bubble(470, 230, 56, G4[1])
+    T(g, 'NEW IN LOGOOG SEARCH', 350, 60, 24, '#6a6152', { weight: '800' })
+    T(g, 'Human Voices', 350, 400, 96, INK, { weight: '800', maxW: 640 })
+    T(g, 'Search for perspective from humans.', 350, 452, 32, '#5a5246', { weight: '600', maxW: 640 })
+    // a search pill and its filter chips
+    g.fillStyle = '#fff'
+    g.strokeStyle = '#cfc7b4'; g.lineWidth = 3
+    g.beginPath(); g.roundRect(50, 510, 600, 64, 32); g.fill(); g.stroke()
+    T(g, 'is it worth learning to cook', 84, 552, 28, '#3a342a', { align: 'left', weight: '500' })
+    const chips = [['All', 0], ['Agents', 0], ['Human Voices', 1], ['Images', 0]]
+    let cx = 50
+    for (const [t, on] of chips) {
+      g.font = `700 22px ${SANS}`
+      const w = g.measureText(t).width + 36
+      g.fillStyle = on ? G4[0] : '#e6dfcd'
+      g.beginPath(); g.roundRect(cx, 596, w, 40, 20); g.fill()
+      T(g, t, cx + w / 2, 624, 22, on ? '#fff' : '#5a5246', { weight: '700' })
+      cx += w + 12
+    }
+    // one result: a person, a post
+    g.fillStyle = '#fff'
+    g.beginPath(); g.roundRect(50, 664, 600, 190, 14); g.fill(); g.stroke()
+    g.fillStyle = G4[3]
+    g.beginPath(); g.arc(104, 718, 30, 0, 6.3); g.fill()
+    T(g, 'M', 104, 730, 32, '#fff', { weight: '800' })
+    T(g, 'Mei T. · forum post · 2029 · 14 humans found this useful', 150, 712, 19, '#7a7264', { align: 'left', weight: '600', maxW: 480 })
+    T(g, '"Burn the first ten. After that it is', 150, 762, 25, INK, { align: 'left', weight: '600', maxW: 480 })
+    T(g, 'the best part of my day."', 150, 796, 25, INK, { align: 'left', weight: '600' })
+    T(g, 'LAUNCH DAY · JUNE 12, 2035', 350, 908, 34, RED, { weight: '800' })
+    T(g, 'built by 6 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
+    return done(c, g, { seed: 66, specks: 200 })
+  },
+
+  hvRoadmap() {
+    const [c, g] = sheet(1200, 800, '#f4f3ee')
+    T(g, 'HUMAN VOICES — ROADMAP', 60, 84, 50, '#2a4a8a', { align: 'left', font: HAND, weight: '700' })
+    g.strokeStyle = '#2a4a8a'; g.lineWidth = 6
+    g.beginPath(); g.moveTo(70, 300); g.lineTo(1130, 300); g.stroke()
+    const steps = [
+      [150, "Q3 '34", 'prototype', 'ranks posts by humans', 1],
+      [400, "Q4 '34", 'dogfood', 'agents keep answering', 1],
+      [650, "Q1 '35", 'human check', '"how was your weekend?"', 1],
+      [900, 'JUN 12', 'LAUNCH', 'cake at 4:30', 1],
+      [1090, "Q3 '35", 'v2', 'more humans', 0],
+    ]
+    for (const [x, when, what, note, ok] of steps) {
+      g.fillStyle = ok ? '#2f7a4a' : '#f4f3ee'
+      g.beginPath(); g.arc(x, 300, 20, 0, 6.3); g.fill(); g.stroke()
+      if (ok) T(g, '✓', x, 312, 30, '#fff', { weight: '800' })
+      T(g, when, x, 250, 30, '#2a4a8a', { font: HAND, weight: '700' })
+      T(g, what, x, 366, 34, ok ? INK : '#8a8478', { font: HAND, weight: '700', maxW: 220 })
+      T(g, note, x, 404, 22, '#5a6a8a', { font: HAND, weight: '600', maxW: 230 })
+    }
+    T(g, '(pretending to be humans)', 400, 432, 20, '#b8432f', { font: HAND, weight: '600' })
+    g.strokeStyle = '#b8432f'; g.lineWidth = 5
+    g.beginPath(); g.moveTo(1030, 356); g.lineTo(1150, 372); g.stroke()
+    T(g, 'need more humans first', 980, 470, 30, '#b8432f', { font: HAND, weight: '700', rot: -0.06 })
+    g.beginPath(); g.moveTo(1010, 440); g.lineTo(1080, 392); g.stroke()
+    // the funnel sketch
+    T(g, 'who asks:', 90, 560, 30, '#2a4a8a', { align: 'left', font: HAND, weight: '700' })
+    g.fillStyle = G4[0]; g.fillRect(90, 590, 700, 44)
+    g.fillStyle = G4[2]; g.fillRect(790, 590, 6, 44)
+    T(g, 'agents 99.7%', 110, 622, 26, '#fff', { align: 'left', weight: '700' })
+    T(g, '← humans', 812, 622, 26, INK, { align: 'left', font: HAND, weight: '700' })
+    T(g, 'who answers:', 90, 700, 30, '#2a4a8a', { align: 'left', font: HAND, weight: '700' })
+    g.fillStyle = G4[2]; g.fillRect(90, 724, 46, 44)
+    T(g, 'us, mostly', 152, 756, 28, INK, { align: 'left', font: HAND, weight: '700' })
+    T(g, 'DO NOT ERASE', 1130, 770, 24, '#b8432f', { align: 'right', font: HAND, weight: '700' })
+    return done(c, g, { seed: 67, specks: 80, edge: 0.06, bleach: 0.05 })
+  },
+
+  hvDash() {
+    const [c, g] = sheet(660, 900, '#fbfaf5')
+    T(g, 'Human Voices · launch week', 40, 70, 34, INK, { align: 'left', weight: '800' })
+    T(g, 'dashboard export · Jun 19, 2035 · printed by dvolkov', 40, 104, 18, '#8a8478', { align: 'left', font: MONO, weight: '500', maxW: 580 })
+    const tile = (x, y, big, small, col) => {
+      g.fillStyle = '#efece2'; g.fillRect(x, y, 280, 130)
+      T(g, big, x + 20, y + 72, 54, col, { align: 'left', weight: '800', maxW: 240 })
+      T(g, small, x + 20, y + 108, 18, '#6a6152', { align: 'left', weight: '600', maxW: 240 })
+    }
+    tile(40, 140, '41.2M', 'queries', G4[0])
+    tile(340, 140, '99.7%', 'of queries from agents', G4[0])
+    tile(40, 290, '1,204', 'human posts indexed', G4[3])
+    tile(340, 290, '3', 'new human posts / day', G4[1])
+    // new human posts per day, going down
+    g.strokeStyle = '#cfc7b4'; g.lineWidth = 2
+    g.strokeRect(40, 460, 580, 200)
+    T(g, 'new human posts per day', 52, 486, 16, '#6a6152', { align: 'left', weight: '600' })
+    g.strokeStyle = G4[1]; g.lineWidth = 5
+    g.beginPath()
+    ;[[60, 500], [140, 520], [220, 560], [300, 590], [380, 612], [460, 628], [540, 640], [600, 644]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)))
+    g.stroke()
+    T(g, 'top query:  "what do humans think about ___"', 40, 712, 21, INK, { align: 'left', font: MONO, weight: '600', maxW: 580 })
+    T(g, "they're asking about us.", 70, 790, 36, '#b8432f', { align: 'left', font: HAND, weight: '700', rot: -0.03 })
+    T(g, "nobody's answering.  —D", 70, 838, 36, '#b8432f', { align: 'left', font: HAND, weight: '700', rot: -0.03 })
+    return done(c, g, { seed: 68, specks: 60, edge: 0.08 })
+  },
+
+  hvCake() {
+    const [c, g] = sheet(600, 600, '#f6f1e6')
+    g.strokeStyle = '#d9cfba'; g.lineWidth = 6
+    g.strokeRect(14, 14, 572, 572)
+    // window in the lid: one slice left
+    g.fillStyle = '#3a342a'
+    g.beginPath(); g.roundRect(170, 250, 260, 190, 16); g.fill()
+    g.fillStyle = '#f2d7b0'
+    g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(390, 410); g.closePath(); g.fill()
+    g.fillStyle = G4[0]
+    g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(382, 322); g.lineTo(262, 410); g.closePath(); g.fill()
+    T(g, 'CONGRATS ON LAUNCH!', 300, 110, 46, RED, { weight: '800', maxW: 540 })
+    T(g, 'Human Voices 1.0', 300, 176, 44, INK, { weight: '800' })
+    T(g, 'save a slice for Yiming', 300, 510, 34, '#2a4a8a', { font: HAND, weight: '700', rot: -0.04 })
+    dots(g, 262, 556, 7)
+    return done(c, g, { seed: 69, specks: 120, edge: 0.14 })
+  },
+
+  hvTee() {
+    const [c, g] = sheet(500, 600, '#27405e')
+    g.fillStyle = 'rgba(0,0,0,0.18)'
+    g.fillRect(0, 290, 500, 6)
+    g.fillStyle = '#1f3450'
+    g.beginPath(); g.ellipse(250, 0, 90, 46, 0, 0, Math.PI); g.fill()
+    const bubble = (x, y, r, col) => {
+      g.fillStyle = col
+      g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill()
+      g.beginPath(); g.moveTo(x - r * 0.5, y + r * 0.7); g.lineTo(x - r * 0.9, y + r * 1.35); g.lineTo(x + r * 0.1, y + r * 0.95); g.fill()
+    }
+    bubble(190, 170, 48, G4[0]); bubble(264, 158, 40, G4[2]); bubble(318, 192, 32, G4[1])
+    T(g, 'Human Voices', 250, 330, 54, '#f4efe2', { weight: '800', maxW: 420 })
+    T(g, "LAUNCH CREW '35", 250, 374, 26, GOLD, { weight: '800' })
+    T(g, 'I asked a human', 250, 470, 24, '#b9c9de', { weight: '600' })
+    return done(c, g, { seed: 70, specks: 40, edge: 0.2, bleach: 0.05 })
+  },
+
+  hvSticker: () => sticker('#4f9a5a', '#f4f1e8', ['ASK A', 'HUMAN'], { sub: 'Human Voices · 2035' }),
+
+  // ---- stickers ----------------------------------------------------------------
+  stickAgent: () => sticker('#3d6f9e', '#f4f1e8', ['IT WORKS ON', 'MY AGENT']),
+  stickReorg: () => sticker('#2f5e5a', '#f6e9c8', ['I SURVIVED THE', "REORG OF '29"], { sub: "(and '30, and '31)" }),
+  stickDebt: () => sticker('#e9b44c', '#2f2c27', ['ASK ME ABOUT', 'MY TECH DEBT']),
+  stickHuman: () => sticker('#b8432f', '#f6e9c8', ['100% HUMAN', 'WRITTEN'], { sub: 'results may vary' }),
+}

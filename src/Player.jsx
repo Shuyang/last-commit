@@ -1,0 +1,263 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useKeyboardControls } from '@react-three/drei'
+import * as THREE from 'three'
+import { buildColliders, ROOMS, WORLD_HALF } from './world/layout.js'
+import { TREES } from './world/vegetation.js'
+import { heightAt } from './world/terrain.js'
+import { G, useGame } from './game/store.js'
+import { player } from './game/events.js'
+import { isActive, isWanted, things } from './game/director.js'
+import { sightBlocked } from './game/nav.js'
+import { ROOM_COLLIDERS } from './world/Rooms.jsx'
+import { step } from './game/audio.js'
+
+const EYE = 1.7
+const WALK = 3.2
+const RUN = 6.0
+const RADIUS = 0.35
+
+const up = new THREE.Vector3(0, 1, 0)
+const fwd = new THREE.Vector3()
+const right = new THREE.Vector3()
+const move = new THREE.Vector3()
+const toTarget = new THREE.Vector3()
+
+// The RV roof is a small walkable box.
+const ROOF = { minX: -46.0, maxX: -44.0, minZ: 22.3, maxZ: 29.7 }
+
+function place(camera, x, y, z, yawDeg) {
+  camera.position.set(x, y, z)
+  const a = THREE.MathUtils.degToRad(yawDeg)
+  camera.lookAt(x - Math.sin(a), y, z - Math.cos(a))
+}
+
+export function Player() {
+  const { camera } = useThree()
+  const [, get] = useKeyboardControls()
+  const colliders = useMemo(() => buildColliders(TREES), [])
+  const bob = useRef(0)
+  const focus = useRef(null)
+  const shotRef = useRef(null)
+  const faceRef = useRef(null)
+
+  useEffect(() => {
+    // Only on the first mount of this page. The component can mount again later
+    // (hot reload of a changed source file, a Suspense boundary re-showing): then keep
+    // the player where they were instead of throwing them back to the south gate.
+    const last = window.__lcLastPos
+    if (last) {
+      camera.position.set(last.x, last.y, last.z)
+      camera.quaternion.copy(last.q)
+      return
+    }
+    // ?cam=x,z,yawDegrees places the camera somewhere else (handy for screenshots)
+    const cam = new URLSearchParams(location.search).get('cam')
+    const [x, z, yaw, y = EYE] = cam ? cam.split(',').map(Number) : [0, 53, 0]
+    place(camera, x, y, z, yaw)
+  }, [camera])
+
+  const blocked = (x, z, where) => {
+    if (where === 'roof') return x < ROOF.minX || x > ROOF.maxX || z < ROOF.minZ || z > ROOF.maxZ
+    if (where !== 'outside') {
+      const r = ROOMS[where]
+      if (!r) return false
+      if (Math.abs(x - r.x) > r.w / 2 - RADIUS || Math.abs(z - r.z) > r.d / 2 - RADIUS) return true
+      return [...(ROOM_COLLIDERS[where] || []), ...((G().roomBlockers || {})[where] || [])].some(
+        (c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS,
+      )
+    }
+    const extra = G().blockers || []
+    return (
+      Math.abs(x) > WORLD_HALF ||
+      Math.abs(z) > WORLD_HALF + 6 ||
+      colliders.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS) ||
+      extra.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS)
+    )
+  }
+
+  const unstick = (p, where) => {
+    if (!blocked(p.x, p.z, where)) return
+    for (let r = 0.1; r < 6; r += 0.1) {
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2
+        const x = p.x + Math.cos(a) * r
+        const z = p.z + Math.sin(a) * r
+        if (!blocked(x, z, where)) {
+          p.x = x
+          p.z = z
+          return
+        }
+      }
+    }
+  }
+
+  useFrame((_, rawDt) => {
+    const dt = Math.min(rawDt, 0.05)
+    const s = G()
+    // story zoom (ch6: the screen looked small from the fountain rim, 25 m away)
+    const fov = s.zoom && !s.shot ? s.zoom : 70
+    if (Math.abs(camera.fov - fov) > 0.05) {
+      camera.fov += (fov - camera.fov) * Math.min(1, dt * 1.5)
+      camera.updateProjectionMatrix()
+    }
+
+    // story-driven teleports (doors, ladders, chapter starts)
+    if (s.teleport) {
+      const { pos, yaw = 0 } = s.teleport
+      const y = (s.floorY || 0) + EYE
+      if (pos.length === 3) place(camera, pos[0], pos[1], pos[2], yaw)
+      else place(camera, pos[0], y + (G().where === 'outside' ? heightAt(pos[0], pos[1]) : 0), pos[1], yaw)
+      s.set({ teleport: null })
+      if (faceRef.current) faceRef.current.t = 1
+      unstick(camera.position, G().where)
+    }
+    // E on an item: turn (and maybe step) to face it over ~0.45 s
+    if (s.face && s.face !== faceRef.current?.face) {
+      const { at, stand, glide, dur } = s.face
+      const from = camera.position.clone()
+      const to = stand ? new THREE.Vector3(stand[0], 0, stand[1]) : from.clone()
+      if (stand) to.y = (s.floorY || 0) + EYE + (s.where === 'outside' ? heightAt(stand[0], stand[1]) : 0)
+      const look = new THREE.Vector3(...at)
+      const m = new THREE.Matrix4().lookAt(to, look, up)
+      const q = new THREE.Quaternion().setFromRotationMatrix(m)
+      // keep the head fairly level unless the thing is right below
+      // glide: a long, slow camera move to a story view (ch6: to the best spot, Shuyang 12-06: no jump cut)
+      faceRef.current = { face: s.face, from, to, move: !!stand && (glide || from.distanceTo(to) < 6), q0: camera.quaternion.clone(), q, t: 0, far: to.distanceTo(look) > 0.9, dur: dur || 0.45 }
+    }
+    if (faceRef.current && faceRef.current.t < 1) {
+      const f = faceRef.current
+      f.t = Math.min(1, f.t + dt / f.dur)
+      const k = f.t * f.t * (3 - 2 * f.t)
+      if (f.move) camera.position.lerpVectors(f.from, f.to, k)
+      if (f.far) {
+        // yaw and pitch separately: a quaternion slerp rolled the horizon on long glides
+        if (!f.e0) {
+          f.e0 = new THREE.Euler().setFromQuaternion(f.q0, 'YXZ')
+          f.e1 = new THREE.Euler().setFromQuaternion(f.q, 'YXZ')
+          let dy = f.e1.y - f.e0.y
+          while (dy > Math.PI) dy -= 2 * Math.PI
+          while (dy < -Math.PI) dy += 2 * Math.PI
+          f.dy = dy
+        }
+        camera.rotation.order = 'YXZ'
+        camera.rotation.set(f.e0.x + (f.e1.x - f.e0.x) * k, f.e0.y + f.dy * k, 0)
+      }
+    }
+    // montage camera: jump to the shot, then drift slowly
+    if (s.shot) {
+      const { pos, look, drift = [0, 0, 0] } = s.shot
+      if (shotRef.current !== s.shot) {
+        shotRef.current = s.shot
+        if (pos) camera.position.set(...pos) // no pos: start from where the camera is (no jump)
+      }
+      camera.position.x += drift[0] * dt
+      camera.position.y += drift[1] * dt
+      camera.position.z += drift[2] * dt
+      if (look) camera.lookAt(...look)
+      return
+    }
+    shotRef.current = null
+
+    const frozen = s.phase !== 'play' || !s.locked || s.lid || s.popup || s.frozen || s.sitting
+    const { forward, backward, left, rightKey, run } = get()
+
+    camera.getWorldDirection(fwd)
+    fwd.y = 0
+    fwd.normalize()
+    right.crossVectors(fwd, up)
+
+    move.set(0, 0, 0)
+    if (!frozen) {
+      move.addScaledVector(fwd, (forward ? 1 : 0) - (backward ? 1 : 0))
+      move.addScaledVector(right, (rightKey ? 1 : 0) - (left ? 1 : 0))
+    }
+    const moving = move.lengthSq() > 0
+    const speed = (run ? RUN : WALK) * (s.where === 'outside' ? 1 : 0.6)
+    if (moving) {
+      move.normalize().multiplyScalar(speed * dt)
+      const p = camera.position
+      // never leave the player inside a collider (a bad teleport target, a
+      // blocker that appeared on top of them): step out to the nearest free spot
+      unstick(p, s.where)
+      const bx = blocked(p.x + move.x, p.z, s.where)
+      const bz = blocked(p.x, p.z + move.z, s.where)
+      if (!bx) p.x += move.x
+      if (!bz) p.z += move.z
+      if (bx && bz) {
+        // head-on into a trunk or a corner: try veering left or right so the
+        // player slides round it instead of sticking
+        for (const a of [0.6, -0.6, 1.1, -1.1]) {
+          const c = Math.cos(a)
+          const sn = Math.sin(a)
+          const vx = (move.x * c - move.z * sn) * 0.8
+          const vz = (move.x * sn + move.z * c) * 0.8
+          if (!blocked(p.x + vx, p.z + vz, s.where)) {
+            p.x += vx
+            p.z += vz
+            break
+          }
+        }
+      }
+      const before = Math.sin(bob.current)
+      bob.current += dt * (run ? 13 : 9)
+      // a footstep each time the head bob bottoms out
+      if (before < 0 !== Math.sin(bob.current) < 0) step(p.x, p.z, s.where, run)
+    }
+    const bobY = moving ? Math.sin(bob.current) * 0.045 : 0
+    const ground = s.where === 'outside' ? heightAt(camera.position.x, camera.position.z) : 0
+    const eye = (s.floorY || 0) + ground + (s.lying ? 0.95 : s.sitting ? 1.15 : s.where === 'roof' ? 1.4 : EYE) // crouched a little on the RV roof
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, eye + bobY, 0.25)
+
+    const lp = (window.__lcLastPos ||= { q: new THREE.Quaternion() })
+    lp.x = camera.position.x
+    lp.y = camera.position.y
+    lp.z = camera.position.z
+    lp.q.copy(camera.quaternion)
+    player.x = camera.position.x
+    player.y = camera.position.y
+    player.z = camera.position.z
+
+    // Which interactable (if any) is the player close to and looking at?
+    camera.getWorldDirection(fwd)
+    player.yaw = THREE.MathUtils.radToDeg(Math.atan2(-fwd.x, -fwd.z))
+    let best = null
+    let bestScore = 0
+    if (!s.popup && !s.lid) {
+      const walls = s.where === 'outside' ? [...colliders, ...(s.blockers || [])] : s.where === 'roof' ? [] : [...(ROOM_COLLIDERS[s.where] || []), ...((s.roomBlockers || {})[s.where] || [])]
+      for (const t of things.values()) {
+        if ((t.where || 'outside') !== s.where || !isActive(t)) continue
+        toTarget.set(t.pos[0] - camera.position.x, t.pos[1] - camera.position.y, t.pos[2] - camera.position.z)
+        const dist = toTarget.length()
+        if (dist > t.range * 1.35) continue
+        // no prompts through walls (the B23 printer behind the stairwell partition)
+        // doors sit in their wall: the wall itself doesn't hide them (playtest: B23 door prompt only from 3 m back)
+        if (!t.door && sightBlocked(camera.position.x, camera.position.z, t.pos[0], t.pos[2], walls)) continue
+        // what the story is waiting on is easier to hit and wins over neighbours (e.g. the RV bench drawers);
+        // and it only needs the right heading, not looking down at it (wires, fallen lamp, the dig spot)
+        const w = isWanted(t.id)
+        let d = toTarget.normalize().dot(fwd)
+        // heading-only only up close (playtest: "拉开抽屉" floated while aiming at a far wall)
+        if (w && dist < 3) {
+          const hx = t.pos[0] - camera.position.x
+          const hz = t.pos[2] - camera.position.z
+          const hl = Math.hypot(hx, hz) || 1
+          const fl = Math.hypot(fwd.x, fwd.z) || 1
+          d = Math.max(d, (hx * fwd.x + hz * fwd.z) / (hl * fl))
+        }
+        const need = dist < 1.5 ? 0.55 : w ? 0.7 : 0.8
+        const score = d - dist * 0.01 + (w ? 0.2 : 0)
+        if (d > need && score > bestScore) {
+          bestScore = score
+          best = t.id
+        }
+      }
+    }
+    if (best !== focus.current) {
+      focus.current = best
+      useGame.setState({ focus: best })
+    }
+  })
+
+  return null
+}

@@ -1,0 +1,150 @@
+// 第三章 · 习惯 (docs/script/ch3-xiguan.md)
+import { G } from '../store.js'
+import { cp, setupChapter } from '../run.js'
+import { arrive, caption, card, clearTarget, fade, hint, irc, objective, play, popup, setTarget, sleep, things, montage, waitFor, waitUse } from '../director.js'
+import { ircNodes } from '../../story/script.js'
+import { DINO, ROOMS } from '../../world/layout.js'
+import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, RV_IN, todo } from './common.js'
+import { B23_STAIRS } from '../../world/StoryProps.jsx'
+
+export default async function chapter3() {
+  setupChapter(3, {
+    date: '2046-07-04', battery: 70, fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 },
+    aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' },
+    roomBlockers: { office: [{ minX: ROOMS.office.x + 7.2, maxX: ROOMS.office.x + 7.8, minZ: ROOMS.office.z + 3.2, maxZ: ROOMS.office.z + 5.8 }] },
+  })
+  G().flag('b23Open')
+  G().flag('cabinetMoved', false)
+  if (cp(0)) {
+    await card('第三章 · 习惯', '2046 年 7 月 4 日')
+    await fade(0, 1400)
+
+    // 3-1 B23 2F
+    G().set({ clock: '08:10', time: 'morning' })
+    await openLid('早上了')
+    await irc('3-1')
+    objective('去 B23 二楼，靠窗那一角（B23 正门）')
+    await closeLid()
+    await arrive('office')
+    // the arrival is the top of the stairs: say so, and face the cabinet (playtest: dropped into the
+    // office with "push the cabinet on the stairs" and nothing in view)
+    if (!G().flags.cabinetMoved) {
+      // it lies flat, below eye level: look down at it
+      G().set({ face: { at: [ROOMS.office.x + 7.0, 0.9, ROOMS.office.z + 4.5], stand: null, n: Math.random() } })
+      await sleep(500)
+      await popup(['（推开正门，大堂里一片昏暗。顺着楼梯爬上二楼。）', '楼梯口横着一个倒下的文件柜，把路堵住了。'])
+      hint('文件柜就在面前。按住 E 推开')
+      await waitFor('tick', () => G().flags.cabinetMoved)
+    }
+    // desks first: the night chat is about what's on them (playtest: the objective jumped to the
+    // printer after 30 s, and the night chat then quoted things never seen)
+    const DESK_IDS = ['strawhat', 'drumsticks', 'swimbook', 'badge', 'keyboard', 'desk6']
+    const seen = () => DESK_IDS.filter((d) => G().flags['desk_' + d]).length
+    objective('看看靠窗那一组桌子')
+    const dm = setTarget(ROOMS.office.x + 0.5, ROOMS.office.z + 0.2, 'use', 'office')
+    await waitFor('tick', () => seen() > 0)
+    clearTarget(dm)
+    objective('再看看别的桌子。隔板后面的打印机里好像卡着一张纸')
+    hint('打印机在隔板后面，从楼梯口那扇门绕过去')
+    let printed = false
+    ;(async () => {
+      while (!printed && seen() < 5) await waitFor('tick')
+      if (!printed) hint('隔板后面，楼梯口旁边的打印机里好像卡着一张纸')
+    })()
+    await waitUse('printer', '看打印机', { early: true })
+    printed = true
+    // the night chat quotes the TODO note and the "—P" on the birthday card: see both before leaving
+    // the night chat (3-2a) talks about all of them in one go: see every desk first (12-06)
+    const DESK_NAMES = { strawhat: '草帽', drumsticks: '鼓槌', swimbook: '游泳教材', badge: '工牌', keyboard: '键盘' }
+    const left = []
+    for (const [k, v] of Object.entries(DESK_NAMES)) if (!G().flags['desk_' + k]) left.push(v)
+    if (!G().flags.desk_desk6) left.push('窗边第六张桌子')
+    if (!G().flags.cardNames) left.push('显示器底下的生日卡')
+    if (left.length) {
+      const t = todo(left, '走之前再看看：')
+      // the compass shows the next one (playtest: the card had no marker)
+      const bc = things.get('bdaycard')
+      const cm = !G().flags.cardNames && bc ? setTarget(bc.pos[0], bc.pos[2], 'use', 'office') : null
+      const dk = things.get('desk6')
+      const dm6 = !G().flags.desk_desk6 && dk ? setTarget(dk.pos[0], dk.pos[2], 'use', 'office') : null
+      await Promise.all([
+        ...Object.entries(DESK_NAMES).map(([k, v]) => (G().flags['desk_' + k] ? null : waitFor('tick', () => G().flags['desk_' + k]).then(() => t.done(v)))),
+        G().flags.desk_desk6 ? null : waitFor('tick', () => G().flags.desk_desk6).then(() => { t.done('窗边第六张桌子'); clearTarget(dm6) }),
+        G().flags.cardNames ? null : waitFor('tick', () => G().flags.cardNames).then(() => { t.done('显示器底下的生日卡'); clearTarget(cm) }),
+      ])
+      clearTarget(dm6)
+    }
+    objective('')
+    // let the last popup ("获得 N 个名字") close before the cut (playtest: it sat over the night card)
+    await waitFor('tick', () => !G().popup)
+
+  }
+  if (cp(1, { dark: true })) {
+    // 3-2 the old team: no walk back, cut to that night in the RV
+    await cutToRv({ label: '那天晚上', time: 'night', clock: '20:10' })
+    await openLid('晚上了。问问老季')
+    objective('')
+    // 3-2a one question, one long answer about the old team (12-06: no five-step menu), then 3-2
+    const n32 = ircNodes('3-2')
+    await play([ircNodes('3-2a')[0], n32[0], n32[1], n32[2]])
+    await closeLid()
+    await goToBed('躺下休息')
+    await fade(1, 1500)
+
+  }
+  if (cp(2, { dark: true })) {
+    // 3-3a five evenings in the smoke (12-06 pacing pass): a shot, the chat typed over it, the bot's
+    // air report as the first line; smoke 0 → 3.5; APs go yellow on the fourth night
+    const n = ircNodes('3-3a')
+    const yellow = (ids) => Object.fromEntries(Object.entries(G().aps).map(([k, v]) => [k, ids.includes(k) ? 'yellow' : v]))
+    await montage([
+      { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
+      { nodes: [n[1]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
+      { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
+      { nodes: [n[3]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south', 'lot']) } },
+      { nodes: [n[4]], date: '2046-07-22', clock: '19:20', shot: { pos: [DINO.x - 9, 1.4, DINO.z + 7], look: [DINO.x, 4, DINO.z], drift: [0.1, 0, 0] }, patch: { time: 'dusk', smoke: 3.5 } },
+    ], { title: '之后的三个星期' })
+
+  }
+  if (cp(3, { dark: true })) {
+    // 3-4 shelter
+    await newDay({ date: '2046-07-24', label: '7 月 24 日 · 傍晚', clock: '18:40', time: 'dusk', patch: { smoke: 4, battery: 34 } })
+    await caption('天上落灰。烟从窗缝和通风口里灌进来。', 3500)
+    // the APs round the edge are yellow now (3-3a night 4): the RV has no signal (blind test r25)
+    if (G().signal === 0) {
+      objective('RV 这边没信号了。去广场或 B23 附近，再打开 Prismbook')
+      const m = setTarget(0, 2, 'go', 'outside')
+      while (G().signal === 0) await waitFor('tick')
+      clearTarget(m)
+      objective('')
+    }
+    await openLid()
+    await irc('3-4')
+    G().flag('basementOpen')
+
+  }
+  if (cp(4)) {
+    // 3-5 the door
+    objective('去 B23 东侧楼梯，下到底，门在左手边的墙上')
+    await closeLid()
+    await arrive('basement')
+    objective('')
+    G().set({ time: 'night', clock: '20:30' }) // night falls while Lin Yao is underground
+    await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，只有零星几盏小灯还亮着。最里面，一台老式的塔式机器，侧面的绿灯一秒亮，一秒灭。', '旁边一张折叠床，床上叠着一条毯子。'])
+    objective('看看最里面那台塔式机器')
+    await waitUse('tower', '看显示器', { early: true })
+    objective('坐在折叠床上')
+    await waitUse('cot', '坐下', { replace: true })
+    G().set({ sitting: true, flags: { ...G().flags, basementWired: true } })
+    await openLid()
+    await irc('3-5')
+    // hold on the fan noise; the chapter ends when the lid closes (playtest: Enter-skipping the
+    // last lines jumped straight to the ch4 card)
+    await sleep(3000)
+    hint('风扇的声音。合上 Prismbook，睡一会儿')
+    await Promise.race([closeLid(), sleep(25000)])
+    G().set({ lidCue: null })
+    await endChapter('—— 第三章 完 ——')
+    G().set({ sitting: false, lying: false })
+  }
+}

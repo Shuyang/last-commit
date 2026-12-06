@@ -1,0 +1,542 @@
+import { B23Stairwell } from './StairwellFable.jsx'
+import { PlantSignFable } from './PlantSignFable.jsx'
+import { PlazaScreen } from './PlazaScreenFable.jsx'
+import { Fox, FoxPatrol } from './FoxFable.jsx'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import * as THREE from 'three'
+import { APS, GATE, LAMPS, RV, SOLAR_PATH } from './layout.js'
+import { textTexture } from './textures.js'
+import { useGame } from '../game/store.js'
+import { useArt } from './PosterArt.jsx'
+import { OLD_ART } from './PosterArt.jsx'
+import { RoofSolar } from './RVSolarFable.jsx'
+import { PINE_CARVED } from './vegetation.js'
+import { heightAt } from './terrain.js'
+import { DINO } from './layout.js'
+
+// World pieces the story needs: the south gate and its shuttle, AP boxes on the lamp
+// posts, the RV roof cable, the B21 plant guide sign, the B23 vent.
+const metal = new THREE.MeshStandardMaterial({ color: '#6c6a63', roughness: 0.6, metalness: 0.5 })
+const paint = new THREE.MeshStandardMaterial({ color: '#d8d2c2', roughness: 0.8 })
+
+function B({ p, s, c, m, rot, e, ei = 2 }) {
+  return (
+    <mesh position={p} rotation={rot} castShadow receiveShadow material={m}>
+      <boxGeometry args={s} />
+      {!m && <meshStandardMaterial color={c} emissive={e || '#000'} emissiveIntensity={e ? ei : 0} roughness={0.8} />}
+    </mesh>
+  )
+}
+
+function Paper({ p, s, rot, lines, opts, art }) {
+  // `art` names a poster-style drawing (posterTextures.js) that replaces the plain text
+  const drawn = useArt(art)
+  const plain = useMemo(() => (drawn ? null : textTexture(lines, opts)), [drawn])
+  const tex = drawn || plain
+  return (
+    <mesh position={p} rotation={rot}>
+      <planeGeometry args={s} />
+      <meshStandardMaterial map={tex} roughness={0.95} />
+    </mesh>
+  )
+}
+
+// Orange spray paint: "RV" and an arrow pointing west, with a few drips.
+function Graffiti({ p }) {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = 512
+    c.height = 256
+    const g = c.getContext('2d')
+    const spray = (w, a) => {
+      g.lineCap = 'round'
+      g.lineJoin = 'round'
+      g.strokeStyle = `rgba(232,110,40,${a})`
+      g.lineWidth = w
+      g.shadowColor = 'rgba(232,110,40,0.8)'
+      g.shadowBlur = w * 0.8
+    }
+    const paint = (draw) => {
+      spray(30, 0.25)
+      draw()
+      spray(18, 0.9)
+      draw()
+    }
+    // arrow pointing left (west, towards the old lot)
+    paint(() => {
+      g.beginPath()
+      g.moveTo(470, 168)
+      g.lineTo(80, 176)
+      g.moveTo(150, 116)
+      g.lineTo(78, 176)
+      g.lineTo(148, 232)
+      g.stroke()
+    })
+    // "RV"
+    g.font = 'bold 110px "Arial Black", Impact, sans-serif'
+    g.shadowBlur = 10
+    g.shadowColor = 'rgba(232,110,40,0.9)'
+    g.fillStyle = 'rgba(236,116,44,0.95)'
+    g.save()
+    g.translate(210, 120)
+    g.rotate(-0.06)
+    g.fillText('RV', 0, 0)
+    g.restore()
+    // drips
+    g.shadowBlur = 2
+    for (const [x, y, l] of [[230, 122, 34], [300, 116, 22], [400, 178, 30], [120, 186, 18]]) {
+      g.fillStyle = 'rgba(232,110,40,0.85)'
+      g.fillRect(x, y, 4, l)
+      g.beginPath()
+      g.arc(x + 2, y + l, 3.5, 0, Math.PI * 2)
+      g.fill()
+    }
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    return t
+  }, [])
+  return (
+    <mesh position={p}>
+      <planeGeometry args={[1.7, 0.85]} />
+      <meshStandardMaterial map={tex} transparent roughness={0.9} polygonOffset polygonOffsetFactor={-1} />
+    </mesh>
+  )
+}
+
+function Gate() {
+  const { x, z } = GATE
+  return (
+    <group position={[x, 0, z]}>
+      {/* fence on both sides of the walk */}
+      {[-1, 1].map((sx) => (
+        <group key={sx}>
+          <B p={[sx * 9, 1.1, 0]} s={[13, 0.06, 0.06]} m={metal} />
+          <B p={[sx * 9, 0.4, 0]} s={[13, 0.06, 0.06]} m={metal} />
+          {Array.from({ length: 7 }, (_, i) => (
+            <B key={i} p={[sx * (3 + i * 2), 0.65, 0]} s={[0.08, 1.3, 0.08]} m={metal} />
+          ))}
+        </group>
+      ))}
+      {/* turnstiles, all arms up: no power */}
+      {[-1.6, 0, 1.6].map((tx) => (
+        <group key={tx} position={[tx, 0, 0]}>
+          <B p={[0, 0.5, 0]} s={[0.3, 1.0, 0.9]} m={paint} />
+          <B p={[0.4, 1.3, 0]} s={[0.05, 0.6, 0.05]} m={metal} rot={[0, 0, -0.2]} />
+        </group>
+      ))}
+      {/* guard booth */}
+      <group position={[4.4, 0, 0.6]}>
+        <B p={[0, 1.25, 0]} s={[2.2, 2.5, 2.2]} c="#d9d3c4" />
+        <B p={[0, 2.6, 0]} s={[2.6, 0.18, 2.6]} c="#8d8a80" />
+        <B p={[-1.11, 1.55, 0]} s={[0.02, 0.9, 1.6]} c="#3a4a52" />
+        <Paper p={[-1.125, 1.75, 0.45]} rot={[0, -Math.PI / 2, 0]} s={[0.3, 0.42]} art="boothNotice" lines={['VISITORS MUST BE ESCORTED', 'BY A BADGED EMPLOYEE']} opts={{ w: 256, h: 360, bg: '#efe6c6', fg: '#555', size: 30, align: 'center', pad: 120 }} />
+        {/* service-window ledge: Alex left the note here */}
+        <B p={[-1.25, 1.06, 0]} s={[0.32, 0.05, 1.7]} c="#9a958a" />
+        <B p={[-1.25, 0.95, -0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
+        <B p={[-1.25, 0.95, 0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
+        {/* spray-painted on the side facing the shuttle stop: the way to the RV */}
+        <Graffiti p={[0, 1.25, 1.112]} />
+      </group>
+    </group>
+  )
+}
+
+// The driverless shuttle that drops Lin Yao off in 1-1, then drives away.
+function Shuttle() {
+  const bus = useGame((s) => s.bus) // null | 'here' | 'leaving'
+  const ref = useRef()
+  const t = useRef(0)
+  useFrame((_, dt) => {
+    if (!ref.current) return
+    if (bus === 'leaving') t.current += dt
+    const k = t.current
+    ref.current.position.set(-6 - k * k * 2.2, 0, GATE.z + 5)
+  })
+  if (!bus) return null
+  return (
+    <group ref={ref} rotation={[0, Math.PI / 2, 0]}>
+      <B p={[0, 1.5, 0]} s={[2.4, 2.4, 6]} c="#eeeeea" />
+      <B p={[0, 1.9, 0]} s={[2.42, 0.8, 5.6]} c="#2a3640" />
+      <B p={[0, 0.35, 2]} s={[2.3, 0.6, 0.6]} c="#222" />
+      <B p={[0, 0.35, -2]} s={[2.3, 0.6, 0.6]} c="#222" />
+      <B p={[0, 2.8, 0]} s={[1, 0.2, 1]} c="#7fb0c8" e="#3fa0d8" ei={1} />
+    </group>
+  )
+}
+
+function ApBoxes() {
+  const aps = useGame((s) => s.aps)
+  return (
+    <>
+      {APS.map((ap) => {
+        const lamp = LAMPS.find((l) => Math.hypot(l.x - ap.x, l.z - ap.z) < 0.5)
+        const st = aps[ap.id]
+        const col = st === 'on' ? '#3f6' : st === 'yellow' ? '#fc3' : '#311'
+        return (
+          <group key={ap.id} position={[ap.x, 0, ap.z]} rotation={lamp ? [lamp.tilt * 0.4, 0, lamp.tilt] : undefined}>
+            {!lamp && <B p={[0, 1.8, 0]} s={[0.12, 3.6, 0.12]} m={metal} />}
+            <B p={[0.12, 3.2, 0]} s={[0.16, 0.28, 0.1]} c="#e4e0d4" />
+            <B p={[0.205, 3.28, 0]} s={[0.02, 0.06, 0.06]} c={col} e={st && st !== 'off' ? col : null} ei={4} />
+            {/* fuse box at hand height, with a status light band you can see from any side
+                (playtest: nothing visibly changed when the fuse went in) */}
+            <B p={[0.1, 1.2, 0]} s={[0.14, 0.3, 0.2]} c="#8b8f86" />
+            <B p={[0.1, 1.31, 0]} s={[0.15, 0.025, 0.21]} c={st && st !== 'off' ? col : '#2a2a26'} e={st && st !== 'off' ? col : null} ei={4} />
+          </group>
+        )
+      })}
+    </>
+  )
+}
+
+// A lamp post that fell over long ago, lying across the paved B22 path (easy to spot,
+// no grass on it): the fuse donor in chapter 2. Its fuse box is painted safety yellow.
+export const FALLEN_LAMP = { x: 13.2, z: -7.6, rot: 0.5 }
+function FallenLamp() {
+  return (
+    <group position={[FALLEN_LAMP.x, 0.12, FALLEN_LAMP.z]} rotation={[0, FALLEN_LAMP.rot, 0]}>
+      <B p={[0, 0.1, 2.2]} s={[0.14, 0.14, 4.4]} m={metal} />
+      <B p={[0, 0.18, 4.45]} s={[0.5, 0.15, 0.5]} m={metal} />
+      <B p={[0, 0.1, 4.45]} s={[0.4, 0.04, 0.4]} c="#e8dcc0" />
+      <B p={[0, 0.12, -0.1]} s={[0.36, 0.22, 0.36]} c="#6e6a60" />
+      <mesh position={[0.14, 0.24, 0.8]}>
+        <boxGeometry args={[0.36, 0.22, 0.26]} />
+        <meshStandardMaterial color="#f2c230" emissive="#f2a818" emissiveIntensity={0.35} roughness={0.7} />
+      </mesh>
+    </group>
+  )
+}
+
+// On the RV roof: a dusty solar panel and the cable with a broken end.
+function RoofCable() {
+  const clean = useGame((s) => s.flags.panelClean)
+  const fixed = useGame((s) => s.flags.cableFixed)
+  return (
+    <group position={[RV.x, 0, RV.z]} rotation={[0, RV.rot, 0]}>
+      {/* dust and leaves on the panel */}
+      {!clean && (
+        <>
+          <B p={[0, 3.6, -0.8]} s={[1.5, 0.015, 1.9]} c="#a79a83" />
+          <B p={[0.3, 3.62, -0.5]} s={[0.15, 0.01, 0.1]} c="#8a6a2a" rot={[0, 0.6, 0]} />
+          <B p={[-0.4, 3.62, -1.2]} s={[0.12, 0.01, 0.1]} c="#7a5a22" rot={[0, 1.6, 0]} />
+        </>
+      )}
+      {/* cable from the panel to the junction near the front */}
+      <B p={[0.6, 3.5, 0.6]} s={[0.03, 0.03, 1.6]} c="#222" />
+      <B p={[0.6, 3.5, 1.9]} s={[0.03, 0.03, fixed ? 0.9 : 0.4]} c="#222" />
+      {fixed && <B p={[0.6, 3.5, 1.5]} s={[0.06, 0.06, 0.16]} c="#2a3a6a" />}
+      <B p={[0.6, 3.52, 2.45]} s={[0.15, 0.08, 0.15]} c="#555" />
+    </group>
+  )
+}
+
+// Charging light on the RV, visible through the window at night.
+// Night beacons: the RV's porch lamp and a trail of solar garden lights from the
+// plaza to the old lot, so the way home can be found after dark.
+let glowTex = null
+function glowTexture() {
+  if (glowTex) return glowTex
+  const c = document.createElement('canvas')
+  c.width = c.height = 128
+  const g = c.getContext('2d')
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  r.addColorStop(0, 'rgba(255,255,255,1)')
+  r.addColorStop(0.18, 'rgba(255,255,255,0.55)')
+  r.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = r
+  g.fillRect(0, 0, 128, 128)
+  glowTex = new THREE.CanvasTexture(c)
+  return glowTex
+}
+
+function Glow({ p, color, size, opacity = 1 }) {
+  return (
+    <sprite position={p} scale={[size, size, 1]}>
+      <spriteMaterial map={glowTexture()} color={color} transparent opacity={opacity} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
+    </sprite>
+  )
+}
+
+const bulbOn = new THREE.MeshBasicMaterial({ color: '#ffd9a0', toneMapped: false })
+const bulbOff = new THREE.MeshStandardMaterial({ color: '#6a655c', roughness: 0.4 })
+const solarOn = new THREE.MeshBasicMaterial({ color: '#cfe8ff', toneMapped: false })
+
+function RvGlow() {
+  const charging = useGame((s) => s.charging)
+  const time = useGame((s) => s.time)
+  const dark = time === 'night' || time === 'dusk' || time === 'blue' || time === 'sunset'
+  // porch lamp by the door, on the solar battery
+  const lamp = [RV.x + 1.5, 2.35, RV.z - 0.9]
+  return (
+    <group>
+      <mesh position={lamp} material={dark ? bulbOn : bulbOff}>
+        <sphereGeometry args={[0.09, 10, 8]} />
+      </mesh>
+      <B p={[RV.x + 1.44, 2.48, RV.z - 0.9]} s={[0.16, 0.05, 0.16]} m={metal} />
+      {dark && (
+        <>
+          <pointLight position={[lamp[0] + 0.4, lamp[1], lamp[2]]} color="#ffb060" intensity={time === 'night' ? 6 : 3} distance={11} decay={1.6} />
+          <Glow p={lamp} color="#ffb565" size={time === 'night' ? 2.6 : 1.6} />
+        </>
+      )}
+      {charging && time === 'night' && <pointLight position={[RV.x, 1.6, RV.z]} color="#ff9a3a" intensity={2} distance={6} />}
+    </group>
+  )
+}
+
+function SolarLights() {
+  const time = useGame((s) => s.time)
+  const dark = time === 'night' || time === 'dusk' || time === 'blue' || time === 'sunset'
+  return (
+    <group>
+      {SOLAR_PATH.map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <B p={[0, 0.25, 0]} s={[0.07, 0.5, 0.07]} m={metal} />
+          <mesh position={[0, 0.54, 0]} material={dark ? solarOn : bulbOff}>
+            <cylinderGeometry args={[0.07, 0.09, 0.08, 8]} />
+          </mesh>
+          {dark && <Glow p={[0, 0.56, 0]} color="#bfe0ff" size={time === 'night' ? 1.2 : 0.95} opacity={0.95} />}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+// "Campus Tree Walk · Stop 1" beside the crape myrtle in the fountain (it stood by
+// the B21 door until 12-06), its lower half under ivy until chapter 4.
+export const PLANT_SIGN = { x: -2.55, z: 3.05, yaw: -0.7 }
+function PlantSign() {
+  const cleared = useGame((s) => s.flags.vinesCleared)
+  const drawn = useArt('plantSign')
+  const plain = useMemo(
+    () => textTexture(['CAMPUS TREE WALK · STOP 1', '', 'Crape Myrtle', 'Lagerstroemia indica', 'Blooms all summer,', 'up to a hundred days.'], { w: 512, h: 512, bg: '#2f4a3a', fg: '#e8e2cc', size: 30 }),
+    [],
+  )
+  if (!OLD_ART) return (
+    <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
+      <PlantSignFable map={drawn || plain} cleared={cleared} />
+    </group>
+  )
+  return (
+    <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
+      <B p={[0, 0.5, 0]} s={[0.08, 1, 0.08]} m={metal} />
+      <mesh position={[0, 1.15, 0.05]}>
+        <planeGeometry args={[0.8, 0.8]} />
+        <meshStandardMaterial map={drawn || plain} roughness={0.9} />
+      </mesh>
+      {!cleared && <B p={[0, 0.95, 0.09]} s={[0.86, 0.45, 0.06]} c="#4f6b36" />}
+    </group>
+  )
+}
+
+// B23 north side: a basement window well at the foot of the wall, dark glass, and behind it
+// a green light that never goes off (playtest: the old LED faced into the wall, nobody saw it).
+function Vent() {
+  const led = useRef()
+  const glow = useRef()
+  useFrame(({ clock }) => {
+    const on = Math.sin(clock.elapsedTime * 2.2) > 0.2
+    if (led.current) led.current.material.emissiveIntensity = on ? 6 : 1.2
+    if (glow.current) glow.current.intensity = on ? 1.6 : 0.35
+  })
+  return (
+    <group position={[12, 0, -49]}>
+      {/* concrete well and sill */}
+      <B p={[0, 0.06, -0.35]} s={[1.6, 0.12, 0.7]} c="#8a8a80" />
+      <B p={[0, 0.95, -0.06]} s={[1.5, 0.08, 0.14]} c="#9a9a90" />
+      {/* dark glass with a louvred grille */}
+      <mesh position={[0, 0.55, -0.03]}>
+        <planeGeometry args={[1.3, 0.72]} />
+        <meshStandardMaterial color="#0c1210" roughness={0.15} metalness={0.4} side={THREE.DoubleSide} />
+      </mesh>
+      {[0.28, 0.42, 0.56, 0.7, 0.84].map((y) => (
+        <B key={y} p={[0, y, -0.07]} s={[1.32, 0.025, 0.04]} m={metal} />
+      ))}
+      {/* the green light inside, seen between the slats */}
+      <mesh ref={led} position={[0.35, 0.5, 0.05]}>
+        <sphereGeometry args={[0.045, 12, 8]} />
+        <meshStandardMaterial color="#3f6" emissive="#3f6" emissiveIntensity={5} toneMapped={false} />
+      </mesh>
+      <pointLight ref={glow} position={[0.35, 0.5, -0.25]} color="#5f8" intensity={1.2} distance={2.2} decay={2} />
+    </group>
+  )
+}
+
+// B23 north wall: a crack running down from a 2F window sill (2-6 "记录外墙裂缝"): one piece on
+// the solid band under the 2F windows, one on the plinth under the ground-floor windows.
+function crackTexture(w, h, seed0) {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const g = c.getContext('2d')
+  let seed = seed0
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  const pts = []
+  const n = 22
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    pts.push([w * (0.88 - 0.76 * t) + (rnd() - 0.5) * w * 0.06, h * (0.02 + 0.96 * t) + (rnd() - 0.5) * h * 0.05])
+  }
+  const stroke = (lw, col) => {
+    g.strokeStyle = col
+    g.lineWidth = lw
+    g.lineJoin = 'miter'
+    g.beginPath()
+    pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)))
+    g.stroke()
+  }
+  stroke(18, 'rgba(70,60,45,0.22)') // damp stain along it
+  stroke(8, 'rgba(25,22,18,0.9)')
+  stroke(3, 'rgba(5,5,5,1)')
+  for (const k of [6, 14]) {
+    const [bx, by] = pts[k]
+    g.lineWidth = 3
+    g.strokeStyle = 'rgba(20,18,15,0.85)'
+    g.beginPath()
+    g.moveTo(bx, by)
+    g.lineTo(bx - w * 0.08, by + h * 0.12)
+    g.lineTo(bx - w * 0.1, by + h * 0.25)
+    g.stroke()
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+function Crack() {
+  const up = useMemo(() => crackTexture(512, 320, 11), [])
+  const low = useMemo(() => crackTexture(512, 320, 29), [])
+  const mat = (map) => <meshStandardMaterial map={map} transparent depthWrite={false} roughness={1} polygonOffset polygonOffsetFactor={-4} />
+  return (
+    <group position={[9.6, 0, -49.08]} rotation={[0, Math.PI, 0]}>
+      <mesh position={[0, 3.75, 0]}>
+        <planeGeometry args={[1.9, 1.15]} />
+        {mat(up)}
+      </mesh>
+      <mesh position={[0.9, 0.5, 0]}>
+        <planeGeometry args={[1.5, 0.9]} />
+        {mat(low)}
+      </mesh>
+    </group>
+  )
+}
+
+// B23 east stairs: the basement door with a dead card reader and the old on-call sheet.
+export const B23_STAIRS = { x: 19.1, z: -46 }
+function BasementDoor() {
+  const open = useGame((s) => s.flags.basementOpen)
+  return (
+    <group position={[B23_STAIRS.x, 0, B23_STAIRS.z]}>
+      <B p={[0.06, 1.1, 0]} s={[0.1, 2.2, 1.1]} c={open ? '#3a3f42' : '#7f8784'} />
+      <B p={[0.12, 1.3, -0.8]} s={[0.04, 0.16, 0.1]} c="#222" />
+      <B p={[0.145, 1.36, -0.8]} s={[0.01, 0.04, 0.06]} c={open ? '#3f6' : '#111'} e={open ? '#3f6' : null} />
+      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Mei T.', '08/17 – 08/23  Fatima A. / Marcus L.', '08/24 – 08/30  Dimitri V. / Priya R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
+      <Paper p={[0.12, 2.0, 0]} rot={[0, Math.PI / 2, 0]} s={[0.8, 0.2]} art="basementSign" lines={['B23 · LEVEL B1 · SERVER ROOM · AUTHORIZED PERSONNEL ONLY']} opts={{ w: 512, h: 128, bg: '#c33', fg: '#fff', size: 34, align: 'center', pad: 40 }} />
+    </group>
+  )
+}
+
+function NorthBench() {
+  return (
+    <group position={[9.5, 0, -52]} rotation={[0, Math.PI, 0]}>
+      <B p={[0, 0.45, 0]} s={[1.8, 0.08, 0.5]} c="#7a6a55" />
+      <B p={[0, 0.75, -0.24]} s={[1.8, 0.4, 0.06]} c="#7a6a55" />
+      <B p={[-0.8, 0.22, 0]} s={[0.08, 0.44, 0.5]} m={metal} />
+      <B p={[0.8, 0.22, 0]} s={[0.08, 0.44, 0.5]} m={metal} />
+    </group>
+  )
+}
+
+
+// Ch5: the carved Canary pine on the south walk. A pale scar facing the path with the letters cut
+// into it (playtest: "looks like every other pine, carving not visible").
+function CarvedPine() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = 512
+    c.height = 384
+    const g = c.getContext('2d')
+    const grd = g.createRadialGradient(256, 192, 40, 256, 192, 240)
+    grd.addColorStop(0, 'rgba(196,160,112,1)')
+    grd.addColorStop(0.7, 'rgba(170,132,90,0.95)')
+    grd.addColorStop(1, 'rgba(120,90,60,0)')
+    g.fillStyle = grd
+    g.beginPath()
+    g.ellipse(256, 192, 240, 180, 0, 0, Math.PI * 2)
+    g.fill()
+    g.textAlign = 'center'
+    g.font = 'bold 74px Georgia, serif'
+    for (const [dx, col] of [[3, 'rgba(240,215,170,0.6)'], [0, 'rgba(62,40,24,0.95)']]) {
+      g.fillStyle = col
+      g.fillText('J.X. ♥ Y.C.', 256 + dx, 170 + dx)
+      g.fillText('2019', 256 + dx, 260 + dx)
+    }
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    return t
+  }, [])
+  if (!PINE_CARVED) return null
+  const { x, z } = PINE_CARVED
+  const y = heightAt(x, z)
+  // face the walk (x = 0)
+  const yaw = Math.atan2(-x, 0)
+  return (
+    <group position={[x, y + 1.45, z]} rotation={[0, yaw, 0]}>
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[0.49, 0.48, 0.55, 16, 1, true, -0.6, 1.2]} />
+        <meshStandardMaterial map={tex} transparent depthWrite={false} roughness={1} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  )
+}
+
+// Ch5: loose earth piled against the foot of the dinosaur plinth's back, until it's dug away.
+function DigMound() {
+  const show = useGame((s) => s.chapter === 5 && !s.flags.dinoDig)
+  if (!show) return null
+  return (
+    <group position={[DINO.x + 3.15, 0, DINO.z + 0.6]}>
+      <mesh position={[0, 0.02, 0]} scale={[0.7, 0.32, 1.5]}>
+        <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#6b4f33" roughness={1} />
+      </mesh>
+      <mesh position={[0.35, 0.05, -0.5]} scale={[0.35, 0.18, 0.45]}>
+        <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#5a4029" roughness={1} />
+      </mesh>
+    </group>
+  )
+}
+
+export function StoryProps() {
+  return (
+    <>
+      <Gate />
+      {/* the shuttle is heard (audio.js), not seen: Shuyang cut the model 12-06 */}
+      <ApBoxes />
+      <FallenLamp />
+      {OLD_ART ? <RoofCable /> : <RoofSolar />}
+      <RvGlow />
+      <SolarLights />
+      <PlantSign />
+      <Vent />
+      <Crack />
+      <CarvedPine />
+      <DigMound />
+      {OLD_ART ? <BasementDoor /> : <B23Stairwell />}
+      <NorthBench />
+      {!OLD_ART && <PlazaScreen />}
+      <StoryFox />
+    </>
+  )
+}
+
+// A fox the story places (store.fox = { pos: [x, z], yaw, pose, y?, path?, speed? }); story code also
+// sets flags.foxScripted so the ambient one hides. Outdoors only.
+function StoryFox() {
+  const fox = useGame((s) => s.fox)
+  const where = useGame((s) => s.where)
+  if (!fox || where !== 'outside') return null
+  if (fox.path) return <FoxPatrol path={fox.path} speed={fox.speed || 2.1} rest={fox.rest || [5, 11]} shy={fox.shy ?? 4.5} />
+  const [x, z] = fox.pos
+  return <Fox position={[x, heightAt(x, z) + (fox.y || 0), z]} yaw={fox.yaw || 0} pose={fox.pose || 'sit'} />
+}
