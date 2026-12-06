@@ -28,6 +28,29 @@ export function signalAt(x, z, where) {
   return best
 }
 
+// Which AP the Prismbook is on: the one with the most bars (the nearer one on a tie).
+export function apAt(x, z, where) {
+  const s = G()
+  if (where && where !== 'outside' && where !== 'roof') {
+    const r = ROOMS[where]
+    if (!r || where === 'basement') return null
+    ;[x, z] = r.outside
+  }
+  let best = null
+  let bars = 0
+  let dist = Infinity
+  for (const ap of APS) {
+    const st = s.aps[ap.id]
+    if (!st || st === 'off') continue
+    const range = st === 'yellow' ? ap.range * 0.55 : ap.range
+    const d = Math.hypot(x - ap.x, z - ap.z)
+    if (d > range) continue
+    const b = Math.min(4, Math.ceil(4 * (1 - d / range) + 0.4))
+    if (b > bars || (b === bars && d < dist)) [best, bars, dist] = [ap.id, b, d]
+  }
+  return best
+}
+
 export function Systems() {
   useFrame((_, dt) => {
     acc += dt
@@ -44,8 +67,10 @@ export function Systems() {
     if (signal !== s.signal) patch.signal = signal
     // battery: drains while the lid is open, charges in the RV once the panel is fixed
     const ff = s.fastForward ? 6 : 1
-    if (s.charging && (s.where === 'rv' || (s.where === 'basement' && s.flags.basementWired))) drain -= step * ff / 0.8
-    else if (s.lid && s.prismOn && !s.batteryFrozen) drain += step * ff / 22
+    // Shuyang 12-06: charging a little slower (was 1%/0.8 s); drain clearly faster, and a 2013
+    // laptop loses charge in standby too (a day of walking used to end at 100%)
+    if (s.charging && (s.where === 'rv' || (s.where === 'basement' && s.flags.basementWired))) drain -= step * ff / 1.0
+    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 10 : 45)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d

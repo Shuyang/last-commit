@@ -8,6 +8,22 @@ import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { closeLid, cutToRv, lieDown, openLid, pick } from './common.js'
 
+// 1-5 (script 12-06): a few seconds after the bot's checklist Dimitri says hello, then naps.
+// Played while the Prismbook is still open on first boot; if it was closed first, at the next
+// open with signal. 1-8 never starts on top of it.
+let introRun = null
+function dimitriIntro() {
+  if (G().flags.dimitriIntro) return null
+  return (introRun ||= (async () => {
+    while (!(G().lid && G().signal > 0 && G().tab !== 'term')) {
+      if (G().flags.dimitriIntro || G().chapter !== 1) return
+      await waitFor('tick')
+    }
+    G().flag('dimitriIntro')
+    await irc('1-5', { from: 3, silentWait: 15000 })
+  })().finally(() => { introRun = null }))
+}
+
 const check = (i, note) => {
   const c = [...G().checklist]
   if (c[i]) c[i] = { ...c[i], done: true, note }
@@ -105,7 +121,7 @@ export default async function chapter1() {
   setupChapter(1, {
     date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
     charging: false, aps: { ...DEFAULT_APS }, bus: 'here', teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
-    flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: false,
+    flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: true, away: { dimitri: true },
   })
   if (cp(0)) {
     // 1-1 the shuttle
@@ -186,6 +202,9 @@ export default async function chapter1() {
         { text: '回到本频道打卡', done: false },
       ],
     })
+    // Dimitri wakes up for the new name in the channel (only if the lid is still open)
+    await sleep(3500)
+    if (G().lid) await dimitriIntro()
     hint('可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。')
     objective('合上 Prismbook（Esc），去完成清单')
     await closeLid()
@@ -193,6 +212,7 @@ export default async function chapter1() {
   }
   if (cp(3)) {
     // 1-6, 1-7
+    dimitriIntro() // closed before he spoke: he speaks at the next open
     // the objective drops each item as it's done
     const left = ['检查广场喷泉', '检查 B21 正门']
     const show = () => objective(left.length ? left.join(' · ') : '')
@@ -217,6 +237,9 @@ export default async function chapter1() {
   }
   if (cp(4)) {
     // 1-8 meeting Dimitri
+    // not said yet: skip it (never after the evening talk); being said: let him finish
+    G().flag('dimitriIntro')
+    if (introRun) await introRun
     // check in from wherever there is signal (testers were sent back to the RV with full Wi-Fi)
     objective('打开 Prismbook（B），在频道里打卡：输入 !checkin，或直接按 Enter')
     if (G().signal <= 0) hint('这里没有信号。回广场附近再打卡。')
@@ -237,6 +260,7 @@ export default async function chapter1() {
     await irc('1-8', { from: 1 })
     talking = false
     G().set({ clock: '20:15', timeEase: null })
+    G().flag('dimitriMet') // ambient lines may start (ambient.md: ch1 only after 1-8)
 
   }
   if (cp(5)) {

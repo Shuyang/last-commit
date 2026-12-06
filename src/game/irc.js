@@ -89,7 +89,7 @@ async function playLine(l, opts) {
   if (l.kind === 'act') {
     await pause(500, opts)
     if (/is away/.test(l.text)) G().set({ away: { ...G().away, [l.nick]: true } })
-    if (/is back/.test(l.text)) G().set({ away: { ...G().away, [l.nick]: false } })
+    if (/is back/.test(l.text)) G().set({ away: { ...G().away, [l.nick]: false }, ...(l.nick === 'dimitri' ? { dimitriHere: true } : {}) })
     if (l.nick === 'dimitri' && /has joined/.test(l.text)) G().set({ dimitriHere: true })
     const nick = l.nick === PLAYER ? G().nick : l.nick
     G().addMessage({ kind: 'act', nick, text: subst(l.text), stamp })
@@ -119,7 +119,18 @@ async function playLine(l, opts) {
 }
 
 // Play a list of parsed script nodes. Returns the keys picked at each choice.
+let playing = 0
+// a scripted chat is under way (ambient lines wait for it to end)
+export const ircBusy = () => playing > 0
 export async function play(nodes, opts = {}) {
+  playing++
+  try {
+    return await playNodes(nodes, opts)
+  } finally {
+    playing--
+  }
+}
+async function playNodes(nodes, opts = {}) {
   const picked = []
   for (const n of nodes) {
     if (n.type === 'irc') {
@@ -140,11 +151,11 @@ export async function play(nodes, opts = {}) {
         if (first && first.nick === PLAYER && first.kind === 'act') G().addMessage({ kind: 'act', nick: G().nick, text: subst(first.text) })
         else say(PLAYER, first && first.nick === PLAYER ? first.text : opt.text)
         await sleep(300)
-        const sub = await play(rest, opts)
+        const sub = await playNodes(rest, opts)
         picked.push(...sub)
         continue
       }
-      const sub = await play(branch, opts)
+      const sub = await playNodes(branch, opts)
       picked.push(...sub)
     }
   }

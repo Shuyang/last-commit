@@ -166,6 +166,7 @@ kbd {
 .notes p { margin: 0; }
 .notes .names { color: #c8c0a8; }
 .boot { padding: 30px 40px; line-height: 1.7; white-space: pre-wrap; }
+.boot .away-nick { opacity: 0.42; }
 .prism-logo { font-size: 42px; color: #9fd0ff; margin-bottom: 12px; }
 .ldap form { display: flex; margin-top: 8px; }
 .ldap .err { color: #ff8a6a; }

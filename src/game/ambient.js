@@ -1,0 +1,127 @@
+import md from '../../docs/script/ambient.md?raw'
+import { G } from './store.js'
+import { player } from './events.js'
+import { RV } from '../world/layout.js'
+import { apAt } from './Systems.jsx'
+import { ircBusy } from './irc.js'
+import { chime } from './audio.js'
+
+// Short messages from Dimitri while the player walks around (docs/script/ambient.md).
+// The md table gives the lines; the trigger cells are prose, so each id's condition is
+// written out below. Rules (from the md): he only knows which AP the Prismbook is on;
+// stay 3 s; ≥1 bar, he is online, no chat running, no terminal open, not holding E;
+// each id once (flag amb_<id>, kept by saves); ≥90 s between two; no queueing.
+
+// | `id` | chapters | trigger | `<nick> line` / `<nick> line` |
+export const AMBIENT = (() => {
+  const out = []
+  for (const row of md.split('\n')) {
+    const m = /^\|\s*`(a-[\w-]+)`\s*\|/.exec(row)
+    if (!m) continue
+    const cells = row.split('|').map((c) => c.trim())
+    const lines = [...(cells[4] || '').matchAll(/`(<[^>]+>[^`]*)`/g)].map((x) => x[1])
+    if (lines.length) out.push({ id: m[1], lines })
+  }
+  return out
+})()
+
+const plaza = (ap) => ap === 'plaza1' || ap === 'plaza2'
+// in front of B22 (x 11..33, south face z -6), on its path or the paving below it
+const b22Front = (x, z) => x > 9 && x < 35 && z > -7 && z < 1.5
+const rvDist = () => Math.hypot(player.x - RV.x, player.z - RV.z)
+
+const WHEN = {
+  'a-south': (s, ap) => (s.chapter === 1 || s.chapter === 2) && ap === 'south',
+  'a-plaza': (s, ap) => s.chapter === 2 && s.date === '2046-06-15' && plaza(ap),
+  'a-cafe': (s, ap) => s.chapter === 2 && s.aps.b22 === 'on' && ap === 'b22' && b22Front(player.x, player.z),
+  // walking out from the RV: further from it than when the 3 s began
+  'a-roof': (s, ap) => s.chapter === 2 && (s.date === '2046-06-15' || s.date === '2046-06-29') && ap === 'lot' && rvDist() > 4,
+  'a-north': (s, ap) => ap === 'north' && (s.chapter === 3 || (s.chapter === 2 && s.date >= '2046-06-29' && s.flags.foxScripted === false)),
+  // before going up to 2F (the office visit marks it done, see tick)
+  'a-friday': (s, ap) => s.chapter === 3 && s.date === '2046-07-04' && ap === 'b23',
+  'a-coin': (s, ap) => s.chapter === 5 && s.date === '2046-08-02' && plaza(ap),
+  'a-curry': (s, ap) => s.chapter === 5 && s.flags['amb_a-cafe'] && ap === 'b22' && b22Front(player.x, player.z),
+}
+const MOVING_OUT = { 'a-roof': true }
+
+// whole stretches with no ambient lines (md rules)
+function season(s) {
+  switch (s.chapter) {
+    case 1: return !!s.flags.dimitriMet // only after 1-8 ends
+    case 2: return true
+    case 3: return s.date < '2046-07-24' // from 7/24 evening on: nothing
+    case 5: return s.date === '2046-08-02' && s.time !== 'night' // not in the pre-dawn part
+    case 6: return !s.flags.used_6_screenbreaker // 2nd half of chapter 5: until the screen is fixed
+    default: return false // chapter 4: he is silent
+  }
+}
+
+function quiet(s) {
+  return s.phase === 'play' && s.where === 'outside' && s.signal >= 1 &&
+    s.dimitriHere !== false && !s.away?.dimitri &&
+    !ircBusy() && !s.suggest && !s.choice && !s.pick && !s.popup && !s.card && !s.shot &&
+    !s.montage && !s.cinema && !s.frozen && !(s.fade > 0.05) && !s.teleport && !s.lidCue &&
+    !s.freeInput && !s.caption && !(s.hold > 0) && !s.lying && !(s.lid && s.tab === 'term')
+}
+
+let last = -Infinity // when the last one played (performance.now)
+let cand = null // { id, t0, d0 }
+let showing = false
+
+function tick() {
+  const s = G()
+  if (showing || !s.flags) return
+  if (s.chapter === 3 && s.where === 'office' && !s.flags['amb_a-friday']) s.flag('amb_a-friday') // upstairs: too late
+  if (!season(s) || !quiet(s) || performance.now() - last < 90000) return void (cand = null)
+  const ap = apAt(player.x, player.z, s.where)
+  const hit = AMBIENT.find((a) => !s.flags['amb_' + a.id] && WHEN[a.id]?.(s, ap))
+  if (!hit) return void (cand = null)
+  if (cand?.id !== hit.id) return void (cand = { id: hit.id, t0: performance.now(), d0: rvDist() })
+  if (performance.now() - cand.t0 < 3000) return
+  if (MOVING_OUT[hit.id] && rvDist() < cand.d0 + 1) return void (cand = { ...cand, t0: performance.now(), d0: rvDist() })
+  cand = null
+  show(hit)
+}
+
+const MOVE = /^(Key[WASD]|Arrow|Shift|Space)/
+async function show(a) {
+  showing = true
+  last = performance.now()
+  G().flag('amb_' + a.id)
+  const say = (l) => {
+    const m = /^<([^>]+)>\s?(.*)$/.exec(l)
+    if (m) G().addMessage({ nick: m[1], text: m[2], kind: 'msg' })
+  }
+  let skip = false
+  const key = (e) => {
+    // any key skips, except walking (he writes while the player is on the move)
+    if (!e.repeat && !MOVE.test(e.code)) skip = true
+  }
+  window.addEventListener('keydown', key, true)
+  try {
+    try { chime() } catch {}
+    for (const l of a.lines) {
+      say(l)
+      if (skip) continue
+      const ms = Math.min(3600, Math.max(2200, 1200 + l.length * 70))
+      const t0 = performance.now()
+      const open = G().lid // Prismbook open: the line is just in the chat
+      if (!open) G().set({ caption: l })
+      while (!skip && performance.now() - t0 < ms) {
+        await new Promise((r) => setTimeout(r, 100))
+        if (!open && G().caption !== l) skip = true // the story took the caption line
+        if (G().phase !== 'play') skip = true
+      }
+      if (G().caption === l) G().set({ caption: null })
+      if (!skip) await new Promise((r) => setTimeout(r, 350))
+    }
+  } finally {
+    window.removeEventListener('keydown', key, true)
+    if (a.lines.includes(G().caption)) G().set({ caption: null })
+    last = performance.now()
+    showing = false
+  }
+}
+
+if (!globalThis.__lcAmbient) globalThis.__lcAmbient = setInterval(() => tick(), 250)
+export const ambientDebug = { tick, reset: () => { last = -Infinity; cand = null } }

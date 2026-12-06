@@ -63,7 +63,7 @@ function slash(text) {
       s.addMessage({ kind: 'act', nick: s.nick, text: `${s.nick} ${rest.join(' ')}` })
       break
     case 'names':
-      sys(`#campus-watch: @ranger-bot ${s.dimitriHere === false ? '' : 'dimitri '}${s.nick}`)
+      sys(`#campus-watch: @ranger-bot ${s.dimitriHere === false ? '' : s.away?.dimitri ? 'dimitri (away) ' : 'dimitri '}${s.nick}`)
       break
     case 'topic':
       sys(`topic: ${s.topic}`)

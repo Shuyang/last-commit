@@ -5,6 +5,7 @@ import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
 import { player } from './events.js'
 import { remoteShell } from './shell.js'
+import './ambient.js' // Dimitri's short lines while walking (docs/script/ambient.md)
 
 const KEY = 'lastcommit.save'
 
@@ -39,7 +40,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro'])
 
 let resume = null // the save being continued, until its section is reached
 
@@ -92,7 +93,7 @@ setInterval(() => {
   save.snap.sitting = false
   // things picked up or fixed out of order (12-06 freedom): keep them, so Continue
   // doesn't ask for them again. Story flags stay at the section start.
-  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
+  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || k.startsWith('amb_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
   if (s.flags.cableFixed) save.snap.charging = s.charging
   localStorage.setItem(KEY, JSON.stringify(save))
 }, 3000)
@@ -117,7 +118,7 @@ export function setupChapter(n, patch = {}) {
     phase: 'play',
     hasPrism: n > 1,
     lying: false,
-    dimitriHere: n > 1, // /names lists him only after he has joined (ch1 1-8)
+    dimitriHere: true, // on the member list from first boot, away until ch1 1-8 ("* dimitri is back")
     prismOn: n > 1,
     screen: n > 1 ? 'main' : 'off',
     charging: n > 1,
@@ -146,7 +147,7 @@ export function setupChapter(n, patch = {}) {
     signalCap: null,
     battery: 60,
     topic: "campus watch | leave a message | stop asking what's for lunch in here",
-    away: { dimitri: false },
+    away: { dimitri: n === 1 },
     ...patch,
   })
 }

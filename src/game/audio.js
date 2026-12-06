@@ -364,7 +364,8 @@ function notify() {
 }
 
 // a message is waiting and the lid is shut: the Prismbook chimes (repeats every 25 s)
-function chime() {
+export function chime() {
+  if (muted || !ctx) return
   blip({ freq: 1175, dur: 0.16, vol: 0.07 })
   blip({ freq: 1568, dur: 0.22, vol: 0.06, at: 0.13 })
   blip({ freq: 2349, dur: 0.3, vol: 0.035, at: 0.13 })

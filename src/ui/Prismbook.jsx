@@ -104,7 +104,7 @@ function Irc() {
             const st = G()
             const pool = word.startsWith('/')
               ? ['/help', '/whois', '/names', '/me', '/away', '/topic']
-              : [...(st.dimitriHere === false ? [] : ['dimitri']), 'ranger-bot', st.nick]
+              : ['dimitri', 'ranger-bot', st.nick]
             const hit = pool.find((w) => w.toLowerCase().startsWith(word) && w.toLowerCase() !== word)
             if (!hit) return
             const head = text.slice(0, text.length - m[1].length)
