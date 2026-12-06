@@ -8,7 +8,7 @@ import { player } from '../events.js'
 
 // 2-6f: sitting in the middle of the north walk, back to the player, facing B23
 const WALK_FOX = { pos: [0.2, -19.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
-import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, RV_IN } from './common.js'
+import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN } from './common.js'
 
 export default async function chapter2() {
   setupChapter(2, { date: '2046-06-15', battery: 100, // charged overnight in the RV (testers: dropped to 72 under a ⚡)
@@ -71,7 +71,13 @@ export default async function chapter2() {
     // the pedestal's back is where the story is; say so (playtest: looking at the skeleton didn't count)
     objective('台座背面好像写满了签名，绕过去看看')
     hint('绕到台座背面')
-    await waitUse('signatures', '看台座背面', { early: true })
+    // the front plaque too: the chat quotes it (r26: "铭牌我看了" though it was never read)
+    const need = new Set(['signatures', 'plaque'])
+    while (need.size) {
+      need.delete(await waitUse([...need], null, { early: true }))
+      if (need.has('plaque')) objective('台座正面还有一块铭牌，看看')
+      else if (need.has('signatures')) objective('台座背面好像写满了签名，绕过去看看')
+    }
     check(G().checklist.length > 1 ? 1 : 0)
     G().set({ clock: '12:10' })
     objective('跟老季说说那具恐龙骨架')
@@ -81,8 +87,14 @@ export default async function chapter2() {
 
   }
   if (cp(3)) {
-    // 2-4 evening: no walk back, cut to the RV at dusk, then talk
+    // 2-4 evening. r26: the cut came right after the dino chat; now the player may stay in the
+    // yard a while (and walk back), or go straight back
     await closeLid()
+    const how = await pick('回 RV', ['直接回去', '在院子里再待一会儿，自己走回去'])
+    if (how === 1) {
+      objective('回 RV（不急）')
+      await arrive('rv')
+    }
     await cutToRv({ label: '傍晚', time: 'dusk', clock: '19:20' })
     await openLid()
     await irc('2-4')
@@ -115,7 +127,7 @@ export default async function chapter2() {
       await sleep(13000)
       G().set({ fox: null, flags: { ...G().flags, foxScripted: false } })
     })()
-    await openLid()
+    await openLid('老季发来了消息。按 B 打开 Prismbook')
     await irc('2-6')
     checklist('B23 北侧：记录外墙裂缝')
     await closeLid()

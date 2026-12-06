@@ -2,6 +2,7 @@
 // has it; chapters add onUse handlers or wait on ids with waitUse().
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade } from './director.js'
+import { player } from './events.js'
 import { block, examine } from '../story/script.js'
 import { DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
@@ -65,7 +66,7 @@ export function registerThings() {
   })
   // The Commons screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
   const SC = PLAZA_SCREEN
-  thing({ id: 'b21screen', pos: [SC.x, 7.2, SC.z + 0.1], range: 16, prompt: '看大屏幕', when: (s) => s.chapter < 6, text: () => examine('1-7', '看大屏幕') })
+  thing({ id: 'b21screen', pos: [SC.x, 7.2, SC.z + 0.1], range: 12, prompt: '看大屏幕', when: (s) => s.chapter < 6 && player.z > SC.z + 4, text: () => examine('1-7', '看大屏幕') }) // not from under it at B23's door (r26)
   thing({ id: 'screenback', pos: [SC.x + 3.0, 5.7, SC.z - 0.3], range: 7, lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏背面', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })
   thing({ id: 'screenpanel', pos: [SC.x + 3.45, 0.6, SC.z - 0.9], range: 2.6, prompt: '看那块灯板', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: ['一块拆下来的 LED 灯板，面朝下靠在立柱上，落满了灰。'] })
   thing({ id: 'screenplug', pos: [SC.x + 5.1, 0.3, SC.z + 1.35], range: 2.4, prompt: '看插头', when: (s) => s.chapter === 6 && !s.flags.screenPlugged, text: () => ['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0)] })
@@ -75,7 +76,7 @@ export function registerThings() {
   thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', text: () => examine('2-6f', '小牌子') })
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && s.time === 'night', text: [] })
-  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 5,
+  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
     onUse: async () => { await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note'); G().addName('Julian Morales', '楼梯间的保洁排班表') } })
   thing({
     id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
