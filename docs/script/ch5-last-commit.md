@@ -552,14 +552,14 @@ THE 502s · 2019
 
 （12-06 Shuyang：找名字的彩蛋和计数，清单见 `names.md`。）`vim humans.txt` 里选「插入笔记本里的名字」之后、三个选择之前，老季按玩家抄到的名字总数说一句。三段只播一段：
 
-【不到 25 个】
+【不到 30 个】
 ```
 <dimitri> 你抄了多少个
 <liny> （N 个）
 <dimitri> 够了。本来就不会全
 ```
 
-【25 到 51 个】
+【30 到 63 个】
 ```
 <dimitri> 你抄了多少个
 <liny> （N 个）
@@ -567,10 +567,10 @@ THE 502s · 2019
 <dimitri> 你走的路比我三十一年走的还多
 ```
 
-【52 个，全找到】
+【64 个，全找到】
 ```
 <dimitri> 你抄了多少个
-<liny> 五十二个。能找到的都在这儿了
+<liny> 六十四个。能找到的都在这儿了
 <dimitri> ……
 <dimitri> Priya 找了三天，没你找得多
 <dimitri> 别告诉她
@@ -781,6 +781,7 @@ Gordon Hartley           gordon     1999
 | `Stan Nowicki` | `<dimitri> Stan Nowicki。这个我真不认识` / `<dimitri> 比公司来得还早。行，盖楼的也算` |
 | `Dmitry Sokolov` | `<dimitri> Dmitry。另一个 Dmitry` / `<dimitri> 我收了他十年的邮件。他也收了我的` |
 | `Marguerite Dubois` | `<dimitri> Marguerite。第一个巡护员` / `<dimitri> 她第一天就问我是不是 bot` |
+| `Jiayi Tang` | `<dimitri> Jiayi。星期五的麻将` / `<dimitri> 我输给她的比工资多` |
 | `Ian C.` | `<dimitri> Ian。你前面那个。两个星期，说这儿太安静` / `<dimitri> 两个星期也算` |
 | `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
 | `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |

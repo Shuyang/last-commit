@@ -9,15 +9,15 @@
 - **怎么抄：** 和现在一样。走近，按 E，弹出那样东西上的字，最后一行 `（抄下来了。）`，名字进 Prismbook 笔记本的「名字」页。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Priya、Camille、Sven）不重复加行，只计数。
-- **计数：** 一共 **52 个名字**（主线 13 + 彩蛋 39；12-06 Shuyang：凑到 50 个左右）。
+- **计数：** 一共 **64 个名字**（主线 13 + 彩蛋 51；12-06 Shuyang：凑到 50 个左右，后来又在办公室里加了一批亚裔名字）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 52`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 64`。
 - **成就 = 标题画面的「名字」页**（12-06 Shuyang）：标题画面（封面）加一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 52`。找全时：`names found: 52 / 52 · everyone you could find`。
+  - 页眉：`names found: N / 64`。找全时：`names found: 64 / 64 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the crape myrtle`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 52` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 64` 和一行 `nobody yet.`
 
 ## 主线上的 13 个
 
@@ -82,9 +82,27 @@
 
 
 
+## 彩蛋 · 第三批 12 个：B23 二楼办公室（12-06 Shuyang：写程序的亚裔很多，办公室里再加点）
+
+都在 B23 二楼那层开放办公区里（第三章起），老季他们组的桌子周围和茶水间。
+
+| # | 在哪 | 实物上的字（英文原样） | 名字 | 年份 |
+| --- | --- | --- | --- | --- |
+| 35 | 茶水间冰箱门上的便签 | `whoever took my bento: I know.` / `— Haruka Nishimura` | Haruka Nishimura | 无 |
+| 36 | 白板旁的零食轮值表 | `STANDUP SNACKS` / `Mon  Karthik Subramanian` / `Tue  Wenjing Zhao` / `Wed  Linh Pham` / `Thu  (nobody)` / `Fri  Kenji (sorry)` | Karthik Subramanian；Wenjing Zhao；Linh Pham | 无 |
+| 37 | 一盆枯掉的绿植上的插牌 | `please water. Jiho Seo is on leave until` / `(never mind)` | Jiho Seo | 无 |
+| 38 | 白板角落的三行字，三种笔迹 | `tabs. — Sneha Kulkarni` / `spaces. — Yu-ting Hsieh` / `the agents don't care. — the agents` | Sneha Kulkarni；Yu-ting Hsieh | 无 |
+| 39 | 架子上的小奖杯 | `MOST LGTMs 2031` / `Haoran Sun` | Haoran Sun | 2031 |
+| 40 | 一台显示器边框上的便签 | `Quang Huynh owes this team hotpot.` / `— everyone` | Quang Huynh | 无 |
+| 41 | 小会议室门口的预订牌 | `BOOKED: Divya Menon` / `recurring · forever` | Divya Menon | 无 |
+| 42 | 一张桌子底下的麻将盒 | `Friday 5 pm. bring cash.` / `— Jiayi Tang` | Jiayi Tang | 无 |
+| 43 | 挂钩上的一张备用工牌 | `SPARE BADGE · Minseo Kwon` / `(lost: 4 times)` | Minseo Kwon | 无 |
+
+（9 处，12 个名字。结尾老季会说话的再加一个：Jiayi Tang。）
+
 ## 结尾
 
-抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中五个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Mehmet Yilmaz、Stan Nowicki、Dmitry Sokolov、Marguerite Dubois。
+抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中六个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Mehmet Yilmaz、Stan Nowicki、Dmitry Sokolov、Marguerite Dubois、Jiayi Tang。
 
 ## 「名字」页上每个名字后面的小字（英文）
 
@@ -131,3 +149,12 @@
 | Tevita Fifita | `an access point` |
 | Lorenzo Ricci | `a parking space` |
 | Nomvula Dlamini | `a ribbon on a pine` |
+| Haruka Nishimura | `the fridge` |
+| Karthik Subramanian、Wenjing Zhao、Linh Pham | `the snack rota` |
+| Jiho Seo | `a dead plant` |
+| Sneha Kulkarni、Yu-ting Hsieh | `the whiteboard` |
+| Haoran Sun | `a trophy` |
+| Quang Huynh | `a sticky note` |
+| Divya Menon | `a meeting room` |
+| Jiayi Tang | `a mahjong box` |
+| Minseo Kwon | `a spare badge` |
