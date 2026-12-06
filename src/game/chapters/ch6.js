@@ -265,7 +265,7 @@ export default async function chapter6() {
     while (!chatDone && Date.now() - t1 < (G().lid ? 60000 : 25000)) await waitFor('tick')
     await sleep(4000)
     if (G().lid) {
-      hint('合上盖子，看屏幕。')
+      hint('合上 Prismbook，看屏幕。')
       G().set({ lidCue: 'close' })
       const t2 = Date.now()
       while (G().lid && Date.now() - t2 < 20000) await waitFor('tick')

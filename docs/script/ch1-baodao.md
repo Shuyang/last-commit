@@ -104,7 +104,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 
 ## 1-5 第一次开盖
 
-【场景】打开 Prismbook 的盖子（教学：按 `B` 开盖，`Esc` 合盖）。
+【场景】打开 Prismbook（教学：按 `B` 打开，`Esc` 合上。UI 和提示里一律说「打开 / 合上 Prismbook」，不说「盖子」，12-06 Shuyang）。
 
 【画面】开机画面，一个棱镜形状的 logo，然后：
 
@@ -187,7 +187,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 （这是全游戏 AI 的样子：有礼貌，有边界，什么都帮不上。）
 
-【教学提示】`合上盖子，去完成清单。盖子合上时你是离线的。`
+【教学提示】`合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。`
 
 ## 1-6 喷泉
 

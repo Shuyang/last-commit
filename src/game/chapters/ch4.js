@@ -29,7 +29,7 @@ export default async function chapter4() {
     await waitUse('tower', '晃一下鼠标', { replace: true })
     await popup(['桌上的键盘缺了一半键帽，按下去没反应。', '晃一下鼠标，屏保 still here. 消失，露出登录界面。'])
     objective('在 Prismbook 的终端里连过去：ssh dimitri@10.0.3.1')
-    hint('开盖（B），切到终端（Alt+2）。输入时按 Tab 可以补全')
+    hint('打开 Prismbook（B），切到终端（Alt+2）。输入时按 Tab 可以补全')
     await openLid()
     G().set({ tab: 'term' })
     G().termPrint(`Prismbook terminal · type help`)
@@ -106,7 +106,7 @@ export default async function chapter4() {
     await irc('4-7')
     // one optional line for him, then close the lid (12-06: was up to three 25 s waits at a silent input)
     G().set({ dimitriLive: true, inputHint: '给老季留一句话（可以不留）' })
-    hint('给老季留一句话（可以不留）。合上盖子就过去了')
+    hint('给老季留一句话（可以不留）。合上 Prismbook 就过去了')
     const words = []
     const t = await Promise.race([freeText(14000), waitFor('lid', (v) => !v).then(() => null)])
     if (t) words.push(t)

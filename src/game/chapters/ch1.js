@@ -173,8 +173,8 @@ export default async function chapter1() {
   }
   if (cp(2)) {
     // 1-5 first boot
-    objective('打开 Prismbook 的盖子')
-    await openLid('按 B 打开盖子，Esc 合上', 'open')
+    objective('打开 Prismbook')
+    await openLid('按 B 打开 Prismbook，Esc 合上', 'open')
     await bootAndLdap()
     await irc('1-5', { to: 1 })
     G().set({
@@ -184,8 +184,8 @@ export default async function chapter1() {
         { text: '回到本频道打卡', done: false },
       ],
     })
-    hint('可以在输入框里打字。合上盖子，去完成清单。盖子合上时你是离线的。')
-    objective('合上盖子（Esc），去完成清单')
+    hint('可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。')
+    objective('合上 Prismbook（Esc），去完成清单')
     await closeLid()
 
   }
