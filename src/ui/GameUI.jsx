@@ -303,14 +303,15 @@ function Objective() {
   )
 }
 
-// An on-screen choice from the story (common.js pick): 1 / 2, Enter takes the first.
+// An on-screen choice from the story (common.js pick): number keys or a click.
 function Pick() {
   const p = useGame((s) => s.pick)
   useEffect(() => {
     if (!p) return
     const k = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
-      const n = e.code.startsWith('Digit') ? Number(e.code.slice(5)) - 1 : e.code === 'Enter' ? 0 : -1
+      // digits only: Enter is for chat and skipping, so it never picks (Shuyang 12-06)
+      const n = e.code.startsWith('Digit') ? Number(e.code.slice(5)) - 1 : -1
       if (n >= 0 && n < p.options.length) { e.preventDefault(); p.resolve(n) }
     }
     window.addEventListener('keydown', k)
@@ -321,7 +322,7 @@ function Pick() {
     <div className="pick">
       <div className="pick-q">{p.question}</div>
       {p.options.map((o, i) => (
-        <button key={i} className={i === 0 ? 'on' : ''} onClick={() => p.resolve(i)}>
+        <button key={i} onClick={() => p.resolve(i)}>
           <kbd>{i + 1}</kbd> {o}
         </button>
       ))}

@@ -55,7 +55,7 @@ export async function termStep(name) {
   G().set({ needTab: null })
 }
 
-// A two-way choice on screen (keys 1 / 2, Enter = the first). Resolves with the index.
+// A two-way choice on screen (number keys 1 / 2; Enter never picks). Resolves with the index.
 export function pick(question, options) {
   return new Promise((resolve) => {
     G().set({ pick: { question, options, resolve: (i) => { G().set({ pick: null }); resolve(i) } } })

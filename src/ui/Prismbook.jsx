@@ -93,6 +93,23 @@ function Irc() {
           value={s.suggest ?? text}
           readOnly={!!s.suggest}
           onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            // Tab completes a nick or a /command, like a real IRC client (Shuyang 12-06)
+            if (e.key !== 'Tab' || s.suggest) return
+            e.preventDefault()
+            const m = text.match(/(\S*)$/)
+            const word = m[1].toLowerCase()
+            if (!word) return
+            const st = G()
+            const pool = word.startsWith('/')
+              ? ['/help', '/whois', '/names', '/me', '/away', '/topic']
+              : [...(st.dimitriHere === false ? [] : ['dimitri']), 'ranger-bot', st.nick]
+            const hit = pool.find((w) => w.toLowerCase().startsWith(word) && w.toLowerCase() !== word)
+            if (!hit) return
+            const head = text.slice(0, text.length - m[1].length)
+            const tail = word.startsWith('/') ? ' ' : head.trim() ? ' ' : ': '
+            setText(head + hit + tail)
+          }}
           placeholder={s.inputHint || t('typeHere')}
           className={s.suggest ? 'suggest' : ''}
         />
