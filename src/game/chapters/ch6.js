@@ -139,7 +139,7 @@ async function montageNames(lines) {
     const p = Math.min(3, (3 * j) / N)
     const a = Math.min(2, Math.floor(p))
     const k = Math.min(1, p - a)
-    const mins = 19 * 60 + 50 + Math.round((50 * j) / N)
+    const mins = 19 * 60 + 50 + Math.round((75 * j) / N) // 19:50 → 21:05 (script 12-06)
     G().set({
       skyMix: { a: SKY[a], b: SKY[a + 1], k, n: j }, time: k < 0.5 ? SKY[a] : SKY[a + 1],
       clock: `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`,
@@ -286,7 +286,7 @@ export default async function chapter6() {
     // the names roll; the sky goes gold → pink → deep blue → night
     G().set({ clock: '19:50' })
     await montageNames(lines)
-    G().set({ time: 'night', clock: '20:45', skyMix: null })
+    G().set({ time: 'night', clock: '21:05', skyMix: null })
     // the goodbye: no 明天见, no 待会儿见
     await sleep(1500 / (G().fastForward ? 8 : 1))
     await typed(FAREWELL, G().fastForward ? 8 : 1, 1.35) // md: slower than the asides

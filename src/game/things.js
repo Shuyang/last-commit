@@ -199,7 +199,7 @@ export function registerThings() {
     id: 'b23stairs', pos: [B23_STAIRS.x + 0.35, -0.4, B23_STAIRS.z], range: 2.4, door: true, face: false, prompt: (st) => (st.flags.basementOpen ? '开门' : '看门'),
     onUse: () => (G().flags.basementOpen ? enterRoom('basement', [ROOMS.basement.x + 5.4, ROOMS.basement.z + 2.6], 90) : (sfx('locked'), popup(examine('2-7', '门')))),
   })
-  thing({ id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2, prompt: '看读卡器', text: (s) => (s.flags.basementOpen ? ['读卡器亮着绿灯。'] : examine('2-7', '读卡器')) })
+  thing({ id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2, prompt: '看读卡器', text: (s) => (s.flags.basementOpen ? ['读卡器亮着绿灯。屏幕上一行字：', `TEMP ACCESS · ${s.nick} · UNTIL 08/31`] : examine('2-7', '读卡器')) })
   thing({
     id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 2, prompt: '看墙上的值班表',
     onUse: async () => {
@@ -268,18 +268,22 @@ export function registerThings() {
   thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', when: (s) => s.flags.screenOn, text: ['黑底，手写体的名字，慢慢地、慢慢地往上移。'] })
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 
-  // ---- the name hunt: small things with a name on them (NameSpotsFable.jsx, names.md) ----
-  // no hints, no compass; the first E copies the names (director.use → names.js EGGS)
-  for (const [id, [x, y, z, where]] of Object.entries(EGG_SPOTS)) {
-    const eid = id === 'mug' ? 'officemug' : id // things.js already has the basement mug
-    thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: 2, prompt: EGG_PROMPTS[id] || '看看',
-      text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
-  }
-
   // ---- the pine with names on it ----
   if (PINE_CARVED) thing({ id: 'pine', pos: [PINE_CARVED.x, 1.4, PINE_CARVED.z], range: 2.2, prompt: '看树干', onUse: async () => {
     if (G().chapter < 5) return popup(['一棵老松树。树皮一片一片的，像鱼鳞。'])
     await popup(pineText())
     readPine()
   } })
+  // ---- the name hunt: small things with a name on them (NameSpotsFable.jsx, names.md) ----
+  // no hints, no compass; the first E copies the names (director.use → names.js EGGS)
+  // runs last: a spot that is an existing thing (rvvest, northbench, swimbook, printer) keeps it
+  for (const [id, [x, y, z, where]] of Object.entries(EGG_SPOTS)) {
+    const eid = id === 'mug' ? 'officemug' : id // things.js already has the basement mug
+    if (things.has(eid)) continue
+    thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: 2, prompt: EGG_PROMPTS[id] || '看看',
+      text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
+  }
+  // on a texture only (the Human Voices launch poster in the office)
+  thing({ id: 'launchposter', where: 'office', pos: rp('office', 5.35, 1.4, 5.98), range: 2.2, prompt: EGG_PROMPTS.launchposter,
+    text: (s) => (s.flags.egg_launchposter ? EGGS.launchposter.lines : ['Human Voices 上线的海报。']) })
 }

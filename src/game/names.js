@@ -67,7 +67,7 @@ export function remember(name) {
 // No compass, no objective, no hint. One E copies every name there.
 export const EGGS = {
   rvvest: { lines: ['领口的标签：', 'GROUNDS CREW · property of Hector Salazar'], names: ['Hector Salazar'] },
-  booth: { lines: ['钥匙柜里挂着一块牌子：', 'B25 roof key — sign out with Farid Haidari'], names: ['Farid Haidari'] },
+  boothkey: { lines: ['钥匙柜里挂着一块牌子：', 'B25 roof key — sign out with Farid Haidari'], names: ['Farid Haidari'] },
   coins: { lines: ['硬币里有一枚纪念章：', '10 YEARS · LOGOOG · Ingrid Halvorsen'], names: ['Ingrid Halvorsen'] },
   northbench: { lines: ['椅背上一块小铜牌：', "Reserved for Abebe Girma's 3 pm nap. est. 2014"], names: ['Abebe Girma'] },
   flamingo: { lines: ['火烈鸟肚子底下写着：', 'adopted by Paloma Ferreira. his name is Kevin.'], names: ['Paloma Ferreira'] },
@@ -91,7 +91,7 @@ export const EGGS = {
   rack7: { lines: ['机柜上的标签：', 'rack 7 · if lost, return to Sven Lindqvist'], names: ['Sven Lindqvist'] },
   // second batch (spots come from the visuals thread as they're built)
   rvposter: { lines: ['海报右下角，记号笔写的：', "first one here. it's quiet. you'll like it.", '— Marguerite Dubois, ranger no. 1, 2043'], names: ['Marguerite Dubois'] },
-  rvbench3: { lines: ['抽屉底下压着一本登记本：', 'RANGER LOG — sign when you leave', '2043 Marguerite D.', '2044 Kwame Mensah', '2044 Leilani Kahale', '2045 Astrid Nilsen', '2046 Ian C.', '2046 ____________'], names: ['Marguerite Dubois', 'Kwame Mensah', 'Leilani Kahale', 'Astrid Nilsen', 'Ian C.'] },
+  rangerlog: { when: (s) => s.flags.rvDrawer, lines: ['抽屉底下压着一本登记本：', 'RANGER LOG — sign when you leave', '2043 Marguerite D.', '2044 Kwame Mensah', '2044 Leilani Kahale', '2045 Astrid Nilsen', '2046 Ian C.', '2046 ____________'], names: ['Marguerite Dubois', 'Kwame Mensah', 'Leilani Kahale', 'Astrid Nilsen', 'Ian C.'] },
   shuttlebench: { lines: ['长椅上刻着：', 'Deja & Imani missed the 5:15. again.'], names: ['Deja', 'Imani'] },
   wifinotice: { lines: ['Wi-Fi 告示底下有人手写了一行：', 'Wi-Fi questions → Siobhan Kelly, helpdesk.', '(the password has not changed. please stop.)'], names: ['Siobhan Kelly'] },
   techjar: { lines: ['罐子上贴着一张便签：', 'tech debt jar · IOU $5 — Anjali Deshmukh'], names: ['Anjali Deshmukh'] },
@@ -104,23 +104,23 @@ export const EGGS = {
   // the bottom line is under the leaves until chapter 4 clears them
   plantsign: { when: (s) => s.flags.vinesCleared, lines: ['导览牌最下面一行小字：', 'Campus plant guide · drawn by Soo-ah Han'], names: ['Soo-ah Han'] },
   // third batch: the B23 2F office
-  fridge: { lines: ['冰箱门上的便签：', 'whoever took my bento: I know.', '— Haruka Nishimura'], names: ['Haruka Nishimura'] },
+  fridgenote: { lines: ['冰箱门上的便签：', 'whoever took my bento: I know.', '— Haruka Nishimura'], names: ['Haruka Nishimura'] },
   snackrota: { lines: ['白板旁的零食轮值表：', 'STANDUP SNACKS', 'Mon  Karthik Subramanian', 'Tue  Wenjing Zhao', 'Wed  Linh Pham', 'Thu  (nobody)', 'Fri  Kenji (sorry)'], names: ['Karthik Subramanian', 'Wenjing Zhao', 'Linh Pham'] },
-  deadplant: { lines: ['枯掉的绿植上插着一张牌：', 'please water. Jiho Seo is on leave until', '(never mind)'], names: ['Jiho Seo'] },
+  planttag: { lines: ['枯掉的绿植上插着一张牌：', 'please water. Jiho Seo is on leave until', '(never mind)'], names: ['Jiho Seo'] },
   tabsspaces: { lines: ['白板角落，三种笔迹：', 'tabs. — Sneha Kulkarni', 'spaces. — Yu-ting Hsieh', "the agents don't care. — the agents"], names: ['Sneha Kulkarni', 'Yu-ting Hsieh'] },
   trophy: { lines: ['架子上一个小奖杯：', 'MOST LGTMs 2031', 'Haoran Sun'], names: ['Haoran Sun'] },
-  hotpot: { lines: ['显示器边框上的便签：', 'Quang Huynh owes this team hotpot.', '— everyone'], names: ['Quang Huynh'] },
-  meetingroom: { lines: ['小会议室门口的预订牌：', 'BOOKED: Divya Menon', 'recurring · forever'], names: ['Divya Menon'] },
+  hotpotnote: { lines: ['显示器边框上的便签：', 'Quang Huynh owes this team hotpot.', '— everyone'], names: ['Quang Huynh'] },
+  bookedplate: { lines: ['小会议室门口的预订牌：', 'BOOKED: Divya Menon', 'recurring · forever'], names: ['Divya Menon'] },
   mahjong: { lines: ['桌子底下一个麻将盒：', 'Friday 5 pm. bring cash.', '— Jiayi Tang'], names: ['Jiayi Tang'] },
   sparebadge: { lines: ['挂钩上一张备用工牌：', 'SPARE BADGE · Minseo Kwon', '(lost: 4 times)'], names: ['Minseo Kwon'] },
 }
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
-  bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
+  boothkey: '看钥匙柜', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
-  fridge: '看冰箱', snackrota: '看轮值表', deadplant: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpot: '看便签',
-  meetingroom: '看预订牌', mahjong: '看麻将盒', sparebadge: '看工牌',
+  fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',
+  bookedplate: '看预订牌', mahjong: '看麻将盒', sparebadge: '看工牌',
 }
 
 // copy an egg's names (once); returns the popup lines to add, or null

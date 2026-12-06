@@ -5,6 +5,7 @@ import { arrive, caption, card, clearTarget, fade, hint, irc, objective, popup, 
 import { player } from '../events.js'
 import { block, examine } from '../../story/script.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
+import { RESERVED } from '../shell.js'
 import { closeLid, cutToRv, lieDown, openLid, pick } from './common.js'
 
 const check = (i, note) => {
@@ -28,8 +29,9 @@ export async function bootAndLdap() {
   let second
   while (true) {
     second = await waitFor('ldap')
-    if (second !== first) break
-    G().set({ ldap: { value: 'yaox', error: taken(second) } })
+    // the people in the story have theirs already (usernames are company-wide, never reused)
+    if (second !== first && !RESERVED.has(second.toLowerCase())) break
+    G().set({ ldap: { value: second === first || RESERVED.has(second.toLowerCase()) ? 'yaox' : second, error: taken(second) } })
   }
   G().set({ firstNick: first, nick: second, screen: 'boot', bootLines: [`✓ Welcome, ${second}.`, '  Your username has been created. It will always be yours.', ''] })
   await sleep(1800)

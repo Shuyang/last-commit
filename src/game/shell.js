@@ -81,6 +81,8 @@ const KNOWN_USERS = {
   'Aiko Nakamura': 'aiko', 'Sven Lindqvist': 'sven', 'Chidi Okafor': 'chidi', 'Ruth Abernathy': 'ruth', 'Camille Moreau': 'cmoreau',
   'Lan Shen': 'lans', 'Olu Adeyemi': 'olu', 'Kenji Watanabe': 'kwatanabe', Claude: 'claude',
 }
+// usernames the player can't register: the people in the story, and the bot (script 12-06)
+export const RESERVED = new Set([...Object.values(KNOWN_USERS), 'ranger-bot', 'rangerbot', 'ranger'])
 const NICKS = ['moose', 'pixel', 'bear', 'sparky', 'noodle', 'otter', 'kiwi', 'ziggy', 'mango', 'dash', 'tank', 'fuzz', 'patch', 'bits', 'zed',
   'moss', 'kite', 'rook', 'juno', 'bowtie', 'nacho', 'quokka', 'sprout', 'tofu', 'biscuit', 'lark', 'comet', 'wren', 'yeti', 'fern',
   'echo', 'rusty', 'sable', 'pip', 'orca', 'tango', 'gizmo', 'banjo', 'pickle', 'blink', 'zork', 'spud', 'mochi', 'boba', 'gecko', 'jinx',
