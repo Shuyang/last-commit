@@ -229,7 +229,8 @@ users: ranger-bot, dimitri (away)
 
 **（回到主线）**
 ```
-<dimitri> 清单先做。bot 会记仇
+<dimitri> bot 给你列清单了吧。做不做都行，没人查
+<dimitri> 出去走走倒是真的
 <dimitri> 我去睡个午觉。傍晚再说
 <yaox> 现在四点半了
 <dimitri> 退休的人几点睡都叫午睡
@@ -281,8 +282,8 @@ users: ranger-bot, dimitri (away)
 <yaox> !checkin
 <ranger-bot> 已打卡。今日清单完成 3/3。做得好。
 * dimitri is back
-<dimitri> 做完了？
-<dimitri> 三项都做了。Ian 第一天只做了两项
+<dimitri> 还真去做了
+<dimitri> 三项都做了。Ian 第一天只做了两项，也没人说他
 <dimitri> 他干了两周就走了，说太安静
 ```
 
