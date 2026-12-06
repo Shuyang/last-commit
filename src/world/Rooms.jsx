@@ -6,7 +6,7 @@ import { ROOMS } from './layout.js'
 import { textTexture } from './textures.js'
 import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
-import { BasementDecor, LobbyDecor, OfficeDecor, OLD_ROOMS as OLD, RVDecor } from './RoomsFable.jsx'
+import { BasementDecor, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, RVDecor } from './RoomsFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks, ScreenPlug } from './RoomPropsFable.jsx'
 import { BasementRackLabel, LobbyNameplate, OfficeCoffee } from './NameSpotsFable.jsx'
 
@@ -29,7 +29,8 @@ export const ROOM_COLLIDERS = {
   office: [
     ...[-5, 0, 5].flatMap((x) => [box('office', x, -2, 2.4, 1.2), box('office', x, 2.2, 2.4, 1.2)]),
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition
-    box('office', 8.2, -4.5, 0.9, 0.7), // printer
+    box('office', 6.95, -5.3, 0.9, 0.7), // printer
+    box('office', 8.3, 1.45, 1.4, 4.0), // stair opening and its rail (RoomsFable OFFICE_STAIR)
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
   ],
 }
@@ -57,14 +58,20 @@ function Panel({ p, s, lines, opts, rot = [0, 0, 0], glow = 1, art }) {
 }
 
 // Four walls, a floor and a ceiling. Walls cast shadows so the sun can't get in.
-function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, children }) {
+function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, children }) {
   const { x, z, w, d, h } = room
+  // floor as up to four slabs, leaving `hole` ({ x0, x1, z0, z1 }, room-local) open
+  const slabs = hole
+    ? [[-w / 2, hole.x0, -d / 2, d / 2], [hole.x1, w / 2, -d / 2, d / 2], [hole.x0, hole.x1, -d / 2, hole.z0], [hole.x0, hole.x1, hole.z1, d / 2]]
+    : [[-w / 2, w / 2, -d / 2, d / 2]]
   return (
     <group position={[x, 0, z]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[w, d]} />
-        <meshStandardMaterial color={floor} roughness={0.95} />
-      </mesh>
+      {slabs.map(([xa, xb, za, zb], i) => (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[(xa + xb) / 2, 0, (za + zb) / 2]} receiveShadow>
+          <planeGeometry args={[xb - xa, zb - za]} />
+          <meshStandardMaterial color={floor} roughness={0.95} />
+        </mesh>
+      ))}
       <B p={[0, h + 0.05, 0]} s={[w + 0.4, 0.1, d + 0.4]} c={ceil} />
       <B p={[w / 2 + 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
       <B p={[-w / 2 - 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
@@ -373,7 +380,7 @@ function Cabinet() {
 function Office() {
   const room = ROOMS.office
   return (
-    <Shell room={room} wall="#e0dbd0" floor="#7f8b8f" li={6}>
+    <Shell room={room} wall="#e0dbd0" floor="#7f8b8f" li={6} hole={OLD ? null : OFFICE_STAIR}>
       <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} />
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}
@@ -430,7 +437,7 @@ function Office() {
       {/* whiteboard */}
       <Panel p={[-room.w / 2 + 0.12, 1.6, 0]} rot={[0, Math.PI / 2, 0]} s={[3, 1.4]} art="whiteboard" lines={['[directory] → [ credits ] → [B21 screen]', '                  🦖', '', '3 DAYS TO SHUTDOWN', '  (12) (7) (5)']} opts={{ w: 640, h: 300, bg: '#f2f2ee', fg: '#2a4a8a', size: 34 }} glow={0.2} />
       {/* printer */}
-      {OLD && <B p={[room.w / 2 - 0.8, 0.5, -4.5]} s={[0.9, 1, 0.7]} c="#cfcfc9" />}
+      {OLD && <B p={[6.95, 0.5, -5.3]} s={[0.9, 1, 0.7]} c="#cfcfc9" />}
     </Shell>
   )
 }

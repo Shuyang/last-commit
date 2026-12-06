@@ -6,6 +6,9 @@ import { useGame } from '../game/store.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { strawHat } from './RoomPropsFable.jsx'
 
+// The stair opening in the B23 2F floor (office-local): top step at z1, the flight goes down towards -z.
+export const OFFICE_STAIR = { x0: 8.05, x1: 8.95, z0: 0.3, z1: 3.5 }
+
 // Interior dressing, built the same way as the outdoor remakes: every room is
 // one merged vertex-colour mesh (plus one unlit mesh for lamps and sun patches).
 // Flat colour blocks from a small palette, like a screen-printed park poster.
@@ -478,14 +481,48 @@ function buildOffice(s, g, sun) {
   g.push(bx(0.03, 0.16, 0.42, '#7fe0a0', 7.37, 2.4, 3.65))
   s.push(bx(0.03, 0.9, 1.3, P.tan, 7.38, 1.6, -1.5))
   for (const [z, y, c] of [[-1.9, 1.75, P.paper], [-1.5, 1.55, P.ochre], [-1.15, 1.8, P.tealPale], [-1.6, 1.3, P.paper]]) s.push(bx(0.01, 0.26, 0.2, c, 7.36, y, z))
-  // printer with a sheet stuck in the tray, paper boxes beside it
-  s.push(bx(0.9, 0.7, 0.7, P.greyPale, 8.2, 0.35, -4.5))
-  s.push(bx(0.8, 0.3, 0.6, P.paper, 8.2, 0.85, -4.5))
-  s.push(bx(0.5, 0.03, 0.3, P.charcoal, 8.2, 1.0, -4.55))
-  s.push(bx(0.36, 0.01, 0.3, P.paper, 8.2, 0.78, -4.1, [0.25, 0, 0]))
-  g.push(bx(0.03, 0.02, 0.01, '#ffb040', 8.5, 0.92, -4.19))
-  s.push(bx(0.4, 0.26, 0.3, P.tan, 8.4, 0.13, -3.7))
-  s.push(bx(0.4, 0.26, 0.3, P.tan, 8.35, 0.39, -3.72, [0, 0.2, 0]))
+  // printer with a sheet stuck in the tray, paper boxes beside it (moved out of the stairwell 12-06)
+  s.push(bx(0.9, 0.7, 0.7, P.greyPale, 6.95, 0.35, -5.3))
+  s.push(bx(0.8, 0.3, 0.6, P.paper, 6.95, 0.85, -5.3))
+  s.push(bx(0.5, 0.03, 0.3, P.charcoal, 6.95, 1.0, -5.35))
+  s.push(bx(0.36, 0.01, 0.3, P.paper, 6.95, 0.78, -4.9, [0.25, 0, 0]))
+  g.push(bx(0.03, 0.02, 0.01, '#ffb040', 7.25, 0.92, -4.99))
+  s.push(bx(0.4, 0.26, 0.3, P.tan, 6.3, 0.13, -5.5))
+  s.push(bx(0.4, 0.26, 0.3, P.tan, 6.25, 0.39, -5.52, [0, 0.2, 0]))
+  // the stairwell behind the partition: a flight coming up along the east wall from the lobby
+  // below, arriving on the landing by the door (OFFICE_STAIR is the hole in the floor)
+  {
+    const { x0, x1, z0, z1 } = OFFICE_STAIR
+    const n = 11
+    const run = (z1 - z0) / n
+    for (let i = 0; i < n; i++) {
+      // step i counts down from the landing; each is a tread on a riser
+      const y = -0.19 * (i + 1)
+      const z = z1 - run * (i + 0.5)
+      s.push(bx(x1 - x0, 0.04, run + 0.02, i % 2 ? P.grey : P.greyPale, (x0 + x1) / 2, y, z))
+      s.push(bx(x1 - x0, 0.19, 0.03, P.greyDark, (x0 + x1) / 2, y - 0.095, z + run / 2))
+      s.push(bx(x1 - x0, 0.012, 0.04, P.ochre, (x0 + x1) / 2, y + 0.027, z + run / 2 - 0.03))
+    }
+    // the shaft: side walls, the lower landing, the wall at the bottom with daylight from the lobby door
+    s.push(bx(0.06, 2.6, z1 - z0 + 1.2, P.greyDark, x0 - 0.03, -1.3, (z0 + z1) / 2 - 0.6))
+    s.push(bx(0.06, 2.6, z1 - z0 + 1.2, P.greyDark, x1 + 0.03, -1.3, (z0 + z1) / 2 - 0.6))
+    s.push(bx(x1 - x0, 0.05, 1.3, P.grey, (x0 + x1) / 2, -0.19 * n - 0.03, z0 - 0.6))
+    s.push(bx(x1 - x0 + 0.1, 2.7, 0.06, P.charcoal, (x0 + x1) / 2, -1.3, z0 - 1.25))
+    g.push(bx(x1 - x0 - 0.2, 0.9, 0.02, '#ffe2b0', (x0 + x1) / 2, -1.5, z0 - 1.21))
+    s.push(bx(x1 - x0 + 0.1, 0.06, z1 - z0 + 1.3, P.charcoal, (x0 + x1) / 2, -2.6, (z0 + z1) / 2 - 0.6))
+    // guard rail round the opening (west side and north end), handrail on the wall side
+    for (let z = z0; z <= z1 - 0.2; z += 0.55) s.push(rod(V(x0 - 0.04, 0, z), V(x0 - 0.04, 1.0, z), 0.018, 0.018, P.steel, 5))
+    s.push(rod(V(x0 - 0.04, 1.0, z0 - 0.02), V(x0 - 0.04, 1.0, z1 - 0.2), 0.025, 0.025, P.ochre, 5))
+    s.push(rod(V(x0 - 0.04, 0.5, z0 - 0.02), V(x0 - 0.04, 0.5, z1 - 0.2), 0.012, 0.012, P.steel, 4))
+    s.push(rod(V(x0 - 0.04, 1.0, z0 - 0.02), V(x1, 1.0, z0 - 0.02), 0.025, 0.025, P.ochre, 5))
+    s.push(rod(V(x0 - 0.04, 0.5, z0 - 0.02), V(x1, 0.5, z0 - 0.02), 0.012, 0.012, P.steel, 4))
+    s.push(rod(V(x1 - 0.05, 0.95, z1 - 0.1), V(x1 - 0.05, 0.95 - 0.19 * n, z0), 0.02, 0.02, P.ochre, 5))
+    // the strip north of the opening is closed off: a wall with a fire-hose cabinet
+    s.push(bx(x1 - x0 + 0.7, 3.2, 0.08, P.paper, (x0 + x1) / 2 - 0.3, 1.6, z0 - 0.5))
+    s.push(bx(0.5, 0.7, 0.1, P.rust, x0 + 0.2, 1.3, z0 - 0.44))
+    // floor number on the landing wall, nosing strip at the top step
+    s.push(bx(x1 - x0, 0.012, 0.06, P.ochre, (x0 + x1) / 2, 0.008, z1 + 0.03))
+  }
   leaves(s, 6.5, 5.2, 12, 2.2, 7)
 }
 
