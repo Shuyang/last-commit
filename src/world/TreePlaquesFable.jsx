@@ -25,7 +25,7 @@ function rng(seed) {
 
 // The myrtle plaque stands on the plaza paving, south-west of the fountain rim.
 // `y` is where the text is, for the interactable.
-export const PLANT_SIGN = { x: -1.55, z: 3.35, yaw: -0.25, y: 0.32 }
+export const PLANT_SIGN = { x: -1.55, z: 3.35, yaw: -0.25, y: 0.24 }
 const PAVING = 0.12
 
 const KINDS = [['oak', 'treeTagOak'], ['redwood', 'treeTagRedwood'], ['plane', 'treeTagPlane'], ['pistache', 'treeTagPistache'], ['olive', 'treeTagOlive'], ['pine', 'treeTagPine']]
@@ -50,19 +50,19 @@ export const TREE_PLAQUES = KINDS.map(([kind, art]) => {
   return { kind, art, x, z, yaw: Math.atan2(px - t.x, pz - t.z), y: heightAt(x, z) + 0.6 }
 }).filter(Boolean)
 
-function stakeGeo(h, w, d) {
+function stakeGeo(h, w, d, tilt = TILT) {
   const p = []
   p.push(at(box(0.05, h, 0.05, '#4a4d4a'), 0, h / 2, -0.03))
-  p.push(at(box(w + 0.03, d + 0.03, 0.02, '#1d2f24'), 0, h, 0, [TILT, 0, 0]))
+  p.push(at(box(w + 0.03, d + 0.03, 0.02, '#1d2f24'), 0, h, 0, [tilt, 0, 0]))
   return fuse(p, { jitter: 0.05, seed: 3 })
 }
 
-function Plaque({ art, h = 0.55, w = 0.36, d = 0.26, children }) {
-  const geo = useMemo(() => stakeGeo(h, w, d), [h, w, d])
+function Plaque({ art, h = 0.55, w = 0.36, d = 0.26, tilt = TILT, children }) {
+  const geo = useMemo(() => stakeGeo(h, w, d, tilt), [h, w, d, tilt])
   return (
     <group>
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
-      <group position={[0, h, 0]} rotation={[TILT, 0, 0]}>
+      <group position={[0, h, 0]} rotation={[tilt, 0, 0]}>
         <Decal art={art} p={[0, 0, 0.012]} s={[w, d]} glow={0.22} />
         {children}
       </group>
@@ -88,11 +88,13 @@ function coverGeo(w, d) {
   const rnd = rng(61)
   // a damp mat first, so nothing reads through the gaps
   p.push(at(box(w + 0.05, d + 0.05, 0.006, '#4a3520'), 0, 0, 0.018))
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 150; i++) {
     const petal = rnd() < 0.18
     const s = petal ? 0.035 : 0.06 + rnd() * 0.05
+    // a wide thin drift: thick over the plate, thinning out onto the paving round it
+    const far = i > 80
     p.push(at(box(s, s * 0.62, 0.004, petal ? PETAL[i % 3] : DRY[Math.floor(rnd() * DRY.length)]),
-      (rnd() - 0.5) * (w + 0.1), (rnd() - 0.5) * (d + 0.1), 0.024 + rnd() * 0.014, [(rnd() - 0.5) * 0.22, (rnd() - 0.5) * 0.22, rnd() * 6.28]))
+      (rnd() - 0.5) * (w + (far ? 0.55 : 0.08)), (rnd() - 0.5) * (d + (far ? 0.4 : 0.08)), 0.024 + rnd() * 0.014, [(rnd() - 0.5) * 0.22, (rnd() - 0.5) * 0.22, rnd() * 6.28]))
   }
   return fuse(p, { jitter: 0.12, seed: 62 })
 }
@@ -123,7 +125,7 @@ export function MyrtlePlaque({ cleared }) {
   return (
     <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
       <group position={[0, PAVING, 0]}>
-        <Plaque art="treeTagMyrtle" h={0.2} w={W} d={D}>
+        <Plaque art="treeTagMyrtle" h={0.1} w={W} d={D} tilt={-1.32}>
           {!cleared && <mesh geometry={cover} material={leafMat} castShadow />}
         </Plaque>
       </group>

@@ -78,7 +78,7 @@ function bankGeo(dug) {
     for (let x = FACE - 0.05; x > FACE - 1.6; x -= 0.13) {
       const h = 0.12 + rnd() * 0.1
       const run = 0.3 + rnd() * 0.12
-      p.push(at(box(0.18, 0.05, Math.hypot(h, run), SOIL[Math.floor(rnd() * 4)]), x, PAVE + h / 2 - 0.01, sz * (1.3 + run / 2), [sz * Math.atan2(h, run), 0, 0]))
+      p.push(at(box(0.28, 0.05, Math.hypot(h, run), SOIL[0]), x, PAVE + h / 2 - 0.01, sz * (1.3 + run / 2), [sz * Math.atan2(h, run), 0, 0]))
       if (rnd() < 0.7) tuft(p, rnd, x, PAVE + h * 0.8, sz * (1.34 + rnd() * 0.1))
     }
   }
