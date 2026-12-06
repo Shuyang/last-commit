@@ -558,6 +558,11 @@ function buildBasement(s, g) {
   for (const z of [-2, 1.6]) for (const x of [-5, -4, -3, -2, -1]) for (const p of rackParts()) s.push(xform(p, { pos: [x, 0, z] }))
   // the one machine that never went off, and its monitor (the text is in Rooms.jsx)
   for (const p of rackParts()) s.push(xform(p, { pos: [2.6, 0, -3.8] }))
+  // script 3-5: the machine room has its own small old AP, on top of the live rack, still green
+  s.push(bx(0.24, 0.045, 0.17, P.paper, 2.6, 2.07, -3.55, [0, 0.2, 0]))
+  for (const dx of [-0.09, 0.09]) s.push(rod(V(2.6 + dx, 2.09, -3.6), V(2.6 + dx * 1.5, 2.3, -3.62), 0.007, 0.005, P.charcoal, 4))
+  g.push(bx(0.014, 0.014, 0.006, '#59e07a', 2.53, 2.07, -3.462, [0, 0.2, 0]))
+  s.push(rod(V(2.68, 2.06, -3.6), V(2.9, 2.05, -3.9), 0.006, 0.006, P.blue, 4))
   s.push(bx(0.74, 0.54, 0.06, P.greyPale, 2.6, 1.3, -3.29))
   s.push(bx(0.3, 0.03, 0.2, P.greyPale, 2.6, 1.0, -3.2))
   s.push(bx(0.5, 0.03, 0.16, P.greyPale, 2.6, 0.98, -3.0))
