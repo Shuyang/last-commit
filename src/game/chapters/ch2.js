@@ -138,7 +138,13 @@ export default async function chapter2() {
     objective('地下室的门在哪？B23 东侧楼梯下面')
     await waitUse('b23stairs', '看门', { early: true })
     objective('楼梯间墙上贴着东西，看看')
-    await waitUse(['oncall', 'reader'], null, { early: true })
+    // both of them, in either order (pacing playtest: the reader alone moved the story on, roster unread)
+    const need = new Set(['oncall', 'reader'])
+    while (need.size) {
+      need.delete(await waitUse([...need], null, { early: true }))
+      if (need.has('oncall')) objective('墙上还贴着一张值班表，看看')
+      else if (need.has('reader')) objective('门边还有一个读卡器，看看')
+    }
     await sleep(500)
 
   }
@@ -166,10 +172,23 @@ export default async function chapter2() {
     if (G().where !== 'rv') teleport('rv', RV_IN, 90)
     // no new message here, so no "新消息" cue (playtest): just open it, and say how to end the night
     if (!G().lid) await openLid('睡前再打开 Prismbook 看看', 'open')
-    hint('Prismbook 支持 IRC 命令。试试 /help 或 /whois。合上（Esc）就睡觉。')
-    for (let i = 0; i < 600 && G().lid; i++) await waitFor('tick')
+    hint('Prismbook 支持 IRC 命令。试试 /help 或 /whois。')
+    // script 12-06: the night isn't empty. A note points at /whois; after 20 s a grey
+    // '/whois dimitri' sits in the input (Tab takes it); the night ends once he's been looked up.
+    G().note('他说他住在四十公里外。/whois 能看到一个人是从哪儿连上来的。')
+    let t0 = performance.now()
+    while (!G().flags.whoisDimitri) {
+      if (!G().lid) {
+        await openLid('睡前看一眼：/whois dimitri', 'open')
+        t0 = performance.now() - 20000
+      }
+      if (performance.now() - t0 > 20000 && !G().ircGhost) G().set({ ircGhost: '/whois dimitri' })
+      await waitFor('tick')
+    }
+    G().set({ ircGhost: null })
+    await sleep(3500)
     if (G().lid) {
-      hint('睡吧')
+      hint('睡吧。合上 Prismbook（Esc）')
       await closeLid()
     }
     await endChapter('—— 第二章 完 ——')

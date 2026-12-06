@@ -115,7 +115,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'ladderdown', where: 'roof', pos: [-44.8, 4.55, 22.2], range: 2.8, face: false, prompt: '下去',
+    id: 'ladderdown', where: 'roof', pos: [-44.8, 4.55, 22.2], range: 2.8, face: false, easy: true, prompt: '下去',
     onUse: async () => {
       sfx('ladder')
       await fade(1, 300)
@@ -250,7 +250,11 @@ export function registerThings() {
 
   // ---- B23 basement (chapters 3-5) ----
   const bm = (x, y, z) => rp('basement', x, y, z)
-  thing({ id: 'tower', where: 'basement', pos: bm(2.6, 1.3, -3.2), range: 2.2, prompt: '看显示器', text: ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
+  thing({ id: 'tower', where: 'basement', pos: bm(2.6, 1.3, -3.2), range: 2.2, prompt: '看显示器', text: (st) => st.flags.loggedIn
+    ? ['显示器上是一个登录着的终端。', '光标在闪。']
+    : st.flags.used_4_tower || st.chapter > 4
+      ? ['显示器上是登录界面。', 'gw-credits-01 login: _', '键盘按不动。要从 Prismbook 连过去。']
+      : ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
   // a sticky note on the monitor bezel with the address (user 12-06: so a reload never strands the player)
   thing({ id: 'sshnote', where: 'basement', pos: bm(2.17, 1.13, -3.2), range: 1.8, prompt: '看便利贴',
     onUse: async () => { await popup(['显示器边上贴着一张便利贴：', 'ssh dimitri@10.0.3.1', '(from a laptop on campus Wi-Fi)'], null, 'note'); G().note(SSH_NOTE) } })

@@ -75,7 +75,7 @@ export default async function chapter4() {
         await popup(block('4-2', 0).split('\n'), null, 'note')
         G().note('喷泉里那棵树：紫薇 / crape myrtle')
         things.get('tree').text = ['许遥挠了挠树干。叶子好像真的动了一下。也可能是风。']
-        objective('回去登录（终端：ssh dimitri@10.0.3.1）')
+        objective('登录（终端：ssh dimitri@10.0.3.1，有信号的地方都能连）')
         await term('login')
       }
     }
@@ -110,9 +110,9 @@ export default async function chapter4() {
     const words = []
     const t = await Promise.race([freeText(14000), waitFor('lid', (v) => !v).then(() => null)])
     if (t) words.push(t)
-    G().set({ dimitriLive: false, inputHint: null })
     if (words.length) G().flag('silentWords', words)
     await closeLid()
+    G().set({ dimitriLive: false, inputHint: null })
 
   }
   if (cp(3)) {

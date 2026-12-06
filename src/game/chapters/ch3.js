@@ -44,12 +44,12 @@ export default async function chapter3() {
     const dm = setTarget(ROOMS.office.x + 0.5, ROOMS.office.z + 0.2, 'use', 'office')
     await waitFor('tick', () => seen() > 0)
     clearTarget(dm)
-    objective('再看看别的桌子。隔板后面的打印机里好像卡着一张纸')
-    hint('打印机在隔板后面，从楼梯口那扇门绕过去')
+    objective('再看看别的桌子。会议桌后面的打印机里好像卡着一张纸')
+    hint('打印机在东边，会议桌后面，靠着隔板')
     let printed = false
     ;(async () => {
       while (!printed && seen() < 5) await waitFor('tick')
-      if (!printed) hint('隔板后面，楼梯口旁边的打印机里好像卡着一张纸')
+      if (!printed) hint('会议桌后面、隔板旁边的打印机里好像卡着一张纸')
     })()
     await waitUse('printer', '看打印机', { early: true })
     printed = true
@@ -84,9 +84,8 @@ export default async function chapter3() {
     await cutToRv({ label: '那天晚上', time: 'night', clock: '20:10' })
     await openLid('晚上了。问问老季')
     objective('')
-    // 3-2a one question, one long answer about the old team (12-06: no five-step menu), then 3-2
-    const n32 = ircNodes('3-2')
-    await play([ircNodes('3-2a')[0], n32[0], n32[1], n32[2]])
+    // 3-2a the old team, then one choice (script 12-06 pacing pass), then 3-2
+    await play([...ircNodes('3-2a'), ...ircNodes('3-2')])
     await closeLid()
     await goToBed('躺下休息')
     await fade(1, 1500)

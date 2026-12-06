@@ -16,7 +16,7 @@ export async function termLine(line) {
   return localShell(line.trim())
 }
 
-function localShell(line) {
+export function localShell(line) {
   const [cmd, ...args] = line.split(/\s+/)
   const s = G()
   switch (cmd) {

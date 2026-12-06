@@ -235,7 +235,8 @@ export function Player() {
         if (!t.door && sightBlocked(camera.position.x, camera.position.z, t.pos[0], t.pos[2], walls)) continue
         // what the story is waiting on is easier to hit and wins over neighbours (e.g. the RV bench drawers);
         // and it only needs the right heading, not looking down at it (wires, fallen lamp, the dig spot)
-        const w = isWanted(t.id)
+        // easy: heading-only up close too (the roof ladder: "下去" only showed aimed at the rail top)
+        const w = isWanted(t.id) || t.easy
         let d = toTarget.normalize().dot(fwd)
         // heading-only only up close (playtest: "拉开抽屉" floated while aiming at a far wall)
         if (w && dist < 3) {

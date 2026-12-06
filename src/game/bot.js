@@ -33,7 +33,8 @@ export async function freeLine(text) {
     bot(c.length ? `已打卡。今日清单完成 ${done}/${c.length}。${done === c.length ? '做得好。' : ''}` : '已打卡。')
   } else if (text === '!weather') {
     bot(G().weather || '今日天气：晴，最高 27°C。空气质量：良（AQI 41）。')
-  } else if (/^[!]/.test(text) || !s.dimitriLive) {
+  } else if (/^[!]/.test(text) || (!s.dimitriLive && !s.inputHint && s.chapter !== 4)) {
+    // ch4 is his silence: words left for him just stay in the channel (pacing playtest r33)
     bot('抱歉，我只能处理以下指令：!checkin !weather !help')
   }
 }

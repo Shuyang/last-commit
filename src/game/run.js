@@ -144,6 +144,7 @@ export function setupChapter(n, patch = {}) {
     frozen: false,
     noLid: null,
     lidLocked: false,
+    ircGhost: null,
     signalCap: null,
     battery: 60,
     topic: "campus watch | leave a message | stop asking what's for lunch in here",

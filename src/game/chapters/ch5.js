@@ -186,6 +186,9 @@ export default async function chapter5() {
     await closeLid()
     const dig = things.get('dinodig')
     dig.hold = 1.5
+    // chats one after another, never on top of each other (Julian's sheet, the plinth talk)
+    let chat = Promise.resolve()
+    const talk = (fn) => (chat = chat.then(fn))
     // anything already found on the way counts (playtest: had to run back for things read early)
     const gotSheet = (async () => {
       if (!G().names.some((n) => n.name === 'Julian Morales')) {
@@ -195,11 +198,11 @@ export default async function chapter5() {
         G().addName('Julian Morales', '楼梯间的保洁排班表')
       }
       look.done(L[0])
-      ;(async () => {
+      talk(async () => {
         await openLid()
         G().set({ tab: 'irc' })
         await play([a[1]])
-      })()
+      })
     })()
     const gotDino = (async () => {
       if (G().flags.dinoDig) return look.done(L[1])
@@ -208,7 +211,15 @@ export default async function chapter5() {
       await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', '（拍下来了，记在笔记里。）'])
       for (const n of ['Marisol Vega', 'T. Hughes', 'Dimitri V.']) G().addName(n, '老丹台座最底下')
       look.done(L[1])
-    })()
+    })().then(() => talk(async () => {
+      // 5-14d (script 12-06): his own name on the plinth. Right there if there's signal, else at the
+      // first place with signal (play waits); always before the noon chat and 5-14b
+      if (G().flags.chat514d) return
+      await openLid('', 'msg')
+      G().set({ tab: 'irc' })
+      await play(ircNodes('5-14d'))
+      G().flag('chat514d')
+    }))
     const gotPine = (async () => {
       // Kenji + Tomas, The 502s (script 12-06): done once Tomas Rivera is in the notebook
       if (G().names.some((n) => n.name === 'Tomas Rivera')) return look.done(L[2])
@@ -218,6 +229,7 @@ export default async function chapter5() {
       look.done(L[2])
     })()
     await Promise.all([gotSheet, gotDino, gotPine])
+    await chat
     G().flag('vimReady')
     // noon: he changes the subject (chicken)
     if (G().lid) await closeLid()

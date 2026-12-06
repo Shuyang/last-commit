@@ -100,6 +100,8 @@ function Irc() {
             e.preventDefault()
             const m = text.match(/(\S*)$/)
             const word = m[1].toLowerCase()
+            // grey ghost text in the empty input (ch2 2-9 '/whois dimitri'): Tab takes it
+            if (!text && s.ircGhost) return setText(s.ircGhost)
             if (!word) return
             const st = G()
             const pool = word.startsWith('/')
@@ -111,7 +113,7 @@ function Irc() {
             const tail = word.startsWith('/') ? ' ' : head.trim() ? ' ' : ': '
             setText(head + hit + tail)
           }}
-          placeholder={s.inputHint || t('typeHere')}
+          placeholder={s.ircGhost || s.inputHint || t('typeHere')}
           className={s.suggest ? 'suggest' : ''}
         />
         {s.suggest && <span className="send">{t('sendHint')}</span>}

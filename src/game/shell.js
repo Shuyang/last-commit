@@ -522,10 +522,18 @@ export async function ssh(target) {
 function askPassword() {
   const s = G()
   if (s.flags.loggedIn) return connected()
+  const back = { prompt: s.term.prompt, handler: s.term.handler, secret: false }
   s.termSet({
     prompt: "dimitri@10.0.3.1's password:",
     secret: true,
     handler: async (pw) => {
+      // a command typed at the password prompt (pacing playtest: "ssh …" again was eaten as the
+      // password): cancel the login like ^C and run it at the normal prompt
+      if (/^\s*(ssh|exit|ls|cd|cat|help|clear|vim|git|whoami|pwd)\b/.test(pw) && !PASSWORDS.includes(pw.trim().toLowerCase())) {
+        out('^C')
+        G().termSet(back)
+        return back.handler ? back.handler(pw.trim()) : import('./terminal.js').then((m) => m.localShell(pw.trim()))
+      }
       if (PASSWORDS.includes(pw.trim().toLowerCase())) {
         G().flag('loggedIn')
         return connected(true)
