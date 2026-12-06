@@ -143,8 +143,8 @@ Olu Adeyemi
 <dimitri> 不知道。它来的时候就叫这个名字
 <dimitri> 有人说是第一任园区经理的名字，有人说是买它的时候发票上写错了
 <dimitri> 反正没人去查
-<liny> 台座上的铭牌
-<liny> "the world changes faster than you think"
+<liny> 台座上那块铭牌我看了
+<liny> 上面写着 "the world changes faster than you think"
 <dimitri> 嗯
 <dimitri> 那时候我们觉得这句话很酷
 <dimitri> 意思是：别变成恐龙

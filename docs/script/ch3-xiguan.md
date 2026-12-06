@@ -103,15 +103,17 @@ Yiming Chen              yimingc    2035
 | 一只坏掉的机械键盘 | **Dimitri**（老季自己） | "别碰，键帽会掉" |
 
 ```
-<liny> 那几张桌子。草帽，鼓槌，游泳教材
-<dimitri> 你都看了
-<dimitri> 草帽是 Lan Shen 的。沈岚，我们组长
+<liny> 你们组那几张桌子，我今天都看了
+<liny> 有一张上面放着顶草帽。办公室里戴草帽？
+<dimitri> Lan Shen 的。沈岚，我们组长
 <dimitri> 回云南老家养山羊去了。每年春节寄一张山羊的照片，每年都不是同一只
-<dimitri> 鼓槌是 Kenji。SRE。现在在大阪一个小酒吧打爵士鼓
+<liny> 她隔壁那张桌上有一副鼓槌
+<dimitri> Kenji。SRE。现在在大阪一个小酒吧打爵士鼓
 <dimitri> 比 on-call 还晚睡
-<dimitri> 游泳教材是 Olu，管数据库的。在拉各斯教小孩游泳
+<liny> 还有人在看游泳教材
+<dimitri> Olu，管数据库的。在拉各斯教小孩游泳
 <dimitri> 他说水比数据库好懂
-<liny> 那只坏掉的键盘
+<liny> 最里面那只键盘，键帽掉了一半
 <dimitri> 我的。别碰，键帽会掉
 ```
 
@@ -145,7 +147,7 @@ Yiming Chen              yimingc    2035
 **第六张桌子（玩家问到时）：**
 
 ```
-<liny> 窗边那张桌子
+<liny> 窗边还有一张桌子，东西都没收
 <liny> 便签上写着 TODO: learn to cook
 <dimitri> 嗯
 <liny> 谁的
