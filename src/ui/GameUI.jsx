@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, things, promptFor, use } from '../game/director.js'
-import { t, useT } from '../game/i18n.js'
+import { keys, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
 import { toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
@@ -297,8 +297,8 @@ function Objective() {
   }, [last, hints.length])
   return (
     <>
-      {o && <div className="objective">{o}</div>}
-      {shown && <div className={lid ? 'hint over-lid' : 'hint'}>{shown}</div>}
+      {o && <div className="objective">{keys(o)}</div>}
+      {shown && <div className={lid ? 'hint over-lid' : 'hint'}>{keys(shown)}</div>}
     </>
   )
 }
@@ -309,6 +309,7 @@ function Pick() {
   useEffect(() => {
     if (!p) return
     const k = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       const n = e.code.startsWith('Digit') ? Number(e.code.slice(5)) - 1 : e.code === 'Enter' ? 0 : -1
       if (n >= 0 && n < p.options.length) { e.preventDefault(); p.resolve(n) }
     }

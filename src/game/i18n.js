@@ -35,10 +35,14 @@ const S = {
   },
 }
 
+// Mac keyboards have Option (⌥), not Alt: show the key the player actually has (Shuyang 12-06)
+export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
+export const keys = (text) => (IS_MAC && typeof text === 'string' ? text.replace(/Alt\+/g, '⌥') : text)
+
 export function t(key, ...args) {
   const lang = useGame.getState().lang
   const v = S[lang]?.[key] ?? S.zh[key] ?? key
-  return typeof v === 'function' ? v(...args) : v
+  return keys(typeof v === 'function' ? v(...args) : v)
 }
 
 // story text helper: tr('中文', 'English')

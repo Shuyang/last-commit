@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
-import { t, useT } from '../game/i18n.js'
+import { IS_MAC, keys, t, useT } from '../game/i18n.js'
 import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
 import { termLine, termComplete } from '../game/terminal.js'
@@ -43,7 +43,8 @@ function Irc() {
   useEffect(() => {
     const key = (e) => {
       const st = G()
-      if (!st.choice || !online) return
+      // Alt/Ctrl+digit switches tabs; it must not also pick a reply (Windows: Alt+1 has e.key '1')
+      if (!st.choice || !online || e.altKey || e.ctrlKey || e.metaKey) return
       const n = Number(e.key)
       const opts = st.choice.options
       if (n >= 1 && n <= opts.length) {
@@ -161,7 +162,7 @@ function Notes() {
       {s.objective && (
         <section>
           <h4>{t('objective')}</h4>
-          <p>{s.objective}</p>
+          <p>{keys(s.objective)}</p>
         </section>
       )}
       {s.checklist.length > 0 && (
@@ -245,9 +246,10 @@ export function Prismbook() {
   const s = useGame()
   useEffect(() => {
     const k = (e) => {
-      // e.code, not e.key: on a Mac, Option+1 types "¡"
-      const d = { Digit1: 1, Digit2: 2, Digit3: 3 }[e.code]
-      if (e.altKey && d) {
+      // e.code, not e.key: on a Mac, Option+1 types "¡". Ctrl+digit works too (some Mac
+      // setups and input methods swallow Option+digit); Cmd+digit is left to the browser.
+      const d = { Digit1: 1, Digit2: 2, Digit3: 3, Numpad1: 1, Numpad2: 2, Numpad3: 3 }[e.code]
+      if ((e.altKey || e.ctrlKey) && !e.metaKey && d) {
         const tab = ['irc', 'term', 'notes'][d - 1]
         if (tab === 'term' && !G().termOpen) return
         G().set({ tab })
@@ -266,7 +268,7 @@ export function Prismbook() {
             <div className="tabs">
               {['irc', ...(s.termOpen ? ['term'] : []), 'notes'].map((tab, i) => (
                 <button key={tab} className={s.tab === tab ? 'on' : ''} onClick={() => s.set({ tab })}>
-                  {t(tab)} <small>Alt+{tab === 'notes' ? 3 : i + 1}</small>
+                  {t(tab)} <small>{IS_MAC ? '⌥' : 'Alt+'}{tab === 'notes' ? 3 : i + 1}</small>
                 </button>
               ))}
             </div>
