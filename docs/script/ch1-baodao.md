@@ -55,7 +55,7 @@ Have a pleasant day.
 3. 喷泉里那棵树别砍。
 4. 晚上很安静。真的很安静。
 
-—— Alex，2046.5.29
+—— Ian C.，2046.5.29
 
 P.S. 频道里有个老头，人还行。话多。
 ```
@@ -71,7 +71,7 @@ To the next ranger:
 3. Don't cut down the tree in the fountain.
 4. Nights are quiet. Really quiet.
 
-— Alex, 2046.5.29
+— Ian C., 2046.5.29
 
 P.S. There's an old guy in the channel. He's alright. Talks a lot.
 -->
@@ -238,7 +238,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 ```
 
 > [A] 你是？
-> [B] Alex 说的那个老头？
+> [B] Ian 说的那个老头？
 > [C] （不回）
 
 **[A]**
@@ -250,8 +250,8 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 
 **[B]**
 ```
-<liny> Alex 说的那个老头？
-<dimitri> Alex 走了？
+<liny> Ian 说的那个老头？
+<dimitri> Ian 走了？
 <dimitri> 说我什么了
 <liny> 人还行。话多
 <dimitri> 前半句我接受

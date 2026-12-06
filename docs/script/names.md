@@ -9,20 +9,21 @@
 - **怎么抄：** 和现在一样。走近，按 E，弹出那样东西上的字，最后一行 `（抄下来了。）`，名字进 Prismbook 笔记本的「名字」页。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Priya、Camille、Sven）不重复加行，只计数。
-- **计数：** 一共 **23 个名字**（主线 12 + 彩蛋 11）。
+- **计数：** 一共 **24 个名字**（主线 13 + 彩蛋 11）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 23`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 24`。
 - **成就 = 标题画面的「名字」页**（12-06 Shuyang）：标题画面（封面）加一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 23`。找全时：`names found: 23 / 23 · everyone you could find`。
+  - 页眉：`names found: N / 24`。找全时：`names found: 24 / 24 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the crape myrtle`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 23` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 24` 和一行 `nobody yet.`
 
-## 主线上的 12 个（已有）
+## 主线上的 13 个
 
 | 在哪 | 名字 |
 | --- | --- |
+| 门卫亭窗台上的交接便签（第一章，必看） | Ian C.（上一任巡护员，落款 `— Ian C., 2046.5.29`；年份 2046，没有用户名，排在林遥前面） |
 | 老丹台座背面（第二章） | 沈岚（= Lan Shen）、Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt |
 | 楼梯间 on-call 值班表（第二章） | Priya R.、Dimitri V.（另外三个和上面重复） |
 | 保洁排班表（第五章） | Julian Morales |
@@ -57,6 +58,7 @@
 | Lan Shen（沈岚） | `the back of the dinosaur` |
 | Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt | `the back of the dinosaur` |
 | Priya R.、Dimitri V. | `the on-call sheet` |
+| Ian C. | `a note at the south gate` |
 | Julian Morales | `the custodial sheet` |
 | Marisol Vega、T. Hughes | `under the dinosaur` |
 | Tomas Rivera | `a pine on the south walk` |
