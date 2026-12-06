@@ -92,7 +92,7 @@
 | 七条 commit | `2a6b3c7 init: credits (by hand. no agents. on purpose)` … `c0ffee1` … `a77e01b add Yiming. three days counts` … `3f9a1c2 wip: finish tomorrow`；玩家的那条是 `a7c04d6` |
 | 机器名 | `gw-credits-01`；密码提示 `what kind of tree is in the fountain?` |
 | 日志里的 agent | `review-agent`、`oncall-agent`、`commit-agent`（"需要我帮你生成项目结构吗？""不用。手写"） |
-| 零点那一行 | `site BAYSIDE closed. 4,316 of 203,771 accounts removed`：礼貌，准时 |
+| 零点那一行 | `site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved`：礼貌，准时 |
 | Prismbook 里的隐藏文件 | `.ian_was_here`：上一任巡护员留的一句话 |
 | `/whois dimitri` | 他的地址在园区内网，上线时间是 2043 年 3 月 18 日 |
 
