@@ -2,6 +2,7 @@ import { G } from './store.js'
 import { emit, on, player, waitFor } from './events.js'
 import { play } from './irc.js'
 import { ircNodes } from '../story/script.js'
+import { eggLines, takeEgg } from './names.js'
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -128,6 +129,12 @@ export async function use(id) {
       else if (t?.text) {
         const lines = typeof t.text === 'function' ? t.text(G()) : t.text
         if (lines?.length) await popup(lines, t.title)
+      }
+      // a name hidden on it (the name hunt, no hints): copied on the first look
+      const egg = eggLines(id)
+      if (egg) {
+        await popup([...egg.lines, '', '（抄下来了。）'], null, 'note')
+        takeEgg(id)
       }
     }
   } finally {

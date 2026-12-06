@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 
 // All game state in one place. The director (story) and the UI both read it.
-const ALIAS = { 许嘉禾: 'Jiahe Xu' }
+const ALIAS = { 沈岚: 'Lan Shen' } // the dino signature in 汉字 is Lan's (script 12-06)
 const canon = (n) => ALIAS[n] || n
-function samePerson(a, b) {
+export function samePerson(a, b) {
   a = canon(a)
   b = canon(b)
   if (a === b) return true
@@ -90,8 +90,8 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   set: (patch) => set(patch),
   flag: (k, v = true) => set((s) => ({ flags: { ...s.flags, [k]: v } })),
   addMessage: (m) => set((s) => ({ messages: [...s.messages.slice(-300), m] })),
-  // the same person found twice (Fatima A. on the roster, Fatima Al-Sayed on the dino; 许嘉禾 on the
-  // dino, Jiahe Xu on the pine) is one name; the fuller spelling wins
+  // the same person found twice (Fatima A. on the roster, Fatima Al-Sayed on the dino; 沈岚 on the
+  // dino, Lan Shen in humans.txt) is one name; the fuller spelling wins
   addName: (name, from) =>
     set((s) => {
       const i = s.names.findIndex((n) => samePerson(n.name, name))

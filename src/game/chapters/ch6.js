@@ -4,7 +4,8 @@ import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { caption, card, clearTarget, fade, hint, objective, play, popup, setTarget, sleep, things, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
-import { humanRow, humansBody } from '../shell.js'
+import { HAND_YEARS, humanRow, humansBody } from '../shell.js'
+import { TOTAL, YEARS as NAME_YEARS, foundCount } from '../names.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { PLAZA_SCREEN as SC } from '../../world/PlazaScreenFable.jsx'
 import { openLid } from './common.js'
@@ -14,7 +15,7 @@ const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', 
 const SCREEN_AT = [SC.x, 7.2, SC.z]
 const VIEW = [0, SC.z + 10.8] // south edge of the B23 entrance paving, facing the screen (Shuyang 12-06)
 // years for names found in the notebook, when the script gives one
-const YEARS = { 'Xiulan Wang': 2004, 'Jiahe Xu': 2019, 'Marisol Vega': 2003, 'T. Hughes': 2003 }
+const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
 
 // turn the player's head to the screen (a tester sat with their back to the climax)
 function lookAtScreen() {
@@ -39,7 +40,10 @@ function creditsList() {
     if (r.todo === 'priya' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
   }
   const later = []
+  let ian = null
   for (const n of (r.added || []).filter((x) => !/Dimitri/.test(x))) {
+    // the last ranger goes right before Yao Xu (script 12-06)
+    if (n === 'Ian C.') { ian = humanRow(n, '', 2046); continue }
     const y = YEARS[n]
     if (!y) {
       later.push(n)
@@ -50,7 +54,8 @@ function creditsList() {
     out.splice(i + 1, 0, humanRow(n, '', y)) // found by hand: no username
   }
   // names without a year follow Yiming; Yao Xu is last
-  for (const n of later) out.push(n)
+  for (const n of later) out.push(humanRow(n, '', '')) // found by hand: no username, no year known
+  if (ian) out.push(ian)
   if (r.linyao) out.push(humanRow('Yao Xu', G().nick, 2046))
   // Shuyang 12-06: no separate game credits; one more row after Yao Xu
   out.push(humanRow('Claude', 'claude', 2026))
@@ -60,11 +65,11 @@ function creditsList() {
 const HOLDS = [
   [/^Gordon Hartley/, 3.5],
   [/^Dimitri Volkov/, 7, true],
-  [/^Xiulan Wang/, 3.5, true],
+  [/^Julian Morales/, 3.5, true],
+  [/^Tomas Rivera/, 3.5, true],
   [/^Lan Shen/, 3], [/^Olu Adeyemi/, 3], [/^Kenji Watanabe/, 3],
   [/^Shuyang Lin/, 2.5],
   [/^Asha Raman/, 5, true],
-  [/^Jiahe Xu/, 3.5, true],
   [/^Yiming Chen/, 4],
   [/^Yao Xu/, 5],
 ]
@@ -323,6 +328,7 @@ export default async function chapter6() {
     // Shuyang 12-06: no separate game credits (Claude is the last row of the list)
     G().set({ shot: null, credits: null, flags: { ...G().flags, screenOn: false } })
     await card('still here.', '', G().fastForward ? 1500 : 6000)
+    await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 3500)
     // a clear end before the title menu (playtest)
     await card('完', 'Last Commit', 4000)
     G().set({ shot: null, credits: null, lidLocked: false, timeEase: null, frozen: false, insectsInDark: false, cinema: false })

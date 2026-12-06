@@ -4,6 +4,7 @@ import { G } from './store.js'
 import { emit } from './events.js'
 import { block, ircNodes } from '../story/script.js'
 import { mulberry32 } from '../world/random.js'
+import { CATALOG } from './names.js'
 
 const out = (t) => G().termPrint(t)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -14,19 +15,24 @@ const PASSWORDS = ['紫薇', 'crape myrtle', 'crapemyrtle', 'lagerstroemia', 'cr
 // Name pools by culture: a given name and a family name always come from the same pool
 // (user 12-06: no odd mixes like an Indian given name with a Chinese family name). The one
 // deliberate mix is an English given name on an Asian or Latino family name, as is common in the Bay Area.
+// [weight, given names, family names, tag]. Tags: en = the English given-name pool; asia = gets
+// more common in later hire years; mix = an English given name on this family name is common.
+// Asian names are ~47% overall (Chinese and Indian ~15% each), rising from ~40% in 1999 to ~55%
+// by 2035 (GDD §6.2, Shuyang 12-06: Bay Area engineers).
 const POOLS = [
-  // [weight, given names, family names]
-  [26, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Zoe', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly', 'Derek', 'Molly'],
-    ['Smith', 'Brown', 'Abernathy', 'Hartley', 'Jensen', 'Miller', 'Walsh', 'Baker', 'Turner', 'Reed', 'Foster', 'Murphy', 'Hughes', 'Carter', 'Price', 'Shaw', 'Hayes', 'Bennett', 'Coleman', 'Doyle']],
-  [14, ['Wei', 'Jun', 'Mei', 'Lan', 'Xin', 'Hao', 'Yan', 'Lei', 'Ting', 'Qiang', 'Jing', 'Yu', 'Fang', 'Bo', 'Rui', 'Lin'],
-    ['Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Huang', 'Zhao', 'Zhou', 'Wu', 'Xu', 'Sun', 'Hu', 'Guo', 'He', 'Lin', 'Tang']],
-  [14, ['Arjun', 'Priyanka', 'Rohan', 'Ananya', 'Vikram', 'Deepa', 'Sanjay', 'Kavya', 'Rahul', 'Neha', 'Aditya', 'Meera', 'Karthik', 'Divya', 'Nikhil', 'Shreya', 'Uma', 'Dev'],
-    ['Patel', 'Singh', 'Sharma', 'Iyer', 'Reddy', 'Gupta', 'Nair', 'Rao', 'Menon', 'Krishnan', 'Joshi', 'Mehta', 'Kulkarni', 'Banerjee']],
-  [6, ['Hiro', 'Aiko', 'Yuki', 'Kenta', 'Haruka', 'Takeshi', 'Emi', 'Sora', 'Daiki', 'Naomi'], ['Tanaka', 'Nakamura', 'Sato', 'Suzuki', 'Ito', 'Yamamoto', 'Kobayashi', 'Mori']],
-  [5, ['Min-jun', 'Ji-woo', 'Seo-yeon', 'Hyun', 'Soo-ah', 'Jae', 'Eun-ji', 'Dong-hyun'], ['Kim', 'Park', 'Lee', 'Choi', 'Jung', 'Kang', 'Yoon']],
-  [5, ['Minh', 'Linh', 'Thanh', 'Huong', 'Quang', 'Thao', 'Duc', 'Lan'], ['Nguyen', 'Tran', 'Le', 'Pham', 'Hoang', 'Vu', 'Do']],
-  [10, ['Rafael', 'Sofia', 'Ximena', 'Rosa', 'Marco', 'Diego', 'Lucia', 'Carlos', 'Mariana', 'Javier', 'Elena', 'Andres', 'Camila', 'Mateo', 'Isabel', 'Tomas'],
-    ['Garcia', 'Lopez', 'Ortiz', 'Santos', 'Silva', 'Hernandez', 'Ramirez', 'Morales', 'Castillo', 'Vargas', 'Reyes', 'Mendoza']],
+  [22, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Zoe', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly'],
+    ['Smith', 'Brown', 'Abernathy', 'Hartley', 'Jensen', 'Miller', 'Walsh', 'Baker', 'Turner', 'Reed', 'Foster', 'Murphy', 'Hughes', 'Carter', 'Price', 'Shaw', 'Hayes', 'Bennett', 'Coleman', 'Doyle'], 'en'],
+  [16, ['Wei', 'Jun', 'Mei', 'Lan', 'Xin', 'Hao', 'Yan', 'Lei', 'Ting', 'Qiang', 'Jing', 'Yu', 'Fang', 'Bo', 'Rui', 'Lin', 'Yifan', 'Zhiwei', 'Xiaoyu', 'Haoyu', 'Jiaqi', 'Siyu', 'Peng', 'Yue', 'Chen', 'Tao'],
+    ['Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Huang', 'Zhao', 'Zhou', 'Wu', 'Xu', 'Sun', 'Hu', 'Guo', 'He', 'Lin', 'Tang', 'Yang', 'Ma', 'Luo', 'Zheng', 'Feng', 'Song'], 'asia mix'],
+  [16, ['Arjun', 'Priyanka', 'Rohan', 'Ananya', 'Vikram', 'Deepa', 'Sanjay', 'Kavya', 'Rahul', 'Neha', 'Aditya', 'Meera', 'Karthik', 'Divya', 'Nikhil', 'Shreya', 'Uma', 'Dev', 'Aravind', 'Pooja', 'Varun', 'Lakshmi', 'Siddharth', 'Anjali', 'Rajesh', 'Swati'],
+    ['Patel', 'Singh', 'Sharma', 'Iyer', 'Reddy', 'Gupta', 'Nair', 'Rao', 'Menon', 'Krishnan', 'Joshi', 'Mehta', 'Kulkarni', 'Banerjee', 'Agarwal', 'Venkatesan', 'Chatterjee', 'Desai', 'Pillai'], 'asia'],
+  [4, ['Hiro', 'Aiko', 'Yuki', 'Kenta', 'Haruka', 'Takeshi', 'Emi', 'Sora', 'Daiki', 'Naomi'], ['Tanaka', 'Nakamura', 'Sato', 'Suzuki', 'Ito', 'Yamamoto', 'Kobayashi', 'Mori'], 'asia mix'],
+  [5, ['Min-jun', 'Ji-woo', 'Seo-yeon', 'Hyun', 'Soo-ah', 'Jae', 'Eun-ji', 'Dong-hyun', 'Ji-hoon', 'Ha-eun'], ['Kim', 'Park', 'Lee', 'Choi', 'Jung', 'Kang', 'Yoon', 'Han'], 'asia mix'],
+  [4, ['Minh', 'Linh', 'Thanh', 'Huong', 'Quang', 'Thao', 'Duc', 'Lan', 'Tuan', 'Ngoc'], ['Nguyen', 'Tran', 'Le', 'Pham', 'Hoang', 'Vu', 'Do', 'Bui'], 'asia mix'],
+  [3, ['Yu-ting', 'Chia-hao', 'Pei-shan', 'Wei-lun', 'Hsin-yi', 'Chun-hung', 'Ya-wen', 'Kuan-yu', 'Shu-fen', 'Po-han'], ['Chen', 'Lin', 'Huang', 'Chang', 'Tsai', 'Hsieh', 'Cheng', 'Kuo', 'Lai'], 'asia mix'],
+  [3, ['Jose', 'Maria', 'Angelo', 'Kristine', 'Paolo', 'Joy', 'Rowena', 'Jericho', 'Lea', 'Ramon'], ['Santos', 'Reyes', 'Cruz', 'Bautista', 'Ocampo', 'Aquino', 'Villanueva', 'Mercado'], 'asia mix'],
+  [9, ['Rafael', 'Sofia', 'Ximena', 'Rosa', 'Marco', 'Diego', 'Lucia', 'Carlos', 'Mariana', 'Javier', 'Elena', 'Andres', 'Camila', 'Mateo', 'Isabel', 'Tomas'],
+    ['Garcia', 'Lopez', 'Ortiz', 'Santos', 'Silva', 'Hernandez', 'Ramirez', 'Castillo', 'Vargas', 'Reyes', 'Mendoza'], 'mix'],
   [2, ['Matthias', 'Jonas', 'Lena', 'Katrin', 'Felix', 'Anja'], ['Müller', 'Fischer', 'Becker', 'Schneider', 'Wagner']],
   [2, ['Camille', 'Pierre', 'Ines', 'Julien', 'Claire', 'Victor'], ['Dubois', 'Moreau', 'Lefevre', 'Laurent', 'Girard']],
   [1, ['Giulia', 'Marco', 'Chiara', 'Luca', 'Francesca'], ['Rossi', 'Bianchi', 'Romano', 'Ferrari', 'Conti']],
@@ -38,21 +44,27 @@ const POOLS = [
   [5, ['Omar', 'Farah', 'Yusuf', 'Nadia', 'Karim', 'Layla', 'Tariq', 'Samira', 'Hassan', 'Rania'], ['Haddad', 'Khan', 'Ahmed', 'Rahman', 'Nasser', 'Saleh', 'Aziz', 'Mansour']],
   [3, ['Jamal', 'Keisha', 'Andre', 'Tanya', 'Marcus', 'Imani', 'Darnell', 'Aaliyah'], ['Washington', 'Jackson', 'Robinson', 'Harris', 'Coleman', 'Brooks']],
 ]
-const MIXABLE = [1, 2, 3, 4, 5, 6] // family pools where an English given name is common
-function randomName(rnd) {
-  const total = POOLS.reduce((a, p) => a + p[0], 0)
+function randomName(rnd, year = 2017) {
+  const k = (year - 1999) / 36 // 0 … 1
+  const w = POOLS.map(([wt, , , tag = '']) => wt * (tag.includes('asia') ? 0.82 + 0.36 * k : tag === 'en' ? 1.25 - 0.5 * k : 1))
+  const total = w.reduce((a, x) => a + x, 0)
   let r = rnd() * total
-  let k = 0
-  while (r > POOLS[k][0]) r -= POOLS[k++][0]
-  const [, given, family] = POOLS[k]
+  let i = 0
+  while (r > w[i]) r -= w[i++]
+  const [, given, family, tag = ''] = POOLS[i]
   const pick = (a) => a[Math.floor(rnd() * a.length)]
-  const g = MIXABLE.includes(k) && rnd() < 0.2 ? pick(POOLS[0][1]) : pick(given)
+  const g = tag.includes('mix') && rnd() < 0.2 ? pick(POOLS[0][1]) : pick(given)
   return `${g} ${pick(family)}`
 }
 const FIXED = [
   ['Gordon Hartley', 1999], ['Aiko Nakamura', 1999], ['Sven Lindqvist', 2004], ['Chidi Okafor', 2004], ['Ruth Abernathy', 2004],
   ['Camille Moreau', 2005], ['Lan Shen', 2011], ['Olu Adeyemi', 2014], ['Kenji Watanabe', 2016], ['Asha Raman', 2016], ['Shuyang Lin', 2013],
 ]
+// people found by hand around the campus who are NOT in the directory export: no generated row
+// may look like them (a generated "Tina Hughes" would swallow "T. Hughes")
+export const HAND_YEARS = { 'Julian Morales': 2004, 'Marisol Vega': 2003, 'T. Hughes': 2003, 'Tomas Rivera': 2019, 'Ian C.': 2046 }
+export const handRow = (n) => humanRow(n, '', HAND_YEARS[n] ?? '')
+const HAND_FAMILIES = new Set(['Morales', 'Vega', 'Hughes', 'Al-Sayed', 'Brandt', 'Rivera'])
 let humansCache = null
 // One line of humans.txt: name, LDAP username (blank when nobody could recover it), start year.
 // (user 12-06: the credits show each person's username too; hand-collected names have none)
@@ -145,10 +157,11 @@ export function humansBody() {
   const seen = new Set(FIXED.map((f) => f[0]))
   const rows = [...FIXED]
   while (rows.length < 2000) {
-    const n = randomName(rnd)
-    if (seen.has(n)) continue
+    const y = 1999 + Math.floor(Math.pow(rnd(), 0.8) * 36)
+    const n = randomName(rnd, y)
+    if (seen.has(n) || HAND_FAMILIES.has(n.split(' ').slice(1).join(' ')) || CATALOG.some((c) => c[0] === n)) continue
     seen.add(n)
-    rows.push([n, 1999 + Math.floor(Math.pow(rnd(), 0.8) * 36)])
+    rows.push([n, y])
   }
   rows.sort((a, b) => a[1] - b[1])
   rows.push(['Yiming Chen', 2035])
@@ -159,11 +172,29 @@ export function humansBody() {
 const HEADER = ['# humans.txt', '# Logoog Bayside Campus · Mountain Park, CA · 1999 – 2035', '# everyone who ever worked here', '# in order of start date', '']
 const TODO = ['', '# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find', '#       badge wall, signatures, mugs, lockers. people leave their names behind', '#       -- A, 08/28 22:10', '# TODO: me  —A']
 
+// Is a name from the notebook already a row of the directory export? Matches the given name and
+// the family name, either one may be an initial ("Kenji W.", "T. Hughes"); a nickname in quotes
+// is ignored (Tom "Tommy" Brandt). Hand-found people who aren't in the export (the janitor, old
+// signatures) get their own rows with a blank username (Shuyang 12-06).
+const split = (n) => {
+  const w = n.replace(/"[^"]*"/g, ' ').trim().split(/\s+/)
+  return [w[0] || '', w.slice(1).join(' ')]
+}
+const part = (a, b) => {
+  a = a.toLowerCase()
+  b = b.toLowerCase()
+  if (!a || !b) return false
+  if (/^[a-z]\.$/.test(a)) return b[0] === a[0]
+  if (/^[a-z]\.$/.test(b)) return a[0] === b[0]
+  return a === b
+}
 export function inList(name) {
-  const body = humansBody().join('\n').toLowerCase()
-  const parts = name.toLowerCase().replace(/[^a-z一-龥 ]/g, ' ').split(/\s+/).filter((p) => p.length > 1)
-  if (!parts.length) return false
-  return humansBody().some((l) => parts.every((p) => l.slice(0, 24).toLowerCase().includes(p))) && body.length > 0
+  const [g, f] = split(name)
+  if (!f) return false
+  return humansBody().some((l) => {
+    const [rg, rf] = split(l.slice(0, 24).trim())
+    return part(g, rg) && part(f, rf)
+  })
 }
 
 // lines added in chapter 5 (vim) and 6
@@ -277,7 +308,7 @@ export function diffLines() {
     }
     o.push('@@ -2004,6 +2006,' + (6 + (r.added || []).length) + ' @@')
     o.push(' # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
-    for (const a of r.added || []) o.push(`+${a}`)
+    for (const a of r.added || []) o.push(`+${handRow(a)}`)
     if (r.todo === 'priya') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
     else if (r.todo === 'delete') o.push('-# TODO: me  —A')
     else o.push(' # TODO: me  —A')
@@ -395,7 +426,7 @@ async function catHumans() {
   for (const l of body.slice(-10)) out(l)
   if (r.linyao) out(humanRow('Yao Xu', G().nick, 2046))
   for (const l of TODO.slice(0, 4)) out(l)
-  for (const a of added) out(a)
+  for (const a of added) out(handRow(a))
   if (r.todo === 'priya') out("# Asha's already up there. she always was")
   else if (r.todo !== 'delete') out(TODO[4])
   G().termSet({ busy: false, stop: false })

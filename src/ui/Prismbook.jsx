@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
 import { IS_MAC, keys, t, useT } from '../game/i18n.js'
+import { foundIn } from '../game/names.js'
 import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
 import { termLine, termComplete } from '../game/terminal.js'
@@ -199,7 +200,7 @@ function Notes() {
       )}
       {s.names.length > 0 && (
         <section>
-          <h4>{t('names')} · {t('nameCount', s.names.length)}</h4>
+          <h4>{t('names')} · {t('nameCount', foundIn(s.names).length)}</h4>
           <p className="names">{s.names.map((n) => n.name).join(' · ')}</p>
         </section>
       )}

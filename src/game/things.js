@@ -9,6 +9,8 @@ import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
 import { PINE_CARVED } from '../world/vegetation.js'
 import { B23_STAIRS, PLANT_SIGN } from '../world/StoryProps.jsx'
+import { EGG_SPOTS } from '../world/layout.js'
+import { EGGS, EGG_PROMPTS } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
 
 // which kind of door sits between outside and each interior
@@ -30,6 +32,16 @@ export function exitRoom(where) {
   return enterRoom('outside', [x, z], yaw)
 }
 
+// the team's carving on the pine (5-14a 【可交互：树干】, script 12-06)
+export function pineText() {
+  return ['树干上刻着字：', ...block('5-14a', 1).split('\n'), '', ...examine('5-14a', '树干')]
+}
+// the pine adds Tomas Rivera, Kenji's friend from The 502s (script 12-06)
+export function readPine() {
+  G().addName('Tomas Rivera', '加那利松')
+  G().flag('pineSeen')
+}
+
 export function registerThings() {
   // ---- chapter 1 route ----
   thing({ id: 'booth', pos: [GATE.x + 3.3, 1.9, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 3.3, GATE.z + 2.6], prompt: '看门卫亭', text: ['窗玻璃上贴着一张褪色的 A4 纸：', 'VISITORS must be escorted by a badged employee at all times.', 'Agents do not count as escorts.'] })
@@ -42,6 +54,7 @@ export function registerThings() {
       await popup(block('1-3').split('\n'), null, 'note')
       if (G().flags.noteRead) await popup(examine('1-3', '再看一遍'))
       G().flag('noteRead')
+      G().addName('Ian C.', '门卫亭的便签') // the last ranger signs the note (script 12-06)
     },
   })
   thing({ id: 'tree', pos: [0, 2.2, 0], range: 4.5, prompt: '看树', text: () => examine('1-6', '看树') })
@@ -63,9 +76,9 @@ export function registerThings() {
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && s.time === 'night', text: [] })
   thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 5,
-    onUse: async () => { await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note'); G().addName('Xiulan Wang', '楼梯间的保洁排班表') } })
+    onUse: async () => { await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note'); G().addName('Julian Morales', '楼梯间的保洁排班表') } })
   thing({
-    id: 'plantsign', pos: [PLANT_SIGN.x, 1.15, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
+    id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
     text: (s) => (s.flags.vinesCleared ? block('4-2', 0).split('\n') : examine('1-6', '喷泉边的植物导览牌')),
   })
 
@@ -193,7 +206,7 @@ export function registerThings() {
       await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
       if (!G().flags.oncallNames) {
         const before = G().names.length
-        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Mei T.', 'Fatima A.', 'Marcus Lee', 'Asha R.']) G().addName(n, '值班表')
+        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Dimitri V.', 'Asha R.']) G().addName(n, '值班表')
         G().flag('oncallNames')
         await popup([`获得 ${G().names.length - before} 个名字`])
       }
@@ -207,7 +220,7 @@ export function registerThings() {
   const o = (x, y, z) => rp('office', x, y, z)
   thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
-  thing({ id: 'officeexit', where: 'office', pos: o(8.6, 1.2, 5.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
+  thing({ id: 'officeexit', where: 'office', pos: o(8.5, 0.8, 3.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
   thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, prompt: '看白板', text: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写：', 'team: humans 40 → 22 → 11 → 6 · agents 4,000+'] })
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', text: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.6, 0.8, 2.0), range: 2.3, prompt: '看压在显示器底下的卡片',
@@ -228,7 +241,7 @@ export function registerThings() {
   desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。', 'Yiming Chen · INTERN · 2035-08-25'])
   desk('keyboard', [0.2, 0.8, 2.35], '看键盘', ['一只坏掉的机械键盘。少了几个键帽。'])
   desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', [...examine('3-1', '第六张桌子'), '', '// TODO: learn to cook'])
-  thing({ id: 'printer', where: 'office', pos: o(8.2, 1.0, -4.5), range: 2, prompt: '看打印机',
+  thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {
       await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'note')
       await popup(['"Credits"。电影最后滚的那种？'])
@@ -255,6 +268,18 @@ export function registerThings() {
   thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', when: (s) => s.flags.screenOn, text: ['黑底，手写体的名字，慢慢地、慢慢地往上移。'] })
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 
+  // ---- the name hunt: small things with a name on them (NameSpotsFable.jsx, names.md) ----
+  // no hints, no compass; the first E copies the names (director.use → names.js EGGS)
+  for (const [id, [x, y, z, where]] of Object.entries(EGG_SPOTS)) {
+    const eid = id === 'mug' ? 'officemug' : id // things.js already has the basement mug
+    thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: 2, prompt: EGG_PROMPTS[id] || '看看',
+      text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
+  }
+
   // ---- the pine with names on it ----
-  if (PINE_CARVED) thing({ id: 'pine', pos: [PINE_CARVED.x, 1.4, PINE_CARVED.z], range: 2.2, prompt: '看树干', text: (s) => (s.chapter >= 5 ? ['树干上刻着字，已经长进树皮里了：', 'J.X. ♥ Y.C. 2019'] : ['一棵老松树。树皮一片一片的，像鱼鳞。']) })
+  if (PINE_CARVED) thing({ id: 'pine', pos: [PINE_CARVED.x, 1.4, PINE_CARVED.z], range: 2.2, prompt: '看树干', onUse: async () => {
+    if (G().chapter < 5) return popup(['一棵老松树。树皮一片一片的，像鱼鳞。'])
+    await popup(pineText())
+    readPine()
+  } })
 }

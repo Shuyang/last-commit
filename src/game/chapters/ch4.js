@@ -58,7 +58,7 @@ export default async function chapter4() {
         await closeLid()
         let found = false
         ;(async () => {
-          const tips = ['那棵树开着粉紫色的花。', '园区里有没有介绍植物的东西？', '喷泉那棵树旁边好像有一块牌子，被藤蔓盖住了。']
+          const tips = ['那棵树开着粉紫色的花。', '园区里有没有介绍植物的东西？', '喷泉那棵树旁边好像有一块小牌子，被落叶盖住了。']
           for (const tip of tips) {
             for (let i = 0; i < 700 && !found; i++) await waitFor('tick')
             if (found) return
@@ -68,7 +68,7 @@ export default async function chapter4() {
         })()
         const sign = things.get('plantsign')
         sign.hold = 1.5
-        await waitUse('plantsign', '拨开藤蔓', { replace: true })
+        await waitUse('plantsign', '拨开落叶', { replace: true })
         sign.hold = false
         found = true
         G().flag('vinesCleared')

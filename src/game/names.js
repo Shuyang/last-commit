@@ -1,0 +1,150 @@
+// The name hunt (docs/script/names.md, Shuyang 12-06): 64 names to copy around the campus.
+// 13 on the main path, the rest are eggs with no hints. Each name found counts in the notebook
+// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 64), and on the title
+// screen's Names page, which keeps every name ever found across playthroughs (localStorage,
+// never cleared by New Game).
+import { G, samePerson, useGame } from './store.js'
+
+// [name, place caption on the Names page, start year or null]
+export const CATALOG = [
+  ['Ian C.', 'a note at the south gate', 2046],
+  ['Lan Shen', 'the back of the dinosaur'], ['Kenji Watanabe', 'the back of the dinosaur'], ['Olu Adeyemi', 'the back of the dinosaur'],
+  ['Yiming Chen', 'the back of the dinosaur'], ['Fatima Al-Sayed', 'the back of the dinosaur'], ['Tom "Tommy" Brandt', 'the back of the dinosaur'],
+  ['Asha R.', 'the on-call sheet'], ['Dimitri V.', 'the on-call sheet'],
+  ['Julian Morales', 'the custodial sheet', 2004],
+  ['Marisol Vega', 'under the dinosaur', 2003], ['T. Hughes', 'under the dinosaur', 2003],
+  ['Tomas Rivera', 'a pine on the south walk', 2019],
+  // eggs, first batch
+  ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the crape myrtle', 1999],
+  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge', 2027], ['Noor', 'the sky bridge', 2027],
+  ['Stan Nowicki', 'the cornerstone of B24'], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
+  // second batch
+  ['Marguerite Dubois', 'a poster in the RV', 2043],
+  ['Kwame Mensah', 'the ranger log', 2044], ['Leilani Kahale', 'the ranger log', 2044], ['Astrid Nilsen', 'the ranger log', 2045],
+  ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'the key cabinet'], ['Deja', 'the shuttle bench'], ['Imani', 'the shuttle bench'],
+  ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench on the north walk', 2014], ['Soo-ah Han', 'the plant guide'],
+  ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
+  ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
+  ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a filing cabinet'],
+  ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Zoe', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
+  ['Giulia Romano', 'a cable tag'], ['Tevita Fifita', 'an access point', 2029], ['Lorenzo Ricci', 'a parking space'],
+  ['Nomvula Dlamini', 'a ribbon on a pine'],
+  // third batch: the B23 2F office (Shuyang 12-06: more Asian engineers)
+  ['Haruka Nishimura', 'the fridge'], ['Karthik Subramanian', 'the snack rota'], ['Wenjing Zhao', 'the snack rota'], ['Linh Pham', 'the snack rota'],
+  ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
+  ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
+]
+export const TOTAL = CATALOG.length // 64
+export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
+
+// years for hand-found names (blank: they go after Yiming)
+export const YEARS = Object.fromEntries(CATALOG.filter((c) => c[2]).map((c) => [c[0], c[2]]))
+
+const entry = (name) => CATALOG.find((c) => samePerson(c[0], name))
+export const foundIn = (names) => CATALOG.filter((c) => names.some((n) => samePerson(c[0], n.name ?? n)))
+export const foundCount = () => foundIn(G().names).length
+
+// ---- every name ever found (the Names page) --------------------------------------
+const KEY = 'lastcommit.names'
+export function everFound() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY)) || []
+  } catch {
+    return []
+  }
+}
+export function remember(name) {
+  const e = entry(name)
+  if (!e) return
+  const all = everFound()
+  if (all.includes(e[0])) return
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...all, e[0]]))
+  } catch {}
+}
+
+// ---- eggs on props that already exist (things.js id → text on it, names) ----------
+// No compass, no objective, no hint. One E copies every name there.
+export const EGGS = {
+  rvvest: { lines: ['领口的标签：', 'GROUNDS CREW · property of Hector Salazar'], names: ['Hector Salazar'] },
+  booth: { lines: ['钥匙柜里挂着一块牌子：', 'B25 roof key — sign out with Farid Haidari'], names: ['Farid Haidari'] },
+  coins: { lines: ['硬币里有一枚纪念章：', '10 YEARS · LOGOOG · Ingrid Halvorsen'], names: ['Ingrid Halvorsen'] },
+  northbench: { lines: ['椅背上一块小铜牌：', "Reserved for Abebe Girma's 3 pm nap. est. 2014"], names: ['Abebe Girma'] },
+  flamingo: { lines: ['火烈鸟肚子底下写着：', 'adopted by Paloma Ferreira. his name is Kevin.'], names: ['Paloma Ferreira'] },
+  guestbook: { lines: ['访客簿的最后一页：', '08/27/2035  Odalys Perez — came to say bye to my desk', '08/27/2035  Thabo Nkosi — returning a stapler. finally.'], names: ['Odalys Perez', 'Thabo Nkosi'] },
+  breaker: { lines: ['配电箱门的内侧：', 'tested 03/2034 — Rustam Karimov, electrical'], names: ['Rustam Karimov'] },
+  cabinet: { lines: ['文件柜抽屉上的标签：', 'HR · do not open · Gwen Achebe'], names: ['Gwen Achebe'] },
+  printer: { lines: ['打印机上的贴纸：', 'PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], names: ['Dmitry Sokolov'] },
+  cot: { lines: ['毯子上缝着一块布标：', 'NIGHT SHIFT · Emeka Obi'], names: ['Emeka Obi'] },
+  ap22: { lines: ['盒子外壳上：', 'installed 2029 · Tevita Fifita'], names: ['Tevita Fifita'] },
+  swimbook: { lines: ['扉页上写着：', 'To Olu — lane 3 misses you. Coach Tatiana Petrova'], names: ['Tatiana Petrova'] },
+  // spots built for the hunt (layout.js EGG_SPOTS)
+  shuttlesign: { lines: ['站牌上钉着一块小牌子：', 'SHUTTLE DRIVER OF THE YEAR 2031', 'Mehmet Yilmaz', "he waits for you. don't make him."], names: ['Mehmet Yilmaz'] },
+  boothboard: { lines: ['门卫亭里的值班板：', 'ON DUTY: Desmond Clarke', 'last round 08/28/2035 23:40 — all quiet'], names: ['Desmond Clarke'] },
+  myrtleplaque: { lines: ['紫薇树下一块小铜牌：', 'Planted by Bea Lindholm, grounds crew, 1999.', "Water it or she'll know."], names: ['Bea Lindholm'] },
+  frontdesk: { lines: ['前台的桌牌：', 'FRONT DESK', 'You were greeted by: Rosa Delgado'], names: ['Rosa Delgado'] },
+  bikebell: { lines: ['车铃上贴着一张贴纸：', "this one is Hana Kobayashi's.", 'yes, I can tell them apart.'], names: ['Hana Kobayashi'] },
+  bridgeglass: { lines: ['从天桥上掉下来的一块红色踢脚板，上面刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },
+  b24stone: { lines: ['废墟里露出一块奠基石：', 'B24 · 1996', 'site foreman: Stan Nowicki'], names: ['Stan Nowicki'] },
+  screenladder: { lines: ['检修梯上贴着一张贴纸：', 'THE COMMONS AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
+  officemug: { lines: ['咖啡台上一只马克杯：', '#coffee-incident SURVIVOR', '(it was me) —Camille Moreau'], names: ['Camille Moreau'] },
+  rack7: { lines: ['机柜上的标签：', 'rack 7 · if lost, return to Sven Lindqvist'], names: ['Sven Lindqvist'] },
+  // second batch (spots come from the visuals thread as they're built)
+  rvposter: { lines: ['海报右下角，记号笔写的：', "first one here. it's quiet. you'll like it.", '— Marguerite Dubois, ranger no. 1, 2043'], names: ['Marguerite Dubois'] },
+  rvbench3: { lines: ['抽屉底下压着一本登记本：', 'RANGER LOG — sign when you leave', '2043 Marguerite D.', '2044 Kwame Mensah', '2044 Leilani Kahale', '2045 Astrid Nilsen', '2046 Ian C.', '2046 ____________'], names: ['Marguerite Dubois', 'Kwame Mensah', 'Leilani Kahale', 'Astrid Nilsen', 'Ian C.'] },
+  shuttlebench: { lines: ['长椅上刻着：', 'Deja & Imani missed the 5:15. again.'], names: ['Deja', 'Imani'] },
+  wifinotice: { lines: ['Wi-Fi 告示底下有人手写了一行：', 'Wi-Fi questions → Siobhan Kelly, helpdesk.', '(the password has not changed. please stop.)'], names: ['Siobhan Kelly'] },
+  techjar: { lines: ['罐子上贴着一张便签：', 'tech debt jar · IOU $5 — Anjali Deshmukh'], names: ['Anjali Deshmukh'] },
+  launchposter: { lines: ['海报右下角一行小字：', 'poster by Kalani Akana'], names: ['Kalani Akana'] },
+  firewarden: { lines: ['墙上的消防责任牌：', 'FLOOR WARDEN: Yusuf Aydin'], names: ['Yusuf Aydin'] },
+  heightmarks: { lines: ['墙上几道铅笔画的身高线：', 'Zoe 2019', 'Zoe 2021', 'Zoe 2024 (bring your kid to work day)'], names: ['Zoe'] },
+  cabletag: { lines: ['一根网线上挂着标签：', 'do not unplug. seriously. — Giulia Romano, netops'], names: ['Giulia Romano'] },
+  parkingspot: { lines: ['车位上喷着字：', 'RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci'], names: ['Lorenzo Ricci'] },
+  pineribbon: { lines: ['树上系着一条布条：', 'for Nomvula Dlamini, who ran this loop every morning'], names: ['Nomvula Dlamini'] },
+  // the bottom line is under the leaves until chapter 4 clears them
+  plantsign: { when: (s) => s.flags.vinesCleared, lines: ['导览牌最下面一行小字：', 'Campus plant guide · drawn by Soo-ah Han'], names: ['Soo-ah Han'] },
+  // third batch: the B23 2F office
+  fridge: { lines: ['冰箱门上的便签：', 'whoever took my bento: I know.', '— Haruka Nishimura'], names: ['Haruka Nishimura'] },
+  snackrota: { lines: ['白板旁的零食轮值表：', 'STANDUP SNACKS', 'Mon  Karthik Subramanian', 'Tue  Wenjing Zhao', 'Wed  Linh Pham', 'Thu  (nobody)', 'Fri  Kenji (sorry)'], names: ['Karthik Subramanian', 'Wenjing Zhao', 'Linh Pham'] },
+  deadplant: { lines: ['枯掉的绿植上插着一张牌：', 'please water. Jiho Seo is on leave until', '(never mind)'], names: ['Jiho Seo'] },
+  tabsspaces: { lines: ['白板角落，三种笔迹：', 'tabs. — Sneha Kulkarni', 'spaces. — Yu-ting Hsieh', "the agents don't care. — the agents"], names: ['Sneha Kulkarni', 'Yu-ting Hsieh'] },
+  trophy: { lines: ['架子上一个小奖杯：', 'MOST LGTMs 2031', 'Haoran Sun'], names: ['Haoran Sun'] },
+  hotpot: { lines: ['显示器边框上的便签：', 'Quang Huynh owes this team hotpot.', '— everyone'], names: ['Quang Huynh'] },
+  meetingroom: { lines: ['小会议室门口的预订牌：', 'BOOKED: Divya Menon', 'recurring · forever'], names: ['Divya Menon'] },
+  mahjong: { lines: ['桌子底下一个麻将盒：', 'Friday 5 pm. bring cash.', '— Jiayi Tang'], names: ['Jiayi Tang'] },
+  sparebadge: { lines: ['挂钩上一张备用工牌：', 'SPARE BADGE · Minseo Kwon', '(lost: 4 times)'], names: ['Minseo Kwon'] },
+}
+export const EGG_PROMPTS = {
+  shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
+  bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
+  rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
+  firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
+  fridge: '看冰箱', snackrota: '看轮值表', deadplant: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpot: '看便签',
+  meetingroom: '看预订牌', mahjong: '看麻将盒', sparebadge: '看工牌',
+}
+
+// copy an egg's names (once); returns the popup lines to add, or null
+export function eggLines(id) {
+  const e = EGGS[id]
+  if (!e || G().flags['egg_' + id] || (e.when && !e.when(G()))) return null
+  return e
+}
+export function takeEgg(id) {
+  const e = EGGS[id]
+  if (!e) return
+  for (const n of e.names) G().addName(n, id)
+  G().flag('egg_' + id)
+}
+
+// every name copied goes on the Names page at once (also mid-chapter, before any save)
+useGame.subscribe((s, prev) => {
+  if (s.names !== prev.names) for (const n of s.names) remember(n.name)
+})
+
+// 17 → 十七
+export function zhNum(n) {
+  const d = '零一二三四五六七八九'
+  if (n < 10) return d[n]
+  if (n < 20) return '十' + (n % 10 ? d[n % 10] : '')
+  return d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : '')
+}

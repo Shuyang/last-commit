@@ -3,9 +3,11 @@ import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
+import { pineText, readPine } from '../things.js'
+import { MANY, TOTAL, foundCount, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
-import { humanRow, inList, remoteShell, termChoose } from '../shell.js'
+import { handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
 import { closeLid, newDay, openLid, pick, termStep, toTab, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 import { BASEMENT_COT } from './ch4.js'
@@ -44,11 +46,24 @@ export default async function chapter5() {
         const k = await termChoose(null, [`插入笔记本里不在名单上的名字（${names.length} 个，Dimitri 另外说）`, ':q'])
         if (k !== 0) return
         G().set({ repo: { ...(G().repo || {}), added: [...names] } })
-        for (const n of names) out(`+${n}`)
+        for (const n of names) out(`+${handRow(n)}`)
         // the afternoon goes by in here (no sky in the basement)
         out('')
         out('（许遥一个一个敲进去，对了三遍。）')
         G().set({ clock: '18:05' })
+        // 5-14n: how many names she copied, one of three lines from Dimitri (names.md)
+        {
+          const n = foundCount()
+          const pickN = ircNodes('5-14n').filter((x) => x.type === 'irc')[n >= TOTAL ? 2 : n >= MANY ? 1 : 0]
+          if (pickN) {
+            const num = G().lang === 'en' ? `${n}` : `${zhNum(n)}个`
+            const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
+            G().set({ tab: 'irc' })
+            await play([node])
+            await sleep(1500)
+            G().set({ tab: 'term' })
+          }
+        }
         // 5-3b: the cursor stops on Asha's last line
         const [c1, c2, c3] = n3b()
         out('')
@@ -173,11 +188,11 @@ export default async function chapter5() {
     dig.hold = 1.5
     // anything already found on the way counts (playtest: had to run back for things read early)
     const gotSheet = (async () => {
-      if (!G().names.some((n) => n.name === 'Xiulan Wang')) {
+      if (!G().names.some((n) => n.name === 'Julian Morales')) {
         hint('值班表旁边还有一张。')
         await waitUse('custodial', '看值班表旁边那张', { replace: true })
         await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note')
-        G().addName('Xiulan Wang', '楼梯间的保洁排班表')
+        G().addName('Julian Morales', '楼梯间的保洁排班表')
       }
       look.done(L[0])
       ;(async () => {
@@ -195,10 +210,11 @@ export default async function chapter5() {
       look.done(L[1])
     })()
     const gotPine = (async () => {
-      if (G().names.some((n) => n.name === 'Jiahe Xu')) return look.done(L[2])
+      // Kenji + Tomas, The 502s (script 12-06): done once Tomas Rivera is in the notebook
+      if (G().names.some((n) => n.name === 'Tomas Rivera')) return look.done(L[2])
       await waitUse('pine', '看树干上刻的字', { replace: true })
-      await popup(['树干上刻着字，已经长进树皮里了：', 'J.X. ♥ Y.C. 2019', '（拍下来了。名单上写 Jiahe Xu。）'])
-      G().addName('Jiahe Xu', '加那利松')
+      await popup(pineText())
+      readPine()
       look.done(L[2])
     })()
     await Promise.all([gotSheet, gotDino, gotPine])

@@ -2,7 +2,34 @@ import { useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { t, useT } from '../game/i18n.js'
 import { loadSave, startGame } from '../game/run.js'
+import { CATALOG, TOTAL, everFound } from '../game/names.js'
 import { Controls, lockPointer } from './GameUI.jsx'
+
+// Every name ever copied, across playthroughs (names.md: the achievement page). Unfound ones are
+// blank lines: neither the name nor the place is given away.
+function NamesPage({ back }) {
+  const all = everFound()
+  const n = CATALOG.filter((c) => all.includes(c[0])).length
+  return (
+    <div className="names-page">
+      <p className="names-head">names found: {n} / {TOTAL}{n === TOTAL ? ' · everyone you could find' : ''}</p>
+      {n === 0 ? (
+        <p className="names-none">{t('nobody')}</p>
+      ) : (
+        <ol className="names-list">
+          {CATALOG.map(([name, place]) =>
+            all.includes(name) ? (
+              <li key={name}>{name.replace(/^Lan Shen$/, 'Lan Shen（沈岚）')} <small>· {place}</small></li>
+            ) : (
+              <li key={name} className="blank">__________</li>
+            ),
+          )}
+        </ol>
+      )}
+      <button className="btn ghost small" onClick={back}>{t('back')}</button>
+    </div>
+  )
+}
 
 export function TitleScreen() {
   useT()
@@ -37,7 +64,12 @@ export function TitleScreen() {
             <button className="btn ghost" onClick={() => setPick(true)}>
               {t('chapters')}
             </button>
+            <button className="btn ghost" onClick={() => setPick('names')}>
+              {t('namesPage')}
+            </button>
           </div>
+        ) : pick === 'names' ? (
+          <NamesPage back={() => setPick(false)} />
         ) : (
           <div className="menu">
             {[1, 2, 3, 4, 5].map((c) => ( // five chapters (12-06); internal chapter 6 is the second half of 5

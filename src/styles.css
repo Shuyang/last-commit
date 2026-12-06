@@ -228,3 +228,12 @@ kbd {
 .ticker .nick.bot { color: #7fb8c8; }
 .ticker .sys { opacity: 0.65; }
 .montage-date { position: fixed; right: 4vw; bottom: 6vh; z-index: 31; pointer-events: none; font-size: 15px; letter-spacing: 0.15em; opacity: 0.75; text-shadow: 0 1px 4px #000; }
+
+/* title screen: the Names page (names.md) */
+.names-page { text-align: left; max-height: 62vh; display: flex; flex-direction: column; gap: 10px; }
+.names-head { font-family: ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: 0.04em; opacity: 0.85; margin: 0; }
+.names-none { font-family: ui-monospace, Menlo, monospace; opacity: 0.6; }
+.names-list { list-style: none; margin: 0; padding: 12px 16px; background: #0b0b0d; border-radius: 4px; overflow-y: auto; font-family: 'LC Hand Latin', 'LC Hand CJK', cursive; font-size: 22px; line-height: 1.35; columns: 2; column-gap: 28px; }
+.names-list li { break-inside: avoid; }
+.names-list small { font-family: ui-monospace, Menlo, monospace; font-size: 11px; opacity: 0.55; }
+.names-list li.blank { opacity: 0.25; letter-spacing: 0.1em; }
