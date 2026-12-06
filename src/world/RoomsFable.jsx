@@ -5,6 +5,7 @@ import { ROOMS } from './layout.js'
 import { useGame } from '../game/store.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { strawHat } from './RoomPropsFable.jsx'
+import { Decal } from './PosterArt.jsx'
 
 // The stair opening in the B23 2F floor (office-local): top step at z1, the flight goes down towards -z.
 export const OFFICE_STAIR = { x0: 8.05, x1: 8.95, z0: 0.3, z1: 3.5 }
@@ -706,6 +707,8 @@ function Drawer({ d }) {
     <group ref={ref} position={[d.pos[0] + (open ? d.travel : 0), d.pos[1], d.pos[2]]}>
       <mesh geometry={geo} material={flatMat} castShadow receiveShadow />
       {extra && !gone && <mesh geometry={extra} material={flatMat} />}
+      {/* the ranger log (names.md row 12) lies on top of the junk in the table drawer */}
+      {d.flag === 'rvDrawer' && <Decal art="eggRangerLog" p={[-0.2, -0.006, 0.0]} s={[0.26, 0.2]} rot={[-Math.PI / 2, 0, Math.PI / 2]} glow={0.2} />}
     </group>
   )
 }

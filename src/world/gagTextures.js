@@ -32,10 +32,88 @@ function sheet(w, h, bg) {
   return [c, g]
 }
 
-function done(c, g, { seed = 1, specks = 120, edge = 0.16, bleach = 0.12 } = {}) {
+// Outdoor weathering, 0..1: sun bleach, rain streaks down from the top edge, rust weeping from the
+// corners and fixings, chipped paint, lichen, dirt splashed up from the ground. Twenty years outside.
+function weatherOn(g, w, h, k, rnd, kind = 'metal') {
+  const u = Math.min(w, h)
+  // sun: a milky wash, stronger towards the top
+  const sun = g.createLinearGradient(0, 0, 0, h)
+  sun.addColorStop(0, `rgba(238,230,210,${0.34 * k})`)
+  sun.addColorStop(1, `rgba(238,230,210,${0.12 * k})`)
+  g.fillStyle = sun
+  g.fillRect(0, 0, w, h)
+  // rain streaks
+  for (let i = 0; i < 26 * k; i++) {
+    const x = rnd() * w
+    const len = h * (0.25 + rnd() * 0.7)
+    const sw = 2 + rnd() * u * 0.03
+    const gr = g.createLinearGradient(0, 0, 0, len)
+    const dark = rnd() < 0.6
+    gr.addColorStop(0, dark ? `rgba(60,50,35,${0.22 * k})` : `rgba(240,235,220,${0.25 * k})`)
+    gr.addColorStop(1, 'rgba(60,50,35,0)')
+    g.fillStyle = gr
+    g.fillRect(x, 0, sw, len)
+  }
+  if (kind === 'metal') {
+    // rust from the four corners and a few spots along the edges, each with a run below it
+    const spots = [[0.04, 0.05], [0.96, 0.05], [0.04, 0.95], [0.96, 0.95]]
+    for (let i = 0; i < 5 * k; i++) spots.push([rnd(), rnd() < 0.5 ? rnd() * 0.08 : 1 - rnd() * 0.08])
+    for (const [fx, fy] of spots) {
+      const x = fx * w
+      const y = fy * h
+      const r = u * (0.03 + rnd() * 0.05) * (0.5 + k)
+      const rg = g.createRadialGradient(x, y, 0, x, y, r)
+      rg.addColorStop(0, `rgba(110,52,22,${0.75 * k})`)
+      rg.addColorStop(0.6, `rgba(150,78,30,${0.4 * k})`)
+      rg.addColorStop(1, 'rgba(150,78,30,0)')
+      g.fillStyle = rg
+      g.fillRect(x - r, y - r, r * 2, r * 2)
+      const run = g.createLinearGradient(0, y, 0, y + h * 0.35)
+      run.addColorStop(0, `rgba(130,66,26,${0.4 * k})`)
+      run.addColorStop(1, 'rgba(130,66,26,0)')
+      g.fillStyle = run
+      g.fillRect(x - r * 0.25, y, r * 0.5, h * 0.35)
+    }
+    // chips: paint gone to primer or bare metal, mostly near the edges
+    for (let i = 0; i < 30 * k; i++) {
+      const e = rnd() < 0.7
+      const x = e ? (rnd() < 0.5 ? rnd() * w * 0.12 : w - rnd() * w * 0.12) : rnd() * w
+      const y = e && rnd() < 0.5 ? (rnd() < 0.5 ? rnd() * h * 0.12 : h - rnd() * h * 0.12) : rnd() * h
+      g.fillStyle = rnd() < 0.5 ? `rgba(120,112,100,${0.7 * k})` : `rgba(96,48,22,${0.7 * k})`
+      g.beginPath()
+      g.ellipse(x, y, 2 + rnd() * u * 0.025, 2 + rnd() * u * 0.014, rnd() * 3, 0, 6.3)
+      g.fill()
+    }
+  }
+  // lichen and bird lime
+  for (let i = 0; i < 14 * k; i++) {
+    const x = rnd() * w
+    const y = rnd() * h
+    const r = u * (0.012 + rnd() * 0.03)
+    g.fillStyle = rnd() < 0.75 ? `rgba(150,160,120,${0.4 * k})` : `rgba(235,232,220,${0.6 * k})`
+    for (let j = 0; j < 5; j++) { g.beginPath(); g.arc(x + (rnd() - 0.5) * r * 2, y + (rnd() - 0.5) * r * 2, r * (0.3 + rnd() * 0.5), 0, 6.3); g.fill() }
+  }
+  // fine scratches
+  g.lineWidth = 1.5
+  for (let i = 0; i < 24 * k; i++) {
+    g.strokeStyle = `rgba(230,225,210,${0.25 * k})`
+    const x = rnd() * w
+    const y = rnd() * h
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * u * 0.4, y + (rnd() - 0.5) * u * 0.12); g.stroke()
+  }
+  // dirt thrown up from below
+  const mud = g.createLinearGradient(0, h * 0.72, 0, h)
+  mud.addColorStop(0, 'rgba(70,56,36,0)')
+  mud.addColorStop(1, `rgba(70,56,36,${0.42 * k})`)
+  g.fillStyle = mud
+  g.fillRect(0, h * 0.72, w, h * 0.28)
+}
+
+function done(c, g, { seed = 1, specks = 120, edge = 0.16, bleach = 0.12, weather = 0, kind = 'metal' } = {}) {
   const rnd = rng(seed)
   const w = c.width
   const h = c.height
+  if (weather) weatherOn(g, w, h, weather, rng(seed + 900), kind)
   for (let i = 0; i < specks; i++) {
     g.fillStyle = `rgba(90,75,50,${rnd() * 0.1})`
     g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 5)
@@ -504,7 +582,7 @@ export const GAGS = {
     T(g, 'Preserved as its people left it. Please do the same.', 70, 450, 32, '#eadbc0', { align: 'left', weight: '600', maxW: 960 })
     T(g, 'RANGER ON SITE', 70, 548, 36, '#e9b44c', { align: 'left', weight: '800' })
     T(g, 'Human Reserve Historic Sites', 1030, 548, 28, '#eadbc0', { align: 'right', weight: '700' })
-    return done(c, g, { seed: 81, specks: 300, edge: 0.2, bleach: 0.18 })
+    return done(c, g, { seed: 81, specks: 300, edge: 0.2, bleach: 0.18 , weather: 0.35, kind: 'wood' })
   },
 
   // back of the entrance monolith: the previous tenant's sign, never taken down,
@@ -573,7 +651,7 @@ export const GAGS = {
     T(g, 'bad gateway, good times', 210, 548, 26, '#e9d9b4', { weight: '700', maxW: 370 })
     g.fillStyle = 'rgba(255,255,255,0.3)'
     g.fillRect(0, 0, 420, 600)
-    return done(c, g, { seed: 502, specks: 220, edge: 0.3, bleach: 0.45 })
+    return done(c, g, { seed: 502, specks: 220, edge: 0.3, bleach: 0.45 , weather: 0.6, kind: 'paper' })
   },
 
   custodial() {
@@ -753,6 +831,7 @@ export const GAGS = {
     T(g, 'the best part of my day."', 150, 796, 25, INK, { align: 'left', weight: '600' })
     T(g, 'LAUNCH DAY · JUNE 12, 2035', 350, 908, 34, RED, { weight: '800' })
     T(g, 'built by 6 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
+    T(g, 'poster by Kalani Akana', 672, 984, 17, '#7a7264', { align: 'right', font: SERIF, weight: 'italic 700' })
     return done(c, g, { seed: 66, specks: 200 })
   },
 
@@ -884,7 +963,7 @@ Object.assign(GAGS, {
     g.fillRect(90, 164, 380, 4)
     T(g, 'Mehmet Yilmaz', 280, 246, 66, '#fff6e0', { font: SERIF, weight: 'italic 700', maxW: 480 })
     T(g, "he waits for you. don't make him.", 280, 330, 27, '#efe6cf', { weight: '600', maxW: 480 })
-    return done(c, g, { seed: 301, specks: 200, edge: 0.3, bleach: 0.3 })
+    return done(c, g, { seed: 301, specks: 200, edge: 0.3, bleach: 0.3 , weather: 0.75 })
   },
   // the stop's own flag sign
   shuttleStop() {
@@ -898,7 +977,7 @@ Object.assign(GAGS, {
     g.fillStyle = '#e9b44c'
     g.beginPath(); g.arc(130, 250, 11, 0, 6.3); g.arc(270, 250, 11, 0, 6.3); g.fill()
     T(g, 'SHUTTLE', 200, 348, 62, '#22424a', { weight: '800', maxW: 330 })
-    return done(c, g, { seed: 302, specks: 160, edge: 0.3, bleach: 0.4 })
+    return done(c, g, { seed: 302, specks: 160, edge: 0.3, bleach: 0.4 , weather: 0.9 })
   },
   // 2: the duty board behind the guard-booth window
   nameDuty() {
@@ -911,7 +990,7 @@ Object.assign(GAGS, {
     g.fillRect(50, 160, 500, 3)
     T(g, 'last round 08/28/2035 23:40', 50, 232, 38, '#1f3f8a', { align: 'left', font: HAND, weight: '700', maxW: 500 })
     T(g, '— all quiet', 50, 296, 40, '#1f3f8a', { align: 'left', font: HAND, weight: '700', rot: -0.02 })
-    return done(c, g, { seed: 303, specks: 90, edge: 0.12, bleach: 0.1 })
+    return done(c, g, { seed: 303, specks: 90, edge: 0.12, bleach: 0.1 , weather: 0.3, kind: 'paper' })
   },
   // 3: brass tag at the foot of the crape myrtle
   nameBrass() {
@@ -929,7 +1008,7 @@ Object.assign(GAGS, {
     T(g, "Water it or she'll know.", 320, 212, 32, BRASS_INK, { font: SERIF, weight: 'italic 700', maxW: 540 })
     g.fillStyle = 'rgba(70,110,90,0.18)'
     for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 640, (i * 53) % 260, 14 + (i % 5) * 6, 5 + (i % 3) * 4)
-    return done(c, g, { seed: 304, specks: 240, edge: 0.3, bleach: 0.15 })
+    return done(c, g, { seed: 304, specks: 240, edge: 0.3, bleach: 0.15 , weather: 0.5, kind: 'wood' })
   },
   // 4: nameplate on the B21 front desk
   nameDesk() {
@@ -950,7 +1029,7 @@ Object.assign(GAGS, {
     T(g, 'this one is', 240, 78, 44, '#1f3f8a', { font: HAND, weight: '700' })
     T(g, "Hana Kobayashi's.", 240, 144, 56, '#1f3f8a', { font: HAND, weight: '700', maxW: 420, rot: -0.02 })
     T(g, 'yes, I can tell them apart.', 240, 226, 34, '#1f3f8a', { font: HAND, weight: '700', maxW: 420 })
-    return done(c, g, { seed: 306, specks: 120, edge: 0.2, bleach: 0.25 })
+    return done(c, g, { seed: 306, specks: 120, edge: 0.2, bleach: 0.25 , weather: 0.6, kind: 'paper' })
   },
   // 6: scratched into the paint of a kick plate that dropped off the east footbridge
   nameScratch() {
@@ -959,7 +1038,7 @@ Object.assign(GAGS, {
     for (let i = 0; i < 30; i++) g.fillRect((i * 131) % 900, (i * 71) % 260, 30 + (i % 7) * 12, 6 + (i % 4) * 5)
     for (const x of [40, 860]) for (const y of [40, 220]) { g.fillStyle = '#8a3a1c'; g.beginPath(); g.arc(x, y, 14, 0, 6.3); g.fill() }
     for (const [dx, col] of [[2, 'rgba(90,30,10,0.7)'], [0, '#e8dccb']]) T(g, 'Ravi + Noor were here 2027', 450 + dx, 150 + dx, 62, col, { font: HAND, weight: '700', maxW: 760, rot: -0.025 })
-    return done(c, g, { seed: 307, specks: 300, edge: 0.3, bleach: 0.2 })
+    return done(c, g, { seed: 307, specks: 300, edge: 0.3, bleach: 0.2 , weather: 0.8 })
   },
   // 7: the cornerstone of B24, shaken loose
   nameStone() {
@@ -973,7 +1052,7 @@ Object.assign(GAGS, {
     g.strokeStyle = 'rgba(50,46,40,0.6)'
     g.lineWidth = 3
     g.beginPath(); g.moveTo(610, 0); g.lineTo(650, 90); g.lineTo(700, 130); g.lineTo(760, 150); g.stroke()
-    return done(c, g, { seed: 308, specks: 320, edge: 0.34, bleach: 0.1 })
+    return done(c, g, { seed: 308, specks: 320, edge: 0.34, bleach: 0.1 , weather: 0.6, kind: 'stone' })
   },
   // 8: sticker on the service ladder of the plaza screen gantry
   nameAV() {
@@ -984,7 +1063,7 @@ Object.assign(GAGS, {
     T(g, "if it's too loud,", 300, 196, 46, '#f1ead8', { weight: '700', maxW: 540 })
     T(g, 'tell Bao Tran.', 300, 256, 54, '#e9b44c', { weight: '800', maxW: 540 })
     T(g, "he won't fix it.", 300, 326, 46, '#f1ead8', { weight: '700', maxW: 540 })
-    return done(c, g, { seed: 309, specks: 200, edge: 0.25, bleach: 0.3 })
+    return done(c, g, { seed: 309, specks: 200, edge: 0.25, bleach: 0.3 , weather: 0.7 })
   },
   // 9: wraps a mug in the B23 office (text sits a quarter turn round, facing the room)
   nameMug() {
@@ -1025,10 +1104,11 @@ function treeTag(stop, name, latin, lines, seed) {
   g.fillStyle = '#6f8a62'
   g.fillRect(40, 262, 640, 3)
   lines.forEach((l, i) => T(g, l, 40, 312 + i * 40, lines.length > 4 ? 26 : 30, i >= lines.length - 2 && lines.length > 4 ? '#f1d9a0' : '#dfe6cc', { align: 'left', weight: '600', maxW: 640 }))
+  if (stop === 1) T(g, 'Campus plant guide · drawn by Soo-ah Han', 680, 502, 17, '#b9c9a8', { align: 'right', font: SERIF, weight: 'italic 700' })
   g.strokeStyle = '#1d2f24'
   g.lineWidth = 8
   g.strokeRect(4, 4, 712, 512)
-  return done(c, g, { seed, specks: 260, edge: 0.3, bleach: 0.2 })
+  return done(c, g, { seed, specks: 260, edge: 0.3, bleach: 0.2, weather: stop === 1 ? 0.5 : 0.8 })
 }
 Object.assign(GAGS, {
   treeTagMyrtle: () => treeTag(1, 'Crape Myrtle', 'Lagerstroemia indica', [
@@ -1071,3 +1151,110 @@ Object.assign(GAGS, {
     return t
   },
 })
+
+
+// ---------------------------------------------------------------------------
+// Name spots, batches 2 and 3 (docs/script/names.md rows 11-43): small labels,
+// notes and tags. One factory, a few materials; wording is fixed by that file.
+// ---------------------------------------------------------------------------
+const EGG_STYLE = {
+  note: { bg: '#f2dc7a', ink: '#1f3f8a', font: HAND },
+  pink: { bg: '#f3b8c8', ink: '#2a241c', font: HAND },
+  paper: { bg: '#f1ead8', ink: '#2a241c', font: SANS },
+  hand: { bg: '#f1ead8', ink: '#1f3f8a', font: HAND },
+  tape: { bg: '#e6dcc0', ink: '#16181a', font: HAND },
+  brass: { bg: '#b08a3e', ink: '#3d2c12', font: SERIF },
+  label: { bg: '#f2f0e6', ink: '#16181a', font: '"Courier New", monospace' },
+  cloth: { bg: '#e6dfcf', ink: '#8a2a22', font: SANS },
+  wood: { bg: '#7a6a55', ink: '#3a2c1c', font: HAND },
+  board: { bg: '#f4f4ee', ink: '#1f3f8a', font: HAND },
+  plate: { bg: '#2a2d2f', ink: '#f1ead8', font: SANS },
+  sign: { bg: '#c9503c', ink: '#fff6e0', font: SANS },
+  ribbon: { bg: '#e9d24a', ink: '#3a2c1c', font: HAND },
+  wall: { bg: '#e0dbd0', ink: '#6a6a66', font: HAND },
+}
+function eggArt(style, lines, w, h, seed, opt = {}) {
+  const st = EGG_STYLE[style]
+  const W = 900
+  const H = Math.round((W * h) / w)
+  const [c, g] = sheet(W, H, st.bg)
+  if (style === 'brass') {
+    const gr = g.createLinearGradient(0, 0, W, H)
+    gr.addColorStop(0, '#c9a352'); gr.addColorStop(0.5, '#a57f36'); gr.addColorStop(1, '#8c6a2c')
+    g.fillStyle = gr
+    g.fillRect(0, 0, W, H)
+  }
+  if (style === 'label' || style === 'brass' || style === 'plate' || style === 'sign') {
+    g.strokeStyle = st.ink
+    g.lineWidth = Math.max(4, H * 0.03)
+    g.strokeRect(g.lineWidth, g.lineWidth, W - 2 * g.lineWidth, H - 2 * g.lineWidth)
+  }
+  if (style === 'cloth') {
+    g.strokeStyle = '#8a8474'
+    g.lineWidth = 5
+    g.setLineDash([22, 14])
+    g.strokeRect(18, 18, W - 36, H - 36)
+    g.setLineDash([])
+  }
+  const inks = opt.inks || []
+  const n = lines.length
+  const pad = 60
+  const lh = (H - pad * 0.9) / n
+  lines.forEach((l, i) => {
+    const size = Math.min(lh * 0.74, opt.size || 400)
+    const y = pad * 0.45 + lh * (i + 0.72)
+    const col = inks[i] || st.ink
+    const o = { font: opt.fonts ? opt.fonts[i] || st.font : st.font, weight: opt.weights ? opt.weights[i] || '700' : '700', maxW: W - pad * 2, align: opt.align || 'center', rot: style === 'note' || style === 'hand' ? (i % 2 ? 0.012 : -0.014) : 0 }
+    const x = o.align === 'left' ? pad : W / 2
+    if (style === 'wood') T(g, l, x + 3, y + 3, size, 'rgba(225,205,170,0.5)', o)
+    T(g, l, x, y, size, col, o)
+  })
+  return done(c, g, { seed, specks: opt.specks ?? 120, edge: opt.edge ?? 0.18, bleach: 0.12, weather: opt.weather || 0, kind: opt.kind || 'paper' })
+}
+// [art name, style, lines, width m, height m, options]; sizes are reused by NameSpotsFable.jsx
+export const EGG_ARTS = [
+  ['eggRvPoster', 'tape', ["first one here. it's quiet. you'll like it.", '— Marguerite Dubois, ranger no. 1, 2043'], 0.3, 0.085],
+  ['eggRangerLog', 'paper', ['RANGER LOG — sign when you leave', '2043  Marguerite D.', '2044  Kwame Mensah', '2044  Leilani Kahale', '2045  Astrid Nilsen', '2046  Ian C.', '2046  ____________'], 0.26, 0.2,
+    { align: 'left', fonts: [SANS, HAND, HAND, HAND, HAND, HAND, HAND], inks: [INK, '#1f3f8a', '#2d5a3a', '#6b2d3a', '#1f1f1f', '#1f3f8a', '#8a8474'], weights: ['800'] }],
+  ['eggVest', 'cloth', ['GROUNDS CREW · property of Hector Salazar'], 0.16, 0.03],
+  ['eggBoothKey', 'label', ['B25 roof key — sign out with Farid Haidari'], 0.3, 0.07, { weather: 0.5, kind: 'paper' }],
+  ['eggBench', 'wood', ['Deja & Imani missed the 5:15. again.'], 0.9, 0.13, { weather: 0.7, kind: 'wood' }],
+  ['eggNorthBench', 'brass', ["Reserved for Abebe Girma's 3 pm nap.", 'est. 2014'], 0.34, 0.1, { weather: 0.6, kind: 'wood' }],
+  ['eggWifi', 'hand', ['Wi-Fi questions → Siobhan Kelly, helpdesk.', '(the password has not changed. please stop.)'], 0.34, 0.1],
+  ['eggTechJar', 'note', ['tech debt jar · IOU $5', '— Anjali Deshmukh'], 0.24, 0.14],
+  ['eggSwim', 'hand', ['To Olu — lane 3 misses you. Coach Tatiana Petrova'], 0.3, 0.06],
+  ['eggPrinter', 'label', ['PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], 0.32, 0.1],
+  ['eggWarden', 'sign', ['FLOOR WARDEN: Yusuf Aydin'], 0.44, 0.11],
+  ['eggHeight', 'wall', ['———  Zoe 2024 (bring your kid to work day)', '', '———  Zoe 2021', '', '', '———  Zoe 2019'], 0.6, 0.5, { align: 'left', size: 46, specks: 20, edge: 0 }],
+  ['eggCable', 'label', ['do not unplug. seriously. — Giulia Romano, netops'], 0.4, 0.07],
+  ['eggRibbon', 'ribbon', ['for Nomvula Dlamini, who ran this loop every morning'], 0.62, 0.075, { weather: 0.6, kind: 'paper' }],
+  ['eggFridge', 'note', ['whoever took my bento: I know.', '— Haruka Nishimura'], 0.22, 0.14],
+  ['eggSnacks', 'paper', ['STANDUP SNACKS', 'Mon  Karthik Subramanian', 'Tue  Wenjing Zhao', 'Wed  Linh Pham', 'Thu  (nobody)', 'Fri  Kenji (sorry)'], 0.36, 0.42,
+    { align: 'left', fonts: [SANS, HAND, HAND, HAND, HAND, HAND], inks: [RED, '#1f3f8a', '#2d5a3a', '#6b2d3a', '#8a8474', '#1f1f1f'], weights: ['800'], size: 62 }],
+  ['eggPlant', 'tape', ['please water. Jiho Seo is on leave until', '(never mind)'], 0.26, 0.09],
+  ['eggTabs', 'board', ['tabs. — Sneha Kulkarni', 'spaces. — Yu-ting Hsieh', "the agents don't care. — the agents"], 0.62, 0.26, { align: 'left', inks: ['#1f3f8a', '#b0302a', '#2d6a3a'], fonts: [HAND, SERIF, '"Courier New", monospace'], specks: 20, edge: 0 }],
+  ['eggTrophy', 'brass', ['MOST LGTMs 2031', 'Haoran Sun'], 0.17, 0.08],
+  ['eggHotpot', 'pink', ['Quang Huynh owes this team hotpot.', '— everyone'], 0.22, 0.12],
+  ['eggBooked', 'plate', ['BOOKED: Divya Menon', 'recurring · forever'], 0.36, 0.13],
+  ['eggMahjong', 'tape', ['Friday 5 pm. bring cash.', '— Jiayi Tang'], 0.28, 0.13],
+  ['eggBadge', 'paper', ['SPARE BADGE', 'Minseo Kwon', '(lost: 4 times)'], 0.12, 0.16, { inks: ['#2f5f9a', INK, RED], weights: ['800', '800', '600'] }],
+]
+EGG_ARTS.forEach(([name, style, lines, w, h, opt], i) => { GAGS[name] = () => eggArt(style, lines, w, h, 500 + i, opt) })
+
+// 33: stencilled on the asphalt of the old lot (transparent, so the paving shows through the worn paint)
+GAGS.eggParking = () => {
+  const c = document.createElement('canvas')
+  c.width = 1200
+  c.height = 380
+  const g = c.getContext('2d')
+  T(g, 'RESERVED · VANPOOL CAPTAIN', 600, 150, 76, 'rgba(238,232,214,0.85)', { weight: '800', maxW: 1120 })
+  T(g, 'Lorenzo Ricci', 600, 300, 120, 'rgba(238,232,214,0.85)', { weight: '800', maxW: 1120 })
+  g.globalCompositeOperation = 'destination-out'
+  let s = 9
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${0.3 + rnd() * 0.6})`; g.fillRect(rnd() * 1200, rnd() * 380, 4 + rnd() * 26, 2 + rnd() * 7) }
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}

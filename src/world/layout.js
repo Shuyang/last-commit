@@ -203,4 +203,32 @@ export const EGG_SPOTS = {
   screenladder: [-4.52, 1.45, -29.56, 'outside'], // Bao Tran, faces east; stand between the gantry legs
   mug: [-8.56, 1.0, 5.15, 'office'], // Camille Moreau, on the coffee counter by the west wall
   rack7: [-4, 1.7, 2.13, 'basement'], // Sven Lindqvist, faces +z
+  // batch 2
+  rvposter: [-1.08, 1.28, 0.66, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall)
+  rangerlog: [0.0, 0.6, 0.1, 'rv'], // Kwame / Leilani / Astrid: in the table drawer, visible once flags.rvDrawer is set
+  rvvest: [1.02, 1.6, 0.95, 'rv'], // Hector Salazar, collar tag
+  boothkey: [GATE.x + 3.27, 1.36, GATE.z + 1.05, 'outside'], // Farid Haidari, on the booth window under the notice
+  shuttlebench: [-6.4, 0.8, 50.66, 'outside'], // Deja & Imani, bench back faces the road
+  northbench: [9.9, 0.8, -51.8, 'outside'], // Abebe Girma, brass plate on the bench back (faces -z)
+  wifinotice: [-0.62, 1.14, -1.32, 'lobby'], // Siobhan Kelly, note on the front desk
+  techjar: [-8.9, 1.2, 1.6, 'office'], // Anjali Deshmukh, jar on the whiteboard tray + note on the wall
+  swimbook: [5.4, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
+  printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)
+  firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
+  heightmarks: [8.98, 1.12, 4.75, 'office'], // Zoe, pencil marks on the east wall of the landing
+  cabletag: [-2, 1.15, -1.47, 'basement'], // Giulia Romano
+  parkingspot: [-40.5, 0.15, 21.5, 'outside'], // Lorenzo Ricci, stencil on the asphalt
+  pineribbon: [-5.58, 1.3, 28.47, 'outside'], // Nomvula Dlamini, ribbon faces the south walk (+x)
+  // batch 3 (office)
+  fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
+  snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
+  planttag: [5.7, 0.96, -2.13, 'office'], // Jiho Seo
+  tabsspaces: [-8.87, 1.07, -1.13, 'office'], // Sneha / Yu-ting, whiteboard corner
+  trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
+  hotpotnote: [-4.72, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
+  bookedplate: [7.39, 1.33, 2.25, 'office'], // Divya Menon, under the meeting-room sign
+  mahjong: [0.95, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
+  sparebadge: [7.38, 1.45, 2.82, 'office'], // Minseo Kwon, on a hook by the door frame
+  // on textures only: launchposter (Kalani Akana, bottom right of the HV launch poster, office (5.35, 0.82, 5.98));
+  // plantguide (Soo-ah Han, last line of the myrtle plaque, PLANT_SIGN)
 }
