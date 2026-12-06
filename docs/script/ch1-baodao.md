@@ -153,9 +153,10 @@ Choose your LDAP username (lowercase letters, 3–10 chars):
 connecting to irc.campus.logoog.internal ...
 joined #campus-watch
 topic: campus watch | leave a message | stop asking what's for lunch in here
+users: ranger-bot, dimitri (away)
 ```
 
-（topic 是十一年前的，没人改过。）
+（topic 是十一年前的，没人改过。成员列表里有一个灰色的 `dimitri (away)`：老季三年没下过线，只是不在。玩家第一次开机（开场三四分钟）就能看到这个名字，加上 Ian 便签里那句"频道里有个老头"，傍晚他开口之前已经有人在等。）
 
 （running gag：午饭的答案永远是鸡肉。全游戏任何地方问"午饭吃什么"，答案都是鸡肉，没有例外。玩家在 IRC 里自己输入含"午饭 / 吃什么 / lunch"的话时，ranger-bot 回 `今日午餐：鸡肉。祝您用餐愉快。`；老季在线时改由他回 `鸡肉。永远是鸡肉`。不进主线对白。）
 
@@ -231,7 +232,7 @@ topic: campus watch | leave a message | stop asking what's for lunch in here
 ```
 <yaox> !checkin
 <ranger-bot> 已打卡。今日清单完成 3/3。做得好。
-* dimitri has joined #campus-watch
+* dimitri is back
 <dimitri> 哦
 <dimitri> 新人
 <dimitri> 我以为这个 channel 已经没人了
@@ -424,6 +425,7 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 <dimitri> 老规矩。username 全公司不重名，永不回收
 <dimitri> 怕新人收到上一个人的邮件
 <dimitri> 全公司二十来万个。yao 不知道是哪个 office 的谁
+<dimitri> 我们组有个人叫 Olu，用户名就是 olu。三个字母，被人羡慕了二十年
 <dimitri> 光在这个园区待过的就有四千多人
 <dimitri> 人都走了，名字还占着
 <yaox> 那我的呢

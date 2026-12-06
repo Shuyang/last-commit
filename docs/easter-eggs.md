@@ -18,6 +18,8 @@
 | Asha 的条子 | 她到处贴条子、写注释，落款 `—A`：生日卡、屏保配置、`# TODO: me —A`、scroll.js 的注释、大屏插头上的 `DON'T UNPLUG —A`；`// TODO: learn to cook` | 第三、四、五章 |
 | up there | 第五章给 Asha 的 TODO 写一句话的选项：`# Asha's already up there. she always was`。字面是"她早就在名单上面了"；她人在火星 | 第五章 5-14b |
 | 狐狸 | 园区里的灰狐狸比公司来得早（原型是真实科技园区里住过的狐狸）。黄色菱形牌 `FOX CROSSING`，有人加了一行 `Please don't feed them. They were here first.`；`#foxwatch` 是 Olu 建的，四百多人，狐狸都起了数据库的名字，缺耳朵的那只叫 Redis | 第二章北步道；第五章凌晨楼梯口（"夜班"）；结尾蹲在砖地边看名单 |
+| 喷泉里的硬币 | 第一章：池底最新的一枚是 2035 年的。第五章上午路过喷泉，老季说 Asha 每次上线前往里面扔一枚 | 第一章喷泉；`ambient.md` 的 `a-coin` |
+| 咖喱 | 第二章老季说"有个同事"嫌食堂的咖喱不算咖喱；第五章才知道那是 Asha | `ambient.md`；第五章 5-11 |
 | 扶梯子的 | 每次上线 Asha 爬到老丹头上戴派对帽，老季在下面扶梯子。他说 infra 是"扶梯子的"，不上 credits | 第五章 |
 
 ## 公司和园区

@@ -1,7 +1,7 @@
 # Last Commit · GDD（Game Design Document）
 
 > 设定以这份文件为准；对白以五个章节文件为准（`docs/script/ch1-baodao.md`、`ch2-xunyuan.md`、`ch3-xiguan.md`、`ch4-zuihoudetijiao.md`、`ch5-last-commit.md`，游戏直接读它们）；可以抄到的名字以 `docs/script/names.md` 为准。
-> `docs/script/beat-sheet.md` 是五章的提纲，`docs/easter-eggs.md` 记录所有彩蛋和梗。中文先行，英文版之后跟进。
+> `docs/script/ambient.md` 是许遥走动时老季发来的短消息（按连上的 AP 触发）。`docs/script/beat-sheet.md` 是五章的提纲，`docs/easter-eggs.md` 记录所有彩蛋和梗。中文先行，英文版之后跟进。
 
 ## 1. 一句话
 
