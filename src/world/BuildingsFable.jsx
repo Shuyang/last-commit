@@ -123,13 +123,13 @@ function monumentTexture(label) {
     g.fillStyle = '#2f2c27'
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    g.font = `800 176px ${SIGN_FONT}`
-    g.fillText(label, w / 2, 170)
+    g.font = `800 96px ${SIGN_FONT}`
+    g.fillText(label, w / 2, 130)
     g.fillStyle = '#8a857a'
-    g.fillRect(40, 290, w - 80, 4)
+    g.fillRect(40, 220, w - 80, 4)
     g.fillStyle = '#2f2c27'
     g.font = `700 58px ${SIGN_FONT}`
-    g.fillText('ENTRANCE', w / 2, 380)
+    g.fillText('ENTRANCE', w / 2, 320)
     g.fillStyle = '#6a665c'
     g.font = `600 28px ${SIGN_FONT}`
     g.fillText('Logoog', w / 2, 474)
@@ -334,7 +334,7 @@ function Building({ b, wallMat, trimMat, vineMats, seed }) {
           <boxGeometry args={[b.w + 0.5, 0.24, b.d + 0.5]} />
         </mesh>
       )}
-      <Signage b={b} h={h} accent={accent} />
+      {/* the hung number plate was dropped 12-06 (user: three signs per building is one too many) */}
       {vines}
       {b.ruined && <Ruin b={b} rnd={rnd} wallMat={wallMat} trimMat={trimMat} />}
     </group>
