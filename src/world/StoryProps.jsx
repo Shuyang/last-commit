@@ -1,5 +1,6 @@
 import { B23Stairwell } from './StairwellFable.jsx'
-import { PlantSignFable } from './PlantSignFable.jsx'
+import { MyrtlePlaque, PLANT_SIGN } from './TreePlaquesFable.jsx'
+import { DinoBase } from './DinoBaseFable.jsx'
 import { PlazaScreen } from './PlazaScreenFable.jsx'
 import { Fox, FoxPatrol } from './FoxFable.jsx'
 import { useMemo, useRef } from 'react'
@@ -302,9 +303,9 @@ function SolarLights() {
   )
 }
 
-// "Campus Tree Walk · Stop 1" beside the crape myrtle in the fountain (it stood by
-// the B21 door until 12-06), its lower half under ivy until chapter 4.
-export const PLANT_SIGN = { x: -2.55, z: 3.05, yaw: -0.7 }
+// "Campus Tree Walk · Stop 1": a small plaque on a stake by the fountain, under fallen
+// leaves until chapter 4 (TreePlaquesFable.jsx; a tall ivy-covered board until 12-06).
+export { PLANT_SIGN }
 function PlantSign() {
   const cleared = useGame((s) => s.flags.vinesCleared)
   const drawn = useArt('plantSign')
@@ -312,11 +313,7 @@ function PlantSign() {
     () => textTexture(['CAMPUS TREE WALK · STOP 1', '', 'Crape Myrtle', 'Lagerstroemia indica', 'Blooms all summer,', 'up to a hundred days.'], { w: 512, h: 512, bg: '#2f4a3a', fg: '#e8e2cc', size: 30 }),
     [],
   )
-  if (!OLD_ART) return (
-    <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
-      <PlantSignFable map={drawn || plain} cleared={cleared} />
-    </group>
-  )
+  if (!OLD_ART) return <MyrtlePlaque cleared={cleared} />
   return (
     <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
       <B p={[0, 0.5, 0]} s={[0.08, 1, 0.08]} m={metal} />
@@ -490,19 +487,18 @@ function CarvedPine() {
   )
 }
 
-// Ch5: loose earth piled against the foot of the dinosaur plinth's back, until it's dug away.
+// The soil banked against the foot of the dinosaur plinth's back, over the oldest signatures,
+// until it is scraped away in chapter 5 (DinoBaseFable.jsx). Old look: a mound that shows up in ch5.
 function DigMound() {
+  const dug = useGame((s) => !!s.flags.dinoDig)
   const show = useGame((s) => s.chapter === 5 && !s.flags.dinoDig)
+  if (!OLD_ART) return <DinoBase dug={dug} />
   if (!show) return null
   return (
     <group position={[DINO.x + 3.15, 0, DINO.z + 0.6]}>
       <mesh position={[0, 0.02, 0]} scale={[0.7, 0.32, 1.5]}>
         <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6b4f33" roughness={1} />
-      </mesh>
-      <mesh position={[0.35, 0.05, -0.5]} scale={[0.35, 0.18, 0.45]}>
-        <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#5a4029" roughness={1} />
       </mesh>
     </group>
   )

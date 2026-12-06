@@ -844,7 +844,7 @@ const ART = {
       }
       y += 8
     })
-    text(g, '— Alex, 2046.5.29', 282, 356, { font: HAND, size: 22, color: '#1f2f6b', align: 'right' })
+    text(g, '— Ian C., 2046.5.29', 282, 356, { font: HAND, size: 22, color: '#1f2f6b', align: 'right' })
     scribble(g, 20, 386, 220, '#1f2f6b', rnd, 6, 1.3)
     age(g, 300, 410, rnd, { specks: 70, edge: 0.14 })
     return tex(c)

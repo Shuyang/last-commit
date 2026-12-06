@@ -8,6 +8,7 @@ import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
 import { BasementDecor, LobbyDecor, OfficeDecor, OLD_ROOMS as OLD, RVDecor } from './RoomsFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks, ScreenPlug } from './RoomPropsFable.jsx'
+import { BasementRackLabel, LobbyNameplate, OfficeCoffee } from './NameSpotsFable.jsx'
 
 // Interiors: small rooms far outside the campus. Coordinates inside are relative to
 // the room centre; rp() converts them to world space for interactables.
@@ -29,6 +30,7 @@ export const ROOM_COLLIDERS = {
     ...[-5, 0, 5].flatMap((x) => [box('office', x, -2, 2.4, 1.2), box('office', x, 2.2, 2.4, 1.2)]),
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition
     box('office', 8.2, -4.5, 0.9, 0.7), // printer
+    box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
   ],
 }
 
@@ -200,6 +202,7 @@ function Lobby() {
       </group>
       {/* reception desk */}
       {!OLD && <LobbyDecor />}
+      {!OLD && <LobbyNameplate />}
       {OLD && <B p={[-1, 0.55, 0]} s={[1.2, 1.1, 4]} c="#e6e0d4" />}
       {OLD && <B p={[-1, 1.12, 0]} s={[1.4, 0.05, 4.2]} c="#7b6a55" />}
       {/* guestbook */}
@@ -322,6 +325,7 @@ function Basement() {
       <Decal art="gagAisle" p={[-room.w / 2 + 0.07, 2.2, -0.2]} s={[1.9, 0.71]} rot={[0, Math.PI / 2, 0]} glow={0.3} />
       {/* folding bed, mug */}
       {!OLD && <BasementDecor />}
+      {!OLD && <BasementRackLabel />}
       {OLD && <B p={[4.6, 0.3, -3.4]} s={[2, 0.12, 0.9]} c="#556b5a" />}
       {OLD && <B p={[3.3, 0.5, -3.5]} s={[0.7, 1.0, 0.5]} c="#8a8478" />}
       <mesh position={[3.3, 1.07, -3.5]}>
@@ -372,6 +376,7 @@ function Office() {
     <Shell room={room} wall="#e0dbd0" floor="#7f8b8f" li={6}>
       <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} />
       {!OLD && <OfficeDecor />}
+      {!OLD && <OfficeCoffee />}
       <Desk p={[-5, 0, -2]} item={OLD && <B p={[0.5, 0.85, 0.1]} s={[0.5, 0.12, 0.5]} c="#d6b86a" />} />
       <Desk p={[0, 0, -2]} item={OLD && <B p={[0.5, 0.8, 0.1]} s={[0.4, 0.03, 0.03]} c="#5a3b22" rot={[0, 0.4, 0]} />} />
       <Desk p={[5, 0, -2]} item={<><mesh position={[0.3, 0.84, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.12, 10]} /><meshStandardMaterial color="#cde" transparent opacity={0.5} /></mesh><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />

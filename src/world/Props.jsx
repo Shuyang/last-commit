@@ -10,6 +10,8 @@ import { FountainFable } from './FountainFable.jsx'
 import { useArt } from './PosterArt.jsx'
 import { HistoricSign } from './HistoricSignFable.jsx'
 import { CampusFoxes, FoxSign } from './FoxFable.jsx'
+import { NameSpots } from './NameSpotsFable.jsx'
+import { TreePlaques } from './TreePlaquesFable.jsx'
 import { mulberry32 } from './random.js'
 import { chainTexture, signTexture } from './textures.js'
 
@@ -279,6 +281,8 @@ export function Props({ noteHighlighted }) {
       {!OLD_MODELS && <HistoricSign />}
       {!OLD_MODELS && <CampusFoxes />}
       {!OLD_MODELS && <FoxSign />}
+      {!OLD_MODELS && <NameSpots />}
+      {!OLD_MODELS && <TreePlaques />}
       {OLD_MODELS ? <Fountain /> : <FountainFable />}
       {BENCHES.map((b, i) => (
         <Bench key={i} {...b} />

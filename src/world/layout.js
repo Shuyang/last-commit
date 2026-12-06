@@ -189,3 +189,18 @@ export const DOORS = {
   rv: [-43.7, 1.3, 26.0],
   rvLadder: [-44.8, 1.6, 21.7],
 }
+
+// Name-finding spots (docs/script/names.md): where the text is, for the game thread's interactables.
+// id -> [x, y, z, where]; outdoors in world coordinates, indoors room-local. Models: NameSpotsFable.jsx.
+export const EGG_SPOTS = {
+  shuttlesign: [-3.7, 1.45, 51.67, 'outside'], // Mehmet Yilmaz, plaque faces the road (south)
+  boothboard: [GATE.x + 3.27, 1.5, GATE.z + 0.25, 'outside'], // Desmond Clarke, behind the booth's west window
+  myrtleplaque: [0.9, 0.57, 3.08, 'outside'], // Bea Lindholm, brass tag at the fountain's south rim
+  frontdesk: [-0.42, 1.22, 0.9, 'lobby'], // Rosa Delgado, faces +x (visitor side)
+  bikebell: [-15.97, 1.1, 9.61, 'outside'], // Hana Kobayashi, first bike of the rack at (-15, 9)
+  bridgeglass: [14.3, 0.18, -27.0, 'outside'], // Ravi + Noor, a kick plate fallen from the east footbridge onto the courtyard path
+  b24stone: [18.94, 0.3, 11.4, 'outside'], // Stan Nowicki, faces west towards the B24 path
+  screenladder: [-4.52, 1.45, -29.56, 'outside'], // Bao Tran, faces east; stand between the gantry legs
+  mug: [-8.56, 1.0, 5.15, 'office'], // Camille Moreau, on the coffee counter by the west wall
+  rack7: [-4, 1.7, 2.13, 'basement'], // Sven Lindqvist, faces +z
+}

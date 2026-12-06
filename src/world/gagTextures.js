@@ -865,3 +865,209 @@ export const GAGS = {
   stickDebt: () => sticker('#e9b44c', '#2f2c27', ['ASK ME ABOUT', 'MY TECH DEBT']),
   stickHuman: () => sticker('#b8432f', '#f6e9c8', ['100% HUMAN', 'WRITTEN'], { sub: 'results may vary' }),
 }
+
+// ---------------------------------------------------------------------------
+// Name-finding spots (docs/script/names.md, 12-06): small things around the
+// campus that still carry somebody's name. Wording is fixed by that file.
+// ---------------------------------------------------------------------------
+const BRASS_INK = '#3d2c12'
+Object.assign(GAGS, {
+  // 1: enamel plaque on the shuttle stop outside the south gate
+  nameShuttle() {
+    const [c, g] = sheet(560, 400, '#2f6f7a')
+    g.strokeStyle = '#efe6cf'
+    g.lineWidth = 6
+    g.strokeRect(16, 16, 528, 368)
+    T(g, 'SHUTTLE DRIVER', 280, 82, 48, '#efe6cf', { weight: '800', maxW: 480 })
+    T(g, 'OF THE YEAR 2031', 280, 136, 48, '#e9b44c', { weight: '800', maxW: 480 })
+    g.fillStyle = '#efe6cf'
+    g.fillRect(90, 164, 380, 4)
+    T(g, 'Mehmet Yilmaz', 280, 246, 66, '#fff6e0', { font: SERIF, weight: 'italic 700', maxW: 480 })
+    T(g, "he waits for you. don't make him.", 280, 330, 27, '#efe6cf', { weight: '600', maxW: 480 })
+    return done(c, g, { seed: 301, specks: 200, edge: 0.3, bleach: 0.3 })
+  },
+  // the stop's own flag sign
+  shuttleStop() {
+    const [c, g] = sheet(400, 400, '#e9b44c')
+    g.fillStyle = '#22424a'
+    g.beginPath(); g.roundRect(70, 90, 260, 150, 26); g.fill()
+    g.fillStyle = '#e9b44c'
+    for (let i = 0; i < 4; i++) g.fillRect(92 + i * 58, 112, 42, 52)
+    g.fillStyle = '#22424a'
+    g.beginPath(); g.arc(130, 250, 28, 0, 6.3); g.arc(270, 250, 28, 0, 6.3); g.fill()
+    g.fillStyle = '#e9b44c'
+    g.beginPath(); g.arc(130, 250, 11, 0, 6.3); g.arc(270, 250, 11, 0, 6.3); g.fill()
+    T(g, 'SHUTTLE', 200, 348, 62, '#22424a', { weight: '800', maxW: 330 })
+    return done(c, g, { seed: 302, specks: 160, edge: 0.3, bleach: 0.4 })
+  },
+  // 2: the duty board behind the guard-booth window
+  nameDuty() {
+    const [c, g] = sheet(600, 370, '#eef0ea')
+    g.fillStyle = '#4d5a55'
+    g.fillRect(0, 0, 600, 20); g.fillRect(0, 350, 600, 20); g.fillRect(0, 0, 20, 370); g.fillRect(580, 0, 20, 370)
+    T(g, 'ON DUTY:', 50, 120, 40, '#3a4046', { align: 'left', weight: '800' })
+    T(g, 'Desmond Clarke', 252, 124, 54, '#1f3f8a', { align: 'left', font: HAND, weight: '700', rot: -0.03, maxW: 300 })
+    g.fillStyle = '#9aa29c'
+    g.fillRect(50, 160, 500, 3)
+    T(g, 'last round 08/28/2035 23:40', 50, 232, 38, '#1f3f8a', { align: 'left', font: HAND, weight: '700', maxW: 500 })
+    T(g, '— all quiet', 50, 296, 40, '#1f3f8a', { align: 'left', font: HAND, weight: '700', rot: -0.02 })
+    return done(c, g, { seed: 303, specks: 90, edge: 0.12, bleach: 0.1 })
+  },
+  // 3: brass tag at the foot of the crape myrtle
+  nameBrass() {
+    const [c, g] = sheet(640, 260, '#b08a3e')
+    const gr = g.createLinearGradient(0, 0, 640, 260)
+    gr.addColorStop(0, '#c9a352'); gr.addColorStop(0.5, '#a57f36'); gr.addColorStop(1, '#8c6a2c')
+    g.fillStyle = gr
+    g.fillRect(0, 0, 640, 260)
+    g.strokeStyle = BRASS_INK
+    g.lineWidth = 4
+    g.strokeRect(14, 14, 612, 232)
+    for (const [x, y] of [[32, 32], [608, 32], [32, 228], [608, 228]]) { g.fillStyle = '#6a4f1e'; g.beginPath(); g.arc(x, y, 7, 0, 6.3); g.fill() }
+    T(g, 'Planted by Bea Lindholm,', 320, 96, 44, BRASS_INK, { font: SERIF, weight: '700', maxW: 540 })
+    T(g, 'grounds crew, 1999.', 320, 148, 44, BRASS_INK, { font: SERIF, weight: '700', maxW: 540 })
+    T(g, "Water it or she'll know.", 320, 212, 32, BRASS_INK, { font: SERIF, weight: 'italic 700', maxW: 540 })
+    g.fillStyle = 'rgba(70,110,90,0.18)'
+    for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 640, (i * 53) % 260, 14 + (i % 5) * 6, 5 + (i % 3) * 4)
+    return done(c, g, { seed: 304, specks: 240, edge: 0.3, bleach: 0.15 })
+  },
+  // 4: nameplate on the B21 front desk
+  nameDesk() {
+    const [c, g] = sheet(640, 220, '#f1ead8')
+    g.fillStyle = '#2f5f9a'
+    g.fillRect(0, 0, 640, 70)
+    T(g, 'FRONT DESK', 320, 52, 44, '#f1ead8', { weight: '800' })
+    T(g, 'You were greeted by:', 320, 116, 30, '#5a5a52', { weight: '600' })
+    T(g, 'Rosa Delgado', 320, 184, 58, INK, { weight: '800', maxW: 580 })
+    return done(c, g, { seed: 305, specks: 80, edge: 0.14, bleach: 0.12 })
+  },
+  // 5: sticker by the bell of one of the campus bikes
+  nameBell() {
+    const [c, g] = sheet(480, 280, '#f4efe2')
+    g.strokeStyle = RED
+    g.lineWidth = 10
+    g.strokeRect(10, 10, 460, 260)
+    T(g, 'this one is', 240, 78, 44, '#1f3f8a', { font: HAND, weight: '700' })
+    T(g, "Hana Kobayashi's.", 240, 144, 56, '#1f3f8a', { font: HAND, weight: '700', maxW: 420, rot: -0.02 })
+    T(g, 'yes, I can tell them apart.', 240, 226, 34, '#1f3f8a', { font: HAND, weight: '700', maxW: 420 })
+    return done(c, g, { seed: 306, specks: 120, edge: 0.2, bleach: 0.25 })
+  },
+  // 6: scratched into the paint of a kick plate that dropped off the east footbridge
+  nameScratch() {
+    const [c, g] = sheet(900, 260, '#d9502b')
+    g.fillStyle = 'rgba(120,50,20,0.35)'
+    for (let i = 0; i < 30; i++) g.fillRect((i * 131) % 900, (i * 71) % 260, 30 + (i % 7) * 12, 6 + (i % 4) * 5)
+    for (const x of [40, 860]) for (const y of [40, 220]) { g.fillStyle = '#8a3a1c'; g.beginPath(); g.arc(x, y, 14, 0, 6.3); g.fill() }
+    for (const [dx, col] of [[2, 'rgba(90,30,10,0.7)'], [0, '#e8dccb']]) T(g, 'Ravi + Noor were here 2027', 450 + dx, 150 + dx, 62, col, { font: HAND, weight: '700', maxW: 760, rot: -0.025 })
+    return done(c, g, { seed: 307, specks: 300, edge: 0.3, bleach: 0.2 })
+  },
+  // 7: the cornerstone of B24, shaken loose
+  nameStone() {
+    const [c, g] = sheet(760, 480, '#a39c8e')
+    g.fillStyle = 'rgba(60,56,50,0.12)'
+    for (let i = 0; i < 260; i++) g.fillRect((i * 173) % 760, (i * 97) % 480, 3 + (i % 5), 2 + (i % 3))
+    for (const [dx, col] of [[3, 'rgba(235,230,215,0.55)'], [0, '#4a463e']]) {
+      T(g, 'B24 · 1996', 380 + dx, 200 + dx, 120, col, { font: SERIF, weight: '700', maxW: 660 })
+      T(g, 'site foreman: Stan Nowicki', 380 + dx, 330 + dx, 60, col, { font: SERIF, weight: '700', maxW: 660 })
+    }
+    g.strokeStyle = 'rgba(50,46,40,0.6)'
+    g.lineWidth = 3
+    g.beginPath(); g.moveTo(610, 0); g.lineTo(650, 90); g.lineTo(700, 130); g.lineTo(760, 150); g.stroke()
+    return done(c, g, { seed: 308, specks: 320, edge: 0.34, bleach: 0.1 })
+  },
+  // 8: sticker on the service ladder of the plaza screen gantry
+  nameAV() {
+    const [c, g] = sheet(600, 380, '#16181a')
+    g.fillStyle = '#e9b44c'
+    g.fillRect(0, 0, 600, 120)
+    T(g, 'THE COMMONS AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
+    T(g, "if it's too loud,", 300, 196, 46, '#f1ead8', { weight: '700', maxW: 540 })
+    T(g, 'tell Bao Tran.', 300, 256, 54, '#e9b44c', { weight: '800', maxW: 540 })
+    T(g, "he won't fix it.", 300, 326, 46, '#f1ead8', { weight: '700', maxW: 540 })
+    return done(c, g, { seed: 309, specks: 200, edge: 0.25, bleach: 0.3 })
+  },
+  // 9: wraps a mug in the B23 office (text sits a quarter turn round, facing the room)
+  nameMug() {
+    const [c, g] = sheet(1024, 256, '#f3efe6')
+    g.fillStyle = RED
+    g.fillRect(0, 0, 1024, 22); g.fillRect(0, 234, 1024, 22)
+    T(g, '#coffee-incident', 256, 84, 44, INK, { weight: '800', maxW: 300 })
+    T(g, 'SURVIVOR', 256, 142, 58, RED, { weight: '800', maxW: 300 })
+    T(g, '(it was me) —Camille Moreau', 256, 204, 30, '#1f3f8a', { font: HAND, weight: '700', maxW: 310 })
+    const t = done(c, g, { seed: 310, specks: 60, edge: 0, bleach: 0.05 })
+    return t
+  },
+  // 10: label-maker tape on a rack in the basement
+  nameRack() {
+    const [c, g] = sheet(900, 150, '#f2f0e6')
+    g.strokeStyle = '#16181a'
+    g.lineWidth = 6
+    g.strokeRect(8, 8, 884, 134)
+    T(g, 'rack 7 · if lost, return to Sven Lindqvist', 450, 96, 46, '#16181a', { font: '"Courier New", monospace', weight: '700', maxW: 840 })
+    return done(c, g, { seed: 311, specks: 60, edge: 0.12, bleach: 0.1 })
+  },
+})
+
+// ---------------------------------------------------------------------------
+// Campus Tree Walk: small enamel plaques on short stakes at the foot of one
+// tree of each kind (TreePlaquesFable.jsx). Stop 1 is the crape myrtle, whose
+// wording is fixed by docs/script (4-2): it holds the ssh password.
+// ---------------------------------------------------------------------------
+function treeTag(stop, name, latin, lines, seed) {
+  const [c, g] = sheet(720, 520, '#2f4a3a')
+  g.fillStyle = '#3a5a46'
+  g.fillRect(0, 0, 720, 96)
+  g.fillStyle = '#9fc27a'
+  g.beginPath(); g.ellipse(58, 50, 30, 15, -0.7, 0, 6.3); g.fill()
+  T(g, 'CAMPUS TREE WALK · STOP ' + stop, 104, 62, 34, '#eee6cc', { align: 'left', weight: '800', maxW: 580 })
+  T(g, name, 40, 186, 76, '#f6e9c8', { align: 'left', font: SERIF, weight: '700', maxW: 640 })
+  T(g, latin, 42, 236, 32, '#b9c9a8', { align: 'left', font: SERIF, weight: 'italic 400', maxW: 640 })
+  g.fillStyle = '#6f8a62'
+  g.fillRect(40, 262, 640, 3)
+  lines.forEach((l, i) => T(g, l, 40, 312 + i * 40, lines.length > 4 ? 26 : 30, i >= lines.length - 2 && lines.length > 4 ? '#f1d9a0' : '#dfe6cc', { align: 'left', weight: '600', maxW: 640 }))
+  g.strokeStyle = '#1d2f24'
+  g.lineWidth = 8
+  g.strokeRect(4, 4, 712, 512)
+  return done(c, g, { seed, specks: 260, edge: 0.3, bleach: 0.2 })
+}
+Object.assign(GAGS, {
+  treeTagMyrtle: () => treeTag(1, 'Crape Myrtle', 'Lagerstroemia indica', [
+    'Blooms all summer, up to a hundred days.',
+    'Smooth bark. Scratch the trunk gently',
+    'and the leaves seem to shiver.',
+    'The only crape myrtle on campus.',
+    'Planted in the central plaza by the new hires of 2012.',
+  ], 401),
+  treeTagOak: () => treeTag(2, 'Coast Live Oak', 'Quercus agrifolia', ['Evergreen. It was here before the campus,', 'and before the orchard before that.', 'Please do not park under it.'], 402),
+  treeTagRedwood: () => treeTag(3, 'Coast Redwood', 'Sequoia sempervirens', ['Planted in 1999 at knee height.', 'Still growing. It is in no hurry.'], 403),
+  treeTagPlane: () => treeTag(4, 'London Plane', 'Platanus × acerifolia', ['A sycamore, more or less.', 'Sheds its bark in plates. This is normal.'], 404),
+  treeTagPistache: () => treeTag(5, 'Chinese Pistache', 'Pistacia chinensis', ['Turns red every November,', 'whether or not anyone is looking.'], 405),
+  treeTagOlive: () => treeTag(6, 'Olive', 'Olea europaea', ['The fruit stains the paving.', 'Facilities has stopped fighting it.'], 406),
+  treeTagPine: () => treeTag(7, 'Canary Island Pine', 'Pinus canariensis', ['Needles in threes.', 'Drops its cones without warning.'], 407),
+})
+
+// The oldest signatures on the back of the dinosaur plinth, lowest course, under the drifted soil
+// until chapter 5 (DinoBaseFable.jsx). Same concrete as posterTextures 'signatures'.
+Object.assign(GAGS, {
+  sigLow() {
+    const [c, g] = sheet(1280, 190, '#a7a397')
+    let s = 46
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+    for (let i = 0; i < 400; i++) {
+      g.fillStyle = `rgba(${rnd() < 0.5 ? '80,75,60' : '200,195,180'},${rnd() * 0.16})`
+      g.fillRect(rnd() * 1280, rnd() * 190, 2 + rnd() * 9, 2 + rnd() * 9)
+    }
+    T(g, 'Marisol Vega 2003', 210, 96, 50, '#2d5a3a', { font: HAND, weight: '700', rot: -0.03, alpha: 0.8, maxW: 380 })
+    T(g, 'T. Hughes 2003', 610, 120, 48, '#6b2d3a', { font: HAND, weight: '700', rot: 0.03, alpha: 0.8, maxW: 330 })
+    T(g, 'Dimitri V. 2004', 1020, 102, 58, '#2d3a6b', { font: HAND, weight: '700', rot: -0.04, alpha: 0.88, maxW: 420 })
+    // earth still clinging in the pores
+    for (let i = 0; i < 260; i++) {
+      g.fillStyle = `rgba(90,70,45,${0.08 + rnd() * 0.22})`
+      g.fillRect(rnd() * 1280, 190 - rnd() * rnd() * 190, 3 + rnd() * 14, 2 + rnd() * 6)
+    }
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
+  },
+})
