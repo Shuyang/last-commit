@@ -353,7 +353,7 @@
 
 ```
 CUSTODIAL · B23 · AUG 2035
-Mon–Fri 06:00   Xiulan Wang
+Mon–Fri 06:00   Julian Morales
 ```
 
 - **老丹台座最底下**：扒开土（按住 E），最底下一层签名，最早的几年：`Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004`。拍下来。
@@ -374,10 +374,11 @@ L.S.  K.W.  O.A.  P.R.  D.V.
 【拍下保洁排班表后开盖】
 
 ```
-<dimitri> Xiulan Wang
-<dimitri> 是她
-<dimitri> 我第一天来，是她把我带去会议室的
-<dimitri> 三十一年，我从来不知道她叫什么
+<dimitri> Julian Morales
+<dimitri> 原来他姓 Morales
+<dimitri> 我第一天来迷了路，是他把我带去会议室的。一路都在笑
+<dimitri> 三十一年，他每天早上隔着走廊喊我 Dimitri
+<dimitri> 我只知道他叫 Julian
 ```
 
 【三处都拍完后开盖】（中午。他又在换话题。）
@@ -392,7 +393,7 @@ L.S.  K.W.  O.A.  P.R.  D.V.
 
 【转场】三处拍完时如果玩家不在 B23 附近，弹出和第一章一样的选择：「直接回地下室」（默认；淡出，标题卡 `下午`）/「自己走回去」。回去的路上没有戏，不强制走。
 
-笔记本里所有名字（第二章台座、第三章生日卡、今天的三处）会在下一步一起插进 humans.txt。这些都是手抄的，没有用户名，只有名字和年份（例：`Xiulan Wang                         2004`）。笔记本只写 `剩下的人：已找到 N 位`，不显示百分比。
+笔记本里所有名字（第二章台座、第三章生日卡、今天的三处）会在下一步一起插进 humans.txt。这些都是手抄的，没有用户名，只有名字和年份（例：`Julian Morales                         2004`）。笔记本只写 `剩下的人：已找到 N 位`，不显示百分比。
 
 ### 5-14b 地下室：名字和 scroll.js
 
@@ -733,7 +734,7 @@ Gordon Hartley           gordon     1999
 | `T. Hughes` | `<dimitri> T. Hughes。Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
 | `Sven Lindqvist` | `<dimitri> Sven，Chidi，Ruth。同一辆班车来的` / `<dimitri> 车上四个人` |
 | `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<liny> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
-| `Xiulan Wang` | `<dimitri> Xiulan Wang。王阿姨。每天早上六点，拖地的时候哼歌` / `<dimitri> 那个调子我哼了三十一年，不知道是什么歌` |
+| `Julian Morales` | `<dimitri> Julian。每天早上六点，隔着两层楼都听得到他笑` / `<dimitri> 他记得所有人的名字。四千多个` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
 | `Lan Shen` | `<dimitri> Lan。屏上是英文，老丹背后是汉字` / `<dimitri> 山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
@@ -819,7 +820,7 @@ still here.
 | 那把调得很低的椅子 | 第三章合影："看得出谁高谁矮" |
 | 楼梯口的星星 | 第三、四章的烟；第二章 2-8 同一个位置 |
 | "等了十一年，没有好" | 第三章"大部分时候，等一等就好了" |
-| Xiulan Wang | 第三章时间跳跃："最后是一个保洁阿姨把我带过去的" |
+| Julian Morales | 第三章时间跳跃："最后是保洁的 Julian 把我带过去的" |
 | 午饭是鸡肉 → "明天午饭吃什么" | 第一章 topic、第二章补给箱、第四章日志 |
 | `PLEASE UNPLUG`（咖啡机） | 第三章 `#coffee-incident` 马克杯；第四章 commit `c0ffee1` 和日志"咖啡机又坏了" |
 | "同一辆班车"；"我说明年" | 第一章小巴；老季的"明天" |

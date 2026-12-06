@@ -113,7 +113,7 @@ Gordon Hartley           gordon     1999
 | `T. Hughes` | `<dimitri> T. Hughes。Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
 | `Sven Lindqvist` | `<dimitri> Sven，Chidi，Ruth。同一辆班车来的` / `<dimitri> 车上四个人` |
 | `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<liny> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
-| `Xiulan Wang` | `<dimitri> Xiulan Wang。王阿姨。每天早上六点，拖地的时候哼歌` / `<dimitri> 那个调子我哼了三十一年，不知道是什么歌` |
+| `Julian Morales` | `<dimitri> Julian。每天早上六点，隔着两层楼都听得到他笑` / `<dimitri> 他记得所有人的名字。四千多个` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
 | `Lan Shen` | `<dimitri> Lan。山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
