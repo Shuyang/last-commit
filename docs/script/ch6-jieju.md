@@ -104,26 +104,26 @@ Gordon Hartley           gordon     1999
 
 （他没有 away，只是在。玩家合盖看屏。老季看不到屏，他看的是那台机器上的 log，所以知道放到了谁。）
 
-【名单间隙（12-06 Shuyang：让老季多点评几个名字；点评的时候名单不停）】下面这些名字走到屏幕中间时，画面下方出现打字（字幕样式，不用开盖）。每个名字两三行，说完为止，名单照走。只在那一行存在时出现（老季和林遥的行取决于玩家的选择）。
+【名单间隙（12-06 Shuyang：让老季多点评几个名字；点评的时候名单不停）】下面这些名字走到屏幕中间时，画面下方出现打字（字幕样式，不用开盖）。每个名字两三行，说完为止，名单照走。**每一条的第一句都带出名字**（12-06 Shuyang：不然不知道他在说谁）。只在那一行存在时出现（老季和林遥的行取决于玩家的选择）。
 
 | 名字 | 老季 |
 | --- | --- |
 | `Gordon Hartley` | `<dimitri> Gordon。他面试的我` / `<dimitri> 问我五年以后在哪。我说大概还在这栋楼里` / `<dimitri> 好。不说了` |
 | `Marisol Vega` | `<dimitri> Marisol。我第一次 on-call 是她带的` / `<dimitri> 她说半夜响了先别慌，先穿裤子` |
-| `T. Hughes` | `<dimitri> Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
+| `T. Hughes` | `<dimitri> T. Hughes。Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
 | `Sven Lindqvist` | `<dimitri> Sven，Chidi，Ruth。同一辆班车来的` / `<dimitri> 车上四个人` |
-| `Dimitri Volkov` | `<dimitri> ……` / `<dimitri> 拼对了吗` / `<liny> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
-| `Xiulan Wang` | `<dimitri> 王阿姨。每天早上六点，拖地的时候哼歌` / `<dimitri> 那个调子我哼了三十一年，不知道是什么歌` |
+| `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<liny> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
+| `Xiulan Wang` | `<dimitri> Xiulan Wang。王阿姨。每天早上六点，拖地的时候哼歌` / `<dimitri> 那个调子我哼了三十一年，不知道是什么歌` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
 | `Lan Shen` | `<dimitri> Lan。山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
-| `Shuyang Lin` | `<dimitri> 这个我没印象` / `<dimitri> 用户名倒是抢得早` |
+| `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
 | `Kenji Watanabe` | `<dimitri> 我还欠 Kenji 一个冰淇淋` |
-| `Priya Raman` | `<dimitri> ……` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
-| `Jiahe Xu` | `<dimitri> 刻树的那个` / `<dimitri> 冰淇淋他请了。四十多份` |
-| `Yiming Chen` | `<dimitri> 我跟她说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
-| `Yao Lin` | `<dimitri> 2046` / `<dimitri> 中间空了十一年。她看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
-| `Claude` | `<dimitri> 这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |
+| `Priya Raman` | `<dimitri> ……Priya` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
+| `Jiahe Xu` | `<dimitri> Jiahe。刻树的那个` / `<dimitri> 冰淇淋他请了。四十多份` |
+| `Yiming Chen` | `<dimitri> Yiming。我跟 Priya 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
+| `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
+| `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |
 
 （"条 / *挑"是他打错字。`Shuyang Lin` 那一行是彩蛋。2020 年代那一长段没有人说话：都是老季也不认识的人。）
 
