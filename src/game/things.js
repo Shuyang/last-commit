@@ -284,7 +284,9 @@ export function registerThings() {
   for (const [id, [x, y, z, where]] of Object.entries(EGG_SPOTS)) {
     const eid = id === 'mug' ? 'officemug' : id // things.js already has the basement mug
     if (things.has(eid)) continue
-    thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: 2, prompt: EGG_PROMPTS[id] || '看看',
+    // stencils on the ground (the parking space): easier to hit, no need to stare straight down (r26)
+    const low = where === 'outside' && y < 0.6
+    thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: low ? 3 : 2, easy: low, prompt: EGG_PROMPTS[id] || '看看',
       text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
   }
   // on a texture only (the Human Voices launch poster in the office)

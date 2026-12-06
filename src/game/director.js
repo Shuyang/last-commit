@@ -92,6 +92,7 @@ export const ROOM_EXIT = { rv: 'rvexit', lobby: 'lobbyexit', office: 'officeexit
 
 // Where the compass should point for a target that may be in another place than the player:
 // out of the room first, then to the door of the room the target is in.
+const RV_FRONT = [-42.6, 26.6] // a step out from the RV door, east side
 export function compassAim(t, where) {
   const tw = t.where || 'outside'
   if (tw === where) return { x: t.x, z: t.z }
@@ -99,6 +100,9 @@ export function compassAim(t, where) {
     const ex = things.get(ROOM_EXIT[where])
     return ex ? { x: ex.pos[0], z: ex.pos[2] } : null
   }
+  // the spot in front of the door, not the door in the wall (playtest r26: the RV mark sat on the body)
+  const ex = tw === 'rv' ? RV_FRONT : null
+  if (ex) return { x: ex[0], z: ex[1] }
   const door = things.get(ROOM_DOOR[tw])
   return door ? { x: door.pos[0], z: door.pos[2] } : { x: t.x, z: t.z }
 }
@@ -212,7 +216,8 @@ export async function reach(x, z, r = 3) {
 
 export async function arrive(where) {
   const door = things.get(ROOM_DOOR[where])
-  const m = door && G().where !== where ? setTarget(door.pos[0], door.pos[2], 'go', 'outside') : null
+  const ex = where === 'rv' ? RV_FRONT : null
+  const m = door && G().where !== where ? setTarget(ex ? ex[0] : door.pos[0], ex ? ex[1] : door.pos[2], 'go', 'outside') : null
   while (G().where !== where) await waitFor('tick')
   clearTarget(m)
 }

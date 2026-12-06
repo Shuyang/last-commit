@@ -241,6 +241,14 @@ export default async function chapter1() {
     G().flag('dimitriIntro')
     if (introRun) await introRun
     // check in from wherever there is signal (testers were sent back to the RV with full Wi-Fi)
+    // he said "傍晚再说": the afternoon passes before the check-in (r26: he was back at 16:40,
+    // then the clock jumped to 19:13 mid-chat)
+    if (G().clock < '18:00' && !G().lid) {
+      await fade(1, 900)
+      G().set({ clock: '18:40', time: 'dusk' })
+      await card('傍晚', null, 1800)
+      await fade(0, 1200)
+    }
     objective('打开 Prismbook（B），在频道里打卡：输入 !checkin，或直接按 Enter')
     if (G().signal <= 0) hint('这里没有信号。回广场附近再打卡。')
     G().set({ clock: '18:40', time: 'dusk' })
@@ -318,7 +326,7 @@ export default async function chapter1() {
     await sleep(3000)
     G().set({ insectsInDark: false })
     await sleep(1500)
-    await card('—— 第一章 完 ——', null, 2600)
+    await card('—— 第一章 完 ——', null, 3200)
     G().set({ sitting: false, lying: false })
   }
 }
