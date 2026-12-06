@@ -339,12 +339,12 @@
 <dimitri> 老丹台座最底下。要把土扒开
 <dimitri> ……那一层有我
 <dimitri> 还有，南边步道那几棵加那利松
-<dimitri> 树干上有人刻过字
-<dimitri> 我们抓到过一次，罚他请全组吃冰淇淋
-<dimitri> 刻的是他和他女朋友的名字。后来他们结婚了
-<dimitri> 他叫许嘉禾。老丹背后那个用汉字签名的就是他
-<dimitri> 他说英文名是给 HR 的，汉字是给自己的
-<dimitri> 名单上写 Jiahe Xu 就行。他看到会认出来的
+<dimitri> 有一棵树干上刻着字。我们组刻的
+<dimitri> 2033 年，最后一次有人半夜被 page。Kenji 接的，三分钟就好了
+<dimitri> 之后它再也没响过。我们五个人去树上刻了个日子
+<dimitri> Lan 说组长带头破坏公物，罚自己请全组吃冰淇淋
+<dimitri> 我跟 Kenji 赌一个冰淇淋，一年之内它还会响
+<dimitri> 那棵树上没有新名字。你去看一眼就行
 ```
 
 三处，顺序随意，路上先碰到哪个算哪个：
@@ -357,9 +357,19 @@ Mon–Fri 06:00   Xiulan Wang
 ```
 
 - **老丹台座最底下**：扒开土（按住 E），最底下一层签名，最早的几年：`Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004`。拍下来。
-- **加那利松上的刻字**：`J.X. ♥ Y.C. 2019`。
+- **加那利松上的刻字**（12-06 Shuyang：改成老季他们组的）：
 
-（加进 humans.txt 时写作 `Jiahe Xu`。全游戏画面上唯一的汉字，只有老丹台座背面他自己签的那个"许嘉禾"。）
+```
+LAST PAGE · 2033
+L.S.  K.W.  O.A.  P.R.  D.V.
+```
+
+【可交互：树干】
+> 刻得很深，已经长进树皮里了。
+> 五个人的缩写。四个已经在名单上了。
+> 最后一个是 D.V.。名单上的他删得掉，树上的删不掉。
+
+（这一处不给新名字，给的是老季自己：他和他的组在一起。后面"要不要把老季加回去"的选择，玩家是看过这棵树再做的。生日卡上 Lan 写的 `2 years without a single page` 就是从这一天算起。）
 
 【拍下保洁排班表后开盖】
 
@@ -725,12 +735,11 @@ Gordon Hartley           gordon     1999
 | `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<liny> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
 | `Xiulan Wang` | `<dimitri> Xiulan Wang。王阿姨。每天早上六点，拖地的时候哼歌` / `<dimitri> 那个调子我哼了三十一年，不知道是什么歌` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
-| `Lan Shen` | `<dimitri> Lan。山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
+| `Lan Shen` | `<dimitri> Lan。屏上是英文，老丹背后是汉字` / `<dimitri> 山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
-| `Kenji Watanabe` | `<dimitri> 我还欠 Kenji 一个冰淇淋` |
+| `Kenji Watanabe` | `<dimitri> Kenji。pager 到现在也没响` / `<dimitri> 我还欠他一个冰淇淋` |
 | `Priya Raman` | `<dimitri> ……Priya` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
-| `Jiahe Xu` | `<dimitri> Jiahe。刻树的那个` / `<dimitri> 冰淇淋他请了。四十多份` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Priya 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
 | `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
 | `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |

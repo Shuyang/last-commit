@@ -120,7 +120,6 @@ Gordon Hartley           gordon     1999
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
 | `Kenji Watanabe` | `<dimitri> 我还欠 Kenji 一个冰淇淋` |
 | `Priya Raman` | `<dimitri> ……Priya` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
-| `Jiahe Xu` | `<dimitri> Jiahe。刻树的那个` / `<dimitri> 冰淇淋他请了。四十多份` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Priya 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
 | `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
 | `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |

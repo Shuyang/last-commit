@@ -119,18 +119,17 @@ the world changes faster than you think.
 【可交互：台座背面】（**本章第一个名字收集点**）
 > 台座背面密密麻麻全是记号笔的签名，一层盖着一层。最上面、墨水最新的一个是 `Yiming Chen 2035.8.25 ☺`。下面一层一层被雨水冲淡了，能读清的只有几个：
 
-【名字收集】`获得 7 个名字`，笔记本自动记录，如：
+【名字收集】`获得 6 个名字`，笔记本自动记录：
 ```
-Lan Shen
+沈岚
 Kenji Watanabe
-Fatima Al-Sayed
-Yiming Chen
-许嘉禾
-Tom "Tommy" Brandt
 Olu Adeyemi
+Yiming Chen
+Fatima Al-Sayed
+Tom "Tommy" Brandt
 ```
 
-（许嘉禾是台座上唯一一个用汉字签的名字，第五章有回收。此时玩家不知道名字有什么用。笔记本里有一页自动生成的标题叫「名字」，就这样。）
+（12-06 Shuyang：故事集中在老季那个组的人身上。能读清的签名里四个是他们组的：沈岚、Kenji、Olu、Yiming。**"沈岚"是台座上唯一一个用汉字签的名字**，也是全游戏画面上唯一的汉字；她就是组长 Lan Shen，第三章老季说"沈岚，我们组长"时对上，笔记本里那一条自动变成 `Lan Shen（沈岚）`。台座上不再有单独的 `Lan Shen` 英文签名。此时玩家不知道名字有什么用。笔记本里有一页自动生成的标题叫「名字」，就这样。）
 
 【清单更新】`[x] 恐龙：确认结构稳定`
 
@@ -241,6 +240,9 @@ Olu Adeyemi
 <dimitri> 你没扔吧
 <liny> 连窝一起挪到旁边那根杆子上了
 <dimitri> ……你是第一个这么干的
+<liny> 盒盖里面贴着张条子。"if this is blinking, call Kenji. if Kenji is blinking, call Lan"
+<dimitri> 哈。Kenji 自己贴的
+<dimitri> 他半夜被叫醒的时候确实会闪
 <dimitri> 下来慢点。这个园区至今没伤过人，别破纪录
 ```
 
@@ -316,7 +318,8 @@ Olu Adeyemi
 <dimitri> 灰的？
 <liny> 灰的。看了我一眼，没跑
 <dimitri> 那是这儿的。它们比公司来得早
-<dimitri> 以前有个 channel 叫 #foxwatch，四百多人
+<dimitri> 以前有个 channel 叫 #foxwatch，四百多人。Olu 建的
+<dimitri> 他给每一只都起了数据库的名字。耳朵缺一块的那只叫 Redis
 <dimitri> 谁拍到狐狸，那个下午就没人干活了
 <dimitri> 别喂。牌子上写着
 <liny> 牌子还在
@@ -335,21 +338,21 @@ Olu Adeyemi
 【可交互：读卡器】
 > 拆开外壳能看到线路，但这里修不了：它需要一张有权限的卡。
 
-【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`获得 7 个名字`。
+【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`获得 5 个名字`（Kenji W.、Lan S.、Olu A.、Dimitri V.、Priya R.；值班的就是老季那个组，没有别人了。白板上的 `humans … → 6` 就是这五个人加 Yiming）。
 
 ```
 HUMAN ESCALATION · 2035
 primary: oncall-agent · humans paged only if it gives up
 
 08/03 – 08/09   Kenji W. / Lan S.
-08/10 – 08/16   Olu A. / Mei T.
-08/17 – 08/23   Fatima A. / Marcus L.
+08/10 – 08/16   Olu A. / Priya R.
+08/17 – 08/23   Lan S. / Kenji W.
 08/24 – 08/30   Dimitri V. / Priya R.
                 + shadow: Yiming ☺
 ```
 
 （最后一周的 `Priya R.` 被划掉又重写过。最下面那行 `+ shadow: Yiming ☺` 是铅笔写的，字很小：实习生才来三天，不能独立 on-call，但他自己把名字加在了最后一周下面，"跟着看看"。第三章老季讲 Yiming 时可以对上。）
-（"Priya" 此时第一次以文字形式出现，玩家大概率不会注意到。）
+（"Priya" 此时第一次以文字形式出现，在两周里各出现一次，玩家大概率不会注意到。）
 
 【场景】看完值班表，笔记本提示：`问问老季。`玩家就在楼梯口开盖，不用走回去。
 
