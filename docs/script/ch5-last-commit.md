@@ -548,6 +548,38 @@ THE 502s · 2019
 
 ---
 
+## 5-14n 抄了多少个
+
+（12-06 Shuyang：找名字的彩蛋和计数，清单见 `names.md`。）`vim humans.txt` 里选「插入笔记本里的名字」之后、三个选择之前，老季按玩家抄到的名字总数说一句。三段只播一段：
+
+【不到 15 个】
+```
+<dimitri> 你抄了多少个
+<liny> （N 个）
+<dimitri> 够了。本来就不会全
+```
+
+【15 到 22 个】
+```
+<dimitri> 你抄了多少个
+<liny> （N 个）
+<dimitri> ……有几个连我都不知道写在哪儿
+<dimitri> 你走的路比我三十一年走的还多
+```
+
+【23 个，全找到】
+```
+<dimitri> 你抄了多少个
+<liny> 二十三个。能找到的都在这儿了
+<dimitri> ……
+<dimitri> Priya 找了三天，没你找得多
+<dimitri> 别告诉她
+```
+
+（`（N 个）` 由代码换成实际数字，如 `十七个` / `17 个`。）
+
+---
+
 ## 5-15 commit
 
 【场景】同一个下午，地下室，18:10。不等，不跳日子。笔记本提示：`git add，然后 commit。`
@@ -731,6 +763,7 @@ Gordon Hartley           gordon     1999
 | 名字 | 老季 |
 | --- | --- |
 | `Gordon Hartley` | `<dimitri> Gordon。他面试的我` / `<dimitri> 问我五年以后在哪。我说大概还在这栋楼里` / `<dimitri> 好。不说了` |
+| `Bea Lindholm` | `<dimitri> Bea。喷泉里那棵紫薇是她种的` / `<dimitri> 她走了以后，那棵树一年比一年开得好。气人` |
 | `Marisol Vega` | `<dimitri> Marisol。我第一次 on-call 是她带的` / `<dimitri> 她说半夜响了先别慌，先穿裤子` |
 | `T. Hughes` | `<dimitri> T. Hughes。Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
 | `Sven Lindqvist` | `<dimitri> Sven，Chidi，Ruth。同一辆班车来的` / `<dimitri> 车上四个人` |
@@ -744,6 +777,8 @@ Gordon Hartley           gordon     1999
 | `Priya Raman` | `<dimitri> ……Priya` / `<liny> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
 | `Tomas Rivera` | `<dimitri> Tomas。食堂的，弹 bass 的` / `<dimitri> 这十一年的鸡肉都没他做的好吃` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Priya 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
+| `Mehmet Yilmaz` | `<dimitri> Mehmet。开班车的` / `<dimitri> 他等过我。很多次` |
+| `Walt Kowalski` | `<dimitri> Walt Kowalski。这个我真不认识` / `<dimitri> 比公司来得还早。行，盖楼的也算` |
 | `Yao Lin` | `<dimitri> Yao Lin，2046。是你` / `<dimitri> 中间空了十一年。Priya 看到要骂排版` / `<dimitri> 签了名要请冰淇淋。四千多份，不急` |
 | `Claude` | `<dimitri> Claude？这行不是你加的吧` / `<liny> 不是` / `<dimitri> ……算了。干活的都算` |
 
