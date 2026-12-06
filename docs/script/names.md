@@ -12,7 +12,12 @@
 - **计数：** 一共 **23 个名字**（主线 12 + 彩蛋 11）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 23`。标题画面的章节选择里也显示这一行（成就）。找全时是 `names found: 23 / 23 · everyone you could find`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 23`。
+- **成就 = 标题画面的「名字」页**（12-06 Shuyang）：标题画面（封面）加一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
+  - 页眉：`names found: N / 23`。找全时：`names found: 23 / 23 · everyone you could find`。
+  - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the crape myrtle`）。
+  - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
+  - 一个都没抄到时，这一页只有 `names found: 0 / 23` 和一行 `nobody yet.`
 
 ## 主线上的 12 个（已有）
 
@@ -44,3 +49,24 @@
 ## 结尾
 
 抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中三个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Mehmet Yilmaz、Walt Kowalski。
+
+## 「名字」页上每个名字后面的小字（英文）
+
+| 名字 | 小字 |
+| --- | --- |
+| Lan Shen（沈岚） | `the back of the dinosaur` |
+| Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt | `the back of the dinosaur` |
+| Priya R.、Dimitri V. | `the on-call sheet` |
+| Julian Morales | `the custodial sheet` |
+| Marisol Vega、T. Hughes | `under the dinosaur` |
+| Tomas Rivera | `a pine on the south walk` |
+| Mehmet Yilmaz | `the shuttle stop` |
+| Desmond Clarke | `the guard booth` |
+| Bea Lindholm | `the crape myrtle` |
+| Rosa Delgado | `the front desk` |
+| Hana Kobayashi | `a bicycle bell` |
+| Ravi、Noor | `the sky bridge` |
+| Walt Kowalski | `the cornerstone of B24` |
+| Bao Tran | `the ladder under the big screen` |
+| Camille Moreau | `a mug` |
+| Sven Lindqvist | `rack 7` |
