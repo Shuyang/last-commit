@@ -27,6 +27,9 @@ export function setLid(open) {
       setTimeout(() => G().toast === t('noPower') && G().set({ toast: null }), 2000)
       return
     }
+    // locked shut (montages, the ending's names roll): B must not open it, because Esc can't
+    // close it again while it's locked (Shuyang 12-06: "Esc 合上盖子" stuck on screen in the ending)
+    if (s.lidLocked) return
     if (s.noLid) {
       s.set({ toast: s.noLid })
       setTimeout(() => G().set({ toast: null }), 2200)
@@ -46,7 +49,7 @@ export function setLid(open) {
 // B in play: open the Prismbook (setLid shows a toast when the story doesn't allow it).
 function tryOpenLid() {
   const s = G()
-  if (s.phase !== 'play' || s.lid || s.popup || s.shot || s.card || s.fade > 0.9 || s.ending || s.montage) return
+  if (s.phase !== 'play' || s.lid || s.popup || s.shot || s.card || s.fade > 0.9 || s.ending || s.montage || s.cinema) return
   if (!s.hasPrism) return
   setLid(true)
 }
@@ -391,14 +394,14 @@ export function GameUI() {
   return (
     <>
       {s.phase === 'title' && <TitleScreen />}
-      {s.phase === 'play' && !s.lid && !s.popup && !s.shot && <div className={`crosshair ${s.focus ? 'active' : ''}`} />}
-      {s.phase === 'play' && !s.lid && !s.popup && !s.shot && !s.frozen && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
-      {s.phase === 'play' && !s.shot && <Objective />}
-      {s.phase === 'play' && !s.shot && !s.popup && !s.card && <LidCue />}
+      {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && <div className={`crosshair ${s.focus ? 'active' : ''}`} />}
+      {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && !s.frozen && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
+      {s.phase === 'play' && !s.shot && !s.cinema && <Objective />}
+      {s.phase === 'play' && !s.shot && !s.popup && !s.card && !s.cinema && <LidCue />}
       {s.phase === 'play' && <Pick />}
-      <Compass />
-      <Status />
-      {s.lid && <Prismbook />}
+      {!s.cinema && <Compass />}
+      {!s.cinema && <Status />}
+      {s.lid && !s.cinema && <Prismbook />}
       <Popup />
       {s.ticker && s.ticker.length > 0 && (
         // a montage's chat, typed over the picture (director.montage)

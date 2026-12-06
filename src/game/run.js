@@ -30,7 +30,7 @@ export function loadSave() {
 // player further back than the start of the current section.
 const SKIP = new Set(['set', 'flag', 'addMessage', 'addName', 'note', 'setAp', 'termPrint', 'termSet',
   'phase', 'locked', 'focus', 'hold', 'teleport', 'popup', 'card', 'caption', 'choice', 'suggest', 'freeInput',
-  'toast', 'shot', 'target', 'loading', 'lang', 'signal', 'fastForward', 'zoom', 'skyMix', 'creditsJump', 'vimHandler', 'nightEdits', 'emitVim', 'bootLines', 'fade'])
+  'toast', 'shot', 'target', 'loading', 'lang', 'signal', 'fastForward', 'zoom', 'skyMix', 'creditsJump', 'cinema', 'vimHandler', 'nightEdits', 'emitVim', 'bootLines', 'fade'])
 
 function snapshot() {
   const s = G()

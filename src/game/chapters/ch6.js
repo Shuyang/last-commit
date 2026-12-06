@@ -252,8 +252,10 @@ export default async function chapter6() {
 
     // short IRC, then Dimitri stays online and says nothing
     let chatDone = false
+    let rolling = false
     ;(async () => {
       await openLid()
+      if (rolling) return // the names already started: this chat is over
       G().set({ tab: 'irc' })
       // the farewell block in the same md section is shown as captions after the names, not here
       const n63 = ircNodes('5-18')
@@ -270,9 +272,11 @@ export default async function chapter6() {
       const t2 = Date.now()
       while (G().lid && Date.now() - t2 < 20000) await waitFor('tick')
     }
-    G().set({ lid: false, lidCue: null, lidLocked: true, objective: '', hints: [], zoom: 52 })
-    // nothing to do from here, and say so (playtest: ~3 min with no cue, unsure whether to wait)
-    objective('看着就好。不用做什么。')
+    // cinema: no HUD at all while the names roll (Shuyang 12-06: an Esc hint sat on screen the
+    // whole time). Say once that there's nothing to do, as a caption, then nothing.
+    rolling = true
+    G().set({ lid: false, lidCue: null, lidLocked: true, objective: '', hints: [], zoom: 52, cinema: true })
+    caption('（看着就好。不用做什么。）', 4000)
 
     // the names roll; the sky goes gold → pink → deep blue → night
     G().set({ clock: '19:50' })
@@ -321,7 +325,7 @@ export default async function chapter6() {
     await card('still here.', '', G().fastForward ? 1500 : 6000)
     // a clear end before the title menu (playtest)
     await card('完', 'Last Commit', 4000)
-    G().set({ shot: null, credits: null, lidLocked: false, timeEase: null, frozen: false, insectsInDark: false })
+    G().set({ shot: null, credits: null, lidLocked: false, timeEase: null, frozen: false, insectsInDark: false, cinema: false })
     localStorage.removeItem('lastcommit.save')
   }
 }
