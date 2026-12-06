@@ -429,7 +429,7 @@ function BasementDoor() {
       <B p={[0.06, 1.1, 0]} s={[0.1, 2.2, 1.1]} c={open ? '#3a3f42' : '#7f8784'} />
       <B p={[0.12, 1.3, -0.8]} s={[0.04, 0.16, 0.1]} c="#222" />
       <B p={[0.145, 1.36, -0.8]} s={[0.01, 0.04, 0.06]} c={open ? '#3f6' : '#111'} e={open ? '#3f6' : null} />
-      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Mei T.', '08/17 – 08/23  Fatima A. / Marcus L.', '08/24 – 08/30  Dimitri V. / Priya R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
+      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Priya R.', '08/17 – 08/23  Lan S. / Kenji W.', '08/24 – 08/30  Dimitri V. / Priya R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
       <Paper p={[0.12, 2.0, 0]} rot={[0, Math.PI / 2, 0]} s={[0.8, 0.2]} art="basementSign" lines={['B23 · LEVEL B1 · SERVER ROOM · AUTHORIZED PERSONNEL ONLY']} opts={{ w: 512, h: 128, bg: '#c33', fg: '#fff', size: 34, align: 'center', pad: 40 }} />
     </group>
   )
@@ -464,11 +464,12 @@ function CarvedPine() {
     g.ellipse(256, 192, 240, 180, 0, 0, Math.PI * 2)
     g.fill()
     g.textAlign = 'center'
-    g.font = 'bold 74px Georgia, serif'
     for (const [dx, col] of [[3, 'rgba(240,215,170,0.6)'], [0, 'rgba(62,40,24,0.95)']]) {
       g.fillStyle = col
-      g.fillText('J.X. ♥ Y.C.', 256 + dx, 170 + dx)
-      g.fillText('2019', 256 + dx, 260 + dx)
+      g.font = 'bold 56px Georgia, serif'
+      g.fillText('LAST PAGE · 2033', 256 + dx, 170 + dx)
+      g.font = 'bold 36px Georgia, serif'
+      g.fillText('L.S.  K.W.  O.A.  P.R.  D.V.', 256 + dx, 250 + dx)
     }
     const t = new THREE.CanvasTexture(c)
     t.colorSpace = THREE.SRGBColorSpace

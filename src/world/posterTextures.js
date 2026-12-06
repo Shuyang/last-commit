@@ -416,7 +416,7 @@ const ART = {
     for (let i = 0; i <= 5; i++) {
       g.beginPath(); g.moveTo(154 + i * 44, 100); g.lineTo(154 + i * 44, 430); g.stroke()
     }
-    text(g, 'Xiulan Wang', 24, 177, { size: 20, weight: '600', color: INK })
+    text(g, 'Julian Morales', 24, 177, { size: 20, weight: '600', color: INK })
     ;[0, 2, 4].forEach((i) => {
       stroke(g, [[164 + i * 44, 170], [174 + i * 44, 184], [192 + i * 44, 154]], '#2a4a8a', 4, rnd)
     })
@@ -434,7 +434,7 @@ const ART = {
     fill(g, RED, 0, 0, 420, 86)
     text(g, 'HUMAN ESCALATION · 2035', 24, 46, { size: 27, weight: '800', color: CREAM })
     text(g, 'primary: oncall-agent · humans paged only if it gives up', 24, 70, { size: 13, color: '#f6d8c8' })
-    const rows = [['08/03 – 08/09', 'Kenji W. / Lan S.'], ['08/10 – 08/16', 'Olu A. / Mei T.'], ['08/17 – 08/23', 'Fatima A. / Marcus L.'], ['08/24 – 08/30', 'Dimitri V. / ']]
+    const rows = [['08/03 – 08/09', 'Kenji W. / Lan S.'], ['08/10 – 08/16', 'Olu A. / Priya R.'], ['08/17 – 08/23', 'Lan S. / Kenji W.'], ['08/24 – 08/30', 'Dimitri V. / ']]
     rows.forEach(([d, n], i) => {
       const y = 152 + i * 84
       if (i === 3) {
@@ -658,7 +658,7 @@ const ART = {
     disc(g, 691, 412, 3, '#2d3a6b'); disc(g, 709, 412, 3, '#2d3a6b')
     g.globalAlpha = 1
     // the ones you can still read
-    const clear = [['Lan Shen', 150, 190, 46, 0, -0.06], ['Kenji Watanabe', 430, 300, 42, 1, 0.05], ['Fatima Al-Sayed', 820, 210, 44, 2, -0.04], ['许嘉禾', 330, 420, 54, 3, 0.03], ['Tom "Tommy" Brandt', 760, 370, 40, 4, -0.07], ['Olu Adeyemi', 90, 320, 44, 0, 0.08]]
+    const clear = [['Olu Adeyemi', 150, 190, 46, 0, -0.06], ['Kenji Watanabe', 430, 300, 42, 1, 0.05], ['Fatima Al-Sayed', 820, 210, 44, 2, -0.04], ['沈岚', 330, 420, 54, 3, 0.03], ['Tom "Tommy" Brandt', 760, 370, 40, 4, -0.07]]
     for (const [n, x, y, s, k, r] of clear) text(g, n, x, y, { font: HAND, size: s, color: inks[k], rot: r, alpha: 0.72, weight: '700' })
     // newest, on top
     text(g, 'Yiming Chen 2035.8.25 ☺', 400, 110, { font: HAND, size: 60, color: '#101010', rot: -0.03, weight: '700' })

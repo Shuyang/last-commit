@@ -568,11 +568,11 @@ export const GAGS = {
     for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(28, 150 + i * 62); g.lineTo(392, 150 + i * 62); g.stroke() }
     g.beginPath(); g.moveTo(190, 110); g.lineTo(190, 460); g.stroke()
     T(g, 'Mon–Fri 06:00', 30, 190, 21, '#5d665f', { align: 'left', weight: '600', maxW: 150 })
-    T(g, 'Xiulan Wang', 204, 192, 28, '#4a524c', { align: 'left', weight: '700', maxW: 190 })
+    T(g, 'Julian Morales', 204, 192, 28, '#4a524c', { align: 'left', weight: '700', maxW: 190 })
     T(g, 'Sat–Sun', 30, 252, 21, '#8a918a', { align: 'left', weight: '600', alpha: 0.7 })
     T(g, '—', 204, 252, 24, '#8a918a', { align: 'left', alpha: 0.7 })
     T(g, 'floors · bins · restrooms · B1 landing', 210, 500, 18, '#7a827b', { weight: '600', maxW: 380, alpha: 0.8 })
-    T(g, 'thank you, Xiulan!', 300, 420, 26, '#4a6a9a', { font: '"Bradley Hand", "Segoe Print", cursive', weight: '600', rot: -0.08, alpha: 0.8, maxW: 220 })
+    T(g, 'thank you, Julian! ☺', 300, 420, 26, '#4a6a9a', { font: '"Bradley Hand", "Segoe Print", cursive', weight: '600', rot: -0.08, alpha: 0.8, maxW: 220 })
     g.fillStyle = 'rgba(255,255,255,0.22)'
     g.fillRect(0, 0, 420, 560)
     return done(c, g, { seed: 71, specks: 160, edge: 0.22, bleach: 0.3 })
