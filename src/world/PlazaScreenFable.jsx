@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { useGame } from '../game/store.js'
 import { ball, box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { ivyLeaf } from './PlantSignFable.jsx'
+import { Decal } from './PosterArt.jsx'
 
 // The Commons screen: Logoog's outdoor video wall, hung from a steel gantry over
 // the end of the north walk, above and in front of the B23 entrance; the Friday all-hands used
@@ -387,6 +388,7 @@ export function PlazaScreen() {
           <mesh geometry={loose} material={steelMat} castShadow />
         </>
       )}
+      <Decal art="gig502" p={[LEG - 0.166, 1.5, -0.46]} s={[0.27, 0.386]} rot={[0.05, -Math.PI / 2, 0]} glow={0.15} />
       {/* breaker handle: down until flags.screenBreaker; the label over the box */}
       <mesh position={[LEG - 0.09, breaker ? 1.56 : 1.26, -0.06]} rotation={[breaker ? -0.5 : 0.5, 0, 0]}>
         <boxGeometry args={[0.1, 0.2, 0.05]} />

@@ -557,6 +557,25 @@ export const GAGS = {
   },
 
   // B23 stairwell: the custodial rota, a sun-faded printout in a plastic sleeve
+  // Kenji's band with Tomas the cafeteria cook; a sun-bleached gig flyer on the plaza screen's east leg
+  gig502() {
+    const [c, g] = sheet(420, 600, '#e9d9b4')
+    g.fillStyle = '#c9503c'
+    g.fillRect(0, 0, 420, 600)
+    g.fillStyle = '#e9b44c'
+    g.beginPath(); g.arc(210, 250, 150, 0, 6.3); g.fill()
+    g.fillStyle = '#22424a'
+    g.beginPath(); g.moveTo(0, 360); g.lineTo(120, 300); g.lineTo(230, 350); g.lineTo(330, 290); g.lineTo(420, 340); g.lineTo(420, 600); g.lineTo(0, 600); g.fill()
+    T(g, 'THE', 210, 150, 44, '#22424a', { weight: '800' })
+    T(g, '502s', 210, 250, 140, '#22424a', { weight: '800', maxW: 330 })
+    T(g, 'LIVE AT TGIF', 210, 420, 50, '#e9d9b4', { weight: '800', maxW: 370 })
+    T(g, 'every Friday', 210, 472, 32, '#e9b44c', { font: SERIF, weight: 'italic 700' })
+    T(g, 'bad gateway, good times', 210, 548, 26, '#e9d9b4', { weight: '700', maxW: 370 })
+    g.fillStyle = 'rgba(255,255,255,0.3)'
+    g.fillRect(0, 0, 420, 600)
+    return done(c, g, { seed: 502, specks: 220, edge: 0.3, bleach: 0.45 })
+  },
+
   custodial() {
     const [c, g] = sheet(420, 560, '#e6e1d0')
     g.fillStyle = '#b9c4bd'

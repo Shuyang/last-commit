@@ -75,7 +75,7 @@ export const TREES = (() => {
     if (free(x, z, 2) && insideAnyBuilding(x, z, 6)) out.push(tree(rnd, 'olive', x, z))
   }
   // a dozen Canary Island pines line the south walk, survivors of an older planting.
-  // PINE_CARVED is the one with "LAST PAGE · 2033" on it (chapter 5).
+  // PINE_CARVED is the one with "KENJI + TOMAS / THE 502s · 2019" on it (chapter 5).
   for (let i = 0; i < 12; i++) {
     const side = i % 2 ? 1 : -1
     const z = 17 + Math.floor(i / 2) * 5.6 + rnd() * 1.2

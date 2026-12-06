@@ -466,10 +466,10 @@ function CarvedPine() {
     g.textAlign = 'center'
     for (const [dx, col] of [[3, 'rgba(240,215,170,0.6)'], [0, 'rgba(62,40,24,0.95)']]) {
       g.fillStyle = col
-      g.font = 'bold 56px Georgia, serif'
-      g.fillText('LAST PAGE · 2033', 256 + dx, 170 + dx)
-      g.font = 'bold 36px Georgia, serif'
-      g.fillText('L.S.  K.W.  O.A.  P.R.  D.V.', 256 + dx, 250 + dx)
+      g.font = 'bold 50px Georgia, serif'
+      g.fillText('KENJI + TOMAS', 256 + dx, 170 + dx)
+      g.font = 'bold 42px Georgia, serif'
+      g.fillText('THE 502s · 2019', 256 + dx, 250 + dx)
     }
     const t = new THREE.CanvasTexture(c)
     t.colorSpace = THREE.SRGBColorSpace
