@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
 import { IS_MAC, keys, t, useT } from '../game/i18n.js'
@@ -7,17 +7,21 @@ import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
 import { termLine, termComplete } from '../game/terminal.js'
 import { Battery, setLid } from './GameUI.jsx'
+import { highlight, promptParts, ircText } from './termHighlight.jsx'
 
 const NICK_COLORS = { dimitri: '#f0a860', 'ranger-bot': '#7fb8c8', 'warden-bot': '#7fb8c8' }
 
 function Line({ m, nick }) {
-  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{m.text}</div>
+  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{ircText(m.text, true)}</div>
   if (m.kind === 'act') return <div className="irc-act">{m.stamp && <span className="stamp">{m.stamp} </span>}* {m.nick && !m.text.startsWith(m.nick) ? `${m.nick} ` : ''}{m.text}</div>
   const col = m.mine ? '#c8e6a0' : NICK_COLORS[m.nick] || '#ddd'
+  // someone says the player's nick: the line lights up a little, like a real client
+  const me = G().nick
+  const mention = !m.mine && me && new RegExp(`(^|[^\\w])(${me}|${G().firstNick || me})([^\\w]|$)`, 'i').test(m.text)
   return (
-    <div className="irc-msg">
+    <div className={'irc-msg' + (mention ? ' mention' : '')}>
       {m.stamp && <span className="stamp">{m.stamp} </span>}
-      <span className="nick" style={{ color: col }}>&lt;{m.nick}&gt;</span> {m.text}
+      <span className="nick" style={{ color: col }}>&lt;{m.nick}&gt;</span> {ircText(m.text, m.nick === 'ranger-bot')}
     </div>
   )
 }
@@ -156,14 +160,13 @@ function Term() {
     termLine(v)
   }
   const hint = s.term.hint
+  const lit = useMemo(() => highlight(s.term.lines), [s.term.lines])
   return (
     <div className="pane term" onClick={() => input.current?.focus()}>
       <div className="term-log" ref={list}>
-        {s.term.lines.map((l, i) => (
-          <div key={i}>{l || ' '}</div>
-        ))}
+        {lit}
         <form onSubmit={submit} className="term-form">
-          <span>{s.term.prompt}&nbsp;</span>
+          <span>{promptParts(s.term.prompt)}&nbsp;</span>
           <span className="term-in">
             <input ref={input} type={s.term.secret ? 'password' : 'text'} value={text} onKeyDown={(e) => { if (e.key !== 'Tab') return; e.preventDefault(); if (hint && !text) { setText(hint); emit('typing'); return } const r = termComplete(text); if (r.text != null) { setText(r.text); emit('typing') } else if (r.list) { G().termPrint(`${G().term.prompt} ${text}`); G().termPrint(r.list) } }} onChange={(e) => { setText(e.target.value); emit('typing') }} spellCheck={false} autoComplete="off" />
             {hint && !text && <span className="ghost">{hint}</span>}
