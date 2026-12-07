@@ -197,7 +197,8 @@ export default async function chapter2() {
       if (performance.now() - t0 > 20000 && !G().ircGhost) G().set({ ircGhost: '/whois dimitri' })
       await waitFor('tick')
     }
-    G().set({ ircGhost: null })
+    // the /whois hint has done its job: off the notes page (r26: it stayed there for good)
+    G().set({ ircGhost: null, notes: G().notes.filter((n) => !n.includes('/whois')) })
     await sleep(3500)
     if (G().lid) {
       hint('睡吧。合上 Prismbook（Esc）')

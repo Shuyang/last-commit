@@ -4,7 +4,7 @@ import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, objective, play, popup, setTarget, sleep, things, montage, waitFor, waitUse } from '../director.js'
 import { ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
-import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, RV_IN, todo } from './common.js'
+import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 
 export default async function chapter3() {
@@ -77,6 +77,14 @@ export default async function chapter3() {
     objective('')
     // let the last popup ("获得 N 个名字") close before the cut (playtest: it sat over the night card)
     await waitFor('tick', () => !G().popup)
+    // r26: the last desk hard-cut to the RV. Ask, like ch1/ch2
+    const how = await pick('回 RV', ['直接回去', '再待一会儿，自己走回去'])
+    if (how === 1) {
+      objective('回 RV（不急）')
+      await arrive('rv')
+      objective('')
+    }
+    await fade(1, 900)
 
   }
   if (cp(1, { dark: true })) {
@@ -110,14 +118,26 @@ export default async function chapter3() {
     await newDay({ date: '2046-07-24', label: '7 月 24 日 · 傍晚', clock: '18:40', time: 'dusk', patch: { smoke: 4, battery: 34 } })
     await caption('天上落灰。烟从窗缝和通风口里灌进来。', 3500)
     // the APs round the edge are yellow now (3-3a night 4): the RV has no signal (blind test r25)
-    if (G().signal === 0) {
-      objective('RV 这边没信号了。去广场或 B23 附近，再打开 Prismbook')
-      const m = setTarget(0, 2, 'go', 'outside')
-      while (G().signal === 0) await waitFor('tick')
-      clearTarget(m)
-      objective('')
+    // r26: "新消息 · 按 B" showed where there was no signal and no marker. Now: no signal → say so,
+    // point at the plaza, no message cue; signal → the message cue. Until the lid is open with signal.
+    let m = null
+    while (!(G().lid && G().signal > 0)) {
+      const s = G()
+      if (s.signal === 0 && !m) {
+        objective('这里没信号了。去广场或 B23 附近，再打开 Prismbook')
+        m = setTarget(0, 2, 'go', 'outside')
+        s.set({ lidCue: null })
+      } else if (s.signal > 0 && m) {
+        clearTarget(m)
+        m = null
+        objective('')
+      }
+      if (G().signal > 0 && !G().lid && G().lidCue !== 'msg') G().set({ lidCue: 'msg' })
+      await waitFor('tick')
     }
-    await openLid()
+    if (m) clearTarget(m)
+    objective('')
+    G().set({ lidCue: null, tab: 'irc' })
     await irc('3-4')
     G().flag('basementOpen')
 
@@ -129,7 +149,9 @@ export default async function chapter3() {
     await arrive('basement')
     objective('')
     G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
-    await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，只有零星几盏小灯还亮着。最里面，一台老式的塔式机器，侧面的绿灯一秒亮，一秒灭。', '旁边一张折叠床，床上叠着一条毯子。'])
+    // once only (r26: Continue replayed it)
+    if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，只有零星几盏小灯还亮着。最里面，一台老式的塔式机器，侧面的绿灯一秒亮，一秒灭。', '旁边一张折叠床，床上叠着一条毯子。'])
+    G().flag('basementSeen')
     objective('看看最里面那台塔式机器')
     await waitUse('tower', '看显示器', { early: true })
     objective('坐在折叠床上')

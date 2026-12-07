@@ -40,7 +40,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen'])
 
 let resume = null // the save being continued, until its section is reached
 
@@ -149,6 +149,8 @@ export function setupChapter(n, patch = {}) {
     battery: 60,
     topic: "campus watch | leave a message | stop asking what's for lunch in here",
     away: { dimitri: n === 1 },
+    // ch2's /whois hint is done once ch2 is over (older saves still carry it)
+    ...(n >= 3 ? { notes: (G().notes || []).filter((x) => !x.includes('/whois')) } : {}),
     ...patch,
   })
 }
