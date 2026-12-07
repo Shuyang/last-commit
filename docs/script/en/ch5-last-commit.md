@@ -139,7 +139,7 @@
 <dimitri> can you see the stars
 <yaox> yeah. lots
 <dimitri> can't see them from here. city's too bright
-<yaox> the fox is here too. sitting in the middle of the walkway
+<yaox> the fox is here too. sitting right by the steps
 <dimitri> night shift
 ```
 
@@ -391,7 +391,7 @@ THE 502s · 2019
 
 **[B]**
 ```
-<yaox> I'm putting you back on
+<yaox> should I put you back on?
 <dimitri> ...
 <dimitri> you're asking me?
 <yaox> it's your name

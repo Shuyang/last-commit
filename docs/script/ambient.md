@@ -23,7 +23,7 @@
 | `a-roof` | 2 | 6/15 或 6/29，连上 `lot`，从 RV 往外走的时候 | `<dimitri> B25 的楼顶以前能上去` / `<dimitri> Kenji 在上面练鼓。他说那儿没人投诉` / `<dimitri> 有人投诉。我` |
 | `a-north` | 2、3 | 6/29 起，连上 `north`（北步道），狐狸那段（2-6f）之后 | `<dimitri> 北边这条步道，Lan 每天下午四点走一圈` / `<dimitri> 她说是散步` / `<dimitri> 其实是躲会` |
 | `a-friday` | 3 | 7/4，连上 `b23`（B23 门前砖地），上二楼之前 | `<dimitri> 你站的那片砖地，以前星期五下午站满了人` / `<dimitri> 我站最后一排。Olu 说我是在给自己找退路` |
-| `a-coin` | 5 | 8/2 上午，连上 `plaza1` 或 `plaza2` | `<dimitri> 你路过喷泉了` / `<dimitri> Asha 每次上线前往里面扔一枚硬币` / `<dimitri> 最新的那枚大概是她的` |
+| `a-coin` | 5 | 8/2 上午，连上 `plaza1` 或 `plaza2` | `<dimitri> 你路过喷泉了` / `<dimitri> Asha 每次上线前往里面扔一枚硬币` / `<dimitri> 池子里那枚 2035 年的大概是她的` |
 | `a-curry` | 5 | 8/2 上午，在 `b22` 范围里走到 B22 楼前，且 `a-cafe` 发过 | `<dimitri> 食堂。咖喱的事我跟你说过` / `<dimitri> 那个同事就是她` |
 
 （`a-coin` 接第一章喷泉里那枚 2035 年的硬币；`a-cafe` / `a-curry` 接第五章"这里的咖喱不算咖喱"。）
