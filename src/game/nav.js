@@ -1,9 +1,10 @@
 // Compass steering: when a building stands between the player and the target, point at
 // the corner to walk around instead of straight through the wall (blind playtest 12-06).
-import { BUILDINGS as B, RV } from '../world/layout.js'
+import { BUILDINGS as B, DINO, RV } from '../world/layout.js'
 
 // the RV counts too (EN blind run: the RV mark pointed through its body from the west side)
-const BUILDINGS = [...B, { id: 'RV', x: RV.x, z: RV.z, w: 2.6, d: 8.2 }]
+// and the dino pedestal (EN blind run ch2: the mark led up onto the pedestal)
+const BUILDINGS = [...B, { id: 'RV', x: RV.x, z: RV.z, w: 2.6, d: 8.2, pad: 2 }, { id: 'DINO', x: DINO.x, z: DINO.z, w: 6.8, d: 2.8, pad: 1.6 }]
 
 const PAD = 3 // metres of clearance around a footprint
 
@@ -36,20 +37,21 @@ export function steer(px, pz, tx, tz) {
   let bd = Infinity
   for (const b of BUILDINGS) {
     const r = rect(b)
-    const core = rect(b, 0.5)
+    const m = b.pad ? 0.1 : 0.5 // small props: the targets sit right at their sides
+    const core = rect(b, m)
     if (px > core.x0 && px < core.x1 && pz > core.z0 && pz < core.z1) continue // inside it: no help
     const atIt = tx > r.x0 - 1 && tx < r.x1 + 1 && tz > r.z0 - 1 && tz < r.z1 + 1
     const insideT = tx > core.x0 && tx < core.x1 && tz > core.z0 && tz < core.z1
     // a target at this building's wall still needs the way round when the line cuts through
     // the building itself (playtest: "B23 北侧" pointed straight through B23 from the dino)
-    if (atIt && (insideT || !hits(px, pz, tx, tz, rect(b, -0.5)))) continue
+    if (atIt && (insideT || !hits(px, pz, tx, tz, rect(b, -m)))) continue
     if (!atIt && !hits(px, pz, tx, tz, r)) continue
     const d = Math.hypot(b.x - px, b.z - pz)
     if (d < bd) { bd = d; block = b }
   }
   if (!block) return { x: tx, z: tz }
-  const r = rect(block, PAD)
-  const inner = rect(block, 0.5)
+  const r = rect(block, block.pad ?? PAD)
+  const inner = rect(block, block.pad ? 0.1 : 0.5)
   let best = null
   let cost = Infinity
   for (const [cx, cz] of [[r.x0, r.z0], [r.x1, r.z0], [r.x0, r.z1], [r.x1, r.z1]]) {

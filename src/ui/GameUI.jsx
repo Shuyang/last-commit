@@ -439,7 +439,7 @@ export function GameUI() {
           ))}
         </div>
       )}
-      {s.montageDate && <div className="montage-date">{s.montageDate}</div>}
+      {s.montageDate && <div className="montage-date">{L(s.montageDate)}</div>}
       {s.caption && (() => {
         // '<nick> text' captions are lines typed in IRC (the ending's asides): show the nick like the chat does
         const m = /^<([^>]+)>\s?(.*)$/.exec(s.caption)

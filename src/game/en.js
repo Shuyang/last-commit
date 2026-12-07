@@ -123,6 +123,7 @@ export const EN = {
   "往楼梯口上面走两步，那里有信号": "Go a few steps up the stairs. There's signal there",
   "那天晚上": "That night",
   "睡前再打开 Prismbook 看看": "Open the Prismbook once more before bed",
+  "睡前打开 Prismbook，查查老季是从哪儿连上来的": "Before bed, open the Prismbook and look up where Dimitri connects from",
   "Prismbook 支持 IRC 命令。试试 /help 或 /whois。": "The Prismbook speaks IRC. Try /help or /whois.",
   "他说他住在四十公里外。/whois 能看到一个人是从哪儿连上来的。": "He says he lives forty kilometers away. /whois shows where someone is connecting from.",
   "睡前看一眼：/whois dimitri": "One look before bed: /whois dimitri",

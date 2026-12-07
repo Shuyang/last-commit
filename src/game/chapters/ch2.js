@@ -79,7 +79,8 @@ export default async function chapter2() {
       else if (need.has('signatures')) objective('台座背面好像写满了签名，绕过去看看')
     }
     check(G().checklist.length > 1 ? 1 : 0)
-    G().set({ clock: '12:10' })
+    // "太阳偏西了" in 2-3: mid-afternoon, not noon (EN blind run: 12:10 on the clock)
+    G().set({ clock: '16:30', time: 'day' })
     objective('跟老季说说那具恐龙骨架')
     await openLid()
     objective('')
@@ -93,6 +94,8 @@ export default async function chapter2() {
     const how = await pick('回 RV', ['直接回去', '在院子里再待一会儿，自己走回去'])
     if (how === 1) {
       objective('回 RV（不急）')
+      // the yard turns to evening while you stay (EN blind run: no time passed)
+      G().set({ clock: '18:50', time: 'dusk', timeEase: 0.15 })
       await arrive('rv')
     }
     await cutToRv({ label: '傍晚', time: 'dusk', clock: '19:20' })
@@ -183,7 +186,7 @@ export default async function chapter2() {
     G().set({ time: 'night', clock: '22:10' })
     if (G().where !== 'rv') teleport('rv', RV_IN, 90)
     // no new message here, so no "新消息" cue (playtest): just open it, and say how to end the night
-    if (!G().lid) await openLid('睡前再打开 Prismbook 看看', 'open')
+    if (!G().lid) await openLid('睡前打开 Prismbook，查查老季是从哪儿连上来的', 'open') // EN blind run: the step read as empty
     hint('Prismbook 支持 IRC 命令。试试 /help 或 /whois。')
     // script 12-06: the night isn't empty. A note points at /whois; after 20 s a grey
     // '/whois dimitri' sits in the input (Tab takes it); the night ends once he's been looked up.
