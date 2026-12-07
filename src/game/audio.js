@@ -129,6 +129,10 @@ function update(s) {
   set(beds.bus.gain, s.bus === 'leaving' ? 0 : bus, s.bus === 'leaving' ? 5 : 0.5)
   if (s.bus === 'leaving') set(beds.busOsc.frequency, 140, 3)
   set(master.gain, muted || s.rolling ? 0 : 0.9, 0.3)
+  // credits music on (music.js): ambience drops well under it (user 12-07: 环境音盖住了音乐)
+  const under = globalThis.__lcMusicOn ? 0.25 : 1
+  set(amb.gain, under, 2)
+  set(birdBus.gain, under, 2)
   if (window.__audioSolo) for (const k of ['wind', 'fan', 'room', 'bus']) beds[k].gain.value = 0
 }
 
@@ -141,7 +145,7 @@ function critters() {
   update(s)
   if (!ctx || muted || s.phase !== 'play' || s.ending || s.rolling) return
   const out = s.where === 'outside' || s.where === 'roof'
-  const vol = out ? 1 : s.where === 'rv' ? 0.25 : 0
+  const vol = (out ? 1 : s.where === 'rv' ? 0.25 : 0) * (globalThis.__lcMusicOn ? 0.25 : 1)
   if (!vol || s.smoke >= 3 || s.fade > 0.99 && !s.insectsInDark) return
   // insects fade in from dusk: a few chirps at dusk, a full chorus at night (user 12-06: 晚上加上虫鸣)
   const bugs = { dusk: 0.3, sunset: 0.4, blue: 0.6, night: 0.75 }[s.time]

@@ -76,6 +76,7 @@ export function startCreditsMusic() {
   bus.connect(rv).connect(wet).connect(master)
   const duck = ctx.createGain() // dips a little while Dimitri's lines are on screen
   duck.connect(bus)
+  globalThis.__lcMusicOn = true
   run = { ctx, bus, duck, next: ctx.currentTime + 0.3, bar: 0, timer: null }
   const sched = () => {
     const r = run
@@ -111,6 +112,7 @@ export function startCreditsMusic() {
 
 export function stopCreditsMusic(sec = 6) {
   const r = run
+  globalThis.__lcMusicOn = false
   if (!r) return
   run = null
   const now = r.ctx.currentTime
