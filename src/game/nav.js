@@ -1,5 +1,4 @@
-// Compass steering: when a building stands between the player and the target, point at
-// the corner to walk around instead of straight through the wall (blind playtest 12-06).
+// Line of sight helpers (E prompts are not shown through walls).
 
 // does the segment a→b cross rectangle r? (Liang–Barsky clip)
 function hits(ax, az, bx, bz, r) {
