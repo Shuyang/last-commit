@@ -191,7 +191,8 @@ Yiming Chen              yimingc    2035
 <dimitri> I never asked. why'd you sign up for this
 <yaox> things here are broken
 <yaox> things don't break anywhere else. they get replaced before they can
-<yaox> nobody replaces anything here. so I can fix it
+<yaox> this place isn't theirs to look after. broken stays broken
+<yaox> so I can fix it
 <dimitri> and what's the use, once it's fixed
 <yaox> no use
 <dimitri> ...

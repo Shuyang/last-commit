@@ -278,7 +278,8 @@ Yiming Chen              yimingc    2035
 <dimitri> 我一直没问。你为什么来做这个
 <yaox> 这里的东西坏了
 <yaox> 别的地方的东西不会坏。坏之前就被换掉了
-<yaox> 这里没人换。我可以修
+<yaox> 这里不归它们管。坏了就一直坏着
+<yaox> 我可以修
 <dimitri> 修好了又有什么用
 <yaox> 没什么用
 <dimitri> ……
