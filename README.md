@@ -1,65 +1,74 @@
-# Last Commit · 可玩版 0.3
+# Last Commit · Playable Version 0.3
 
-20 年后，所有生产工作都由 AI 完成，地球成了人类保护区。以前的工作场所被保留为遗址。
-2046 年夏天，志愿看护人林遥在 Logoog Bayside Campus Historic Site（遗址 #A-0291，Mountain Park, CA）度过一个夏天，
-在一台旧 Prismbook 上通过 IRC 和前员工老季聊天。五章，约 75 分钟。
+Twenty years from now, AI does all productive work, and Earth has become a human reserve. Former workplaces are preserved as historic sites.
+In the summer of 2046, volunteer caretaker Lin Yao spends a summer at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
+chatting over IRC with former employee Lao Ji on an old Prismbook. Five chapters, approximately 75 minutes.
 
-## 运行
+## Getting Started
 
-需要 Node.js 20 或更新版本。
+Requires Node.js 20 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-打开终端里显示的地址（通常是 http://localhost:5173），在标题页选「新游戏」或「选择章节」。
+Open the URL shown in your terminal (usually http://localhost:5173), then select **New game** or **Chapters** on the title screen.
 
-- 电脑跑得卡：在网址后加 `?lite`（关掉后期效果）。
-- 存档：每段剧情开头自动存，站的位置和拿到的东西每 3 秒存一次，标题页「继续」。
-- `?test`：极简画面，给自动试玩脚本用。
+The interface supports Chinese and English. Story dialogue is currently available in Chinese only.
 
-## 操作
+- **Performance:** Add `?lite` to the URL to disable post-processing if the game runs slowly.
+- **Saving:** The game saves automatically at the start of each story segment. Your position and collected items are saved every three seconds. Select **Continue** on the title screen to resume.
+- **Automated playtesting:** Use `?test` for minimal graphics.
 
-| 键 | 作用 |
+## Controls
+
+| Key | Action |
 | --- | --- |
-| W A S D / 方向键 | 移动 |
-| Shift | 跑 |
-| 鼠标 | 环顾 |
-| E | 查看 / 使用（提示里写「按住」的要按住） |
-| E / Enter / 空格 / Esc / 点击 | 关闭弹出的文字 |
-| B | 打开 Prismbook（只能开，不能合：打字时要用到 b） |
-| Esc | Prismbook 开着时：合上 Prismbook。Prismbook 合着时：暂停菜单（浏览器会先放开鼠标） |
-| Alt+1 / 2 / 3（Mac：⌥1 / 2 / 3；Ctrl+数字也可以） | Prismbook 里切换 IRC / 终端 / 笔记（也可以点上面的标签） |
-| 数字键 1 2 3 | IRC 或终端里选回复 / 选项；屏幕上的二选一（Enter 不会替你选） |
-| Enter | 发送（剧本台词会预先填好）；输入框为空时跳过等待；标题卡、蒙太奇里加快 |
-| Tab | IRC 里补全昵称和 /命令；终端里补全命令和文件名；最后的提交里采用灰色的 `today` |
-| M | 声音开 / 关 |
+| W A S D / Arrow keys | Move |
+| Shift | Run |
+| Mouse | Look around |
+| E | Examine / use (hold the key when prompted) |
+| E / Enter / Space / Esc / Click | Dismiss text pop-ups |
+| B | Open the Prismbook (does not close it, since you may need to type the letter b) |
+| Esc | Close the Prismbook when open. Otherwise, open the pause menu (the browser releases the mouse first). |
+| Alt+1 / 2 / 3 (Mac: ⌥1 / 2 / 3; Ctrl+number also works) | Switch between IRC / Terminal / Notes in the Prismbook, or click the tabs at the top |
+| Number keys 1 2 3 | Choose replies / options in IRC or the terminal, or select between on-screen choices (Enter does not choose for you) |
+| Enter | Send (scripted dialogue is prefilled); skip waiting when the input is empty; speed up title cards and montages |
+| Tab | Complete nicknames and /commands in IRC, or commands and filenames in the terminal; accept the gray `today` suggestion in the final commit |
+| M | Toggle sound |
 
-Prismbook 合着的时候你是离线的。Wi-Fi 只在修好的 AP 附近有，电量在 RV（修好太阳能板之后）和 B23 地下室充。
+You are offline whenever the Prismbook is closed. Wi-Fi is only available near repaired access points (APs). Recharge at the RV after repairing its solar panel, or in the B23 basement.
 
-## 剧本
+## Story Scripts
 
-对白直接从 `docs/script/ch*.md` 读取（`src/story/parse.js` 解析代码块、选项和【可交互】）。
-改剧本里的台词，游戏里就跟着变。格式要保持：代码块里一行一条 `<nick> 文本`，选项用 `> [A] ...`，分支用 `**[A]**` 加代码块，`**（回到主线）**` 回主线。
+Dialogue is read directly from `docs/script/ch*.md`. The parser in `src/story/parse.js` handles code blocks, choices, and interaction markers (`【可交互】`).
+Editing dialogue in the scripts updates it in the game. Preserve the script format:
 
-## 结构
+- Write one `<nick> text` line per message inside a code block.
+- Use `> [A] ...` for choices.
+- Use `**[A]**` followed by a code block for a branch.
+- Use `**（回到主线）**` to return to the main storyline.
 
-- `src/palette.js` 整体色调（天空、雾、阳光、草、树的颜色）和太阳方向，调氛围先改这里
-- `src/Effects.jsx` 后期效果：柔光、饱和度、对比度、色调映射、暗角
-- `src/App.jsx` 画布和场景
-- `src/game/` 游戏逻辑：`store.js` 状态、`director.js` 剧情工具（交互、弹窗、淡入淡出、时间跳跃）、`irc.js` 播放对白、`shell.js` 地下室那台机器的假终端和 git、`things.js` 所有可交互物件、`chapters/ch1-6.js` 每章流程（ch6.js 是第五章的后半段）
-- `src/ui/` 标题页、HUD、Prismbook（IRC / 终端 / 笔记 / LDAP 开机）
-- `src/world/Rooms.jsx` 室内：RV、B21 大厅、B23 二楼、B23 地下室（放在园区外很远的地方，用传送进出）
-- `src/world/StoryProps.jsx` 南门和小巴、AP 盒子、倒掉的路灯、RV 车顶的线、植物导览牌、B23 通风口和地下室的门
-- `src/Player.jsx` 第一人称移动、简单碰撞、便签交互检测
-- `src/Atmosphere.jsx` 渐变天空、远山和金色草坡、远处天幕屋顶的建筑和露天剧场帐篷、雾、阳光、漂浮的尘埃
-- `src/world/layout.js` 建筑、道路、道具的位置和碰撞体（改布局就改这里）
-- `src/world/Buildings.jsx` B21–B25 办公楼（弧形金属屋顶、玻璃中庭、遮阳板、彩色楼梯塔、玻璃天桥）、藤蔓、坍塌的 B24
-- `src/world/RV.jsx` 林遥住的 RV trailer 和旧停车场
-- `src/world/Dino.jsx` 恐龙骨架老丹、底座、火烈鸟
-- `src/world/Nature.jsx` 地面、道路、树（海岸活栎、红杉、悬铃木、黄连木、橄榄、少量加那利松、喷泉里的紫薇）、随风摆动的草、野花、落叶、石头
-- `src/world/Props.jsx` 园区标牌、喷泉、长椅、路灯、遗留物、便签
-- `src/world/textures.js` 程序生成的贴图（草地、混凝土、墙面、藤蔓、标牌）
+The Chinese markers above are part of the script syntax and should remain unchanged.
 
-所有模型都直接用 Three.js / React Three Fiber 代码建，不用 Blender。
+## Project Structure
+
+- `src/palette.js`: Overall color palette (sky, fog, sunlight, grass, and trees) and sun direction. Start here to adjust the atmosphere.
+- `src/Effects.jsx`: Post-processing: bloom, saturation, contrast, tone mapping, and vignette.
+- `src/App.jsx`: Canvas and scene.
+- `src/game/`: Game logic: `store.js` for state; `director.js` for story utilities (interactions, pop-ups, fades, and time jumps); `irc.js` for dialogue playback; `shell.js` for the basement machine's simulated terminal and Git; `things.js` for all interactable objects; and `chapters/ch1-6.js` for chapter flow (`ch6.js` is the second half of Chapter 5).
+- `src/ui/`: Title screen, HUD, and Prismbook (IRC / Terminal / Notes / LDAP login at startup).
+- `src/world/Rooms.jsx`: Interiors: the RV, B21 lobby, B23 second floor, and B23 basement. These are placed far outside the campus and reached by teleporting.
+- `src/world/StoryProps.jsx`: South gate and minibus, AP boxes, fallen lamppost, RV rooftop wiring, plant information signs, B23 vent, and basement door.
+- `src/Player.jsx`: First-person movement, basic collision detection, and sticky-note interaction detection.
+- `src/Atmosphere.jsx`: Gradient sky, distant mountains and golden grassy slopes, distant canopy-roofed buildings and amphitheater tent, fog, sunlight, and floating dust.
+- `src/world/layout.js`: Building, road, and prop positions and colliders. Edit this file to change the layout.
+- `src/world/Buildings.jsx`: B21–B25 office buildings (curved metal roofs, glass atriums, sunshades, colorful stair towers, and glass skybridges), vines, and the collapsed B24.
+- `src/world/RV.jsx`: Lin Yao's RV trailer and the old parking lot.
+- `src/world/Dino.jsx`: The dinosaur skeleton Lao Dan, its plinth, and flamingos.
+- `src/world/Nature.jsx`: Ground, roads, trees (coast live oaks, redwoods, plane trees, Chinese pistaches, olives, a few Canary Island pines, and crape myrtles in the fountain), windblown grass, wildflowers, fallen leaves, and rocks.
+- `src/world/Props.jsx`: Campus signs, fountain, benches, lampposts, abandoned belongings, and sticky notes.
+- `src/world/textures.js`: Procedural textures for grass, concrete, walls, vines, and signs.
+
+All models are built directly in code with Three.js / React Three Fiber, without Blender.
