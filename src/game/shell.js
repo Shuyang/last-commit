@@ -227,7 +227,31 @@ function campusLog() {
   return ['[2009-04-01 10:00] * dimitri has joined #campus-watch', '...', '(skipping to the last month: August 2035)', '', ...lines].join('\n')
 }
 
+// git commit stages everything on this machine (user 12-07): Dimitri wraps git in ~/.bashrc so
+// `git commit` runs `git commit -a`. Real git can't alias a built-in, hence the shell function.
+const BASHRC = [
+  '# ~/.bashrc',
+  'export EDITOR=vim',
+  'export PS1="\\u@\\h:\\w\\$ "',
+  'alias ll="ls -la"',
+  '',
+  "# 二十五年了，每次都忘 git add。commit 就是 commit -a，别跟我讲道理。 —D",
+  'git() {',
+  '  if [ "$1" = commit ]; then shift; command git commit -a "$@"',
+  '  else command git "$@"; fi',
+  '}',
+]
+const GIT_FN = BASHRC.slice(BASHRC.indexOf('git() {'))
+const GITCONFIG = [
+  '[user]', '\tname = Dimitri Volkov', '\temail = dimitri@logoog.com',
+  '[core]', '\teditor = vim',
+  '[alias]', '\tci = commit -a', '\tst = status', '\tlg = log --oneline',
+  '\t# 想让 commit 本身也带 -a？git 不让覆盖自带命令。去看 ~/.bashrc',
+  '[agent]', '\tautocommit = false',
+]
 const FILES = {
+  '~/.bashrc': () => BASHRC.join('\n'),
+  '~/.gitconfig': () => GITCONFIG.join('\n'),
   '~/.xscreensaver': () => block('4-3', 3).split('\n').slice(1).join('\n'),
   '~/credits/README.md': () => block('4-3', 2),
   '~/credits/scroll.js': scrollJs,
@@ -239,7 +263,7 @@ FILES['~/credits/.git/config'] = () => ['[core]', '\trepositoryformatversion = 0
 FILES['~/credits/.git/refs/heads/main'] = () => (LOG()[0] || '').slice(0, 7) + '…'
 // Directory tree. A name ending in / is a subdirectory.
 const DIRS = {
-  '~': ['credits/', 'ircd/', '.xscreensaver'],
+  '~': ['credits/', 'ircd/', '.bashrc', '.gitconfig', '.xscreensaver'],
   '~/credits': ['README.md', 'humans.txt', 'scroll.js', '.git/'],
   '~/credits/.git': ['HEAD', 'config', 'objects/', 'refs/'],
   '~/credits/.git/objects': ['pack/'],
@@ -409,7 +433,13 @@ async function git(args) {
       emit('term', `git add ${rest.join(' ')}`)
       return
     case 'config':
-      return out(['user.name=Dimitri Volkov', 'user.email=dimitri@logoog.com', 'core.editor=vim', 'agent.autocommit=false'].join('\n'))
+      return out(['user.name=Dimitri Volkov', 'user.email=dimitri@logoog.com', 'core.editor=vim', 'alias.ci=commit -a', 'alias.st=status', 'alias.lg=log --oneline', 'agent.autocommit=false', 'core.repositoryformatversion=0', 'core.bare=false'].join('\n'))
+    case 'ci':
+      return git(['commit', ...rest])
+    case 'st':
+      return git(['status', ...rest])
+    case 'lg':
+      return git(['log', '--oneline', ...rest])
     case 'commit':
       if (s.commitHandler) return s.commitHandler(rest)
       return out('[许遥的手停在键盘上。还不是时候。]')
@@ -506,6 +536,13 @@ export async function remoteShell(line) {
     case 'logout':
       s.termSet({ handler: null, cwd: '~', prompt: `${s.nick}@prismbook:~$` })
       return out('Connection to 10.0.3.1 closed.')
+    case 'type':
+    case 'which':
+      if (args[0] === 'git') return out(cmd === 'which' ? '/usr/bin/git' : ['git is a function', ...GIT_FN].join('\n'))
+      if (args[0] === 'll') return out('ll is aliased to `ls -la\'')
+      return out(args[0] && REMOTE_CMDS.includes(args[0]) ? `${args[0]} is /usr/bin/${args[0]}` : `bash: type: ${args[0] || ''}: not found`)
+    case 'alias':
+      return out("alias ll='ls -la'")
     case 'sudo':
       return out('dimitri is not in the sudoers file.  This incident will be reported.')
     default:
@@ -560,7 +597,7 @@ function connected(first) {
 }
 
 // ---- Tab completion ------------------------------------------------------------
-const REMOTE_CMDS = ['ls', 'cd', 'cat', 'less', 'pwd', 'git', 'vim', 'clear', 'exit', 'help', 'whoami']
+const REMOTE_CMDS = ['ls', 'cd', 'cat', 'less', 'pwd', 'git', 'vim', 'clear', 'exit', 'help', 'whoami', 'type', 'alias']
 const GIT_SUBS = ['log', 'show', 'diff', 'status', 'add', 'commit']
 
 // Bash-like completion: returns { text } with the new input, and/or { list } of choices to print.
