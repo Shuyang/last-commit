@@ -87,35 +87,23 @@ export function PicnicTable({ x, z, r, seed = 1, y = 0 }) {
   return <mesh geometry={geo} material={mat} position={[x, y, z]} rotation={[0, r, 0]} castShadow receiveShadow />
 }
 
-// A plastic lawn flamingo on two wire legs. Head towards -x, feet at the origin.
+// A plastic lawn flamingo: a simple one-piece blow-moulded toy on two wire legs, sun-faded after
+// twenty years outside (user 12-07: keep it simple, close to the first version, and faded).
+// Head towards -x, feet at the origin. `faded` is the even paler, chalkier one.
 export function flamingoGeo(faded = false) {
-  const body = faded ? '#eebfc0' : '#ea7f9c'
-  const wing = faded ? '#e0a3a8' : '#d2587c'
-  const pale = faded ? '#f5dcd6' : '#f6b3c0'
+  const body = faded ? '#f3dcd6' : '#efc0c0'
   const p = []
-  // wire legs, pushed into the lawn
-  p.push(rod(V(0.0, 0.72, 0.02), V(-0.01, -0.05, 0.03), 0.008, 0.008, '#3a3d3e', 4))
-  p.push(rod(V(0.05, 0.72, -0.02), V(0.07, -0.05, -0.03), 0.008, 0.008, '#3a3d3e', 4))
-  // body: a fat teardrop, breast forward, tail lifting at the back
-  p.push(xform(ball(1, body, 2), { scale: [0.27, 0.165, 0.125], rot: [0, 0, -0.12], pos: [0, 0.8, 0] }))
-  p.push(xform(ball(1, body, 1), { scale: [0.16, 0.11, 0.1], rot: [0, 0, 0.5], pos: [-0.17, 0.86, 0] }))
-  p.push(rod(V(0.16, 0.8, 0), V(0.4, 0.9, 0), 0.085, 0.012, body, 6))
-  // wings: a darker shield on each flank with three feather tips
-  for (const s of [-1, 1]) {
-    p.push(xform(ball(1, wing, 1), { scale: [0.2, 0.1, 0.025], rot: [0, 0, 0.1], pos: [0.04, 0.83, s * 0.118] }))
-    for (let i = 0; i < 3; i++) p.push(rod(V(0.14 + i * 0.03, 0.84 - i * 0.035, s * 0.115), V(0.34 - i * 0.03, 0.88 - i * 0.05, s * 0.07), 0.03, 0.006, i % 2 ? wing : pale, 4))
-  }
-  // neck: an S from the breast up to the head
-  p.push(taperPipe([V(-0.2, 0.86, 0), V(-0.37, 0.98, 0), V(-0.36, 1.12, 0), V(-0.24, 1.2, 0), V(-0.19, 1.31, 0), V(-0.26, 1.4, 0)], 0.052, 0.03, body, 18, 6))
-  // head, bill (pale base, black hooked tip), eye
-  p.push(xform(ball(0.052, body, 1), { scale: [1.15, 0.95, 0.9], pos: [-0.28, 1.405, 0] }))
-  p.push(rod(V(-0.31, 1.4, 0), V(-0.39, 1.365, 0), 0.034, 0.027, '#f1e4cc', 6))
-  p.push(rod(V(-0.385, 1.37, 0), V(-0.415, 1.285, 0), 0.027, 0.006, '#232526', 6))
-  for (const s of [-1, 1]) {
-    p.push(xform(ball(0.012, '#f3d86a', 0), { pos: [-0.3, 1.42, s * 0.042] }))
-    p.push(xform(ball(0.006, '#1b1c1d', 0), { pos: [-0.303, 1.421, s * 0.052] }))
-  }
-  return fuse(p, { jitter: 0.04, seed: faded ? 341 : 340 })
+  p.push(rod(V(0.0, 0.72, 0.02), V(-0.01, -0.05, 0.03), 0.008, 0.008, '#4a4a48', 4))
+  p.push(rod(V(0.05, 0.72, -0.02), V(0.07, -0.05, -0.03), 0.008, 0.008, '#4a4a48', 4))
+  // body: one smooth lump with a short tail
+  p.push(xform(ball(1, body, 2), { scale: [0.3, 0.17, 0.13], rot: [0, 0, -0.1], pos: [0.02, 0.8, 0] }))
+  p.push(rod(V(0.2, 0.8, 0), V(0.36, 0.86, 0), 0.07, 0.02, body, 6))
+  // neck: a plain S, head, a stubby bill with a dark tip
+  p.push(taperPipe([V(-0.2, 0.84, 0), V(-0.34, 0.98, 0), V(-0.32, 1.12, 0), V(-0.22, 1.22, 0), V(-0.22, 1.33, 0)], 0.045, 0.032, body, 12, 6))
+  p.push(xform(ball(0.055, body, 1), { pos: [-0.24, 1.36, 0] }))
+  p.push(rod(V(-0.28, 1.36, 0), V(-0.35, 1.32, 0), 0.03, 0.022, body, 5))
+  p.push(rod(V(-0.345, 1.325, 0), V(-0.38, 1.26, 0), 0.022, 0.008, faded ? '#8a8482' : '#5e5a5a', 5))
+  return fuse(p, { jitter: 0.02, seed: faded ? 341 : 340 })
 }
 
 let FL = null
