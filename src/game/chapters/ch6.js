@@ -10,7 +10,10 @@ import { block, examine, ircNodes } from '../../story/script.js'
 import { PLAZA_SCREEN as SC } from '../../world/PlazaScreenFable.jsx'
 import { openLid } from './common.js'
 import { startCreditsMusic, stopCreditsMusic } from '../music.js'
-import SCRIPT6 from '../../../docs/script/ch5-last-commit.md?raw'
+import SCRIPT6_ZH from '../../../docs/script/ch5-last-commit.md?raw'
+// the English ch5 has the same 【名单间隙】 table and 【名单放完】 block (script thread 12-07)
+const SCRIPT6_EN = Object.values(import.meta.glob('../../../docs/script/en/ch5-last-commit.md', { query: '?raw', import: 'default', eager: true }))[0]
+const script6 = () => (G().lang === 'en' && SCRIPT6_EN) || SCRIPT6_ZH
 
 const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
 const SCREEN_AT = [SC.x, 7.2, SC.z]
@@ -87,8 +90,7 @@ const SKY = ['dusk', 'sunset', 'blue', 'night']
 const END_FOX = { pos: [1.1, SC.z + 4.2], yaw: Math.PI + 0.15, pose: 'sit', y: 0.02 } // at the screen's foot, in the glow, facing the player
 // Dimitri can't keep quiet at some names (Shuyang 12-06: more Dimitri in the ending). Read from the
 // md table 名单间隙: | `Name` | `<dimitri> …` / `<dimitri> …` |
-const ASIDES = (() => {
-  const md = SCRIPT6 || ''
+const asidesFor = (md) => {
   const a = md.indexOf('【名单间隙')
   const b = md.indexOf('【名单放完', a)
   const out = []
@@ -100,14 +102,17 @@ const ASIDES = (() => {
     if (lines.length) out.push([new RegExp('^' + m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), lines])
   }
   return out
-})()
-const FAREWELL = (() => {
-  const md = SCRIPT6 || ''
+}
+const farewellFor = (md) => {
   const a = md.indexOf('【名单放完')
   if (a < 0) return []
   const m = md.slice(a).match(/```\n([\s\S]*?)```/)
   return m ? m[1].split('\n').map((l) => l.trim()).filter(Boolean) : []
-})()
+}
+// per language, read when the ending runs
+let ASIDES = asidesFor(SCRIPT6_ZH)
+let FAREWELL = farewellFor(SCRIPT6_ZH)
+const loadEnding = () => { ASIDES = asidesFor(script6()); FAREWELL = farewellFor(script6()) }
 // typed lines shown as captions at the bottom of the frame, one after another
 async function typed(lines, ff, slow = 1) {
   for (const l of lines) {
@@ -208,6 +213,7 @@ async function waitMiddle(index) {
 }
 
 export default async function chapter6() {
+  loadEnding()
   // straight on from ch5.js (player just came up the stairs): no cut, keep the chat
   const cont = !!G().fromCh5 && G().where === 'outside'
   const keep = cont ? { messages: G().messages, nick: G().nick, fade: 0, teleport: null, away: { dimitri: false } } : {}

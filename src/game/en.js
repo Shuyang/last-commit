@@ -4,6 +4,8 @@
 // (user 12-07). Dialogue and examine text come from docs/script/en/*.md instead.
 // After adding Chinese text in code, add its English here (DEV: globalThis.__lcMissingEn lists misses).
 export const EN = {
+  "明天见": "see you tomorrow",
+  "待会儿见": "see you in a bit",
   "擦掉太阳能板上的灰": "Wipe the dust off the solar panel",
   "看看车顶的线": "Check the cable on the roof",
   "车里的抽屉里有电工胶带": "There's electrical tape in a drawer inside",
@@ -65,9 +67,9 @@ export const EN = {
   "!help     显示本帮助": "!help     show this help",
   "如需其他帮助，请联系您所在地区的服务中心。": "For anything else, please contact your regional service center.",
   "已打卡。": "Checked in.",
-  "今日天气：晴，最高 27°C。空气质量：良（AQI 41）。": "Today: sunny, high of 27°C. Air quality: good (AQI 41).",
+  "今日天气：晴，最高 27°C。空气质量：良（AQI 41）。": "Today: sunny, high 81°F. Air quality: good (AQI 41).",
   "抱歉，我只能处理以下指令：!checkin !weather !help": "Sorry, I only understand: !checkin !weather !help",
-  "鸡肉。永远是鸡肉。": "Chicken. It's always chicken.",
+  "鸡肉。永远是鸡肉。": "chicken. it's always chicken",
   "今日午餐：鸡肉。祝您用餐愉快。": "Today's lunch: chicken. Enjoy your meal.",
   "按住 Shift 可以跑": "Hold Shift to run",
   "第二章 · 巡园": "Chapter 2 · Rounds",
