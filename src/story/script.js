@@ -37,6 +37,11 @@ export function ircNodes(id, from = 0, to) {
 }
 
 export function block(id, index = 0) {
+  // English game, no en/ section yet: the zh md's <!-- EN: --> comment stands in for its first block
+  if (index === 0 && G().lang === 'en' && !find(en, id)) {
+    const e = blockEn(id)
+    if (e) return e
+  }
   return section(id).blocks[index]?.text ?? ''
 }
 
