@@ -19,6 +19,7 @@ if (typeof window !== 'undefined' && !globalThis.__lcCardKey) {
   globalThis.__lcCardKey = true
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && G().card) {
+      globalThis.__lcIntroKey?.(e) // the typed opening (1-0) takes Enter itself
       e.preventDefault()
       e.stopImmediatePropagation()
     }
@@ -195,6 +196,44 @@ export async function card(title, sub, ms = 2800) {
   G().set({ card: { title, sub }, loading: false })
   await sleep(ms)
   G().set({ card: null })
+}
+
+// Opening (1-0, script 12-07): white print text typed out on black, one character at a time,
+// paragraph after paragraph, earlier ones stay. Enter finishes the paragraph being typed; once all
+// are typed, Enter goes on.
+export async function introType(paras) {
+  let enter = null
+  globalThis.__lcIntroKey = () => enter?.()
+  const pressed = () => new Promise((r) => { enter = r })
+  const shown = []
+  const show = (typing) => G().set({ card: { type: [...shown], typing }, loading: false })
+  const { keyClick } = await import('./audio.js')
+  try {
+    await sleep(1200)
+    for (const p of paras) {
+      let done = false
+      const skip = pressed().then(() => { done = true })
+      shown.push('')
+      for (let i = 1; i <= p.length && !done; i++) {
+        shown[shown.length - 1] = p.slice(0, i)
+        show(true)
+        if (p[i - 1].trim()) keyClick()
+        const ch = p[i - 1]
+        await Promise.race([sleep(G().fastForward ? 5 : ch === '\n' ? 380 : /[，。,.]/.test(ch) ? 260 : /[\u3000-\u9fff]/.test(ch) ? 95 : 48), skip])
+      }
+      shown[shown.length - 1] = p
+      show(false)
+      await Promise.race([sleep(G().fastForward ? 50 : 1300), skip])
+    }
+    show(false)
+    let go = false
+    pressed().then(() => { go = true })
+    while (!go) await sleep(100) // sleep, so quitting to the title still cancels this
+  } finally {
+    globalThis.__lcIntroKey = null
+    G().set({ card: null })
+  }
+  await sleep(400)
 }
 
 export function teleport(where, pos, yaw = 0) {

@@ -1,9 +1,9 @@
 // 第一章 · 报到 (docs/script/ch1-baodao.md)
 import { G } from '../store.js'
-import { cp, setupChapter } from '../run.js'
-import { arrive, caption, card, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, things, unwant, waitFor, waitUse } from '../director.js'
+import { cp, isNewGame, setupChapter } from '../run.js'
+import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, things, unwant, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
-import { block, examine } from '../../story/script.js'
+import { block, blockEn, examine } from '../../story/script.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
@@ -121,16 +121,41 @@ async function edgeOfWifi() {
 export default async function chapter1() {
   setupChapter(1, {
     date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
-    charging: false, aps: { ...DEFAULT_APS }, bus: 'here', teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
+    charging: false, aps: { ...DEFAULT_APS }, bus: null, teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
     flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: true, away: { dimitri: true },
   })
   if (cp(0)) {
-    // 1-1 the shuttle
-    await card('第一章 · 报到', '2046 年 6 月 14 日 · 星期四')
-    await popup(block('1-1', 0).split('\n'), '小巴车厢内的屏幕', 'screen')
-    await fade(0, 1600)
-    setTimeout(() => G().set({ bus: 'leaving' }), 1200)
-    setTimeout(() => G().set({ bus: null }), 14000)
+    // 1-0 opening (script 12-07). User 12-07: no black screen and no shuttle: an empty shot comes
+    // down from the sky while Yao's lines type out, and lands in Yao's own eyes outside the south gate.
+    // New game only; chapter select and Continue start at the gate.
+    if (isNewGame()) {
+      const text = G().lang === 'en' ? blockEn('1-0') || block('1-0', 0) : block('1-0', 0)
+      const paras = text.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)
+      // about how long the typing takes, so the descent lands as the last line ends
+      const secs = Math.max(20, paras.join('').length * 0.1 + paras.length * 1.6 + 2)
+      const T = (k) => +(k * secs).toFixed(2)
+      // the morning fog eats anything past ~80 m, so the shot starts low over the road, looking up
+      G().set({ frozen: true, cinema: true, shot: { pos: [0, 32, 100], path: [
+        [0.01, 0, 32, 100, 0, 52, 20],
+        [T(0.35), 0, 30, 82, 0, 20, 0], // above the pines south of the road
+        [T(0.65), 0, 22, 64, 0, 6, 20],
+        [T(0.85), 0, 8, 56.5, 0, 2.5, 30], // over the road, then straight down to eye height
+        [T(1), 0, 1.7, 53, 0, 1.7, 40], // the player's start: road outside the gate, facing it
+      ] } })
+      const t0 = performance.now()
+      await fade(0, 2500)
+      await introType(paras)
+      // skipped ahead with Enter: let a short remainder play out, cut a long one through black
+      const left = secs - (performance.now() - t0) / 1000
+      if (left > 3) await fade(1, 700)
+      else if (left > 0) await sleep(left * 1000)
+      G().set({ shot: null, cinema: false, frozen: false, teleport: { pos: [0, 53], yaw: 0 } })
+      if (G().fade > 0) fade(0, 900)
+      await card('第一章 · 报到', '2046 年 6 月 14 日 · 星期四')
+    } else {
+      await card('第一章 · 报到', '2046 年 6 月 14 日 · 星期四')
+      await fade(0, 1600)
+    }
 
     // 1-2, 1-3
     objective('门卫亭的窗台上好像压着一张纸')

@@ -52,14 +52,6 @@ I just like fixing old things.
 
 【场景】接 1-0 的空镜。镜头落到地面，玩家获得控制。许遥站在南门外的路上，是走过来的：没有车，路上也没有别人。只有风和虫鸣。
 
-（没有小巴到站的画面。南门外那块旧班车站牌还在，是关园以前的东西。下面这段车厢屏幕的字不再使用，游戏线程去掉对应的弹窗时一并删除这个代码块。）
-
-```
-Arrived: Logoog Bayside Campus Historic Site (#A-0291)
-Please take your belongings with you.
-Have a pleasant day.
-```
-
 南门的闸机全部抬起，没有电。门卫亭的窗玻璃上贴着一张褪色的 A4 纸：`VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.`
 
 【场景】沿南侧步道往北走。路两边的草被修剪得很整齐，但只修到路边一米，再往外就疯长。（AI 维护的边界感，不解释。）

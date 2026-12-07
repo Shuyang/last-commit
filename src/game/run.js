@@ -162,9 +162,12 @@ export function setupChapter(n, patch = {}) {
 }
 
 let running = false
-export async function startGame(ch, save) {
+let newGame = false
+export const isNewGame = () => newGame
+export async function startGame(ch, save, opts = {}) {
   if (running) return
   running = true
+  newGame = !!opts.newGame
   registerThings()
   if (save) G().set({ nick: save.nick, firstNick: save.firstNick, names: save.names || [], flags: save.flags || {}, notes: save.notes || [] })
   resume = save && save.section > 0 && save.snap ? save : null

@@ -108,6 +108,13 @@ kbd {
 .card { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 32; pointer-events: none; animation: fadein 1.2s; }
 .card h2 { font-weight: 300; font-size: 34px; letter-spacing: 0.12em; margin: 0 0 10px; }
 .card p { opacity: 0.7; margin: 0; }
+.card.intro { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: left; padding: 0 8vw 9vh; animation: none; background: linear-gradient(to top, rgba(10, 12, 18, 0.62), rgba(10, 12, 18, 0.35) 30%, rgba(10, 12, 18, 0) 55%); }
+.card.intro > div { width: min(760px, 84vw); }
+.card.intro p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 14px rgba(0, 0, 0, 0.5); }
+.card.intro p { opacity: 1; font-size: 20px; font-weight: 300; line-height: 1.8; letter-spacing: 0.05em; color: #f4efe6; max-width: 80vw; margin: 0 0 1.1em; white-space: pre-line; min-height: 1.8em; }
+.card.intro .caret { animation: blink 1s steps(1) infinite; opacity: 0.8; }
+.card.intro .intro-next { position: fixed; right: 40px; bottom: 32px; opacity: 0.45; font-size: 13px; letter-spacing: 0.1em; animation: fadein 1.2s; }
+@keyframes blink { 50% { opacity: 0 } }
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
 
 .status { position: fixed; right: 20px; top: 16px; display: flex; gap: 12px; align-items: center; font-size: 13px; text-shadow: 0 1px 3px #000; pointer-events: none; }

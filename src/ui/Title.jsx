@@ -37,9 +37,9 @@ export function TitleScreen() {
   const lang = useGame((s) => s.lang)
   const [pick, setPick] = useState(false)
   const save = loadSave()
-  const go = (ch, fromSave) => {
+  const go = (ch, fromSave, newGame) => {
     lockPointer()
-    startGame(ch, fromSave ? save : null)
+    startGame(ch, fromSave ? save : null, { newGame })
   }
   const toggle = () => {
     const l = lang === 'zh' ? 'en' : 'zh'
@@ -59,7 +59,7 @@ export function TitleScreen() {
                 {t('cont')} · {t('ch')[save.chapter]}
               </button>
             )}
-            <button className={save ? 'btn ghost' : 'btn'} onClick={() => go(1)}>
+            <button className={save ? 'btn ghost' : 'btn'} onClick={() => go(1, false, true)}>
               {t('newGame')}
             </button>
             <button className="btn ghost" onClick={() => setPick(true)}>

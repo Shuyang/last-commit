@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { KeyboardControls, PointerLockControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -53,6 +53,23 @@ function onUnlock() {
   s.set({ locked: false, paused: s.phase === 'play' && !s.lid && !s.pick && !s.afterLid && !justClosed })
 }
 
+// Big screens (user 12-07): the HUD, text and Prismbook were sized for a laptop, so on a large
+// display they looked tiny. Scale the whole UI layer with the viewport (1 at ~1440×880 CSS px).
+function uiScale() {
+  const r = Math.min(window.innerWidth / 1440, window.innerHeight / 880)
+  return Math.max(1, Math.min(2.6, r))
+}
+function UiScale({ children }) {
+  const [k, setK] = useState(uiScale)
+  useEffect(() => {
+    const on = () => setK(uiScale())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  useEffect(() => { globalThis.__lcUiScale = k }, [k])
+  return <div className="ui-scale" style={{ zoom: k }}>{children}</div>
+}
+
 export default function App() {
   const focusNote = useGame((s) => s.focus === 'note')
   return (
@@ -78,7 +95,9 @@ export default function App() {
         </Suspense>
         <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => G().set({ locked: true, afterLid: false, paused: false })} onUnlock={onUnlock} />
       </Canvas>
-      <GameUI />
+      <UiScale>
+        <GameUI />
+      </UiScale>
     </KeyboardControls>
   )
 }

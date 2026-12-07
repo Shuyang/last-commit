@@ -28,6 +28,17 @@ export function block(id, index = 0) {
   return section(id).blocks[index]?.text ?? ''
 }
 
+// The English text of a block, kept in the md as an <!-- EN: … --> comment right after it.
+const RAW = [ch1, ch2, ch3, ch4, ch5].join('\n')
+export function blockEn(id) {
+  const at = RAW.search(new RegExp(`^##\\s+${id.replace(/[-/]/g, '\\$&')}\\b`, 'm'))
+  if (at < 0) return ''
+  const rest = RAW.slice(at + 3)
+  const end = rest.search(/^##\s/m)
+  const m = (end < 0 ? rest : rest.slice(0, end)).match(/<!--\s*EN:\s*\n([\s\S]*?)-->/)
+  return m ? m[1].trim() : ''
+}
+
 export function examine(id, label) {
   return (section(id).interacts[label]?.lines ?? []).map((l) => l.replace(/`/g, ''))
 }

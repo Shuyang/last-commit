@@ -447,7 +447,13 @@ export function GameUI() {
       })()}
       {s.toast && s.phase !== 'play' && <div className="toast">{s.toast}</div>}
       <div className="fade" style={{ opacity: s.fade, pointerEvents: s.fade > 0.95 ? 'auto' : 'none' }} />
-      {s.card && (
+      {s.card && s.card.type && (
+        <div className="card intro">
+          <div>{s.card.type.map((p, i) => <p key={i}>{p}{s.card.typing && i === s.card.type.length - 1 && <span className="caret">▍</span>}</p>)}</div>
+          {!s.card.typing && <small className="intro-next">Enter ↵</small>}
+        </div>
+      )}
+      {s.card && !s.card.type && (
         <div className="card">
           <h2>{s.card.title}</h2>
           {s.card.sub && <p>{s.card.sub}</p>}

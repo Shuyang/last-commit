@@ -88,11 +88,13 @@ export function registerThings() {
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, prompt: '出去', onUse: () => exitRoom('rv') })
   thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张窄床，叠着一条条纹毯子。'] })
   // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them
-  const drawer = (id, flag, x, y, z, lines) => {
+  // `open` = where the pulled-out drawer's front panel is, so 关上 is aimed at the front and what lies
+  // inside (the ranger log) stays reachable (user 12-07: the log hid the open table drawer)
+  const drawer = (id, flag, x, y, z, lines, open) => {
     thing({ id, where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '拉开抽屉', when: (s) => !s.flags[flag], onUse: async () => { sfx('pickup'); G().flag(flag); await popup(lines) } })
-    thing({ id: id + '_shut', where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '关上抽屉', when: (s) => !!s.flags[flag], onUse: () => { sfx('pickup'); G().flag(flag, false) } })
+    thing({ id: id + '_shut', where: 'rv', pos: rp('rv', ...(open || [x, y, z])), ...(open ? { normal: [1, 0], size: [0.5, 0.1, 0.05] } : {}), range: 1.6, prompt: '关上抽屉', when: (s) => !!s.flags[flag], onUse: () => { sfx('pickup'); G().flag(flag, false) } })
   }
-  drawer('rvdrawer', 'rvDrawer', -0.05, 0.6, 0.1, ['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。'])
+  drawer('rvdrawer', 'rvDrawer', -0.05, 0.6, 0.1, ['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。'], [0.46, 0.57, 0.1])
   // the tape can be taken whenever the drawer is opened (testers saw it first and couldn't take it)
   things.get('rvdrawer').onUse = async () => {
     sfx('pickup')
@@ -313,6 +315,8 @@ export function registerThings() {
     thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: low ? 3 : 2, easy: low, prompt: EGG_PROMPTS[id] || '看看',
       text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
   }
+  // the ranger log lies in the open table drawer: aim at the tray, not the drawer front
+  if (things.has('rangerlog')) Object.assign(things.get('rangerlog'), { pos: rp('rv', 0.12, 0.64, 0.1), size: [0.24, 0.04, 0.3] })
   // on a texture only (the Human Voices launch poster in the office)
   thing({ id: 'launchposter', where: 'office', pos: rp('office', 5.35, 1.4, 5.98), range: 2.2, prompt: EGG_PROMPTS.launchposter,
     text: (s) => (s.flags.egg_launchposter ? EGGS.launchposter.lines : ['Human Voices 上线的海报。']) })
