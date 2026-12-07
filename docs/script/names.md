@@ -10,15 +10,15 @@
 - **没拿到 Prismbook 之前不能记名字：** 第一章在 RV 里拿到 Prismbook 之前，路上的东西照样可以看，但不记名字，也不出上面那一行；拿到以后再回来看一次才记。唯一的例外是 Ian 的便签：许遥把它带在身上，第一次开机时自动记下 `Ian C.`（提示：`得到 1 个名字，记在 Prismbook 里了。`）。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Yiming、Asha、Camille、Sven）不重复加行，只计数。值班表上的 `Dimitri V.` 也只计数：他那一行加不加回去是第五章的选择。
-- **计数：** 一共 **64 个名字**（主线 13 + 彩蛋 51）。
+- **计数：** 一共 **63 个名字**（主线 13 + 彩蛋 50）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 64`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 63`。
 - **成就 = 标题画面的「名字」页**：标题画面（封面）有一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 64`。找全时：`names found: 64 / 64 · everyone you could find`。
+  - 页眉：`names found: N / 63`。找全时：`names found: 63 / 63 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the crape myrtle`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 64` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 63` 和一行 `nobody yet.`
 
 ## 主线上的 13 个
 
@@ -75,9 +75,8 @@
 | 29 | B23 楼梯转角墙上的铅笔身高线 | `Zoe 2019` / `Zoe 2021` / `Zoe 2024 (bring your kid to work day)` | Zoe | 2019 |
 | 30 | 地下室折叠床毯子上缝的布标（`cot`） | `NIGHT SHIFT · Emeka Obi` | Emeka Obi | 无 |
 | 31 | 地下室机柜的网线标签 | `do not unplug. seriously. — Giulia Romano, netops` | Giulia Romano | 无 |
-| 32 | B22 路灯杆上的 AP 盒外壳（`ap22`） | `installed 2029 · Tevita Fifita` | Tevita Fifita | 2029 |
-| 33 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
-| 34 | 南步道另一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
+| 32 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
+| 33 | 南步道另一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
 
 （24 处，28 个名字。南门一带只留三样有名字的东西：Ian 的便签、班车站牌（1）、门卫亭的值班板（2），不要再往那儿加。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
 
@@ -87,15 +86,15 @@
 
 | # | 在哪 | 实物上的字（英文原样） | 名字 | 年份 |
 | --- | --- | --- | --- | --- |
-| 35 | 茶水间冰箱门上的便签 | `whoever took my bento: I know.` / `— Haruka Nishimura` | Haruka Nishimura | 无 |
-| 36 | 白板旁的零食轮值表 | `STANDUP SNACKS` / `Mon  Karthik Subramanian` / `Tue  Wenjing Zhao` / `Wed  Linh Pham` / `Thu  (nobody)` / `Fri  Kenji (sorry)` | Karthik Subramanian；Wenjing Zhao；Linh Pham | 无 |
-| 37 | 一盆枯掉的绿植上的插牌 | `please water. Jiho Seo is on leave until` / `(never mind)` | Jiho Seo | 无 |
-| 38 | 白板角落的三行字，三种笔迹 | `tabs. — Sneha Kulkarni` / `spaces. — Yu-ting Hsieh` / `the agents don't care. — the agents` | Sneha Kulkarni；Yu-ting Hsieh | 无 |
-| 39 | 架子上的小奖杯 | `MOST LGTMs 2031` / `Haoran Sun` | Haoran Sun | 2031 |
-| 40 | 一台显示器边框上的便签 | `Quang Huynh owes this team hotpot.` / `— everyone` | Quang Huynh | 无 |
-| 41 | 小会议室门口的预订牌 | `BOOKED: Divya Menon` / `recurring · forever` | Divya Menon | 无 |
-| 42 | 一张桌子底下的麻将盒 | `Friday 5 pm. bring cash.` / `— Jiayi Tang` | Jiayi Tang | 无 |
-| 43 | 挂钩上的一张备用工牌 | `SPARE BADGE · Minseo Kwon` / `(lost: 4 times)` | Minseo Kwon | 无 |
+| 34 | 茶水间冰箱门上的便签 | `whoever took my bento: I know.` / `— Haruka Nishimura` | Haruka Nishimura | 无 |
+| 35 | 白板旁的零食轮值表 | `STANDUP SNACKS` / `Mon  Karthik Subramanian` / `Tue  Wenjing Zhao` / `Wed  Linh Pham` / `Thu  (nobody)` / `Fri  Kenji (sorry)` | Karthik Subramanian；Wenjing Zhao；Linh Pham | 无 |
+| 36 | 一盆枯掉的绿植上的插牌 | `please water. Jiho Seo is on leave until` / `(never mind)` | Jiho Seo | 无 |
+| 37 | 白板角落的三行字，三种笔迹 | `tabs. — Sneha Kulkarni` / `spaces. — Yu-ting Hsieh` / `the agents don't care. — the agents` | Sneha Kulkarni；Yu-ting Hsieh | 无 |
+| 38 | 架子上的小奖杯 | `MOST LGTMs 2031` / `Haoran Sun` | Haoran Sun | 2031 |
+| 39 | 一台显示器边框上的便签 | `Quang Huynh owes this team hotpot.` / `— everyone` | Quang Huynh | 无 |
+| 40 | 小会议室门口的预订牌 | `BOOKED: Divya Menon` / `recurring · forever` | Divya Menon | 无 |
+| 41 | 一张桌子底下的麻将盒 | `Friday 5 pm. bring cash.` / `— Jiayi Tang` | Jiayi Tang | 无 |
+| 42 | 挂钩上的一张备用工牌 | `SPARE BADGE · Minseo Kwon` / `(lost: 4 times)` | Minseo Kwon | 无 |
 
 （9 处，12 个名字。）
 
@@ -145,7 +144,6 @@
 | Zoe | `a pencil mark on the wall` |
 | Emeka Obi | `a blanket` |
 | Giulia Romano | `a cable tag` |
-| Tevita Fifita | `an access point` |
 | Lorenzo Ricci | `a parking space` |
 | Nomvula Dlamini | `a ribbon on a pine` |
 | Haruka Nishimura | `the fridge` |

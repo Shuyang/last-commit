@@ -108,7 +108,7 @@
 | `Sven，Chidi，Ruth` | 和老季同一辆班车来的，2004 年那一段四个人挨着；老季的名字加回去时就插在他们中间（"Ruth 要说我插队了"） |
 | 老季的错字 | "她条了一个晚上的字体" / "*挑" |
 | RV 的巡护员登记本 | 最后一行 `2046 ____________` 是留给许遥的，不能填 |
-| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `64 / 64 · everyone you could find` |
-| 其余的名字彩蛋 | 班车司机 Mehmet Yilmaz（`he waits for you. don't make him.`）、最后一晚还在巡逻的保安 Desmond Clarke（`last round 08/28/2035 23:40 — all quiet`）、认得出自己那辆公共单车的 Hana Kobayashi、来和桌子告别的 Odalys Perez、终于来还订书机的 Thabo Nkosi、`MOST LGTMs 2031` 的 Haoran Sun、欠全组一顿火锅的 Quang Huynh、星期五麻将的 Jiayi Tang……全部 51 个见 `names.md` |
+| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `63 / 63 · everyone you could find` |
+| 其余的名字彩蛋 | 班车司机 Mehmet Yilmaz（`he waits for you. don't make him.`）、最后一晚还在巡逻的保安 Desmond Clarke（`last round 08/28/2035 23:40 — all quiet`）、认得出自己那辆公共单车的 Hana Kobayashi、来和桌子告别的 Odalys Perez、终于来还订书机的 Thabo Nkosi、`MOST LGTMs 2031` 的 Haoran Sun、欠全组一顿火锅的 Quang Huynh、星期五麻将的 Jiayi Tang……全部 50 个见 `names.md` |
 | 树木导览牌（美术线程 12-06） | Campus Tree Walk 七块小牌。Stop 1 紫薇（落叶盖着，第四章拨开）；其余：Coast Live Oak `Please do not park under it.`、Coast Redwood `Still growing. It is in no hurry.`、London Plane `A sycamore, more or less. Sheds its bark in plates. This is normal.`、Chinese Pistache `Turns red every November, whether or not anyone is looking.`、Olive `Facilities has stopped fighting it.`、Canary Island Pine `Drops its cones without warning.` |
 | 班车站牌、B24 奠基石等名字物件的位置 | `src/world/layout.js` 的 `EGG_SPOTS`；天桥上的 Ravi + Noor 改成掉在庭院步道上的一块红色踢脚板 |

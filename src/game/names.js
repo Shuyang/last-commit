@@ -1,6 +1,6 @@
-// The name hunt (docs/script/names.md, Shuyang 12-06): 64 names to copy around the campus.
+// The name hunt (docs/script/names.md, Shuyang 12-06): 63 names to copy around the campus.
 // 13 on the main path, the rest are eggs with no hints. Each name found counts in the notebook
-// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 64), and on the title
+// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 63), and on the title
 // screen's Names page, which keeps every name ever found across playthroughs (localStorage,
 // never cleared by New Game).
 import { G, samePerson, useGame } from './store.js'
@@ -27,14 +27,14 @@ export const CATALOG = [
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
   ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a filing cabinet'],
   ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Zoe', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
-  ['Giulia Romano', 'a cable tag'], ['Tevita Fifita', 'an access point', 2029], ['Lorenzo Ricci', 'a parking space'],
+  ['Giulia Romano', 'a cable tag'], ['Lorenzo Ricci', 'a parking space'],
   ['Nomvula Dlamini', 'a ribbon on a pine'],
   // third batch: the B23 2F office (Shuyang 12-06: more Asian engineers)
   ['Haruka Nishimura', 'the fridge'], ['Karthik Subramanian', 'the snack rota'], ['Wenjing Zhao', 'the snack rota'], ['Linh Pham', 'the snack rota'],
   ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
   ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
 ]
-export const TOTAL = CATALOG.length // 64
+export const TOTAL = CATALOG.length // 63
 export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
 
 // years for hand-found names (blank: they go after Yiming)
@@ -76,7 +76,6 @@ export const EGGS = {
   cabinet: { lines: ['文件柜抽屉上的标签：', 'HR · do not open · Gwen Achebe'], names: ['Gwen Achebe'] },
   printer: { lines: ['打印机上的贴纸：', 'PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], names: ['Dmitry Sokolov'] },
   cot: { lines: ['毯子上缝着一块布标：', 'NIGHT SHIFT · Emeka Obi'], names: ['Emeka Obi'] },
-  ap22: { lines: ['盒子外壳上：', 'installed 2029 · Tevita Fifita'], names: ['Tevita Fifita'] },
   swimbook: { lines: ['扉页上写着：', 'To Olu — lane 3 misses you. Coach Tatiana Petrova'], names: ['Tatiana Petrova'] },
   // spots built for the hunt (layout.js EGG_SPOTS)
   shuttlesign: { lines: ['站牌上钉着一块小牌子：', 'SHUTTLE DRIVER OF THE YEAR 2031', 'Mehmet Yilmaz', "he waits for you. don't make him."], names: ['Mehmet Yilmaz'] },

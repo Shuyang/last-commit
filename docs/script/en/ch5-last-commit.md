@@ -498,7 +498,7 @@ THE 502s · 2019
 
 ```
 <dimitri> how many'd you get
-<yaox> sixty-four. every one there was to find
+<yaox> sixty-three. every one there was to find
 <dimitri> ...
 <dimitri> Asha looked for three days and didn't find as many as you
 <dimitri> don't tell her
