@@ -287,3 +287,37 @@ kbd {
 .guide.top { bottom: auto; top: 2.2%; z-index: 14; font-size: 14px; background: rgba(20, 16, 10, 0.82); }
 .guide.top.goal::before { content: '◆ '; color: #ffcf7a; }
 .guide.top.cue { animation: fadein 0.4s; }
+
+/* ---- phones (src/ui/Touch.jsx) ---- */
+.touch-ui { position: fixed; inset: 0; pointer-events: none; z-index: 40; touch-action: none; -webkit-user-select: none; user-select: none; }
+.touch-ui > * { pointer-events: auto; }
+.t-look { position: absolute; inset: 0; background: transparent; }
+.t-stick { position: absolute; left: calc(28px + env(safe-area-inset-left)); bottom: 28px; width: 132px; height: 132px; border-radius: 50%;
+  background: rgba(20, 24, 30, 0.22); border: 2px solid rgba(255, 245, 225, 0.35); display: grid; place-items: center; }
+.t-knob { width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 245, 225, 0.55); pointer-events: none; }
+.t-btn { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 245, 225, 0.5);
+  background: rgba(20, 24, 30, 0.4); color: #fff5e1; font: 600 22px/1 system-ui, sans-serif; }
+.t-btn:active { background: rgba(255, 245, 225, 0.35); }
+.t-e { right: calc(36px + env(safe-area-inset-right)); bottom: 44px; width: 78px; height: 78px; font-size: 28px; background: rgba(230, 150, 60, 0.55); }
+.t-e.hold { box-shadow: 0 0 0 4px rgba(230, 150, 60, 0.4); }
+.t-b { right: calc(130px + env(safe-area-inset-right)); bottom: 30px; }
+.t-pause { top: 10px; right: calc(10px + env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 14px; }
+.t-close { top: 8px; right: calc(8px + env(safe-area-inset-right)); width: 46px; height: 46px; z-index: 60; }
+.t-termkeys { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; display: flex; gap: 8px; z-index: 60; }
+.t-termkeys button { min-width: 54px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,245,225,0.5); background: rgba(20,24,30,0.75); color: #fff5e1; font: 15px/1 ui-monospace, monospace; }
+.t-send { margin-left: 6px; min-width: 44px; height: 34px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 18px; }
+.t-send.glow { background: rgba(230, 150, 60, 0.5); }
+/* the Prismbook fills a phone screen (portrait, user 12-07); dvh shrinks when the keyboard is up */
+html.touch .prism-wrap { place-items: start center; align-content: start; padding-top: env(safe-area-inset-top); }
+html.touch .prism { width: 100vw; height: calc(100dvh - 8px); border-width: 6px 4px; border-radius: 6px; font-size: 13px; }
+html.touch .prism-base { display: none; }
+html.touch .prism-bar { padding-right: 56px; }
+html.touch .tabs small { display: none; }
+/* phone HUD: keep clear of the pause button and the thumb controls */
+html.touch .objective { top: 58px; left: 14px; max-width: calc(100vw - 28px); font-size: 13px; }
+html.touch .status { right: 62px; top: 12px; font-size: 12px; }
+html.touch .compass { width: 56vw; left: 44%; }
+html.touch .guide { bottom: 190px; white-space: normal; max-width: 92vw; text-align: center; }
+html.touch .guide.top { bottom: auto; }
+html.touch .caption { bottom: 200px; max-width: 92vw; }
+html.touch .prism-foot { display: none; }

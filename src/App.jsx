@@ -20,6 +20,8 @@ import { use } from './game/director.js'
 import { startGame } from './game/run.js'
 import { termLine } from './game/terminal.js'
 import { freeLine } from './game/bot.js'
+import { IS_TOUCH } from './game/touch.js'
+import { TouchControls } from './ui/Touch.jsx'
 
 // ?lite turns off post-processing for slower machines
 const Q = new URLSearchParams(location.search)
@@ -57,6 +59,8 @@ function onUnlock() {
 // display they looked tiny. Scale the whole UI layer with the viewport (1 at ~1440×880 CSS px).
 function uiScale() {
   const r = Math.min(window.innerWidth / 1440, window.innerHeight / 880)
+  // phones (portrait ≈ 390×750, user 12-07): shrink the laptop-sized UI to the width
+  if (IS_TOUCH) return 1 // phones: CSS under html.touch sizes things instead (text stays readable)
   return Math.max(1, Math.min(2.6, r))
 }
 function UiScale({ children }) {
@@ -98,6 +102,8 @@ export default function App() {
       <UiScale>
         <GameUI />
       </UiScale>
+      {/* outside the UI scale: thumb-sized whatever the screen */}
+      {IS_TOUCH && <TouchControls />}
     </KeyboardControls>
   )
 }

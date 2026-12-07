@@ -11,6 +11,9 @@ import { isActive, isWanted, things } from './game/director.js'
 import { sightBlocked } from './game/nav.js'
 import { ROOM_COLLIDERS } from './world/Rooms.jsx'
 import { step } from './game/audio.js'
+import { IS_TOUCH, touch } from './game/touch.js'
+
+const euler = new THREE.Euler(0, 0, 0, 'YXZ')
 
 const EYE = 1.7
 const WALK = 3.2
@@ -203,7 +206,20 @@ export function Player() {
     shotRef.current = null
 
     const frozen = s.phase !== 'play' || !s.locked || s.lid || s.popup || s.frozen || s.sitting
-    const { forward, backward, left, rightKey, run } = get()
+    const { forward, backward, left, rightKey, run: runKey } = get()
+    // touch: drag to look, the stick to walk (pushed to the rim = run)
+    let run = runKey
+    if (IS_TOUCH) {
+      if (!frozen && (touch.dx || touch.dy)) {
+        euler.setFromQuaternion(camera.quaternion)
+        euler.y -= touch.dx * 0.0042
+        euler.x = Math.max(-1.2, Math.min(1.2, euler.x - touch.dy * 0.0042))
+        euler.z = 0
+        camera.quaternion.setFromEuler(euler)
+      }
+      touch.dx = touch.dy = 0
+      if (Math.hypot(touch.mx, touch.my) > 0.92) run = true
+    }
 
     camera.getWorldDirection(fwd)
     fwd.y = 0
@@ -214,6 +230,10 @@ export function Player() {
     if (!frozen) {
       move.addScaledVector(fwd, (forward ? 1 : 0) - (backward ? 1 : 0))
       move.addScaledVector(right, (rightKey ? 1 : 0) - (left ? 1 : 0))
+      if (IS_TOUCH) {
+        move.addScaledVector(fwd, touch.my)
+        move.addScaledVector(right, touch.mx)
+      }
     }
     const moving = move.lengthSq() > 0
     const speed = (run ? RUN : WALK) * (s.where === 'outside' ? 1 : 0.6)

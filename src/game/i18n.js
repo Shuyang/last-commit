@@ -1,5 +1,6 @@
 import { useGame } from './store.js'
 import { EN, EN_PATTERNS } from './en.js'
+import { IS_TOUCH } from './touch.js'
 
 // UI strings. Dialogue comes from docs/script (Chinese); English dialogue files can be
 // added later as docs/script/en/*.md with the same structure.
@@ -38,7 +39,17 @@ const S = {
 
 // Mac keyboards have Option (⌥), not Alt: show the key the player actually has (Shuyang 12-06)
 export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
-export const keys = (text) => { text = L(text); return IS_MAC && typeof text === 'string' ? text.replace(/Alt\+/g, '⌥') : text }
+// phones: the key names become the on-screen buttons (▤ opens the Prismbook, tabs are tapped)
+const touchKeys = (s) => s
+  .replace(/按 ?B/g, '点 ▤').replace(/[（(]B[)）]/g, '（▤）').replace(/\b[Pp]ress B\b/g, (m) => (m[0] === 'P' ? 'Tap' : 'tap') + ' ▤')
+  .replace(/[（(]Esc[^)）]*[)）]/g, '').replace(/按 ?Esc ?/g, '点 ✕ ').replace(/\b[Pp]ress Esc\b/g, (m) => (m[0] === 'P' ? 'Tap' : 'tap') + ' ✕')
+  .replace(/[（(]?(Alt|⌥)\+\d[)）]?\s?/g, '').replace(/按住 Shift 可以跑/, '摇杆推到底可以跑').replace(/Hold Shift to run/i, 'Push the stick all the way to run')
+export const keys = (text) => {
+  text = L(text)
+  if (typeof text !== 'string') return text
+  if (IS_TOUCH) return touchKeys(text)
+  return IS_MAC ? text.replace(/Alt\+/g, '⌥') : text
+}
 
 // Story strings written in the game code (objectives, hints, popups, prompts …) are Chinese in the
 // code; L() swaps in the English line from src/game/en.js when the game is in English. The English

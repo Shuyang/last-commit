@@ -7,8 +7,11 @@ import { Prismbook } from './Prismbook.jsx'
 import { toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
 import { quitToTitle } from '../game/run.js'
+import { IS_TOUCH } from '../game/touch.js'
 
 export function lockPointer() {
+  // phones have no pointer lock: "locked" just means playing (not paused)
+  if (IS_TOUCH) return G().set({ locked: true, afterLid: false, paused: false })
   const c = document.querySelector('canvas')
   try {
     const r = c?.requestPointerLock?.()
@@ -401,6 +404,16 @@ function Pause() {
 
 export function Controls() {
   useT()
+  if (IS_TOUCH)
+    return (
+      <ul className="controls">
+        <li><kbd>◯</kbd> {t('move')}</li>
+        <li><kbd>↔</kbd> {t('look')}</li>
+        <li><kbd>E</kbd> {t('use')}</li>
+        <li><kbd>▤</kbd> {t('lidKey').replace(/[（(].*$/, '')}</li>
+        <li><kbd>❚❚</kbd> {t('pause')}</li>
+      </ul>
+    )
   return (
     <ul className="controls">
       <li><kbd>W A S D</kbd> {t('move')}</li>
