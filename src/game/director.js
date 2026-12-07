@@ -25,8 +25,14 @@ if (typeof window !== 'undefined' && !globalThis.__lcCardKey) {
   }, true)
 }
 
+// E range in three sizes (Shuyang 12-07, "你是怎么选trigger范围的"): small things 1.6 m, furniture and
+// devices 2.2 m, big things and doors 3 m. A per-thing range is snapped to the nearest size; only
+// far views (the plaza screen, > 4 m) and things with their own aim keep theirs.
+const SIZES = [1.6, 2.2, 3]
+const snap = (r) => (r > 4 ? r : SIZES.reduce((a, b) => (Math.abs(b - r) < Math.abs(a - r) ? b : a)))
 export function thing(def) {
-  things.set(def.id, { range: 2.2, where: 'outside', ...def })
+  const range = def.range == null ? 2.2 : def.aim ? def.range : snap(def.range)
+  things.set(def.id, { where: 'outside', ...def, range })
 }
 
 // ids the story is currently waiting on (shown even if they have no text)
