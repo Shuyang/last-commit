@@ -8,11 +8,11 @@ chatting over IRC with former employee Lao Ji on an old Prismbook. Five chapters
 
 ## Screenshots
 
-![The overgrown campus in the morning light](docs/screenshots/campus.png)
-*The former workplace, reclaimed by trees and wildflowers.*
+![The Last Commit title screen overlooking the campus plaza](docs/screenshots/title-screen.png)
+*A summer at the human reserve begins.*
 
-![Lao Dan, the dinosaur skeleton in the campus courtyard](docs/screenshots/dinosaur-courtyard.png)
-*Lao Dan keeps watch over the courtyard.*
+![A front view of the Commons video wall above the B23 entrance](docs/screenshots/commons-screen.png)
+*The Commons screen, still standing above the overgrown north walk.*
 
 ![The caretaker's RV among the trees in an old parking lot](docs/screenshots/rv.png)
 *An old RV becomes home for the summer.*
