@@ -269,7 +269,8 @@ export function Player() {
           const fl = Math.hypot(fwd.x, fwd.z) || 1
           d = Math.max(d, (hx * fwd.x + hz * fwd.z) / (hl * fl))
         }
-        const need = dist < 1.5 ? 0.55 : w ? 0.7 : 0.8
+        // aim: things next to a path you walk past (the on-call roster on the stairwell wall) need a real look
+        const need = t.aim || (dist < 1.5 ? 0.55 : w ? 0.7 : 0.8)
         const score = d - dist * 0.01 + (w ? 0.2 : 0)
         if (d > need && score > bestScore) {
           bestScore = score

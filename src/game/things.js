@@ -208,7 +208,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2,
+    id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 1.8, aim: 0.85,
     prompt: (st) => (st.flags.basementOpen ? (st.flags.badged ? '看读卡器' : '把 Prismbook 贴上去') : '看读卡器'),
     onUse: async () => {
       const s = G()
@@ -228,7 +228,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 2, prompt: '看墙上的值班表',
+    id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 1.5, aim: 0.9, // 12-07: showed on every trip down the stairs prompt: '看墙上的值班表',
     onUse: async () => {
       await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
       if (!G().flags.oncallNames) {
