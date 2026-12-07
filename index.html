@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23c7b494%22/%3E%3C/svg%3E" />
-    <title>Last Commit · prototype</title>
+    <title>Last Commit</title>
   </head>
   <body style="margin:0;background:#070605">
     <!-- shown until every material is compiled (removed in src/Atmosphere.jsx); window.__boot(stage, pct) moves the bar -->
@@ -18,13 +18,20 @@
         ;(function () {
           var pct = 3, stage = 0, files = 0, bytes = 0
           var bar = document.getElementById('boot-bar'), txt = document.getElementById('boot-loading-text'), cnt = document.getElementById('boot-count')
-          window.__boot = function (label, p) { stage = p; if (label) txt.textContent = label; set(p) }
+          // one language, from the URL (/en/, /zh/) or the last pick, like the game (src/game/store.js)
+          var m = location.pathname.match(/\/(en|zh)\/?(?:index\.html)?$/), en
+          try { en = (m ? m[1] : localStorage.getItem('lastcommit.lang') || 'zh') === 'en' } catch (e) { en = !!(m && m[1] === 'en') }
+          document.documentElement.lang = en ? 'en' : 'zh-CN'
+          // labels are 'zh / en'
+          var pick = function (l) { var p = l.split(' / '); return p.length > 1 ? (en ? p[1] : p[0]) : l }
+          txt.textContent = pick(txt.textContent)
+          window.__boot = function (label, p) { stage = p; if (label) txt.textContent = pick(label); set(p) }
           function set(p) { pct = Math.max(pct, Math.min(100, p)); bar.style.width = pct + '%' }
           // real progress while files load: every finished script/chunk/texture counts (dev serves hundreds of modules)
           try {
             new PerformanceObserver(function (l) {
               l.getEntries().forEach(function (e) { files++; bytes += e.transferSize || e.encodedBodySize || 0 })
-              cnt.textContent = files + ' 个文件 · ' + (bytes / 1048576).toFixed(1) + ' MB'
+              cnt.textContent = files + (en ? ' files · ' : ' 个文件 · ') + (bytes / 1048576).toFixed(1) + ' MB'
               if (!stage) set(3 + 47 * (1 - Math.exp(-files / 120)))
             }).observe({ type: 'resource', buffered: true })
           } catch (e) {}
