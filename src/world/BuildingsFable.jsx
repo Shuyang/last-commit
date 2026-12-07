@@ -4,6 +4,7 @@ import { SkyBridges } from './SkyBridgesFable.jsx'
 import { atriumOf, BRIDGES, BUILDINGS, FLOOR_H } from './layout.js'
 import { mulberry32 } from './random.js'
 import { seamTexture, vineTexture } from './textures.js'
+import { BuildingVines } from './VinesFable.jsx'
 import { Buildings as BuildingsOld } from './Buildings.jsx'
 import { Decal } from './PosterArt.jsx'
 // ?oldmodels brings back the enclosed glass sky bridges
@@ -370,7 +371,7 @@ function Building({ b, wallMat, trimMat, vineMats, seed }) {
         </mesh>
       )}
       {/* the hung number plate was dropped 12-06 (user: three signs per building is one too many) */}
-      {vines}
+      {OLD_MODELS && vines}
       {b.ruined && <Ruin b={b} rnd={rnd} wallMat={wallMat} trimMat={trimMat} />}
     </group>
   )
@@ -768,6 +769,7 @@ function BuildingsFable() {
         <Building key={b.id} b={b} seed={100 + i} wallMat={wallMat} trimMat={trimMat} vineMats={vineMats} />
       ))}
       <Panes />
+      {!OLD_MODELS && <BuildingVines floorH={FLOOR_H} />}
       {OLD_BRIDGES ? <SkyBridgesGlass /> : <SkyBridges />}
     </group>
   )
