@@ -97,8 +97,24 @@ function stakeGeo(h, w, d, tilt = TILT) {
   return fuse(p, { jitter: 0.05, seed: 3 })
 }
 
-function Plaque({ art, h = 0.55, w = 0.36, d = 0.26, tilt = TILT, children }) {
-  const geo = useMemo(() => stakeGeo(h, w, d, tilt), [h, w, d, tilt])
+// The same plaque with its stake snapped near the ground: the plate has gone over backwards and lies
+// face up on the paving at the origin, the broken length of stake under it pointing back at the stump.
+function brokenGeo(h, w, d, tilt) {
+  const p = []
+  p.push(at(box(w + 0.03, d + 0.03, 0.02, '#1d2f24'), 0, h, 0, [tilt, 0, 0]))
+  p.push(at(box(0.05, 0.05, 0.4, '#4a4d4a'), 0, 0.03, 0.2, [0.06, 0, 0]))
+  // the stump, bent over where it tore, rust at the break
+  p.push(at(box(0.05, 0.12, 0.05, '#4a4d4a'), 0.015, 0.06, 0.47))
+  p.push(at(box(0.05, 0.05, 0.05, '#4a4d4a'), 0.015, 0.125, 0.455, [-0.7, 0, 0]))
+  p.push(at(box(0.052, 0.012, 0.052, '#8a5230'), 0.015, 0.145, 0.44, [-0.7, 0, 0]))
+  p.push(at(box(0.052, 0.012, 0.052, '#8a5230'), 0, 0.045, 0.405, [0.06 + Math.PI / 2, 0, 0]))
+  // the concrete collar it was set in
+  p.push(at(box(0.14, 0.02, 0.14, '#9a968a'), 0.015, 0.01, 0.47, [0, 0.3, 0]))
+  return fuse(p, { jitter: 0.05, seed: 4 })
+}
+
+function Plaque({ art, h = 0.55, w = 0.36, d = 0.26, tilt = TILT, broken = false, children }) {
+  const geo = useMemo(() => (broken ? brokenGeo(h, w, d, tilt) : stakeGeo(h, w, d, tilt)), [h, w, d, tilt, broken])
   return (
     <group>
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
@@ -183,14 +199,15 @@ function litterGeo(cleared) {
 
 // Stop 1. Mounted from StoryProps.jsx with flags.vinesCleared.
 export function MyrtlePlaque({ cleared }) {
-  const W = 0.44
-  const D = 0.318
+  // same plate as every other stop on the tree walk (user 12-07), only its stake has snapped
+  const W = 0.36
+  const D = 0.26
   const cover = useMemo(() => coverGeo(W, D), [])
   const litter = useMemo(() => litterGeo(cleared), [cleared])
   return (
     <group position={[PLANT_SIGN.x, 0, PLANT_SIGN.z]} rotation={[0, PLANT_SIGN.yaw, 0]}>
       <group position={[0, PAVING, 0]}>
-        <Plaque art="treeTagMyrtle" h={0.1} w={W} d={D} tilt={-1.32}>
+        <Plaque art="treeTagMyrtle" h={0.085} w={W} d={D} tilt={-1.44} broken>
           {!cleared && <mesh geometry={cover} material={leafMat} castShadow />}
         </Plaque>
       </group>

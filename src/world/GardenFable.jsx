@@ -93,17 +93,18 @@ export function PicnicTable({ x, z, r, seed = 1, y = 0 }) {
 export function flamingoGeo(faded = false) {
   const body = faded ? '#f3dcd6' : '#efc0c0'
   const p = []
-  p.push(rod(V(0.0, 0.72, 0.02), V(-0.01, -0.05, 0.03), 0.008, 0.008, '#4a4a48', 4))
-  p.push(rod(V(0.05, 0.72, -0.02), V(0.07, -0.05, -0.03), 0.008, 0.008, '#4a4a48', 4))
-  // body: one smooth lump with a short tail
-  p.push(xform(ball(1, body, 2), { scale: [0.3, 0.17, 0.13], rot: [0, 0, -0.1], pos: [0.02, 0.8, 0] }))
-  p.push(rod(V(0.2, 0.8, 0), V(0.36, 0.86, 0), 0.07, 0.02, body, 6))
-  // neck: a plain S, head, a stubby bill with a dark tip
-  p.push(taperPipe([V(-0.2, 0.84, 0), V(-0.34, 0.98, 0), V(-0.32, 1.12, 0), V(-0.22, 1.22, 0), V(-0.22, 1.33, 0)], 0.045, 0.032, body, 12, 6))
-  p.push(xform(ball(0.055, body, 1), { pos: [-0.24, 1.36, 0] }))
-  p.push(rod(V(-0.28, 1.36, 0), V(-0.35, 1.32, 0), 0.03, 0.022, body, 5))
-  p.push(rod(V(-0.345, 1.325, 0), V(-0.38, 1.26, 0), 0.022, 0.008, faded ? '#8a8482' : '#5e5a5a', 5))
-  return fuse(p, { jitter: 0.02, seed: faded ? 341 : 340 })
+  // two wire legs
+  p.push(rod(V(0.0, 0.7, 0.015), V(-0.01, -0.08, 0.02), 0.007, 0.007, '#4a4a48', 3))
+  p.push(rod(V(0.04, 0.7, -0.015), V(0.06, -0.08, -0.02), 0.007, 0.007, '#4a4a48', 3))
+  // body: a teardrop, blunt at the breast, pointed at the tail
+  p.push(xform(ball(1, body, 1), { scale: [0.26, 0.15, 0.12], pos: [0, 0.8, 0] }))
+  p.push(rod(V(0.12, 0.8, 0), V(0.42, 0.84, 0), 0.1, 0.012, body, 6))
+  // a thin S neck, a small head, a bill with a dark tip
+  p.push(taperPipe([V(-0.2, 0.84, 0), V(-0.33, 0.96, 0), V(-0.3, 1.1, 0), V(-0.2, 1.19, 0), V(-0.21, 1.3, 0)], 0.034, 0.024, body, 10, 5))
+  p.push(xform(ball(0.045, body, 0), { pos: [-0.23, 1.33, 0] }))
+  p.push(rod(V(-0.26, 1.33, 0), V(-0.34, 1.27, 0), 0.024, 0.008, faded ? '#8a8482' : '#5e5a5a', 4))
+  // small: about knee high (user 12-07, after the reference photo)
+  return xform(fuse(p, { jitter: 0.02, seed: faded ? 341 : 340 }), { scale: 0.55 })
 }
 
 let FL = null
@@ -114,7 +115,7 @@ export function Flamingo({ position, rotation = 0, tipped = false, faded = false
   }, [faded])
   return (
     <group position={position} rotation={tipped ? [Math.PI / 2 - 0.12, rotation, 0] : [0, rotation, 0]}>
-      <mesh geometry={geo} material={gloss} position={[0, tipped ? 0.12 : 0, 0]} castShadow />
+      <mesh geometry={geo} material={gloss} position={[0, tipped ? 0.07 : 0, 0]} castShadow />
     </group>
   )
 }

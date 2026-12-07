@@ -639,37 +639,6 @@ function tuftGeometry() {
   return g
 }
 
-// A wildflower head, unit radius: six cupped petals (white vertex colour, tinted per instance) round a dark gold eye.
-function flowerHeadGeometry() {
-  const v = []
-  const col = []
-  const N = 6
-  const cup = (r) => 0.6 * r * r
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2
-    const P = (r, da) => [Math.cos(a + da) * r, cup(r), Math.sin(a + da) * r]
-    const base = P(0.16, 0)
-    const l = P(0.62, -0.52)
-    const r = P(0.62, 0.52)
-    const tip = P(1, 0)
-    v.push(...base, ...l, ...tip, ...base, ...tip, ...r)
-    const shade = i % 2 ? 0.88 : 1
-    for (let k = 0; k < 6; k++) col.push(shade, shade, shade)
-  }
-  // the eye: a low six-sided cone
-  for (let i = 0; i < N; i++) {
-    const a0 = (i / N) * Math.PI * 2
-    const a1 = ((i + 1) / N) * Math.PI * 2
-    v.push(0, 0.2, 0, Math.cos(a1) * 0.26, 0.03, Math.sin(a1) * 0.26, Math.cos(a0) * 0.26, 0.03, Math.sin(a0) * 0.26)
-    for (let k = 0; k < 3; k++) col.push(0.62, 0.42, 0.12)
-  }
-  const g = new THREE.BufferGeometry()
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3))
-  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3))
-  g.computeVertexNormals()
-  return g
-}
-
 // A fallen leaf lying flat (xy plane): a pointed oval instead of a pentagon.
 function litterLeafGeometry() {
   const s = new THREE.Shape()
@@ -699,8 +668,7 @@ export function Grass() {
     [],
   )
   const stemMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, color: '#6d7a35' }), 0.12), [])
-  const headMat = useMemo(() => addHeadWind(new THREE.MeshStandardMaterial({ roughness: 0.9, vertexColors: true, side: THREE.DoubleSide, flatShading: true }), 0.12), [])
-  const headGeo = useMemo(flowerHeadGeometry, [])
+  const headMat = useMemo(() => addHeadWind(new THREE.MeshStandardMaterial({ roughness: 0.9 }), 0.12), [])
   const litterGeo = useMemo(litterLeafGeometry, [])
 
   useInstanced(bladeRef, blades, (m, c, b) => {
@@ -714,8 +682,7 @@ export function Grass() {
   const FLOWER = ['#f2efe4', '#e8823a', '#b58ad1', '#f2c94c']
   useInstanced(flowerRef, flowers, (m, c, f) => {
     m.position.set(f.x, f.y + 0.45 + f.s * 0.25, f.z)
-    m.rotation.set((f.k - 0.5) * 0.9, f.r, (f.h * 7.3 % 1 - 0.5) * 0.7)
-    m.scale.setScalar(0.1 + f.s * 0.06)
+    m.scale.setScalar(0.05 + f.s * 0.03)
     c.set(FLOWER[Math.floor(f.h * FLOWER.length)])
   })
   useInstanced(stemRef, flowers, (m, c, f) => {
@@ -745,7 +712,7 @@ export function Grass() {
         <primitive object={stemGeo} attach="geometry" />
       </instancedMesh>
       <instancedMesh ref={flowerRef} args={[undefined, headMat, flowers.length]}>
-        <primitive object={headGeo} attach="geometry" />
+        <icosahedronGeometry args={[1, 0]} />
       </instancedMesh>
       <instancedMesh ref={leafRef} args={[undefined, undefined, leaves.length]} receiveShadow>
         <primitive object={litterGeo} attach="geometry" />
