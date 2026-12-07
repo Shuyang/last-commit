@@ -279,11 +279,10 @@ export default async function chapter1() {
     // check in from wherever there is signal (testers were sent back to the RV with full Wi-Fi)
     // he said "傍晚再说": the afternoon passes before the check-in (r26: he was back at 16:40,
     // then the clock jumped to 19:13 mid-chat)
+    // user 12-07: no "Evening" card; the light just goes over to dusk, slowly, while you walk
     if (G().clock < '18:00' && !G().lid) {
-      await fade(1, 900)
-      G().set({ clock: '18:40', time: 'dusk' })
-      await card('傍晚', null, 1800)
-      await fade(0, 1200)
+      G().set({ clock: '18:40', time: 'dusk', timeEase: 0.2 })
+      sleep(15000).then(() => G().time === 'dusk' && G().set({ timeEase: null }), () => {})
     }
     objective('打开 Prismbook（B），在频道里打卡：输入 !checkin，或直接按 Enter')
     if (G().signal <= 0) hint('这里没有信号。回广场附近再打卡。')

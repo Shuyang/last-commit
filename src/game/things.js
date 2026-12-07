@@ -92,9 +92,9 @@ export function registerThings() {
   // inside (the ranger log) stays reachable (user 12-07: the log hid the open table drawer)
   const drawer = (id, flag, x, y, z, lines, open) => {
     thing({ id, where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '拉开抽屉', when: (s) => !s.flags[flag], onUse: async () => { sfx('pickup'); G().flag(flag); await popup(lines) } })
-    thing({ id: id + '_shut', where: 'rv', pos: rp('rv', ...(open || [x, y, z])), ...(open ? { normal: [1, 0], size: [0.5, 0.1, 0.05] } : {}), range: 1.6, prompt: '关上抽屉', when: (s) => !!s.flags[flag], onUse: () => { sfx('pickup'); G().flag(flag, false) } })
+    thing({ id: id + '_shut', where: 'rv', pos: rp('rv', ...(open || [x, y, z])), ...(open ? { size: [0.1, 0.18, 0.52] } : {}), range: 1.6, prompt: '关上抽屉', when: (s) => !!s.flags[flag], onUse: () => { sfx('pickup'); G().flag(flag, false) } })
   }
-  drawer('rvdrawer', 'rvDrawer', -0.05, 0.6, 0.1, ['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。'], [0.46, 0.57, 0.1])
+  drawer('rvdrawer', 'rvDrawer', -0.05, 0.6, 0.1, ['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。'], [0.23, 0.6, 0.1])
   // the tape can be taken whenever the drawer is opened (testers saw it first and couldn't take it)
   things.get('rvdrawer').onUse = async () => {
     sfx('pickup')
@@ -317,7 +317,9 @@ export function registerThings() {
       text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
   }
   // the ranger log lies in the open table drawer: aim at the tray, not the drawer front
-  if (things.has('rangerlog')) Object.assign(things.get('rangerlog'), { pos: rp('rv', 0.12, 0.64, 0.1), size: [0.24, 0.04, 0.3] })
+  // (RoomsFable tray: front panel at local x ≈ 0.22 when open, the tray runs back to x ≈ -0.16); once read,
+  // the log stops being a target so the whole drawer is just the drawer (user 12-07: still couldn't close it)
+  if (things.has('rangerlog')) Object.assign(things.get('rangerlog'), { pos: rp('rv', 0.0, 0.56, 0.1), size: [0.26, 0.04, 0.38], when: (s) => !!s.flags.rvDrawer && !s.flags.egg_rangerlog && !(s.names || []).some((n) => n.name === 'Kwame Mensah') })
   // on a texture only (the Human Voices launch poster in the office)
   thing({ id: 'launchposter', where: 'office', pos: rp('office', 5.35, 1.4, 5.98), range: 2.2, prompt: EGG_PROMPTS.launchposter,
     text: (s) => (s.flags.egg_launchposter ? EGGS.launchposter.lines : ['Human Voices 上线的海报。']) })
