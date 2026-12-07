@@ -1,5 +1,7 @@
 import { B23Stairwell } from './StairwellFable.jsx'
 import { MyrtlePlaque, PLANT_SIGN } from './TreePlaquesFable.jsx'
+import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js'
+import { pineSurfaceMesh } from './TreesFable.jsx'
 import { DinoBase } from './DinoBaseFable.jsx'
 import { PlazaScreen } from './PlazaScreenFable.jsx'
 import { Fox, FoxPatrol } from './FoxFable.jsx'
@@ -452,16 +454,8 @@ function CarvedPine() {
     c.width = 512
     c.height = 384
     const g = c.getContext('2d')
-    const grd = g.createRadialGradient(256, 192, 40, 256, 192, 240)
-    grd.addColorStop(0, 'rgba(196,160,112,1)')
-    grd.addColorStop(0.7, 'rgba(170,132,90,0.95)')
-    grd.addColorStop(1, 'rgba(120,90,60,0)')
-    g.fillStyle = grd
-    g.beginPath()
-    g.ellipse(256, 192, 240, 180, 0, 0, Math.PI * 2)
-    g.fill()
     g.textAlign = 'center'
-    for (const [dx, col] of [[3, 'rgba(240,215,170,0.6)'], [0, 'rgba(62,40,24,0.95)']]) {
+    for (const [dx, col] of [[2, 'rgba(196,160,112,0.65)'], [0, 'rgba(35,23,16,0.95)']]) {
       g.fillStyle = col
       g.font = 'bold 46px Georgia, serif'
       g.fillText('KENJI + TOMAS', 256 + dx, 170 + dx)
@@ -472,23 +466,25 @@ function CarvedPine() {
     t.colorSpace = THREE.SRGBColorSpace
     return t
   }, [])
-  if (!PINE_CARVED) return null
-  const { x, z } = PINE_CARVED
-  const y = heightAt(x, z)
-  // face the walk (x = 0)
-  const yaw = Math.atan2(-x, 0)
+  const geo = useMemo(() => {
+    if (!PINE_CARVED) return null
+    const { x, z } = PINE_CARVED
+    const mesh = pineSurfaceMesh(PINE_CARVED)
+    const towardWalk = new THREE.Vector3(-Math.sign(x), 0, 0)
+    const origin = new THREE.Vector3(x, 1.45, z).addScaledVector(towardWalk, 3)
+    const ray = new THREE.Raycaster(origin, towardWalk.clone().negate(), 0, 6)
+    const hit = ray.intersectObject(mesh)[0]
+    if (!hit) { mesh.geometry.dispose(); return null }
+    const yaw = Math.atan2(towardWalk.x, towardWalk.z)
+    const decal = new DecalGeometry(mesh, hit.point, new THREE.Euler(0, yaw, 0), new THREE.Vector3(0.72, 0.54, 0.28))
+    mesh.geometry.dispose()
+    return decal
+  }, [])
+  if (!geo) return null
   return (
-    <group position={[x, y + 1.45, z]} rotation={[0, yaw, 0]}>
-      {/* a burl of bark standing proud of the trunk, so the blaze is never buried inside a thicker tree */}
-      <mesh position={[0, 0, 0.36]} scale={[0.44, 0.5, 0.2]} castShadow>
-        <icosahedronGeometry args={[1, 1]} />
-        <meshStandardMaterial color="#4a3526" roughness={1} flatShading />
-      </mesh>
-      <mesh position={[0, 0, 0]} renderOrder={2}>
-        <cylinderGeometry args={[0.575, 0.575, 0.62, 18, 1, true, -0.62, 1.24]} />
-        <meshStandardMaterial map={tex} alphaTest={0.4} roughness={1} emissive="#fff" emissiveMap={tex} emissiveIntensity={0.28} side={THREE.DoubleSide} />
-      </mesh>
-    </group>
+    <mesh geometry={geo} renderOrder={2}>
+      <meshStandardMaterial map={tex} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} roughness={1} />
+    </mesh>
   )
 }
 

@@ -660,6 +660,10 @@ const ART = {
     // the ones you can still read
     const clear = [['Olu Adeyemi', 150, 190, 46, 0, -0.06], ['Kenji Watanabe', 430, 300, 42, 1, 0.05], ['Fatima Al-Sayed', 820, 210, 44, 2, -0.04], ['沈岚', 330, 420, 54, 3, 0.03], ['Tom "Tommy" Brandt', 760, 370, 40, 4, -0.07]]
     for (const [n, x, y, s, k, r] of clear) text(g, n, x, y, { font: HAND, size: s, color: inks[k], rot: r, alpha: 0.72, weight: '700' })
+    // The earliest signatures share this concrete face with every other name.
+    // Low on the east face (y ~0.17–0.23), hidden by the soil until it is scraped away.
+    const oldest = [['Marisol Vega 2003', 125, 435, 27, 3, -0.03], ['T. Hughes 2003', 385, 423, 28, 2, 0.03], ['Dimitri V. 2004', 570, 438, 25, 0, -0.04]]
+    for (const [n, x, y, size, k, rot] of oldest) text(g, n, x, y, { font: HAND, size, color: inks[k], rot, alpha: 0.8, weight: '700' })
     // newest, on top
     text(g, 'Yiming Chen 2035.8.25 ☺', 400, 110, { font: HAND, size: 60, color: '#101010', rot: -0.03, weight: '700' })
     // rain streaks

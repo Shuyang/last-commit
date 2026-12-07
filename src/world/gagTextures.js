@@ -1126,33 +1126,6 @@ Object.assign(GAGS, {
   treeTagPine: () => treeTag(7, 'Canary Island Pine', 'Pinus canariensis', ['Needles in threes.', 'Drops its cones without warning.'], 407),
 })
 
-// The oldest signatures on the back of the dinosaur plinth, lowest course, under the drifted soil
-// until chapter 5 (DinoBaseFable.jsx). Same concrete as posterTextures 'signatures'.
-Object.assign(GAGS, {
-  sigLow() {
-    const [c, g] = sheet(1280, 190, '#a7a397')
-    let s = 46
-    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
-    for (let i = 0; i < 400; i++) {
-      g.fillStyle = `rgba(${rnd() < 0.5 ? '80,75,60' : '200,195,180'},${rnd() * 0.16})`
-      g.fillRect(rnd() * 1280, rnd() * 190, 2 + rnd() * 9, 2 + rnd() * 9)
-    }
-    T(g, 'Marisol Vega 2003', 210, 96, 50, '#2d5a3a', { font: HAND, weight: '700', rot: -0.03, alpha: 0.8, maxW: 380 })
-    T(g, 'T. Hughes 2003', 610, 120, 48, '#6b2d3a', { font: HAND, weight: '700', rot: 0.03, alpha: 0.8, maxW: 330 })
-    T(g, 'Dimitri V. 2004', 1020, 102, 58, '#2d3a6b', { font: HAND, weight: '700', rot: -0.04, alpha: 0.88, maxW: 420 })
-    // earth still clinging in the pores
-    for (let i = 0; i < 260; i++) {
-      g.fillStyle = `rgba(90,70,45,${0.08 + rnd() * 0.22})`
-      g.fillRect(rnd() * 1280, 190 - rnd() * rnd() * 190, 3 + rnd() * 14, 2 + rnd() * 6)
-    }
-    const t = new THREE.CanvasTexture(c)
-    t.colorSpace = THREE.SRGBColorSpace
-    t.anisotropy = 8
-    return t
-  },
-})
-
-
 // ---------------------------------------------------------------------------
 // Name spots, batches 2 and 3 (docs/script/names.md rows 11-43): small labels,
 // notes and tags. One factory, a few materials; wording is fixed by that file.

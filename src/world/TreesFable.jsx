@@ -375,6 +375,19 @@ function inst(t, H, nominalH, spin = true) {
   }
 }
 
+// Match the actual pine instance so surface marks conform to its lean, scale and bark facets.
+export function pineSurfaceMesh(t) {
+  const variant = Math.floor(hash(t, 5) * 2) % 2
+  const height = (15 + t.hue * 5) * t.s // carved pine is an old tree
+  const it = inst(t, height, PINE.old.H)
+  const mesh = new THREE.Mesh(buildPine('old', variant))
+  mesh.position.set(it.x, it.y, it.z)
+  mesh.rotation.set(it.tiltX, it.yaw, it.tiltZ)
+  mesh.scale.set(it.sw, it.sh, it.sw)
+  mesh.updateMatrixWorld(true)
+  return mesh
+}
+
 function plan() {
   const stands = []
   const add = (key, build, material, shadows = true) => {

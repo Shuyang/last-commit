@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { DINO } from './layout.js'
 import { ball, box, cone, fuse, xform } from './fableGeo.js'
-import { Decal } from './PosterArt.jsx'
 
 // The foot of the dinosaur plinth's back (the east face, where the signatures are).
 // Twenty years of blown soil have banked up against it and gone to grass, the same
@@ -72,11 +71,13 @@ function driftGeo(z0, z1, skip) {
 function bankGeo(dug) {
   const p = []
   const rnd = rng(dug ? 88 : 87)
-  // a few tufts that took root in it, mostly up against the wall, and a couple of dry leaves
-  for (const z of [-1.2, -0.85, -0.3, 0.1, 0.45, 0.8, 1.1, 1.38]) {
+  // Dense, uneven grass rooted across the drift; digging removes the rooted cover too.
+  for (let i = 0; i < 64; i++) {
+    const z = -1.38 + rnd() * 2.76
     if (dug && z > DINO_DIG.z0 - 0.05 && z < DINO_DIG.z1 + 0.05) continue
-    const t = rnd() * 0.5
-    tuft(p, rnd, FACE + 0.03 + t * bankRun(z) * 0.6, PAVE + bankH(z) * (1 - t * 0.9), z, 1.1 - t * 0.5)
+    const t = 0.05 + rnd() * 0.85
+    const surface = t <= 0.45 ? 1 - (t / 0.45) * 0.58 : 0.42 * (1 - (t - 0.45) / 0.55)
+    tuft(p, rnd, FACE + t * bankRun(z), PAVE + bankH(z) * surface, z, 0.8 + rnd() * 0.9)
   }
   for (let i = 0; i < 5; i++) {
     const z = -1.3 + rnd() * 2.6
@@ -111,7 +112,6 @@ export function DinoBase({ dug }) {
   const drift = useMemo(() => driftGeo(-1.42, 1.42, dug ? [DINO_DIG.z0, DINO_DIG.z1] : null), [dug])
   return (
     <group position={[DINO.x, 0, DINO.z]}>
-      <Decal art="sigLow" p={[FACE + 0.007, 0.25, 0.6]} s={[1.6, 0.22]} rot={[0, Math.PI / 2, 0]} glow={0.05} rough={0.95} />
       <mesh geometry={drift} material={mat} receiveShadow />
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
     </group>
