@@ -82,19 +82,30 @@ export function TreePlaques() {
   )
 }
 
-// leaves lying on the myrtle plate (in the plate's own frame: x right, y up the plate, z out of it)
+// Leaves lying on the myrtle plate (in the plate's own frame: x right, y up the plate, z out of it).
+// About half the plate shows, so it can be found: the header and the plain lines are clear, but a
+// band of leaves lies across the name and the Latin, and a clump over "The only crape myrtle on
+// campus", which are the lines that give the ssh password away.
 function coverGeo(w, d) {
   const p = []
   const rnd = rng(61)
-  // a damp mat first, so nothing reads through the gaps
-  p.push(at(box(w + 0.05, d + 0.05, 0.006, '#4a3520'), 0, 0, 0.018))
-  for (let i = 0; i < 150; i++) {
-    const petal = rnd() < 0.18
-    const s = petal ? 0.035 : 0.06 + rnd() * 0.05
-    // a wide thin drift: thick over the plate, thinning out onto the paving round it
-    const far = i > 80
-    p.push(at(box(s, s * 0.62, 0.004, petal ? PETAL[i % 3] : DRY[Math.floor(rnd() * DRY.length)]),
-      (rnd() - 0.5) * (w + (far ? 0.55 : 0.08)), (rnd() - 0.5) * (d + (far ? 0.4 : 0.08)), 0.024 + rnd() * 0.014, [(rnd() - 0.5) * 0.22, (rnd() - 0.5) * 0.22, rnd() * 6.28]))
+  // [centre x, centre y, half width, half height, leaves]
+  const zones = [[0, d * 0.16, w / 2 + 0.01, d * 0.125, 60], [-w * 0.12, -d * 0.325, w * 0.4, d * 0.045, 22]]
+  for (const [cx, cy, hw, hh, n] of zones) {
+    // a damp mat first, so nothing reads through the gaps
+    p.push(at(box(hw * 2, hh * 2, 0.006, '#4a3520'), cx, cy, 0.018))
+    for (let i = 0; i < n; i++) {
+      const petal = rnd() < 0.18
+      const s = petal ? 0.03 : 0.045 + rnd() * 0.03
+      p.push(at(box(s, s * 0.62, 0.004, petal ? PETAL[i % 3] : DRY[Math.floor(rnd() * DRY.length)]),
+        cx + (rnd() - 0.5) * hw * 2, cy + (rnd() - 0.5) * hh * 2, 0.024 + rnd() * 0.014, [(rnd() - 0.5) * 0.22, (rnd() - 0.5) * 0.22, rnd() * 6.28]))
+    }
+  }
+  // strays over the edges and onto the paving
+  for (let i = 0; i < 22; i++) {
+    const s = 0.05 + rnd() * 0.04
+    const side = rnd() < 0.5 ? -1 : 1
+    p.push(at(box(s, s * 0.62, 0.004, DRY[Math.floor(rnd() * DRY.length)]), side * (w / 2 + rnd() * 0.28), (rnd() - 0.5) * (d + 0.3), 0.01 + rnd() * 0.02, [(rnd() - 0.5) * 0.3, (rnd() - 0.5) * 0.3, rnd() * 6.28]))
   }
   return fuse(p, { jitter: 0.12, seed: 62 })
 }

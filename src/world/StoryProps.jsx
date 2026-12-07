@@ -463,9 +463,9 @@ function CarvedPine() {
     g.textAlign = 'center'
     for (const [dx, col] of [[3, 'rgba(240,215,170,0.6)'], [0, 'rgba(62,40,24,0.95)']]) {
       g.fillStyle = col
-      g.font = 'bold 50px Georgia, serif'
+      g.font = 'bold 46px Georgia, serif'
       g.fillText('KENJI + TOMAS', 256 + dx, 170 + dx)
-      g.font = 'bold 42px Georgia, serif'
+      g.font = 'bold 44px Georgia, serif'
       g.fillText('THE 502s · 2019', 256 + dx, 250 + dx)
     }
     const t = new THREE.CanvasTexture(c)
@@ -479,9 +479,14 @@ function CarvedPine() {
   const yaw = Math.atan2(-x, 0)
   return (
     <group position={[x, y + 1.45, z]} rotation={[0, yaw, 0]}>
-      <mesh position={[0, 0, 0]}>
-        <cylinderGeometry args={[0.49, 0.48, 0.55, 16, 1, true, -0.6, 1.2]} />
-        <meshStandardMaterial map={tex} transparent depthWrite={false} roughness={1} side={THREE.DoubleSide} />
+      {/* a burl of bark standing proud of the trunk, so the blaze is never buried inside a thicker tree */}
+      <mesh position={[0, 0, 0.36]} scale={[0.44, 0.5, 0.2]} castShadow>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshStandardMaterial color="#4a3526" roughness={1} flatShading />
+      </mesh>
+      <mesh position={[0, 0, 0]} renderOrder={2}>
+        <cylinderGeometry args={[0.575, 0.575, 0.62, 18, 1, true, -0.62, 1.24]} />
+        <meshStandardMaterial map={tex} alphaTest={0.4} roughness={1} emissive="#fff" emissiveMap={tex} emissiveIntensity={0.28} side={THREE.DoubleSide} />
       </mesh>
     </group>
   )
