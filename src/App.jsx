@@ -50,7 +50,7 @@ function onUnlock() {
   // only a deliberate Esc in play opens the pause menu. The lock also goes when the Prismbook opens or
   // closes (the browser releases it with the Esc that closes it), on story cuts, etc.: no menu then.
   const justClosed = performance.now() - (globalThis.__lcLidClosedAt || -1e9) < 1200
-  s.set({ locked: false, paused: s.phase === 'play' && !s.lid && !s.afterLid && !justClosed })
+  s.set({ locked: false, paused: s.phase === 'play' && !s.lid && !s.pick && !s.afterLid && !justClosed })
 }
 
 export default function App() {

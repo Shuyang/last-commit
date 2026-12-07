@@ -344,6 +344,9 @@ function Pick() {
   const p = useGame((s) => s.pick)
   useEffect(() => {
     if (!p) return
+    // free the mouse so the options can be clicked (Shuyang 12-07: only 1 / 2 worked); a click on one
+    // takes the mouse back, so does a digit (any key re-locks)
+    document.exitPointerLock?.()
     const k = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
       // digits only: Enter is for chat and skipping, so it never picks (Shuyang 12-06)
@@ -358,7 +361,7 @@ function Pick() {
     <div className="pick">
       <div className="pick-q">{p.question}</div>
       {p.options.map((o, i) => (
-        <button key={i} onClick={() => p.resolve(i)}>
+        <button key={i} onClick={() => { p.resolve(i); lockPointer() }}>
           <kbd>{i + 1}</kbd> {o}
         </button>
       ))}
@@ -370,7 +373,7 @@ function Pause() {
   const s = useGame()
   useT()
   // not over a popup or a card (playtest: the pause menu sat on top of the ch4 'charging' note)
-  if (s.phase !== 'play' || s.locked || s.lid || s.shot || s.popup || s.card || s.fade > 0.9) return null
+  if (s.phase !== 'play' || s.locked || s.lid || s.shot || s.popup || s.card || s.pick || s.fade > 0.9) return null
   // just closed the Prismbook: the browser won't give the mouse back on Esc, so ask for a click, no menu
   // the menu only when the player asked for it (Esc in play); any other lost mouse (Prismbook closed by
   // the player or by the story, a cut, a reset) just asks for a key or click (Shuyang 12-07)
