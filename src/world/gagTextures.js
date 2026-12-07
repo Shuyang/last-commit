@@ -595,19 +595,22 @@ export const GAGS = {
     g.strokeStyle = 'rgba(110,100,85,0.35)'
     g.lineWidth = 3
     g.strokeRect(26, 22, 1228, 300)
-    // mark: a square set on its corner, built from four crescents chasing each other
+    // mark: a square set on its corner, built from four letter Ms chasing each other round the centre
     const ink = 'rgba(96,84,128,0.62)'
     g.save()
     g.translate(190, 172)
     g.rotate(Math.PI / 4)
+    g.strokeStyle = ink
+    g.lineWidth = 15
+    g.lineJoin = 'round'
+    g.lineCap = 'round'
     for (let k = 0; k < 4; k++) {
       g.save()
       g.rotate((k * Math.PI) / 2)
-      g.translate(46, -46)
-      g.fillStyle = ink
-      g.beginPath(); g.arc(0, 0, 40, 0, 6.3); g.fill()
-      g.fillStyle = '#e2ddd0'
-      g.beginPath(); g.arc(15, -10, 33, 0, 6.3); g.fill()
+      g.translate(48, -48)
+      g.beginPath()
+      g.moveTo(-30, 31); g.lineTo(-30, -31); g.lineTo(0, 8); g.lineTo(30, -31); g.lineTo(30, 31)
+      g.stroke()
       g.restore()
     }
     g.restore()
