@@ -12,32 +12,38 @@
 
 ## 1-0 开场
 
-【场景】不用黑屏，不用字卡。一个空镜：镜头从天空开始（清晨，很高，只有云和一点风声），慢慢往下落，园区从上面露出来：树、楼顶、坍塌的 B24、广场，最后落到南门外的路上，接成许遥的第一人称视角，面朝南门。镜头下降的同时，下面这几行字在画面下方一个字一个字打出来（和 IRC 里打字一样的节奏），一段打完停一下再打下一段。四段。按 Enter：正在打的那段立刻打完；全部打完、镜头落地后玩家获得控制。按游戏语言显示（英文版在注释里）。只在新游戏时放，继续游戏和选章节不放。
+【场景】不用黑屏，不用字卡。一个空镜：镜头从天空开始（清晨，很高，只有云和一点风声），慢慢往下落，园区从上面露出来：树、楼顶、坍塌的 B24、广场，最后落到南门外的路上，接成许遥的第一人称视角，面朝南门。镜头下降的同时，下面这几行字在画面下方一个字一个字打出来（和 IRC 里打字一样的节奏），一段打完停一下再打下一段。五段。按 Enter：正在打的那段立刻打完；全部打完、镜头落地后玩家获得控制。按游戏语言显示（英文版在注释里）。只在新游戏时放，继续游戏和选章节不放。
 
 ```
 我叫许遥。
 
 2046 年夏天，我报名去一个旧科技园区当巡护员。
-这是我的第一份"工作"。
-其实也不算工作，是志愿者。
 
-我还没长大的时候，工作就都由 AI 来做了。地球留给人生活。
-以前上班的地方，成了历史遗址。
+这是我的第一份“工作”。
+其实也不算工作，我是个志愿者。
 
-没有人要求我做什么。我只是喜欢修旧东西。
+我还没长大的时候，工作就渐渐交给了 AI。
+机器负责生产，人负责生活。
+以前人们上班的地方，如今成了历史遗址。
+
+没有人要求我来这里。
+我只是喜欢修一些旧东西。
 ```
 
 <!-- EN:
 My name is Yao Xu.
 
 In the summer of 2046, I signed up to be the ranger of an old tech campus.
+
 It's my first "job."
 Not really a job. I'm a volunteer.
 
-Before I was grown, AI was already doing all the work. Earth was left for people to live on.
-The places where people used to work became historic sites.
+Before I was grown, work was gradually handed over to AI.
+Machines do the producing. People do the living.
+The places where people used to work are historic sites now.
 
-Nobody needs me to do anything. I just like fixing old things.
+Nobody asked me to come here.
+I just like fixing old things.
 -->
 
 （用许遥的第一人称写，像许遥自己打出来的字：全剧里许遥的"内心"只通过打字表现，这里也一样。只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
