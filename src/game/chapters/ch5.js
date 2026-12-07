@@ -198,19 +198,30 @@ export default async function chapter5() {
     // chats one after another, never on top of each other (Julian's sheet, the plinth talk)
     let chat = Promise.resolve()
     const talk = (fn) => (chat = chat.then(fn))
-    // anything already found on the way counts (playtest: had to run back for things read early)
+    // Julian's reply belongs at the sheet, even when its name was collected earlier.
     const gotSheet = (async () => {
-      if (!G().names.some((n) => n.name === 'Julian Morales')) {
-        hint('值班表旁边还有一张。')
-        await waitUse('custodial', '看值班表旁边那张', { replace: true })
-        const got = gain(['Julian Morales'], '楼梯间的保洁排班表')
-        await popup([...block('5-14a', 0).split('\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note')
-      }
-      look.done(L[0])
-      talk(async () => {
-        await openLid()
-        G().set({ tab: 'irc' })
-        await play([a[1]])
+      hint('到楼梯间，再看一眼值班表旁边的保洁排班表。')
+      await waitUse('custodial', '看保洁排班表', { replace: true })
+      await talk(async () => {
+        // A different conversation may have occupied the queue: return to the sheet first.
+        const sheet = things.get('custodial')
+        const atSheet = () => G().where === sheet.where && near(sheet.pos[0], sheet.pos[2], sheet.range)
+        if (!atSheet()) {
+          hint('回到保洁排班表旁，把上面的名字告诉 Dimitri。')
+          await waitUse('custodial', '再看保洁排班表', { replace: true })
+        }
+        const wasFrozen = G().frozen
+        G().set({ frozen: true })
+        try {
+          const got = gain(['Julian Morales'], '楼梯间的保洁排班表')
+          await popup([...block('5-14a', 0).split('\\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note')
+          await openLid('把排班表上的名字告诉 Dimitri。')
+          G().set({ tab: 'irc' })
+          await play([a[1]])
+          look.done(L[0])
+        } finally {
+          G().set({ frozen: wasFrozen })
+        }
       })
     })()
     const gotDino = (async () => {
