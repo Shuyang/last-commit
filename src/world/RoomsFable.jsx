@@ -261,6 +261,47 @@ function chair(s, x, z, ry, c = P.teal, fallen = false) {
 }
 
 // ------------------------------------------------------------------ RV
+// A pleated curtain panel hanging from (x, top, z0): it runs `dir` along z for about 0.24 m, the folds
+// zigzag towards the room (rs = which way the room is along x), pinched in at a tie-back two thirds down.
+function curtain(s, x, top, z0, dir, rs, len) {
+  const N = 8
+  const rows = [[0, 1], [0.62, 0.55], [0.66, 0.5], [1, 0.95]]
+  const quad3 = (a, b, c, d, col) => {
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([...a, ...b, ...c, ...a, ...c, ...d]), 3))
+    g.computeVertexNormals()
+    return paint(g, col)
+  }
+  const pt = (i, r) => {
+    const [t, wd] = rows[r]
+    return [x - rs * (i % 2 ? 0.028 : 0.004), top - t * len, z0 + dir * (i / N) * 0.26 * wd]
+  }
+  for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < N; i++) {
+    s.push(quad3(pt(i, r), pt(i + 1, r), pt(i + 1, r + 1), pt(i, r + 1), i % 2 ? '#b5533c' : '#9c4432'))
+  }
+  // hem band and the tie-back
+  for (let i = 0; i < N; i++) {
+    const a = pt(i, 3)
+    const b = pt(i + 1, 3)
+    s.push(quad3([a[0] - rs * 0.002, a[1] + 0.07, a[2]], [b[0] - rs * 0.002, b[1] + 0.07, b[2]], [b[0] - rs * 0.002, b[1] + 0.03, b[2]], [a[0] - rs * 0.002, a[1] + 0.03, a[2]], P.cream))
+  }
+  s.push(bx(0.045, 0.03, 0.15, P.cream, x - rs * 0.016, top - 0.64 * len, z0 + dir * 0.068))
+}
+// the short frill along the top of the window
+function valance(s, x, y, z, width, rs) {
+  const n = Math.round(width / 0.06)
+  for (let i = 0; i < n; i++) {
+    const z0 = z - width / 2 + (i / n) * width
+    const z1 = z - width / 2 + ((i + 1) / n) * width
+    const g = new THREE.BufferGeometry()
+    const xa = x - rs * (i % 2 ? 0.03 : 0.008)
+    const xb = x - rs * (i % 2 ? 0.008 : 0.03)
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([xa, y, z0, xb, y, z1, xb, y - 0.11, z1, xa, y, z0, xb, y - 0.11, z1, xa, y - 0.11, z0]), 3))
+    g.computeVertexNormals()
+    s.push(paint(g, i % 2 ? '#b5533c' : '#9c4432'))
+  }
+}
+
 function buildRV(s, g, sun) {
   const { w, d, h } = ROOMS.rv
   const X = w / 2
@@ -284,33 +325,58 @@ function buildRV(s, g, sun) {
   g.push(bx(0.1, 0.01, 1.0, '#ffe2b0', 0, h - 0.06, -1.2))
 
   // window frames, sills and curtains (the glass itself is in Rooms.jsx)
-  const win = (sx, z, ww, y, hh) => {
+  const win = (sx, z, ww, y, hh, sides = [-1, 1]) => {
     const x = sx * (X - 0.03)
     s.push(bx(0.04, 0.05, ww + 0.12, P.greyPale, x, y + hh / 2 + 0.025, z))
     s.push(bx(0.08, 0.04, ww + 0.16, P.woodDark, x, y - hh / 2 - 0.02, z))
     for (const dz of [-ww / 2 - 0.03, ww / 2 + 0.03]) s.push(bx(0.04, hh, 0.05, P.greyPale, x, y, z + dz))
     s.push(rod(V(x - sx * 0.03, y + hh / 2 + 0.08, z - ww / 2 - 0.15), V(x - sx * 0.03, y + hh / 2 + 0.08, z + ww / 2 + 0.15), 0.008, 0.008, P.greyDark, 4))
-    // curtains gathered at each side, in broad stripes
-    for (const e of [-1, 1]) {
-      for (let k = 0; k < 3; k++) s.push(bx(0.03, hh + 0.14, 0.085, k % 2 ? P.cream : P.rust, x - sx * 0.035, y, z + e * (ww / 2 + 0.02 - k * 0.085)))
-    }
+    // curtains: thin pleated cloth gathered at each side and tied back, a short valance on the rail
+    for (const e of sides) curtain(s, x - sx * 0.04, y + hh / 2 + 0.07, z + e * (ww / 2 + 0.06), -e, sx, hh + 0.2)
+    valance(s, x - sx * 0.045, y + hh / 2 + 0.075, z, ww + 0.3, sx)
   }
   win(-1, -1.6, 1.2, 1.5, 0.6)
-  win(1, 1.6, 1.0, 1.5, 0.6)
+  win(1, 1.6, 1.0, 1.5, 0.6, [1]) // the vest hangs where the other curtain would be
   // rear window frame
   s.push(bx(1.12, 0.05, 0.04, P.greyPale, 0, 1.68, -Z + 0.03))
   s.push(bx(1.12, 0.05, 0.06, P.woodDark, 0, 1.13, -Z + 0.04))
   sun.push(quad(0.5, 0.9, '#ffd9a0', 0.35, 0.02, -1.5, 0.3))
 
-  // bench that folds down into the bed: base with drawer fronts, cushion, pillow, blanket
+  // the bed (user 12-07: a real bed, not a fold-down bench): base with drawer fronts, mattress,
+  // sheet turned down, striped blanket, pillow at the back-window end. Same footprint and height as before.
   s.push(bx(0.6, 0.4, 2.6, P.wood, -0.8, 0.2, -2.3))
   // (the three drawer fronts and the table drawer are RVDrawers: they slide)
-  s.push(bx(0.58, 0.14, 2.56, P.teal, -0.8, 0.47, -2.3))
-  s.push(bx(0.1, 0.5, 2.56, P.teal, -1.02, 0.82, -2.3, [0, 0, 0.1]))
-  for (const z of [-2.75, -1.85]) s.push(bx(0.59, 0.145, 0.03, P.tealDeep, -0.8, 0.47, z))
-  s.push(bx(0.42, 0.12, 0.5, P.paper, -0.82, 0.6, -3.25, [0, 0.1, 0.08]))
-  s.push(bx(0.5, 0.1, 0.7, P.orange, -0.8, 0.59, -1.45))
-  s.push(bx(0.5, 0.03, 0.72, P.ochre, -0.8, 0.655, -1.45))
+  s.push(bx(0.6, 0.13, 2.58, P.cream, -0.8, 0.465, -2.3)) // mattress
+  s.push(bx(0.61, 0.02, 2.59, P.tealPale, -0.8, 0.41, -2.3)) // piping
+  s.push(bx(0.59, 0.02, 0.62, P.paper, -0.8, 0.54, -3.25)) // sheet at the head
+  // blanket: broad stripes across the bed from the foot up to the turned-down sheet, hanging over the aisle side
+  const stripes = [P.rust, P.cream, P.teal, P.ochre, P.cream, P.rust, P.tealDeep, P.cream, P.ochre, P.rust, P.cream, P.teal]
+  stripes.forEach((c, i) => {
+    const z = -1.03 - i * 0.158 - 0.079
+    s.push(bx(0.6, 0.035, 0.158, c, -0.8, 0.55, z))
+    s.push(bx(0.02, 0.16, 0.158, c, -0.492, 0.475, z))
+  })
+  s.push(bx(0.6, 0.05, 0.14, P.paper, -0.8, 0.565, -2.99)) // the sheet folded back over the blanket
+  s.push(bx(0.02, 0.1, 0.14, P.paper, -0.492, 0.52, -2.99))
+  // pillow in its case, dented; a cushion against the wall; a book face down; a wool hat
+  s.push(bx(0.46, 0.1, 0.34, P.paper, -0.82, 0.6, -3.32, [0.06, 0.08, 0]))
+  s.push(bx(0.4, 0.04, 0.28, P.cream, -0.82, 0.655, -3.32, [0.06, 0.08, 0]))
+  s.push(bx(0.1, 0.3, 0.34, P.orange, -1.0, 0.72, -2.55, [0, 0, 0.25]))
+  s.push(bx(0.02, 0.2, 0.24, P.ochre, -0.945, 0.73, -2.55, [0, 0, 0.25]))
+  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.7, 0.578, -1.9, [0, 0.4, 0.5]))
+  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.72, 0.578, -1.82, [0, 0.4, -0.5]))
+  s.push(bl(0.085, P.rust, -0.85, 0.6, -1.3, [1, 0.6, 1]))
+  s.push(bl(0.03, P.cream, -0.85, 0.66, -1.3))
+  // slippers on the rug, fairy lights under the shelf
+  for (const [dx, r] of [[0, 0.2], [0.13, -0.1]]) {
+    s.push(bx(0.09, 0.03, 0.22, P.sage, -0.25 + dx, 0.03, -1.9, [0, r, 0]))
+    s.push(bx(0.095, 0.05, 0.11, P.leaf, -0.25 + dx - Math.sin(r) * 0.05, 0.055, -1.95, [0, r, 0]))
+  }
+  for (let i = 0; i < 9; i++) {
+    const z = -3.4 + i * 0.27
+    g.push(bl(0.018, i % 3 === 1 ? '#ffb070' : '#ffe0a0', -0.87, 1.9 - (i % 2) * 0.03, z))
+    if (i < 8) s.push(rod(V(-0.87, 1.92 - (i % 2) * 0.03, z), V(-0.87, 1.92 - ((i + 1) % 2) * 0.03, z + 0.27), 0.003, 0.003, P.charcoal, 3))
+  }
   // shelf over the bed: books, a radio, a jar
   s.push(bx(0.24, 0.03, 2.4, P.wood, -0.97, 1.95, -2.3))
   ;[P.rust, P.teal, P.ochre, P.cream, P.blue, P.rust, P.sage].forEach((c, i) => s.push(bx(0.16, 0.2 + (i % 3) * 0.03, 0.05, c, -0.97, 2.07 + (i % 3) * 0.015, -3.3 + i * 0.062, i === 6 ? [0.3, 0, 0] : undefined)))
@@ -383,9 +449,8 @@ function buildRV(s, g, sun) {
   s.push(bx(0.02, 0.76, 0.03, P.woodDark, 0, 0.4, Z - 0.705))
   // corkboard with a map of the campus and pinned notes
   s.push(bx(1.5, 0.8, 0.03, P.tan, 0, 1.5, Z - 0.02))
-  s.push(bx(0.8, 0.55, 0.01, P.paper, -0.25, 1.52, Z - 0.04))
-  for (const [x, y, ww, hh, c] of [[-0.42, 1.6, 0.2, 0.16, P.sage], [-0.12, 1.45, 0.26, 0.2, P.sage], [-0.3, 1.38, 0.12, 0.1, P.tealPale], [-0.02, 1.66, 0.14, 0.08, P.orange]]) s.push(bx(ww, hh, 0.01, c, x, y, Z - 0.048))
-  for (const [x, y, c] of [[0.42, 1.68, P.ochre], [0.55, 1.45, P.orange], [0.36, 1.38, P.cream]]) s.push(bx(0.16, 0.16, 0.01, c, x, y, Z - 0.045, [0, 0, (x * 7) % 0.2]))
+  for (const [x0, y0, x1, y1] of [[-0.76, 1.1, 0.76, 1.1], [-0.76, 1.9, 0.76, 1.9]]) s.push(bx(x1 - x0, 0.03, 0.04, P.woodDark, 0, y0, Z - 0.03))
+  for (const x of [-0.76, 0.76]) s.push(bx(0.03, 0.83, 0.04, P.woodDark, x, 1.5, Z - 0.03))
   // radio, mug of pens, toolbox, a tomato seedling tray
   s.push(bx(0.34, 0.2, 0.14, P.rust, -0.7, 0.925, Z - 0.3))
   s.push(bx(0.14, 0.12, 0.01, P.cream, -0.78, 0.94, Z - 0.375))
@@ -400,6 +465,52 @@ function buildRV(s, g, sun) {
     s.push(rod(V(0.06 + i * 0.09, 0.88, Z - 0.3), V(0.06 + i * 0.09, 0.98 + (i % 2) * 0.04, Z - 0.3), 0.005, 0.005, P.leaf, 3))
     s.push(bl(0.035, P.leaf, 0.06 + i * 0.09, 1.0 + (i % 2) * 0.04, Z - 0.3))
   }
+  // lived-in: binoculars and a thermos on the shelf, a rolled map, a backpack, a ukulele, a hanging plant
+  for (const dx of [-0.035, 0.035]) s.push(cy(0.028, 0.11, P.charcoal, -0.42 + dx, 0.88, Z - 0.48, 8, 0.022))
+  s.push(bx(0.05, 0.03, 0.03, P.greyDark, -0.42, 0.89, Z - 0.48))
+  s.push(cy(0.04, 0.24, P.sage, 0.42, 0.945, Z - 0.5, 8))
+  s.push(cy(0.042, 0.05, P.greyPale, 0.42, 1.08, Z - 0.5, 8, 0.03))
+  s.push(cy(0.03, 0.6, P.paper, -0.1, 0.855, Z - 0.56, 8, 0.03, [0, 0.3, Math.PI / 2]))
+  s.push(bx(0.02, 0.062, 0.062, P.rust, -0.1, 0.855, Z - 0.56, [0, 0.3, 0]))
+  // backpack slumped against the cupboard, straps out
+  s.push(bl(0.2, P.rust, 0.72, 0.24, Z - 0.92, [0.9, 1.2, 0.6]))
+  s.push(bx(0.22, 0.16, 0.06, P.orange, 0.72, 0.18, Z - 1.05, [-0.15, 0, 0]))
+  s.push(bx(0.3, 0.05, 0.2, P.woodDark, 0.72, 0.46, Z - 0.92, [0.1, 0, 0]))
+  for (const dx of [-0.08, 0.08]) s.push(rod(V(0.72 + dx, 0.42, Z - 0.8), V(0.72 + dx * 1.6, 0.02, Z - 1.18), 0.012, 0.012, P.charcoal, 4))
+  // ukulele leaning in the corner by the west wall
+  s.push(cy(0.11, 0.06, P.wood, -0.98, 0.16, 2.72, 12, 0.11, [0, 0, Math.PI / 2 - 0.2]))
+  s.push(cy(0.085, 0.06, P.wood, -0.95, 0.3, 2.72, 12, 0.085, [0, 0, Math.PI / 2 - 0.2]))
+  s.push(cy(0.03, 0.005, P.charcoal, -0.925, 0.26, 2.72, 8, 0.03, [0, 0, Math.PI / 2 - 0.2]))
+  s.push(rod(V(-0.95, 0.36, 2.72), V(-1.03, 0.72, 2.72), 0.016, 0.014, P.woodDark, 4))
+  s.push(bx(0.03, 0.09, 0.05, P.woodDark, -1.04, 0.76, 2.72, [0, 0, 0.2]))
+  // a trailing pothos in a hanging pot by the east window
+  s.push(rod(V(0.86, h, 2.6), V(0.86, h - 0.34, 2.6), 0.003, 0.003, P.charcoal, 3))
+  s.push(cy(0.08, 0.11, P.orange, 0.86, h - 0.4, 2.6, 8, 0.06))
+  for (let i = 0; i < 11; i++) {
+    const a = i * 1.9
+    const drop = 0.05 + (i % 4) * 0.11
+    s.push(bl(0.04, i % 3 ? P.leaf : P.sage, 0.86 + Math.cos(a) * 0.09, h - 0.36 - drop, 2.6 + Math.sin(a) * 0.09, [1, 0.5, 1]))
+  }
+  // wall clock (stopped) and a thermometer between the fridge and the door
+  s.push(cy(0.13, 0.03, P.woodDark, X - 0.03, 1.72, -0.86, 16, 0.13, [0, 0, Math.PI / 2]))
+  s.push(cy(0.11, 0.032, P.paper, X - 0.032, 1.72, -0.86, 16, 0.11, [0, 0, Math.PI / 2]))
+  s.push(bx(0.006, 0.075, 0.012, P.charcoal, X - 0.05, 1.75, -0.86))
+  s.push(bx(0.006, 0.012, 0.06, P.charcoal, X - 0.05, 1.72, -0.835))
+  s.push(bx(0.012, 0.3, 0.06, P.cream, X - 0.02, 1.35, -1.08))
+  s.push(bx(0.014, 0.16, 0.012, P.rust, X - 0.022, 1.3, -1.08))
+  // galley bits: a tea towel on the fridge handle, plates in a rack, mugs on hooks under the cupboard
+  s.push(bx(0.012, 0.28, 0.14, P.cream, 0.485, 0.5, -1.36))
+  for (const y of [0.42, 0.52]) s.push(bx(0.014, 0.03, 0.142, P.rust, 0.484, y, -1.36))
+  for (let i = 0; i < 4; i++) s.push(cy(0.085, 0.008, i % 2 ? P.cream : P.tealPale, 0.9, 0.99, -3.3 + i * 0.03, 10, 0.085, [Math.PI / 2 - 0.15, 0, 0]))
+  s.push(bx(0.2, 0.02, 0.18, P.greyDark, 0.9, 0.905, -3.27))
+  for (const [z, c] of [[-2.9, P.ochre], [-2.75, P.teal], [-2.6, P.rust]]) {
+    s.push(cy(0.038, 0.075, c, 0.77, 1.67, z, 8))
+    s.push(bx(0.008, 0.03, 0.008, P.greyDark, 0.77, 1.725, z))
+  }
+  // a crate of books under the table end, a pair of boots is already by the door
+  s.push(bx(0.3, 0.2, 0.36, P.wood, -0.86, 0.1, 0.72))
+  ;[P.rust, P.blue, P.cream, P.sage, P.ochre].forEach((c, i) => s.push(bx(0.22, 0.03 + (i % 2) * 0.01, 0.05, c, -0.86, 0.22, 0.58 + i * 0.065, [0.2, 0, Math.PI / 2])))
+
   // a string of small lamps across the nose
   for (let i = 0; i < 7; i++) {
     const x = -0.9 + i * 0.3

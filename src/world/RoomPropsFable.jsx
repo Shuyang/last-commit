@@ -36,14 +36,14 @@ function cutout(half, depth, color) {
 }
 
 // ---- hi-vis vest and jacket by the RV door -----------------------------------
-const LIME = '#d6ec3c'
-const LIME_DEEP = '#b9cf2c'
+const LIME = '#d3e24a'
+const LIME_DEEP = '#b4c53a'
 const SILVER = '#dfe2dc'
 
 function vestGeo() {
   const p = []
   // back panel (faces the room): straps, armholes, a shallow neck
-  const back = [[0, 0.265], [0.07, 0.3], [0.185, 0.3], [0.19, 0.24], [0.165, 0.16], [0.185, 0.1], [0.25, 0.075], [0.262, -0.3], [0, -0.315]]
+  const back = [[0, 0.265], [0.07, 0.3], [0.185, 0.3], [0.19, 0.24], [0.165, 0.16], [0.185, 0.1], [0.24, 0.075], [0.25, -0.29], [0.12, -0.312], [0, -0.305]]
   p.push(at(cutout(back, 0.012, LIME), 0, 0, 0.012))
   // the two front panels hang behind it, a touch lower and open in the middle
   for (const sx of [-1, 1]) {
@@ -53,11 +53,12 @@ function vestGeo() {
     p.push(at(paint(new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }), LIME_DEEP), 0, 0, -0.012))
   }
   // reflective tape: two hoops round the body, two braces over the shoulders
-  for (const y of [-0.105, -0.215]) p.push(at(box(0.52, 0.046, 0.006, SILVER), 0, y, 0.027))
+  for (const y of [-0.105, -0.215]) p.push(at(box(0.49, 0.046, 0.006, SILVER), 0, y, 0.027))
   for (const sx of [-1, 1]) p.push(at(box(0.046, 0.385, 0.006, SILVER), sx * 0.128, 0.108, 0.027))
-  for (const y of [-0.105, -0.215]) p.push(at(box(0.52, 0.008, 0.007, '#f6f7f2'), 0, y + 0.012, 0.0275))
-  // orange binding along the hem and armholes
-  p.push(at(box(0.525, 0.014, 0.016, '#e07a2c'), 0, -0.308, 0.018))
+  for (const y of [-0.105, -0.215]) p.push(at(box(0.49, 0.008, 0.007, '#f6f7f2'), 0, y + 0.012, 0.0275))
+  // orange binding along the hem, two creases where it has hung folded
+  p.push(at(box(0.5, 0.012, 0.016, '#e07a2c'), 0, -0.302, 0.018))
+  for (const x of [-0.06, 0.075]) p.push(at(box(0.004, 0.24, 0.003, LIME_DEEP), x, -0.17, 0.0255, [0, 0, x]))
   // a wooden hanger through the shoulders, hooked over the rail
   p.push(rod(V(-0.2, 0.275, 0.006), V(0, 0.335, 0.006), 0.011, 0.012, '#a8834f', 5))
   p.push(rod(V(0.2, 0.275, 0.006), V(0, 0.335, 0.006), 0.011, 0.012, '#a8834f', 5))
@@ -82,24 +83,39 @@ function vestPrint() {
 
 function jacketGeo() {
   const p = []
-  const C = '#2c5a5c'
-  const D = '#234a4c'
-  // body, hanging from a loop at the collar, front toward the room and half zipped
-  p.push(at(cutout([[0, 0.25], [0.06, 0.3], [0.2, 0.27], [0.215, -0.02], [0.2, -0.33], [0, -0.34]], 0.03, C), 0, 0, 0))
-  // sleeves hang straight, a little forward of the body
+  const C = '#6f7a4a' // ranger olive
+  const D = '#5a643c'
+  const K = '#4a5332'
+  // one flat cut: sloping shoulders, sleeves hanging at the sides, straight hem
+  const half = [[0, 0.262], [0.05, 0.3], [0.19, 0.262], [0.262, 0.07], [0.3, -0.2], [0.232, -0.222], [0.196, 0.03], [0.2, -0.33], [0, -0.336]]
+  p.push(at(cutout(half, 0.026, C), 0, 0, 0))
+  // cuffs, hem band, yoke seam
+  for (const sx of [-1, 1]) p.push(at(box(0.078, 0.04, 0.032, K), sx * 0.266, -0.208, 0.013, [0, 0, sx * 0.3]))
+  p.push(at(box(0.4, 0.035, 0.03, D), 0, -0.318, 0.014))
+  p.push(at(box(0.36, 0.006, 0.004, K), 0, 0.17, 0.028))
+  // collar: two points folded down either side of the neck
   for (const sx of [-1, 1]) {
-    p.push(at(box(0.095, 0.52, 0.05, D), sx * 0.235, 0.0, 0.02, [0, 0, sx * 0.07]))
-    p.push(at(box(0.1, 0.05, 0.055, '#1b3a3c'), sx * 0.253, -0.265, 0.02, [0, 0, sx * 0.07]))
+    const sh = new THREE.Shape()
+    ;[[0.0, 0.262], [0.062, 0.3], [0.1, 0.24], [0.05, 0.2]].forEach(([x, y], i) => (i ? sh.lineTo(sx * x, y) : sh.moveTo(sx * x, y)))
+    sh.closePath()
+    p.push(at(paint(new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }), D), 0, 0, 0.027))
   }
-  // hood slumped at the back of the neck, collar, zip, chest pocket, a badge clip
-  p.push(xform(ball(0.11, D, 0), { scale: [1.25, 0.75, 0.5], pos: [0, 0.27, -0.01] }))
-  for (const sx of [-1, 1]) p.push(at(box(0.09, 0.07, 0.012, '#d98a4a'), sx * 0.048, 0.235, 0.034, [0, 0, sx * 0.5]))
-  p.push(at(box(0.012, 0.52, 0.006, '#c9c5b8'), 0, -0.07, 0.033))
-  p.push(at(box(0.1, 0.012, 0.008, '#1b3a3c'), 0.115, 0.08, 0.033))
-  p.push(at(box(0.1, 0.012, 0.008, '#1b3a3c'), -0.115, -0.16, 0.033, [0, 0, 0.5]))
-  p.push(at(box(0.05, 0.07, 0.006, '#f6f0e0'), 0.115, 0.02, 0.036, [0, 0, 0.06]))
-  p.push(pipe([V(0, 0.3, 0), V(0.01, 0.36, -0.01), V(0, 0.4, -0.03)], 0.006, D, 6, 4))
-  return fuse(p, { jitter: 0.04, seed: 42 })
+  // placket with five buttons, two chest pockets with flaps, a name tape and a round shoulder patch
+  p.push(at(box(0.034, 0.53, 0.005, D), 0, -0.07, 0.0285))
+  for (let i = 0; i < 5; i++) p.push(at(box(0.012, 0.012, 0.004, '#d9d2bd'), 0, 0.15 - i * 0.105, 0.032))
+  for (const sx of [-1, 1]) {
+    p.push(at(box(0.1, 0.105, 0.005, D), sx * 0.105, 0.045, 0.0285))
+    p.push(at(box(0.106, 0.034, 0.006, K), sx * 0.105, 0.092, 0.03))
+    p.push(at(box(0.01, 0.01, 0.004, '#d9d2bd'), sx * 0.105, 0.082, 0.034))
+  }
+  p.push(at(box(0.09, 0.022, 0.004, '#efe6d0'), 0.105, 0.128, 0.0295))
+  p.push(xform(paint(new THREE.CylinderGeometry(0.03, 0.03, 0.004, 10), '#e9b44c'), { rot: [Math.PI / 2, 0, 0], pos: [-0.215, 0.14, 0.0285] }))
+  p.push(xform(paint(new THREE.CylinderGeometry(0.02, 0.02, 0.005, 10), '#2f5e5a'), { rot: [Math.PI / 2, 0, 0], pos: [-0.215, 0.14, 0.0295] }))
+  // soft folds down the body
+  for (const [x, len] of [[-0.15, 0.2], [0.14, 0.16], [0.06, 0.12]]) p.push(at(box(0.006, len, 0.003, D), x, -0.2, 0.0275, [0, 0, x * 0.4]))
+  // hanging loop at the back of the collar
+  p.push(pipe([V(0, 0.29, 0), V(0.01, 0.35, -0.01), V(0, 0.39, -0.03)], 0.005, K, 6, 4))
+  return fuse(p, { jitter: 0.03, seed: 42 })
 }
 
 // The hook rail by the RV door (room-local): the vest at z = 1.0, the jacket at z = 0.55.

@@ -449,7 +449,8 @@ function CarvedPine() {
     c.height = 384
     const g = c.getContext('2d')
     g.textAlign = 'center'
-    for (const [dx, col] of [[2, 'rgba(196,160,112,0.65)'], [0, 'rgba(35,23,16,0.95)']]) {
+    // pale, freshly cut wood on dark bark (user 12-07: dark letters could not be read), with a dark edge under each stroke
+    for (const [dx, col] of [[3, 'rgba(20,12,8,0.9)'], [-1, 'rgba(20,12,8,0.55)'], [0, 'rgba(244,228,188,1)']]) {
       g.fillStyle = col
       g.font = 'bold 46px Georgia, serif'
       g.fillText('KENJI + TOMAS', 256 + dx, 170 + dx)
@@ -477,7 +478,7 @@ function CarvedPine() {
   if (!geo) return null
   return (
     <mesh geometry={geo} renderOrder={2}>
-      <meshStandardMaterial map={tex} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} roughness={1} />
+      <meshStandardMaterial map={tex} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} roughness={1} emissive="#fff" emissiveMap={tex} emissiveIntensity={0.3} />
     </mesh>
   )
 }

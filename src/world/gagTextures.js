@@ -179,6 +179,179 @@ function sticker(bg, fg, lines, { w = 360, h = 150, sub = '' } = {}) {
 }
 
 export const GAGS = {
+  // ---- RV interior (12-07): what two rangers taped to the walls of a trailer -------------------
+  // the corkboard over the work shelf: a hand-drawn campus map, notes, a snapshot, a timetable
+  rvBoard() {
+    const [c, g] = sheet(1440, 740, '#b98a56')
+    const rnd = rng(301)
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '90,60,30' : '230,190,140'},${0.08 + rnd() * 0.14})`; g.fillRect(rnd() * 1440, rnd() * 740, 2 + rnd() * 5, 2 + rnd() * 4) }
+    const pin = (x, y, col) => { g.fillStyle = 'rgba(40,25,10,0.35)'; g.beginPath(); g.arc(x + 3, y + 4, 9, 0, 6.3); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(x, y, 9, 0, 6.3); g.fill(); g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(x - 3, y - 3, 3, 0, 6.3); g.fill() }
+    const paper = (x, y, w, h, rot, col, draw) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(40,25,10,0.28)'; g.fillRect(-w / 2 + 5, -h / 2 + 7, w, h); g.fillStyle = col; g.fillRect(-w / 2, -h / 2, w, h); draw(); g.restore() }
+    // the map
+    paper(470, 372, 760, 560, -0.012, '#f3ecd8', () => {
+      T(g, 'CAMPUS · as walked', -360, -238, 30, '#2a4a8a', { font: HAND, align: 'left' })
+      g.strokeStyle = '#8a8474'; g.lineWidth = 10; g.lineCap = 'round'
+      g.beginPath(); g.moveTo(0, 250); g.lineTo(0, 40); g.moveTo(0, -40); g.lineTo(0, -150); g.moveTo(-40, 0); g.lineTo(-150, -10); g.moveTo(40, -10); g.lineTo(140, -30); g.moveTo(60, 60); g.lineTo(150, 110); g.moveTo(-60, 50); g.lineTo(-230, 120); g.stroke()
+      g.strokeStyle = '#2a241c'; g.lineWidth = 4
+      g.beginPath(); g.arc(0, 0, 44, 0, 6.3); g.stroke()
+      T(g, 'fountain', 0, 8, 20, '#2a4a8a', { font: HAND })
+      const bld = (x, y, w, h, name, col) => { g.fillStyle = col; g.fillRect(x - w / 2, y - h / 2, w, h); g.strokeRect(x - w / 2, y - h / 2, w, h); T(g, name, x, y + 10, 30, '#2a241c', { weight: '800' }) }
+      bld(-210, -40, 100, 170, 'B21', '#cfdcc8')
+      bld(210, -70, 150, 100, 'B22', '#cfdcc8')
+      bld(0, -200, 260, 90, 'B23', '#e6c9a0')
+      bld(230, 140, 100, 80, 'B24', '#d9d2c4')
+      bld(-170, 150, 80, 90, 'B25', '#cfdcc8')
+      g.setLineDash([8, 8]); g.strokeRect(-330, 110, 90, 130); g.setLineDash([])
+      T(g, 'lot', -285, 232, 20, '#2a4a8a', { font: HAND })
+      g.fillStyle = '#c9503c'; g.fillRect(-322, 150, 46, 22)
+      T(g, 'home →', -340, 100, 24, '#c9503c', { font: HAND, align: 'left' })
+      T(g, 'rubble. keep out.', 236, 206, 18, '#c9503c', { font: HAND })
+      T(g, 'dino ↓', 150, -150, 22, '#2a4a8a', { font: HAND })
+      T(g, 'gate', 0, 272, 22, '#2a4a8a', { font: HAND })
+      T(g, 'N ↑', 330, -220, 26, '#2a241c', { weight: '800' })
+      g.strokeStyle = '#c9503c'; g.lineWidth = 3; g.setLineDash([4, 7])
+      g.beginPath(); g.moveTo(-290, 140); g.bezierCurveTo(-200, 60, -80, 80, 0, 60); g.bezierCurveTo(120, 30, 150, -110, 20, -140); g.bezierCurveTo(-120, -150, -140, 20, -280, 130); g.stroke(); g.setLineDash([])
+      T(g, 'the loop: 40 min, 55 with fox', -360, 262, 22, '#c9503c', { font: HAND, align: 'left' })
+    })
+    pin(110, 108, '#c9503c'); pin(836, 104, '#3d7fc0')
+    // notes
+    const note = (x, y, w, h, rot, col, lines, pc) => { paper(x, y, w, h, rot, col, () => lines.forEach((t, i) => T(g, t, -w / 2 + 16, -h / 2 + 44 + i * 34, 27, '#2a241c', { font: HAND, align: 'left', maxW: w - 30 }))); pin(x, y - h / 2 + 14, pc) }
+    note(1010, 150, 250, 190, 0.05, '#f2d264', ['fences:', 'N ok · S ok', 'E — gap by B24', '(fox-sized)'], '#c9503c')
+    note(1270, 170, 240, 200, -0.06, '#f0a05c', ['Wi-Fi dies', 'past B22.', 'walk back', 'to send.'], '#3d7fc0')
+    note(1020, 390, 240, 170, -0.03, '#bfe0cf', ['water the', 'tomatoes!!', '(every 2 days)'], '#e8b030')
+    // a snapshot of the dinosaur in his hat
+    paper(1275, 440, 250, 290, 0.04, '#f6f0e0', () => {
+      g.fillStyle = '#f0c27a'; g.fillRect(-105, -125, 210, 190)
+      g.fillStyle = '#d99a5a'; g.fillRect(-105, 10, 210, 55)
+      g.strokeStyle = '#f6f0e0'; g.lineWidth = 7; g.lineCap = 'round'
+      g.beginPath(); g.moveTo(80, -20); g.quadraticCurveTo(0, -60, -50, -70); g.moveTo(-10, -55); g.lineTo(-5, 20); g.moveTo(20, -45); g.lineTo(30, 20); g.stroke()
+      g.fillStyle = '#f6f0e0'; g.beginPath(); g.ellipse(-66, -76, 26, 14, -0.2, 0, 6.3); g.fill()
+      g.fillStyle = '#c9503c'; g.beginPath(); g.moveTo(-78, -86); g.lineTo(-60, -124); g.lineTo(-48, -84); g.fill()
+      T(g, 'Dan. still partying.', 0, 108, 24, '#2a241c', { font: HAND })
+    })
+    pin(1275, 306, '#4f9a5a')
+    // shuttle timetable strip
+    paper(1130, 620, 520, 130, 0.015, '#e9e5da', () => {
+      g.fillStyle = '#22424a'; g.fillRect(-260, -65, 520, 40)
+      T(g, 'RESERVE SHUTTLE · MOUNTAIN PARK LOOP', 0, -37, 22, '#f1e6cf', { weight: '800', maxW: 490 })
+      T(g, 'Mon / Thu   07:40   12:10   17:15', 0, 6, 26, '#2a241c', { font: MONO, maxW: 480 })
+      T(g, 'no service when it rains. or when Mehmet says so.', 0, 44, 20, '#2a4a8a', { font: HAND, maxW: 490 })
+    })
+    pin(884, 566, '#e8b030')
+    return done(c, g, { seed: 302, specks: 200, edge: 0.22 })
+  },
+
+  // Ian's wall calendar, stopped on the month he left
+  rvCalendar() {
+    const [c, g] = sheet(300, 420, '#f6f0e0')
+    g.fillStyle = '#f0c27a'; g.fillRect(0, 0, 300, 130)
+    g.fillStyle = '#f6dca0'; g.beginPath(); g.arc(210, 62, 30, 0, 6.3); g.fill()
+    g.fillStyle = '#d99a5a'; g.beginPath(); g.moveTo(0, 96); g.bezierCurveTo(80, 60, 180, 110, 300, 78); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
+    g.fillStyle = '#2f5e5a'; g.beginPath(); g.moveTo(0, 116); g.bezierCurveTo(100, 98, 200, 126, 300, 108); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
+    g.fillStyle = '#c9503c'; g.fillRect(0, 130, 300, 44)
+    T(g, 'MAY 2046', 150, 162, 30, '#f6f0e0', { weight: '800' })
+    'SMTWTFS'.split('').forEach((d, i) => T(g, d, 36 + i * 38, 200, 16, '#8a8474', { weight: '800' }))
+    for (let d = 1; d <= 31; d++) {
+      const k = d + 1 // May 1, 2046 is a Tuesday
+      const x = 36 + (k % 7) * 38
+      const y = 232 + Math.floor(k / 7) * 36
+      T(g, String(d), x, y, 18, '#2a241c', { weight: '600' })
+      if (d < 29) { g.strokeStyle = '#2a4a8a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 11, y - 18); g.lineTo(x + 11, y + 4); g.stroke() }
+      if (d === 29) { g.strokeStyle = '#c9503c'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y - 7, 17, 15, 0, 0, 6.3); g.stroke() }
+    }
+    T(g, 'last day. →  shuttle 12:10', 150, 408, 19, '#c9503c', { font: HAND })
+    g.fillStyle = '#8a8474'; g.beginPath(); g.arc(150, 12, 6, 0, 6.3); g.fill()
+    return done(c, g, { seed: 303 })
+  },
+
+  // star chart
+  rvStars() {
+    const [c, g] = sheet(500, 700, '#f1e6cf')
+    g.fillStyle = '#1d2f4a'; g.fillRect(24, 24, 452, 540)
+    const rnd = rng(304)
+    for (let i = 0; i < 240; i++) { g.fillStyle = `rgba(246,236,206,${0.3 + rnd() * 0.7})`; const r = rnd() < 0.08 ? 3 : 1 + rnd(); g.beginPath(); g.arc(30 + rnd() * 440, 30 + rnd() * 470, r, 0, 6.3); g.fill() }
+    // the milky way, three constellations, the hills
+    g.fillStyle = 'rgba(180,200,220,0.12)'; g.beginPath(); g.moveTo(24, 380); g.bezierCurveTo(160, 240, 300, 220, 476, 60); g.lineTo(476, 150); g.bezierCurveTo(320, 300, 180, 320, 24, 470); g.fill()
+    const con = (pts) => { g.strokeStyle = 'rgba(233,180,76,0.8)'; g.lineWidth = 2; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.fillStyle = '#f6ecce'; pts.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 4.5, 0, 6.3); g.fill() }) }
+    con([[90, 120], [140, 106], [186, 118], [226, 148], [222, 196], [276, 204], [286, 156], [226, 148]])
+    con([[330, 300], [372, 262], [410, 300], [372, 344], [330, 300]]); con([[372, 344], [380, 410]])
+    con([[90, 300], [130, 330], [176, 316], [210, 350], [150, 392]])
+    g.fillStyle = '#22424a'; g.beginPath(); g.moveTo(24, 500); g.bezierCurveTo(140, 450, 300, 520, 476, 470); g.lineTo(476, 564); g.lineTo(24, 564); g.fill()
+    g.fillStyle = '#16303a'; for (let i = 0; i < 9; i++) { const x = 50 + i * 50; g.beginPath(); g.moveTo(x, 540); g.lineTo(x + 12, 486 + (i % 3) * 10); g.lineTo(x + 24, 540); g.fill() }
+    T(g, 'NIGHT SKY OVER MOUNTAIN PARK', 250, 612, 27, DEEP, { weight: '800', maxW: 450 })
+    T(g, 'No light pollution since 2035.', 250, 652, 24, INK, { font: SERIF, weight: 'italic 700', maxW: 440 })
+    tapeCorners(g, 500)
+    return done(c, g, { seed: 305, bleach: 0.16 })
+  },
+
+  // bird list
+  rvBirds() {
+    const [c, g] = sheet(360, 520, '#f3ecd8')
+    g.fillStyle = '#7f9a6a'; g.fillRect(0, 0, 360, 76)
+    T(g, 'BIRDS SEEN ON CAMPUS', 180, 48, 26, '#f6f0e0', { weight: '800', maxW: 330 })
+    const rows = [['Scrub jay', 1], ["Anna's hummingbird", 1], ['Red-tailed hawk', 1], ['Barn owl (B24, dusk)', 1], ['Snowy egret', 1], ['Burrowing owl', 0], ['Flamingo (plastic) × 9', 1]]
+    rows.forEach(([t, on], i) => {
+      const y = 130 + i * 50
+      g.strokeStyle = INK; g.lineWidth = 2.5; g.strokeRect(30, y - 22, 24, 24)
+      if (on) { g.strokeStyle = '#c9503c'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(33, y - 10); g.lineTo(41, y - 2); g.lineTo(60, y - 30); g.stroke() }
+      T(g, t, 72, y - 3, 22, INK, { align: 'left', weight: '600', maxW: 262 })
+    })
+    T(g, 'still looking. bring binoculars.', 180, 492, 20, '#2a4a8a', { font: HAND, rot: -0.02 })
+    return done(c, g, { seed: 306 })
+  },
+
+  // three postcards, overlapping
+  rvPostcards() {
+    const [c, g] = sheet(520, 400, '#00000000')
+    g.clearRect(0, 0, 520, 400)
+    const card = (x, y, rot, draw) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(40,25,10,0.25)'; g.fillRect(-124, -82, 256, 176); g.fillStyle = '#f6f0e0'; g.fillRect(-130, -90, 260, 180); g.save(); g.beginPath(); g.rect(-120, -80, 240, 160); g.clip(); draw(); g.restore(); g.restore() }
+    card(150, 120, -0.1, () => {
+      g.fillStyle = '#8fb3ad'; g.fillRect(-120, -80, 240, 160)
+      g.fillStyle = '#f6dca0'; g.beginPath(); g.arc(60, -20, 34, 0, 6.3); g.fill()
+      g.fillStyle = '#3f7f8a'; g.beginPath(); g.moveTo(-120, 30); g.lineTo(-50, -40); g.lineTo(0, 20); g.lineTo(50, -10); g.lineTo(120, 40); g.lineTo(120, 80); g.lineTo(-120, 80); g.fill()
+      T(g, 'GREETINGS FROM', 0, -48, 20, '#22424a', { weight: '800' })
+      T(g, 'THE HUMAN RESERVE', 0, 66, 21, '#f6f0e0', { weight: '800', maxW: 230 })
+    })
+    card(360, 150, 0.08, () => {
+      g.fillStyle = '#e9b44c'; g.fillRect(-120, -80, 240, 160)
+      g.fillStyle = '#c9503c'; for (let i = 0; i < 9; i++) { g.save(); g.rotate((i / 9) * Math.PI - Math.PI / 2 - 1.4); g.fillRect(-6, 0, 12, 220); g.restore() }
+      g.fillStyle = '#22424a'; g.fillRect(-120, 34, 240, 46)
+      T(g, 'WISH YOU WERE', 0, -10, 26, '#22424a', { weight: '800' })
+      T(g, 'WORKING', 0, 68, 34, '#f1e6cf', { weight: '800' })
+    })
+    card(230, 290, -0.03, () => {
+      g.fillStyle = '#f1e6cf'; g.fillRect(-120, -80, 240, 160)
+      g.strokeStyle = '#b9b3a2'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, -66); g.lineTo(10, 66); g.stroke()
+      for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(26, -10 + i * 26); g.lineTo(110, -10 + i * 26); g.stroke() }
+      g.strokeStyle = '#c9503c'; g.strokeRect(78, -68, 32, 38)
+      ;['Yao —', 'the kettle sticks.', 'hit it once. gently.', 'the fox is a friend.', '— Ian'].forEach((t, i) => T(g, t, -110, -46 + i * 27, 19, '#2a4a8a', { font: HAND, align: 'left', maxW: 116 }))
+    })
+    return done(c, g, { seed: 307, specks: 0, edge: 0, bleach: 0 })
+  },
+
+  // felt pennant over the back window
+  rvPennant() {
+    const [c, g] = sheet(600, 220, '#00000000')
+    g.clearRect(0, 0, 600, 220)
+    g.fillStyle = '#2f5e5a'; g.beginPath(); g.moveTo(10, 14); g.lineTo(590, 110); g.lineTo(10, 206); g.closePath(); g.fill()
+    g.fillStyle = '#e9b44c'; g.fillRect(10, 14, 26, 192)
+    g.strokeStyle = '#e9b44c'; g.lineWidth = 4; g.beginPath(); g.moveTo(52, 34); g.lineTo(540, 110); g.lineTo(52, 186); g.stroke()
+    T(g, 'RANGERS', 215, 132, 62, '#f1e6cf', { weight: '800' })
+    T(g, 'A-0291', 420, 122, 24, '#e9b44c', { weight: '800' })
+    return done(c, g, { seed: 308, specks: 0, edge: 0, bleach: 0 })
+  },
+
+  // house rules, hand-lettered
+  rvRules() {
+    const [c, g] = sheet(360, 500, '#efe6d0')
+    g.strokeStyle = '#b5533c'; g.lineWidth = 6; g.strokeRect(14, 14, 332, 472)
+    T(g, 'TRAILER RULES', 180, 70, 34, '#b5533c', { weight: '800' })
+    g.fillStyle = '#b5533c'; g.fillRect(70, 86, 220, 4)
+    ;['1. Boots off at the door.', '2. Kettle first, then radio.', '3. Charge the Prismbook.', '4. Water the tomatoes.', '5. Close the roof hatch.', '6. Lock nothing.', '    Nobody is coming.'].forEach((t, i) => T(g, t, 40, 142 + i * 44, 23, INK, { align: 'left', weight: '600', maxW: 290 }))
+    T(g, '7. (be nice to the fox)', 44, 458, 22, '#2a4a8a', { font: HAND, align: 'left', rot: -0.02 })
+    tapeCorners(g, 360)
+    return done(c, g, { seed: 309 })
+  },
   // ---- lobby -----------------------------------------------------------------
   gagMission() {
     const [c, g] = sheet(520, 740, DEEP)

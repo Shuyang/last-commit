@@ -11,13 +11,13 @@ export function useArt(name) {
 }
 
 // A flat picture stuck on something. Only exists in the new look.
-export function Decal({ art, p, s, rot = [0, 0, 0], glow = 0.15, rough = 0.9 }) {
+export function Decal({ art, p, s, rot = [0, 0, 0], glow = 0.15, rough = 0.9, transparent = false }) {
   const tex = useArt(art)
   if (!tex) return null
   return (
     <mesh position={p} rotation={rot}>
       <planeGeometry args={s} />
-      <meshStandardMaterial map={tex} emissive="#fff" emissiveMap={tex} emissiveIntensity={glow} roughness={rough} />
+      <meshStandardMaterial map={tex} emissive="#fff" emissiveMap={tex} emissiveIntensity={glow} roughness={rough} alphaTest={transparent ? 0.5 : 0} />
     </mesh>
   )
 }
