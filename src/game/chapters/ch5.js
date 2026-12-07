@@ -5,7 +5,7 @@ import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
 import { pineText, readPine } from '../things.js'
-import { MANY, TOTAL, foundCount, zhNum } from '../names.js'
+import { MANY, TOTAL, foundCount, gain, gotLine, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
 import { handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
@@ -202,8 +202,8 @@ export default async function chapter5() {
       if (!G().names.some((n) => n.name === 'Julian Morales')) {
         hint('值班表旁边还有一张。')
         await waitUse('custodial', '看值班表旁边那张', { replace: true })
-        await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note')
-        G().addName('Julian Morales', '楼梯间的保洁排班表')
+        const got = gain(['Julian Morales'], '楼梯间的保洁排班表')
+        await popup([...block('5-14a', 0).split('\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note')
       }
       look.done(L[0])
       talk(async () => {
@@ -216,8 +216,8 @@ export default async function chapter5() {
       if (G().flags.dinoDig) return look.done(L[1])
       await waitUse('dinodig', '扒开土', { replace: true })
       G().flag('dinoDig')
-      await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', '（拍下来了，记在笔记里。）'])
-      for (const n of ['Marisol Vega', 'T. Hughes', 'Dimitri V.']) G().addName(n, '老丹台座最底下')
+      const got = gain(['Marisol Vega', 'T. Hughes', 'Dimitri V.'], '老丹台座最底下')
+      await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', ...(got ? ['', gotLine(got)] : [])])
       look.done(L[1])
     })().then(() => talk(async () => {
       // 5-14d (script 12-06): his own name on the plinth. Right there if there's signal, else at the

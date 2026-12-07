@@ -150,13 +150,28 @@ async function montageNames(lines) {
   sky(0)
   G().set({ frozen: true, creditsSpeed: 40 * ff }) // carries on from where the boot left it, no jump
   let talk = Promise.resolve()
+  const said = new Set()
+  let lastUp = false
   let j = 0
   for (let k = 0; k < targets.length; k++) {
     const t = targets[k]
     while (mid() < t - 0.02) await sleep(50)
+    // each aside once (r26: a name copied by hand comes round again in the hand-copied block,
+    // and Lan/Kenji/Olu/Yiming were said twice)
     const aside = ASIDES.find(([re]) => re.test(lines[t] || ''))
-    // asides queue up behind each other; the names keep moving
-    if (aside) talk = talk.then(() => sleep(700 / ff)).then(() => typed(aside[1], ff))
+    if (aside && !said.has(aside)) {
+      said.add(aside)
+      // asides queue up behind each other; the names keep moving. One whose name has long scrolled
+      // past by the time it would start is dropped (r26: lines lagged the screen by 5-10 s), except
+      // Claude's, which is the last thing he says
+      const last = /^Claude\b/.test(lines[t] || '')
+      if (last) lastUp = true // anything still waiting in the queue gives way to it
+      talk = talk.then(async () => {
+        if (!last && (lastUp || mid() - t > 9)) return
+        await sleep(700 / ff)
+        await typed(aside[1], ff)
+      })
+    }
     const next = targets[k + 1]
     if (next == null || next - t <= GAP) continue
     // end of a segment: let the name drift up and Dimitri finish, then cut
@@ -328,6 +343,7 @@ export default async function chapter6() {
     // Shuyang 12-06: no separate game credits (Claude is the last row of the list)
     G().set({ shot: null, credits: null, flags: { ...G().flags, screenOn: false } })
     await card('still here.', '', G().fastForward ? 1500 : 6000)
+    try { localStorage.setItem('lastcommit.cleared', '1') } catch {} // the title's Names page opens up
     await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 3500)
     // a clear end before the title menu (playtest)
     await card('完', 'Last Commit', 4000)

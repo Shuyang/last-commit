@@ -2,7 +2,7 @@ import { G } from './store.js'
 import { emit, on, player, waitFor } from './events.js'
 import { play } from './irc.js'
 import { ircNodes } from '../story/script.js'
-import { eggLines, takeEgg } from './names.js'
+import { eggLines, gotLine, takeEgg } from './names.js'
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -137,8 +137,9 @@ export async function use(id) {
       // a name hidden on it (the name hunt, no hints): copied on the first look
       const egg = eggLines(id)
       if (egg) {
-        await popup([...egg.lines, '', '（抄下来了。）'], null, 'note')
-        takeEgg(id)
+        const n = takeEgg(id)
+        const got = gotLine(n)
+        await popup(got ? [...egg.lines, '', got] : egg.lines, null, 'note')
       }
     }
   } finally {
@@ -169,6 +170,8 @@ export async function caption(text, ms = 3000) {
 }
 
 export async function fade(to, ms = 1200) {
+  // the picture is coming back: the "loading" line has had its time (r26: it lingered after Continue)
+  if (to < 1 && G().loading) G().set({ loading: false })
   const from = G().fade
   const t0 = performance.now()
   while (true) {

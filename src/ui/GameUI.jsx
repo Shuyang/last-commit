@@ -60,6 +60,10 @@ function useKeys() {
     const down = (e) => {
       const s = G()
       if (s.phase !== 'play') return
+      // the Prismbook was closed with Esc, and Esc never counts as a user gesture, so the mouse
+      // couldn't be locked again then. Any other key does count: lock it now, no click needed
+      // (Shuyang 12-07: "合上 prismbook 之后经常会出现点击继续")
+      if (!s.lid && !s.locked && s.afterLid && e.code !== 'Escape' && !s.popup) lockPointer()
       // B opens the Prismbook, Esc closes it. Esc during play releases the mouse
       // (the browser does that) and shows the pause / quit menu.
       if (e.code === 'Tab') {
@@ -356,7 +360,7 @@ function Pause() {
   if (s.afterLid)
     return (
       <div className="overlay resume-click" onClick={lockPointer}>
-        <div className="resume-hint">{t('clickResume')}</div>
+        <div className="resume-hint">{t('keyResume')}</div>
       </div>
     )
   return (

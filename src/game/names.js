@@ -21,7 +21,7 @@ export const CATALOG = [
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],
   ['Kwame Mensah', 'the ranger log', 2044], ['Leilani Kahale', 'the ranger log', 2044], ['Astrid Nilsen', 'the ranger log', 2045],
-  ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'the key cabinet'], ['Deja', 'the shuttle bench'], ['Imani', 'the shuttle bench'],
+  ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
   ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench on the north walk', 2014], ['Soo-ah Han', 'the plant guide'],
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
@@ -67,7 +67,7 @@ export function remember(name) {
 // No compass, no objective, no hint. One E copies every name there.
 export const EGGS = {
   rvvest: { lines: ['领口的标签：', 'GROUNDS CREW · property of Hector Salazar'], names: ['Hector Salazar'] },
-  boothkey: { lines: ['钥匙柜里挂着一块牌子：', 'B25 roof key — sign out with Farid Haidari'], names: ['Farid Haidari'] },
+  boothkey: { lines: ['钥匙盒里挂着一块牌子：', 'B25 roof key — sign out with Farid Haidari'], names: ['Farid Haidari'] },
   coins: { lines: ['硬币里有一枚纪念章：', '10 YEARS · LOGOOG · Ingrid Halvorsen'], names: ['Ingrid Halvorsen'] },
   northbench: { lines: ['椅背上一块小铜牌：', "Reserved for Abebe Girma's 3 pm nap. est. 2014"], names: ['Abebe Girma'] },
   flamingo: { lines: ['火烈鸟肚子底下写着：', 'adopted by Paloma Ferreira. his name is Kevin.'], names: ['Paloma Ferreira'] },
@@ -116,7 +116,7 @@ export const EGGS = {
 }
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
-  boothkey: '看钥匙柜', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
+  boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
   fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',
@@ -131,10 +131,22 @@ export function eggLines(id) {
 }
 export function takeEgg(id) {
   const e = EGGS[id]
-  if (!e) return
-  for (const n of e.names) G().addName(n, id)
+  if (!e || !G().hasPrism) return 0
+  const n = gain(e.names, id)
   G().flag('egg_' + id)
+  return n
 }
+
+// Record names; returns how many are new. Nothing is recorded before the Prismbook is picked up
+// (Shuyang 12-07): the spot can be read, and read again later to record it.
+export function gain(names, from) {
+  if (!G().hasPrism) return 0
+  const before = G().names.length
+  for (const n of names) G().addName(n, from)
+  return G().names.length - before
+}
+// the line after a name spot (Shuyang 12-07: not "抄下来了"); nothing when nothing was new
+export const gotLine = (n) => (n > 0 ? (G().lang === 'en' ? `(${n} name${n > 1 ? 's' : ''}, saved in the Prismbook.)` : `（得到 ${n} 个名字，记在 Prismbook 里了。）`) : null)
 
 // every name copied goes on the Names page at once (also mid-chapter, before any save)
 useGame.subscribe((s, prev) => {

@@ -6,6 +6,7 @@ import { player } from '../events.js'
 import { block, examine } from '../../story/script.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
+import { gain, gotLine } from '../names.js'
 import { closeLid, cutToRv, lieDown, openLid, pick } from './common.js'
 
 // 1-5 (script 12-06): a few seconds after the bot's checklist Dimitri says hello, then naps.
@@ -202,6 +203,14 @@ export default async function chapter1() {
         { text: '回到本频道打卡', done: false },
       ],
     })
+    // Ian's note came along in the pocket: his name is the first one in the Prismbook (names.md)
+    {
+      const got = gain(['Ian C.'], '门卫亭的便签')
+      if (got) {
+        G().set({ toast: gotLine(got) })
+        setTimeout(() => G().toast === gotLine(got) && G().set({ toast: null }), 3500)
+      }
+    }
     // Dimitri wakes up for the new name in the channel (only if the lid is still open)
     await sleep(3500)
     if (G().lid) await dimitriIntro()

@@ -94,6 +94,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   // dino, Lan Shen in humans.txt) is one name; the fuller spelling wins
   addName: (name, from) =>
     set((s) => {
+      if (!s.hasPrism) return {} // nowhere to write it yet (Shuyang 12-07)
       const i = s.names.findIndex((n) => samePerson(n.name, name))
       if (i < 0) return { names: [...s.names, { name: canon(name), from }] }
       const old = s.names[i].name

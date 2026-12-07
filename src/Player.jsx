@@ -32,6 +32,28 @@ function place(camera, x, y, z, yawDeg) {
   camera.lookAt(x - Math.sin(a), y, z - Math.cos(a))
 }
 
+// First playthrough: after ~35 m of walking without ever running, say Shift runs; the line goes
+// away the first time Shift is used (Shuyang 12-07)
+const RUN_HINT = '按住 Shift 可以跑'
+let walked = 0
+let ranOnce = (() => { try { return localStorage.getItem('lastcommit.ran') === '1' } catch { return false } })()
+function runHint(moving, run, d) {
+  if (ranOnce) return
+  if (moving && run) {
+    ranOnce = true
+    try { localStorage.setItem('lastcommit.ran', '1') } catch {}
+    const h = G().hints
+    if (h.includes(RUN_HINT)) G().set({ hints: h.filter((x) => x !== RUN_HINT) })
+    return
+  }
+  if (!moving) return
+  walked += d
+  if (walked > 35 && G().where === 'outside' && !G().hints.includes(RUN_HINT)) {
+    walked = -1e9 // once per session
+    G().set({ hints: [...G().hints.slice(-4), RUN_HINT] })
+  }
+}
+
 export function Player() {
   const { camera } = useThree()
   const [, get] = useKeyboardControls()
@@ -174,6 +196,7 @@ export function Player() {
     }
     const moving = move.lengthSq() > 0
     const speed = (run ? RUN : WALK) * (s.where === 'outside' ? 1 : 0.6)
+    runHint(moving, run, speed * dt)
     if (moving) {
       move.normalize().multiplyScalar(speed * dt)
       const p = camera.position

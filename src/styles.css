@@ -43,7 +43,7 @@ kbd {
   width: min(420px, 86vw); padding: 36px 38px 26px; color: #3a3226;
   background: #f1e9cf; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   transform: rotate(-1.5deg); line-height: 1.75; font-size: 16px;
-  font-family: 'LC Hand Latin', 'LC Hand CJK', 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 20px;
+  font-family: 'LC Hand Latin', 'Kaiti SC', 'STKaiti', 'KaiTi', 'LC Hand CJK', serif; font-size: 20px;
 }
 /* narration inside a handwritten note ("显示器边上贴着一张便利贴：", "（拍下来了。）") stays in print */
 .note-paper .note-narr { font-family: 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 13px; opacity: 0.6; }
@@ -218,7 +218,8 @@ kbd {
 
 /* after closing the Prismbook with Esc: one click takes the mouse back (no pause menu) */
 .overlay.resume-click { z-index: 15; cursor: pointer; background: transparent; }
-.resume-hint { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 22px; background: rgba(20, 16, 10, 0.6); border-radius: 3px; font-size: 15px; letter-spacing: 0.1em; }
+.resume-hint { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); padding: 6px 16px; background: rgba(20, 16, 10, 0.45); border-radius: 3px; font-size: 13px; letter-spacing: 0.08em; opacity: 0; animation: resume-in 0.3s ease 1.2s forwards; }
+@keyframes resume-in { to { opacity: 0.85; } }
 
 /* compact time skip: the day's chat over the picture, and the date in a corner */
 .ticker { position: fixed; left: 4vw; bottom: 9vh; max-width: 56vw; z-index: 31; pointer-events: none; font-family: ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.55; }

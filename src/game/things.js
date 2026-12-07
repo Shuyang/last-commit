@@ -11,7 +11,7 @@ import { SSH_NOTE } from './shell.js'
 import { PINE_CARVED } from '../world/vegetation.js'
 import { B23_STAIRS, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
-import { EGGS, EGG_PROMPTS } from './names.js'
+import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
 
 // which kind of door sits between outside and each interior
@@ -39,7 +39,7 @@ export function pineText() {
 }
 // the pine adds Tomas Rivera, Kenji's friend from The 502s (script 12-06)
 export function readPine() {
-  G().addName('Tomas Rivera', '加那利松')
+  gain(['Tomas Rivera'], '加那利松')
   G().flag('pineSeen')
 }
 
@@ -55,7 +55,7 @@ export function registerThings() {
       await popup(block('1-3').split('\n'), null, 'note')
       if (G().flags.noteRead) await popup(examine('1-3', '再看一遍'))
       G().flag('noteRead')
-      G().addName('Ian C.', '门卫亭的便签') // the last ranger signs the note (script 12-06)
+      // Ian C. signs the note; it's recorded at first boot, once there's a Prismbook (ch1 1-5)
     },
   })
   thing({ id: 'tree', pos: [0, 2.2, 0], range: 4.5, prompt: '看树', text: () => examine('1-6', '看树') })
@@ -77,7 +77,7 @@ export function registerThings() {
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && s.time === 'night', text: [] })
   thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
-    onUse: async () => { await popup([...block('5-14a', 0).split('\n'), '', '（拍下来了。）'], '保洁排班表', 'note'); G().addName('Julian Morales', '楼梯间的保洁排班表') } })
+    onUse: async () => { const got = gain(['Julian Morales'], '楼梯间的保洁排班表'); await popup([...block('5-14a', 0).split('\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note') } })
   thing({
     id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
     text: (s) => (s.flags.vinesCleared ? block('4-2', 0).split('\n') : examine('1-6', '喷泉边的植物导览牌')),
@@ -185,9 +185,9 @@ export function registerThings() {
       // the text ends on "能读清的只有几个：", so the names follow right there
       await popup([...examine('2-3', '台座背面'), '', ...names.map((n) => '  ' + n)])
       if (!G().flags.dinoNames) {
-        for (const n of names) G().addName(n, '恐龙的台座')
+        const got = gain(names, '恐龙的台座')
         G().flag('dinoNames')
-        await popup([`获得 ${names.length} 个名字`, '（记在 Prismbook 的笔记里）'])
+        if (got) await popup([gotLine(got)])
       }
     },
   })
@@ -206,10 +206,9 @@ export function registerThings() {
     onUse: async () => {
       await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
       if (!G().flags.oncallNames) {
-        const before = G().names.length
-        for (const n of ['Kenji W.', 'Lan S.', 'Olu A.', 'Dimitri V.', 'Asha R.']) G().addName(n, '值班表')
+        const got = gain(['Kenji W.', 'Lan S.', 'Olu A.', 'Dimitri V.', 'Asha R.'], '值班表')
         G().flag('oncallNames')
-        await popup([`获得 ${G().names.length - before} 个名字`])
+        if (got) await popup([gotLine(got)])
       }
     },
   })
@@ -229,10 +228,8 @@ export function registerThings() {
       await popup(block('3-1', 0).split('\n'), '生日卡', 'note')
       if (!G().flags.cardNames) {
         G().flag('cardNames')
-        const before = G().names.length
-        for (const n of ['Lan Shen', 'Kenji Watanabe', 'Olu Adeyemi', 'Yiming Chen']) G().addName(n, '生日卡')
-        const got = G().names.length - before
-        await popup([got ? `获得 ${got} 个名字` : '这几个名字已经记过了。'])
+        const got = gain(['Lan Shen', 'Kenji Watanabe', 'Olu Adeyemi', 'Yiming Chen'], '生日卡')
+        await popup([got ? gotLine(got) : '这几个名字已经记过了。'])
       }
     } })
   const desk = (id, pos, prompt, lines) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => { await popup(lines); G().flag('desk_' + id) } })

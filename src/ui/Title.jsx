@@ -4,6 +4,7 @@ import { t, useT } from '../game/i18n.js'
 import { loadSave, startGame } from '../game/run.js'
 import { CATALOG, TOTAL, everFound } from '../game/names.js'
 import { Controls, lockPointer } from './GameUI.jsx'
+const cleared = () => { try { return localStorage.getItem('lastcommit.cleared') === '1' } catch { return false } }
 
 // Every name ever copied, across playthroughs (names.md: the achievement page). Unfound ones are
 // blank lines: neither the name nor the place is given away.
@@ -64,9 +65,12 @@ export function TitleScreen() {
             <button className="btn ghost" onClick={() => setPick(true)}>
               {t('chapters')}
             </button>
-            <button className="btn ghost" onClick={() => setPick('names')}>
-              {t('namesPage')}
-            </button>
+            {/* only after the first full playthrough (Shuyang 12-07) */}
+            {cleared() && (
+              <button className="btn ghost" onClick={() => setPick('names')}>
+                {t('namesPage')}
+              </button>
+            )}
           </div>
         ) : pick === 'names' ? (
           <NamesPage back={() => setPick(false)} />

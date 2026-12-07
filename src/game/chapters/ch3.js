@@ -92,8 +92,21 @@ export default async function chapter3() {
     await cutToRv({ label: '那天晚上', time: 'night', clock: '20:10' })
     await openLid('晚上了。问问老季')
     objective('')
-    // 3-2a the old team, then one choice (script 12-06 pacing pass), then 3-2
-    await play([...ircNodes('3-2a'), ...ircNodes('3-2')])
+    // 3-2a the desks as a menu again (Shuyang 12-07): pick an item, hear about it, the menu comes
+    // back without it; 「不问了」 appears once the badge (E) has been asked; then 3-2 (the printer)
+    const a = ircNodes('3-2a')
+    const menu = a.find((n) => n.type === 'choice')
+    await play(a.filter((n) => n.type === 'irc' && a.indexOf(n) < a.indexOf(menu)))
+    const asked = new Set()
+    while (menu && asked.size < menu.options.length) {
+      const left = menu.options.filter((o) => !asked.has(o.key))
+      const stop = asked.has('E') ? [{ key: 'STOP', text: '（不问了）' }] : []
+      const [k] = await play([{ ...menu, options: [...left, ...stop], branches: { ...menu.branches, STOP: [] } }], { silentWait: 300 })
+      if (k === 'STOP') break
+      asked.add(k)
+    }
+    await play(a.filter((n) => n.type === 'irc' && a.indexOf(n) > a.indexOf(menu)))
+    await play(ircNodes('3-2'))
     await closeLid()
     await goToBed('躺下休息')
     await fade(1, 1500)
