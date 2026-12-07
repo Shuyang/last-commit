@@ -30,7 +30,7 @@
 | `ls` / `cd` / `cat` | 看文件 |
 | `git log` / `git show` / `git diff` | 看历史 |
 | `vim humans.txt` | 简化编辑器：只能在 TODO 下方插入笔记本里的名字（**第五章才开放**） |
-| `git add` / `git status` | 准备提交 |
+| `git status` | 看改了哪些文件（`git add` 也能用，但不需要：第五章 `git commit` 会自己带上改过的文件） |
 | `git commit` | **本章不可用**。输入后提示：`[许遥的手停在键盘上。还不是时候。]` |
 | `help` | 列出以上命令 |
 | 其他 | `command not found` |

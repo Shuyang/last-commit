@@ -166,6 +166,8 @@
 > 星星。很多。
 > 烟散了以后，这是第一次看见。
 
+（镜头抬到星星，再慢慢落回来，停在步道上。字幕：`台阶下面的步道上，坐着一只狐狸。它也在看你。`）
+
 【场景】楼梯口有两格信号（第二章 2-8 问老季的同一个位置）。玩家抬过头之后，Prismbook 响一声。就站在这里开盖：
 
 ```
@@ -607,10 +609,9 @@ THE 502s · 2019
 
 ## 5-15 commit
 
-【场景】同一个下午，地下室，18:10。不等，不跳日子。笔记本提示：`git add，然后 commit。`
+【场景】同一个下午，地下室，18:10。不等，不跳日子。笔记本提示：`git commit。`（玩家不需要会 git：不用先 `git add`，`git commit` 自己会把两个改过的文件带上。）
 
 ```
-dimitri@gw-credits-01:~/credits$ git add humans.txt scroll.js
 dimitri@gw-credits-01:~/credits$ git status
 On branch main
 Changes to be committed:
