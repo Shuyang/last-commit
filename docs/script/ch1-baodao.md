@@ -6,7 +6,7 @@
 > - 代码块里是 Prismbook 上的 IRC 画面，一行一条消息。
 > - `> [A]` 是玩家可选的回复，选完后按顺序接对应分支，分支结束回到主线。
 > - IRC 昵称 / 用户名由玩家在 1-5 自己设定。剧本里统一写成 `yaox`（第二次提示的默认值），实际显示玩家设定的名字。
-- 许遥没有旁白、没有语音，也尽量不出现性别指向（不用"他/她"，外观和服装中性）。许遥的"内心"只通过打的字表现。
+- 许遥没有语音，也尽量不出现性别指向（不用"他/她"，外观和服装中性）。许遥的"内心"只通过打的字表现；唯一的旁白是开场 1-0 那几行，也是打出来的。
 
 ---
 
@@ -17,36 +17,36 @@
 ```
 2046 年。
 
-所有的工作都由 AI 来做了。
+我还没长大，工作就都由 AI 来做了。
 地球留给人生活。
 
 以前上班的地方，成了历史遗址。
 偶尔有人自愿去看着它们。
 
-你叫许遥。
-你报了名，去一个旧科技园区当一个夏天的巡护员。
+我叫许遥。
+我报了名，去一个旧科技园区当一个夏天的巡护员。
 
-没有人要求你做什么。
-你只是喜欢修旧东西。
+没有人要求我做什么。
+我只是喜欢修旧东西。
 ```
 
 <!-- EN:
 2046.
 
-AI does all the work now.
-Earth is left for people to live on.
+Before I was grown, AI was doing all the work.
+Earth was left for people to live on.
 
 The places where people used to work are historic sites.
 Now and then, someone volunteers to look after one.
 
-You are Yao Xu.
-You signed up to be the ranger of an old tech campus, for one summer.
+My name is Yao Xu.
+I signed up to be the ranger of an old tech campus, for one summer.
 
-Nobody needs you to do anything.
-You just like fixing old things.
+Nobody needs me to do anything.
+I just like fixing old things.
 -->
 
-（只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
+（用许遥的第一人称写，像许遥自己打出来的字：全剧里许遥的"内心"只通过打字表现，这里也一样。只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
 
 ## 1-1 南门
 
