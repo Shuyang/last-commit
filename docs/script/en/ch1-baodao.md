@@ -18,7 +18,7 @@ In the summer of 2046, I signed up to be the ranger of an old tech campus.
 It's my first "job."
 Not really a job. I'm a volunteer.
 
-Before I was grown, work was gradually handed over to AI.
+By the time I grew up, work had been handed over to AI.
 Machines do the producing. People do the living.
 The places where people used to work are historic sites now.
 
@@ -51,7 +51,7 @@ To the next ranger:
 3. Don't cut down the tree in the fountain.
 4. Nights are quiet. Really quiet.
 
-— Ian C., 2046.5.29
+— Ian C., 5/29/46
 
 P.S. There's an old guy in the channel. He's alright. Talks a lot.
 ```
@@ -62,7 +62,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 ## 1-4 The RV
 
 【可交互：拿起 Prismbook】
-> Aluminium shell, paint chipped off the corners. A sticker underneath: `Prismbook · Logoog · 2013`. Seven years older than Yao. The E key is worn shiny.
+> Aluminum shell, paint chipped off the corners. A sticker underneath: `Prismbook · Logoog · 2013`. Seven years older than Yao. The E key is worn shiny.
 > Press the power button. Nothing.
 
 ## 1-5 First boot
@@ -169,7 +169,7 @@ users: ranger-bot, dimitri (away)
 <dimitri> bot gave you a checklist right. do it or don't, nobody checks
 <dimitri> but go take a walk. that part's real
 <dimitri> I'm going to take my afternoon nap. talk this evening
-<yaox> it's 4:30
+<yaox> it's past four
 <dimitri> when you're retired, any nap is an afternoon nap
 * dimitri is away: nap
 ```

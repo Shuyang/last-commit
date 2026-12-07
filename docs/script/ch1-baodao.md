@@ -38,7 +38,7 @@ In the summer of 2046, I signed up to be the ranger of an old tech campus.
 It's my first "job."
 Not really a job. I'm a volunteer.
 
-Before I was grown, work was gradually handed over to AI.
+By the time I grew up, work had been handed over to AI.
 Machines do the producing. People do the living.
 The places where people used to work are historic sites now.
 
@@ -99,7 +99,7 @@ To the next ranger:
 3. Don't cut down the tree in the fountain.
 4. Nights are quiet. Really quiet.
 
-— Ian C., 2046.5.29
+— Ian C., 5/29/46
 
 P.S. There's an old guy in the channel. He's alright. Talks a lot.
 -->
@@ -260,7 +260,7 @@ users: ranger-bot, dimitri (away)
 <dimitri> bot 给你列清单了吧。做不做都行，没人查
 <dimitri> 出去走走倒是真的
 <dimitri> 我去睡个午觉。傍晚再说
-<yaox> 现在四点半了
+<yaox> 现在都四点多了
 <dimitri> 退休的人几点睡都叫午睡
 * dimitri is away: 午睡
 ```
