@@ -47,7 +47,10 @@ function onUnlock() {
     emit('popupClosed')
     return
   }
-  s.set({ locked: false })
+  // only a deliberate Esc in play opens the pause menu. The lock also goes when the Prismbook opens or
+  // closes (the browser releases it with the Esc that closes it), on story cuts, etc.: no menu then.
+  const justClosed = performance.now() - (globalThis.__lcLidClosedAt || -1e9) < 1200
+  s.set({ locked: false, paused: s.phase === 'play' && !s.lid && !s.afterLid && !justClosed })
 }
 
 export default function App() {
@@ -73,7 +76,7 @@ export default function App() {
           <Player />
           <Systems />
         </Suspense>
-        <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => G().set({ locked: true, afterLid: false })} onUnlock={onUnlock} />
+        <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => G().set({ locked: true, afterLid: false, paused: false })} onUnlock={onUnlock} />
       </Canvas>
       <GameUI />
     </KeyboardControls>

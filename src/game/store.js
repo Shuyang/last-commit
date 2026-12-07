@@ -33,6 +33,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   frozen: false,
   locked: false,
   afterLid: false,
+  paused: false, // the pause menu is up (only after a deliberate Esc in play)
   face: null, // { at:[x,y,z], stand:[x,z]|null }: Player glides to face an item the player used // the lid was just closed and the mouse isn't captured yet: a light "click to continue", not the pause menu
   // Prismbook
   hasPrism: false,

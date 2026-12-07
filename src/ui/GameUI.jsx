@@ -41,7 +41,7 @@ export function setLid(open) {
   } else {
     if (s.lidLocked) return
     s.set({ lid: false, afterLid: true })
-    lidClosedAt = performance.now()
+    lidClosedAt = globalThis.__lcLidClosedAt = performance.now()
     lockPointer()
   }
   emit('lid', open)
@@ -64,7 +64,7 @@ function useKeys() {
       // the Prismbook was closed with Esc, and Esc never counts as a user gesture, so the mouse
       // couldn't be locked again then. Any other key does count: lock it now, no click needed
       // (Shuyang 12-07: "合上 prismbook 之后经常会出现点击继续")
-      if (!s.lid && !s.locked && s.afterLid && e.code !== 'Escape' && !s.popup) lockPointer()
+      if (!s.lid && !s.locked && !s.paused && e.code !== 'Escape' && !s.popup) lockPointer()
       // B opens the Prismbook, Esc closes it. Esc during play releases the mouse
       // (the browser does that) and shows the pause / quit menu.
       if (e.code === 'Tab') {
@@ -87,9 +87,9 @@ function useKeys() {
         e.preventDefault()
         return
       }
-      if (!s.lid && e.code === 'Escape' && s.afterLid) {
+      if (!s.lid && e.code === 'Escape' && !s.locked && !s.paused) {
         // a fresh Esc while waiting for the click: now the player really wants the menu
-        G().set({ afterLid: false })
+        G().set({ afterLid: false, paused: true })
         return
       }
       if (s.lid) {
@@ -372,11 +372,13 @@ function Pause() {
   // not over a popup or a card (playtest: the pause menu sat on top of the ch4 'charging' note)
   if (s.phase !== 'play' || s.locked || s.lid || s.shot || s.popup || s.card || s.fade > 0.9) return null
   // just closed the Prismbook: the browser won't give the mouse back on Esc, so ask for a click, no menu
-  if (s.afterLid)
+  // the menu only when the player asked for it (Esc in play); any other lost mouse (Prismbook closed by
+  // the player or by the story, a cut, a reset) just asks for a key or click (Shuyang 12-07)
+  if (!s.paused)
     return (
-      <div className="overlay resume-click" onClick={lockPointer}>
-        <div className="resume-hint">{t('keyResume')}</div>
-      </div>
+      // no text at all (Shuyang 12-07: "按任意键继续" was confusing too): the next key or click quietly
+      // takes the mouse back. Browsers never let the Esc that closed the Prismbook do that itself.
+      <div className="overlay resume-click" onClick={lockPointer} />
     )
   return (
     <div className="overlay pause" onClick={lockPointer}>
