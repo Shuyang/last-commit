@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { GATE } from './layout.js'
+import { ParkBench } from './GardenFable.jsx'
 import { heightAt } from './terrain.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { Decal, useArt } from './PosterArt.jsx'
@@ -220,16 +221,7 @@ function outdoorGeo2() {
     p.push(at(box(0.008, 0.07, 0.022, '#c9a64a'), x + o * 0.05, y + 0.105, z - 0.12))
     p.push(at(box(0.008, 0.03, 0.04, '#c9a64a'), x + o * 0.05, y + 0.14, z - 0.12))
   }
-  // 15: the bench on the walk to B22
-  {
-    const y = heightAt(BENCH.x, BENCH.z)
-    p.push(at(box(1.7, 0.07, 0.46, '#7a6a55'), BENCH.x, y + 0.45, BENCH.z))
-    p.push(at(box(1.7, 0.36, 0.06, '#7a6a55'), BENCH.x, y + 0.8, BENCH.z + 0.23, [0.1, 0, 0]))
-    for (const sx of [-0.75, 0.75]) {
-      p.push(at(box(0.07, 0.45, 0.44, '#4a4d4f'), BENCH.x + sx, y + 0.22, BENCH.z))
-      p.push(at(box(0.07, 0.6, 0.06, '#4a4d4f'), BENCH.x + sx, y + 0.7, BENCH.z + 0.26, [0.1, 0, 0]))
-    }
-  }
+  // 15: the bench on the walk to B22 is a ParkBench, mounted in NameSpots2
   // 34: the band of the ribbon round the pine
   {
     const y = heightAt(RIBBON_PINE.x, RIBBON_PINE.z)
@@ -251,9 +243,10 @@ export function NameSpots2() {
       <mesh geometry={geo} material={bandMat} castShadow receiveShadow />
       {/* 14: key tag in the key box on B25's west wall */}
       <Egg art="eggBoothKey" p={[KEYBOX.x - 0.03, KEYBOX.y - 0.08, KEYBOX.z + 0.02]} rot={[0, -HALF, 0.03]} />
-      {/* 15: carved into the bench back */}
-      <group position={[BENCH.x, yb + 0.8, BENCH.z + 0.23]} rotation={[0.1, 0, 0]}>
-        <Egg art="eggBench" p={[0, 0, -0.032]} rot={[0, Math.PI, 0]} glow={0.1} />
+      {/* 15: carved into the middle slat of the bench back */}
+      <ParkBench x={BENCH.x} y={yb} z={BENCH.z} r={Math.PI} seed={3} />
+      <group position={[BENCH.x, yb + 0.8, BENCH.z + 0.24]} rotation={[0.1, 0, 0]}>
+        <Egg art="eggBench" p={[0, 0, -0.019]} rot={[0, Math.PI, 0]} glow={0.1} />
       </group>
       {/* 17: brass plate on the back of the north bench (the bench faces B23, so the plate faces -z) */}
       <Egg art="eggNorthBench" p={[9.9, 0.8, -51.792]} rot={[0, Math.PI, 0]} glow={0.14} />

@@ -11,6 +11,7 @@ import * as THREE from 'three'
 import { APS, GATE, LAMPS, RV, SOLAR_PATH } from './layout.js'
 import { textTexture } from './textures.js'
 import { useGame } from '../game/store.js'
+import { ParkBench } from './GardenFable.jsx'
 import { useArt } from './PosterArt.jsx'
 import { OLD_ART } from './PosterArt.jsx'
 import { RoofSolar } from './RVSolarFable.jsx'
@@ -435,14 +436,7 @@ function BasementDoor() {
 }
 
 function NorthBench() {
-  return (
-    <group position={[9.5, 0, -52]} rotation={[0, Math.PI, 0]}>
-      <B p={[0, 0.45, 0]} s={[1.8, 0.08, 0.5]} c="#7a6a55" />
-      <B p={[0, 0.75, -0.24]} s={[1.8, 0.4, 0.06]} c="#7a6a55" />
-      <B p={[-0.8, 0.22, 0]} s={[0.08, 0.44, 0.5]} m={metal} />
-      <B p={[0.8, 0.22, 0]} s={[0.08, 0.44, 0.5]} m={metal} />
-    </group>
-  )
+  return <ParkBench x={9.5} y={heightAt(9.5, -52)} z={-52} r={Math.PI} tilt={0.02} seed={5} />
 }
 
 

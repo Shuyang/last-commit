@@ -5,6 +5,8 @@ import { DINO } from './layout.js'
 import { mulberry32 } from './random.js'
 import { plaqueTexture, signaturesTexture, stripesTexture } from './textures.js'
 import { posterTexture } from './posterTextures.js'
+import { Flamingo } from './GardenFable.jsx'
+import { useGame } from '../game/store.js'
 import { V, ball, box, cone, fuse, longBone, paint, pipe, place, rod, taperPipe, xform } from './fableGeo.js'
 
 // 老丹, second take: a resin-cast T. rex skeleton in a modern walking pose,
@@ -412,40 +414,6 @@ function buildGreenery() {
 
 // ---------------------------------------------------------------- pieces kept from the first version
 
-function Flamingo({ position, rotation = 0, tipped = false, faded = false }) {
-  const mat = faded ? pinkFaded : pink
-  return (
-    <group position={position} rotation={tipped ? [Math.PI / 2 - 0.15, rotation, 0] : [0, rotation, 0]}>
-      <group position={[0, tipped ? 0.1 : 0, 0]}>
-        <mesh position={[0, 0.35, 0]} material={black}>
-          <cylinderGeometry args={[0.01, 0.01, 0.7, 4]} />
-        </mesh>
-        <mesh position={[0.04, 0.35, 0.02]} rotation={[0, 0, 0.12]} material={black}>
-          <cylinderGeometry args={[0.01, 0.01, 0.7, 4]} />
-        </mesh>
-        <mesh position={[0, 0.78, 0]} scale={[0.34, 0.18, 0.15]} material={mat} castShadow>
-          <sphereGeometry args={[1, 12, 8]} />
-        </mesh>
-        <mesh position={[0.28, 0.84, 0]} rotation={[0, 0, 0.6]} scale={[0.12, 0.05, 0.1]} material={mat}>
-          <sphereGeometry args={[1, 8, 6]} />
-        </mesh>
-        <mesh position={[-0.27, 0.95, 0]} rotation={[0, 0, 0.6]} material={mat}>
-          <cylinderGeometry args={[0.035, 0.045, 0.3, 6]} />
-        </mesh>
-        <mesh position={[-0.3, 1.18, 0]} rotation={[0, 0, -0.5]} material={mat}>
-          <cylinderGeometry args={[0.03, 0.035, 0.28, 6]} />
-        </mesh>
-        <mesh position={[-0.22, 1.33, 0]} material={mat}>
-          <sphereGeometry args={[0.06, 8, 6]} />
-        </mesh>
-        <mesh position={[-0.3, 1.29, 0]} rotation={[0, 0, 2.1]} material={black}>
-          <coneGeometry args={[0.03, 0.13, 5]} />
-        </mesh>
-      </group>
-    </group>
-  )
-}
-
 function PartyHat() {
   const hat = useMemo(() => stripesTexture(), [])
   return (
@@ -474,6 +442,7 @@ export function DinoFable() {
   const body = useMemo(buildBody, [])
   const skull = useMemo(buildSkull, [])
   const green = useMemo(buildGreenery, [])
+  const up = useGame((st) => !!st.flags.flamingoUp)
   const flamingos = useMemo(() => {
     const rnd = mulberry32(99)
     const out = []
@@ -530,6 +499,9 @@ export function DinoFable() {
       {flamingos.map((f, i) => (
         <Flamingo key={i} position={f.p} rotation={f.r} tipped={f.tipped} faded={f.faded} />
       ))}
+      {/* the two the story points at (things 'flamingo' and 'flamingoUp'): Kevin, and the one you can stand back up */}
+      <Flamingo position={[1.5, 0.12, 2.8]} rotation={2.2} />
+      <Flamingo position={[-1.5, 0.12, 2.6]} rotation={0.6} tipped={!up} faded />
     </group>
   )
 }

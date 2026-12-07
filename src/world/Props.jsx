@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { BENCHES, LAMPS, NOTE } from './layout.js'
+import { ParkBench, PicnicTable as PicnicTableFable } from './GardenFable.jsx'
 import { RVTrailer } from './RVFable.jsx'
 import { Dino as DinoOld } from './Dino.jsx'
 import { DinoFable } from './DinoFable.jsx'
@@ -319,7 +320,7 @@ export function Props({ noteHighlighted }) {
       {!OLD_MODELS && <TreePlaques />}
       {OLD_MODELS ? <Fountain /> : <FountainFable />}
       {BENCHES.map((b, i) => (
-        <Bench key={i} {...b} />
+        OLD_MODELS ? <Bench key={i} {...b} /> : <ParkBench key={i} {...b} y={heightAt(b.x, b.z)} w={1.9} tilt={0.15} seed={i + 1} />
       ))}
       {LAMPS.map((l, i) => (
         <Lamp key={i} {...l} />
@@ -330,9 +331,9 @@ export function Props({ noteHighlighted }) {
       <Dino />
       {OLD_MODELS ? <BikeRack x={-15} z={9} r={0.2} /> : <BikeRackFable x={-15} z={9} r={0.2} />}
       {OLD_MODELS ? <BikeRack x={11.5} z={-2.5} r={Math.PI / 2} /> : <BikeRackFable x={11.5} z={-2.5} r={Math.PI / 2} />}
-      <PicnicTable x={8} z={22} r={0.3} />
-      <PicnicTable x={-9} z={18} r={-0.2} />
-      <PicnicTable x={9} z={29} r={1.2} />
+      {OLD_MODELS ? <PicnicTable x={8} z={22} r={0.3} /> : <PicnicTableFable x={8} z={22} r={0.3} seed={1} />}
+      {OLD_MODELS ? <PicnicTable x={-9} z={18} r={-0.2} /> : <PicnicTableFable x={-9} z={18} r={-0.2} seed={2} />}
+      {OLD_MODELS ? <PicnicTable x={9} z={29} r={1.2} /> : <PicnicTableFable x={9} z={29} r={1.2} seed={3} />}
       <Bin x={-2.8} z={10} />
       <Bin x={2.8} z={-10} tipped />
       <Bin x={-12} z={-1.2} />
