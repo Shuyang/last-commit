@@ -908,12 +908,33 @@ function buildBasement(s, g) {
     // pillow: a soft lump in a pale case, dented where a head was
     s.push(bl(0.2, P.paper, cx + 0.72, y + 0.07, cz, [1.0, 0.36, 1.5]))
     s.push(bl(0.12, P.cream, cx + 0.7, y + 0.1, cz, [1.0, 0.3, 1.3]))
-    // sleeping bag: flat where it lies, the top half thrown back in a heap, lining showing, one corner off the edge
-    s.push(bx(1.25, 0.05, 0.72, P.rust, cx - 0.2, y + 0.02, cz, [0, 0.03, 0]))
-    s.push(bx(1.25, 0.012, 0.03, P.charcoal, cx - 0.2, y + 0.05, cz + 0.33, [0, 0.03, 0])) // the zip
-    for (const [dx, dz, r, sc, c] of [[-0.55, -0.12, 0.2, [1.5, 0.55, 1.2], P.rust], [-0.3, -0.2, 0.17, [1.3, 0.6, 1.0], P.orange], [-0.72, 0.1, 0.16, [1.2, 0.5, 1.3], P.orange], [-0.45, 0.14, 0.15, [1.5, 0.45, 1.0], P.rust], [-0.1, -0.24, 0.12, [1.6, 0.4, 0.9], P.ochre]]) s.push(bl(r, c, cx + dx, y + 0.09, cz + dz, sc))
-    s.push(bx(0.4, 0.03, 0.3, P.ochre, cx + 0.2, y + 0.055, cz - 0.1, [0.05, 0.3, 0.06]))
-    s.push(bx(0.3, 0.03, 0.26, P.rust, cx - 0.86, y - 0.08, cz + 0.42, [0.9, 0.1, 0.0]))
+    // sleeping bag (user 12-07: the heap did not read as one): a rectangular bag lying flat along the cot,
+    // quilted in puffy bands, zip down the aisle side, the top corner by the pillow folded back to show
+    // the orange lining, drawcord at the head end
+    const BAG = ['#3d6f9e', '#356390']
+    s.push(bx(1.5, 0.03, 0.76, '#2c5480', cx - 0.2, y + 0.02, cz))
+    for (let i = 0; i < 11; i++) {
+      const x = cx - 0.88 + i * 0.136
+      const open = i >= 9 // the last two bands are only half width: the flap is folded back there
+      const band = xform(paint(new THREE.CylinderGeometry(0.072, 0.072, open ? 0.36 : 0.72, 8), BAG[i % 2]), { rot: [Math.PI / 2, 0, 0] })
+      s.push(xform(band, { scale: [1, 0.55, 1], pos: [x, y + 0.055, cz - (open ? 0.18 : 0)] }))
+    }
+    // the opened corner: lining underneath, the flap lying back across the bag with its lining up
+    s.push(bx(0.3, 0.02, 0.36, P.orange, cx + 0.41, y + 0.035, cz + 0.18))
+    for (let i = 0; i < 3; i++) {
+      const band = xform(paint(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 8), i % 2 ? P.orange : '#c9783e'), { rot: [Math.PI / 2, 0, 0] })
+      s.push(xform(band, { scale: [1, 0.5, 1], rot: [0, 0.75, 0], pos: [cx + 0.12 + i * 0.085, y + 0.115, cz + 0.1 - i * 0.075] }))
+    }
+    // zip: dark tape with pale teeth along the aisle edge and round the foot; pull tab; drawcord and toggle
+    s.push(bx(1.22, 0.014, 0.028, P.charcoal, cx - 0.34, y + 0.062, cz + 0.365))
+    for (let i = 0; i < 20; i++) s.push(bx(0.02, 0.016, 0.012, P.greyPale, cx - 0.92 + i * 0.061, y + 0.066, cz + 0.365))
+    s.push(bx(0.028, 0.014, 0.6, P.charcoal, cx - 0.95, y + 0.05, cz + 0.06))
+    s.push(bx(0.03, 0.012, 0.06, P.ochre, cx + 0.29, y + 0.075, cz + 0.39, [0, 0.4, 0]))
+    s.push(rod(V(cx + 0.56, y + 0.07, cz - 0.3), V(cx + 0.62, y + 0.03, cz - 0.42), 0.006, 0.006, P.cream, 3))
+    s.push(bl(0.018, P.charcoal, cx + 0.62, y + 0.03, cz - 0.42))
+    // its stuff sack on the floor at the foot
+    s.push(cy(0.1, 0.26, '#2c5480', cx - 1.25, 0.1, cz + 0.2, 8, 0.1, [Math.PI / 2, 0.4, 0]))
+    s.push(bx(0.02, 0.03, 0.12, P.cream, cx - 1.14, 0.1, cz + 0.32, [0, 0.4, 0]))
     // boots under the cot, a paperback on the floor
     for (const dz of [0, 0.14]) {
       s.push(bx(0.26, 0.09, 0.1, P.woodDark, cx + 0.3, 0.045, cz + 0.2 + dz, [0, 0.1, 0]))
