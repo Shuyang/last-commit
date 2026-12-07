@@ -8,6 +8,12 @@ import { strawHat } from './RoomPropsFable.jsx'
 import { Decal } from './PosterArt.jsx'
 
 // The stair opening in the B23 2F floor (office-local): top step at z1, the flight goes down towards -z.
+// The live machine in the B23 basement (basement-local): desk against the north wall, west of the cot's head.
+// mon = centre of the monitor's screen, yaw turns it towards the cot; pc = centre of the tower case's foot.
+export const DESKTOP = { x: 2.75, z: -4.62, top: 0.74, yaw: 0.68, mon: [2.85, 1.12, -4.62], pc: [2.3, 0, -4.66] }
+// a point on the monitor: lx to the screen's right as you face it, lz out of the screen
+export const onMonitor = (lx, y, lz = 0) => [DESKTOP.mon[0] + Math.cos(DESKTOP.yaw) * lx + Math.sin(DESKTOP.yaw) * lz, y, DESKTOP.mon[2] - Math.sin(DESKTOP.yaw) * lx + Math.cos(DESKTOP.yaw) * lz]
+
 export const OFFICE_STAIR = { x0: 8.05, x1: 8.95, z0: 0.3, z1: 3.5 }
 
 // Interior dressing, built the same way as the outdoor remakes: every room is
@@ -693,16 +699,51 @@ function buildBasement(s, g) {
 
   // the two rows of dark racks
   for (const z of [-2, 1.6]) for (const x of [-5, -4, -3, -2, -1]) for (const p of rackParts()) s.push(xform(p, { pos: [x, 0, z] }))
-  // the one machine that never went off, and its monitor (the text is in Rooms.jsx)
-  for (const p of rackParts()) s.push(xform(p, { pos: [2.6, 0, -3.8] }))
-  // script 3-5: the machine room has its own small old AP, on top of the live rack, still green
-  s.push(bx(0.24, 0.045, 0.17, P.paper, 2.6, 2.07, -3.55, [0, 0.2, 0]))
-  for (const dx of [-0.09, 0.09]) s.push(rod(V(2.6 + dx, 2.09, -3.6), V(2.6 + dx * 1.5, 2.3, -3.62), 0.007, 0.005, P.charcoal, 4))
-  g.push(bx(0.014, 0.014, 0.006, '#59e07a', 2.53, 2.07, -3.462, [0, 0.2, 0]))
-  s.push(rod(V(2.68, 2.06, -3.6), V(2.9, 2.05, -3.9), 0.006, 0.006, P.blue, 4))
-  s.push(bx(0.74, 0.54, 0.06, P.greyPale, 2.6, 1.3, -3.29))
-  s.push(bx(0.3, 0.03, 0.2, P.greyPale, 2.6, 1.0, -3.2))
-  s.push(bx(0.5, 0.03, 0.16, P.greyPale, 2.6, 0.98, -3.0))
+  // the one machine that never went off: an old desktop on a small desk by the head of the cot (script 3-5).
+  // The monitor is turned towards the cot; its text, the sticky note and the power LED are in Rooms.jsx (DESKTOP).
+  {
+    const { x, z, top, yaw, mon, pc } = DESKTOP
+    s.push(bx(1.2, 0.04, 0.62, P.wood, x, top - 0.02, z))
+    s.push(bx(1.1, 0.1, 0.02, P.woodDark, x, top - 0.09, z + 0.27))
+    for (const dx of [-0.55, 0.55]) for (const dz of [-0.26, 0.26]) s.push(bx(0.045, top - 0.04, 0.045, P.greyDark, x + dx, (top - 0.04) / 2, z + dz))
+    s.push(bx(1.06, 0.02, 0.02, P.greyDark, x, 0.16, z - 0.26))
+    // tower case: beige, a drive bay, a floppy slot, vents; standing at the west end of the desk
+    s.push(bx(0.2, 0.42, 0.44, P.sand, pc[0], top + 0.21, pc[2]))
+    s.push(bx(0.16, 0.035, 0.006, P.greyPale, pc[0], top + 0.36, pc[2] + 0.222))
+    s.push(bx(0.16, 0.035, 0.006, P.greyPale, pc[0], top + 0.31, pc[2] + 0.222))
+    s.push(bx(0.1, 0.008, 0.007, P.charcoal, pc[0], top + 0.255, pc[2] + 0.222))
+    for (let i = 0; i < 4; i++) s.push(bx(0.14, 0.008, 0.007, P.tan, pc[0], top + 0.05 + i * 0.022, pc[2] + 0.222))
+    s.push(bx(0.03, 0.03, 0.008, P.greyPale, pc[0] + 0.05, top + 0.2, pc[2] + 0.222))
+    // monitor: thick bezel, a neck and a foot, turned towards the cot
+    const m = (w, hh, dd, c, lx, y, lz) => xform(box(w, hh, dd, c), { rot: [0, yaw, 0], pos: [mon[0] + Math.cos(yaw) * lx + Math.sin(yaw) * lz, y, mon[2] - Math.sin(yaw) * lx + Math.cos(yaw) * lz] })
+    s.push(m(0.7, 0.5, 0.06, P.greyPale, 0, mon[1], -0.035))
+    s.push(m(0.36, 0.3, 0.1, P.grey, 0, mon[1], -0.1))
+    s.push(m(0.08, 0.1, 0.05, P.grey, 0, top + 0.06, -0.09))
+    s.push(m(0.3, 0.025, 0.22, P.greyPale, 0, top + 0.0125, -0.08))
+    // keyboard, mouse on a pad, its cable; a floppy and a pen
+    s.push(m(0.46, 0.025, 0.16, P.cream, -0.02, top + 0.0125, 0.26))
+    s.push(m(0.42, 0.006, 0.11, P.greyPale, -0.02, top + 0.028, 0.255))
+    s.push(m(0.22, 0.006, 0.2, P.tealDeep, 0.4, top + 0.003, 0.24))
+    s.push(m(0.06, 0.03, 0.1, P.cream, 0.4, top + 0.02, 0.24))
+    s.push(bx(0.09, 0.006, 0.09, P.blue, x - 0.38, top + 0.003, z + 0.2, [0, 0.3, 0]))
+    // desk lamp at the back, a stack of books and manuals
+    s.push(cy(0.07, 0.02, P.charcoal, x - 0.2, top + 0.01, z - 0.23, 8))
+    s.push(rod(V(x - 0.2, top + 0.02, z - 0.23), V(x - 0.2, top + 0.3, z - 0.25), 0.01, 0.01, P.charcoal, 4))
+    s.push(cy(0.11, 0.13, P.orange, x - 0.2, top + 0.34, z - 0.23, 8, 0.05))
+    g.push(cy(0.06, 0.02, '#ffd9a0', x - 0.2, top + 0.275, z - 0.23, 8))
+    for (const [i, c] of [[0, P.tealDeep], [1, P.rust], [2, P.paper]]) s.push(bx(0.2, 0.04, 0.28, c, x + 0.42, 0.03 + i * 0.04, z + 0.05, [0, i * 0.2, 0]))
+    // cables: power strip on the floor, a bundle from the tray overhead into the back of the case
+    s.push(bx(0.3, 0.04, 0.07, P.paper, x - 0.3, 0.02, z - 0.1))
+    s.push(rod(V(2.6, h - 0.5, -3.7), V(pc[0] - 0.02, top + 0.3, pc[2] - 0.24), 0.03, 0.03, P.orange, 4))
+    s.push(rod(V(pc[0], top + 0.1, pc[2] - 0.23), V(x - 0.3, 0.04, z - 0.1), 0.01, 0.01, P.charcoal, 4))
+    // the chair, pushed back and turned towards the cot
+    chair(s, x - 0.25, z + 0.95, Math.PI + 0.5, P.tealDeep)
+  }
+  // script 3-5: the machine room has its own small old AP, on the wall above the desk, still green
+  s.push(bx(0.24, 0.17, 0.045, P.paper, 2.3, 2.15, -Z + 0.03))
+  for (const dx of [-0.09, 0.09]) s.push(rod(V(2.3 + dx, 2.23, -Z + 0.04), V(2.3 + dx * 1.5, 2.44, -Z + 0.06), 0.007, 0.005, P.charcoal, 4))
+  g.push(bx(0.014, 0.014, 0.006, '#59e07a', 2.23, 2.1, -Z + 0.056))
+  s.push(rod(V(2.36, 2.07, -Z + 0.04), V(2.45, h - 0.5, -Z + 0.3), 0.006, 0.006, P.blue, 4))
   // cable trays under the ceiling, bundles dropping into the racks
   for (const z of [-2, 1.6]) {
     s.push(bx(6.4, 0.06, 0.5, P.greyDark, -3, h - 0.5, z))
@@ -710,7 +751,6 @@ function buildBasement(s, g) {
     for (let x = -6; x <= 0; x += 1.5) s.push(rod(V(x, h, z), V(x, h - 0.5, z), 0.012, 0.012, P.greyDark, 3))
   }
   s.push(bx(0.5, 0.06, 4.2, P.greyDark, 2.6, h - 0.5, -1.7))
-  s.push(rod(V(2.75, h - 0.5, -3.7), V(2.75, 2.05, -3.75), 0.035, 0.035, P.orange, 4))
   // pipes along the back wall, a cooling unit, ducts
   for (const [y, c, r] of [[2.7, P.rust, 0.07], [2.45, P.tealPale, 0.05], [2.25, P.greyPale, 0.04]]) s.push(cy(r, w, c, 0, y, -Z + 0.14, 8, r, [0, 0, Math.PI / 2]))
   s.push(bx(1.6, 2.1, 0.7, P.greyPale, -5.6, 1.05, 4.5))
@@ -736,13 +776,6 @@ function buildBasement(s, g) {
   s.push(bx(0.5, 0.12, 0.6, P.paper, 5.3, 0.41, -3.4))
   s.push(bx(1.0, 0.1, 0.86, P.rust, 4.3, 0.4, -3.4))
   s.push(bx(1.0, 0.03, 0.2, P.ochre, 4.3, 0.46, -3.15))
-  s.push(bx(0.7, 1.0, 0.5, P.wood, 3.3, 0.5, -3.5))
-  for (const y of [0.3, 0.7]) s.push(bx(0.72, 0.03, 0.52, P.woodDark, 3.3, y, -3.5))
-  s.push(cy(0.07, 0.02, P.charcoal, 3.5, 1.01, -3.6, 8))
-  s.push(rod(V(3.5, 1.02, -3.6), V(3.5, 1.3, -3.62), 0.01, 0.01, P.charcoal, 4))
-  s.push(cy(0.11, 0.13, P.orange, 3.5, 1.34, -3.6, 8, 0.05))
-  g.push(cy(0.06, 0.02, '#ffd9a0', 3.5, 1.275, -3.6, 8))
-  for (const [i, c] of [[0, P.tealDeep], [1, P.rust], [2, P.paper]]) s.push(bx(0.2, 0.04, 0.28, c, 3.12, 1.02 + i * 0.04, -3.4, [0, i * 0.2, 0]))
   s.push(bx(0.4, 0.5, 0.2, P.greyDark, 5.9, 0.25, -2.3, [0, -0.5, 0]))
   for (let i = 0; i < 4; i++) g.push(bx(0.3, 0.02, 0.01, '#ff8a3a', 5.84, 0.14 + i * 0.09, -2.4, [0, -0.5, 0]))
   s.push(quad(1.6, 1.0, P.tealDeep, 4.5, 0.012, -2.5))

@@ -6,7 +6,7 @@ import { ROOMS } from './layout.js'
 import { textTexture } from './textures.js'
 import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
-import { BasementDecor, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, RVDecor } from './RoomsFable.jsx'
+import { BasementDecor, DESKTOP, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, onMonitor, RVDecor } from './RoomsFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks, ScreenPlug } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -25,7 +25,7 @@ const box = (where, x, z, w, d) => {
 export const ROOM_COLLIDERS = {
   rv: [box('rv', -0.8, -2.3, 0.6, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
   lobby: [box('lobby', -1, 0, 1.4, 4.2), box('lobby', 3, -3.5, 3.5, 1.2)],
-  basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9)],
+  basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62)],
   office: [
     ...[-5, 0, 5].flatMap((x) => [box('office', x, -2, 2.4, 1.2), box('office', x, 2.2, 2.4, 1.2)]),
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition
@@ -299,7 +299,7 @@ function BasementLights({ room, lit }) {
         <meshStandardMaterial color="#ff6a3a" emissive="#ff6a3a" emissiveIntensity={2.5} toneMapped={false} />
       </mesh>
       <pointLight ref={em} position={[room.w / 2 - 0.8, 2.5, 2.4]} color="#ff8a5a" intensity={2.6} distance={9} decay={1.2} />
-      <pointLight position={[2.6, 1.3, -2.6]} color="#8affa8" intensity={2.2} distance={5.5} decay={1.3} />
+      <pointLight position={[3.3, 1.2, -4.0]} color="#8affa8" intensity={2.2} distance={5.5} decay={1.3} />
       <pointLight position={[-3, 1.2, -0.2]} color="#6fb4ff" intensity={lit ? 1.2 : 2.4} distance={7} decay={1.3} />
       {[-4.5, 0, 4.5].map((x) => (
         <group key={x}>
@@ -314,6 +314,24 @@ function BasementLights({ room, lit }) {
   )
 }
 
+// the desktop's screen, mug and power LED follow DESKTOP (RoomsFable.jsx); ?oldmodels keeps the rack-top monitor
+const SCREEN_P = OLD ? [2.6, 1.3, -3.25] : onMonitor(0, DESKTOP.mon[1], 0.002)
+const SCREEN_R = OLD ? [0, 0, 0] : [0, DESKTOP.yaw, 0]
+const MUG_P = OLD ? [3.3, 1.07, -3.5] : [3.2, DESKTOP.top + 0.05, -4.42]
+
+function DesktopLed() {
+  const ref = useRef()
+  useFrame(({ clock }) => {
+    if (ref.current) ref.current.material.emissiveIntensity = Math.sin(clock.elapsedTime * 7) > 0 ? 3 : 0.3
+  })
+  return (
+    <mesh ref={ref} position={[DESKTOP.pc[0] - 0.05, DESKTOP.top + 0.2, DESKTOP.pc[2] + 0.228]}>
+      <boxGeometry args={[0.02, 0.02, 0.008]} />
+      <meshStandardMaterial color="#59e07a" emissive="#59e07a" emissiveIntensity={3} toneMapped={false} />
+    </mesh>
+  )
+}
+
 function Basement() {
   const room = ROOMS.basement
   const lit = useGame((s) => s.flags.basementWired)
@@ -325,13 +343,13 @@ function Basement() {
       {[-5, -4, -3, -2, -1].map((x) => <Rack key={x} p={[x, 0, -2]} seed={-x} />)}
       {[-5, -4, -3, -2, -1].map((x) => <Rack key={'b' + x} p={[x, 0, 1.6]} seed={3 - x} />)}
       {/* the one machine that never went off */}
-      <Rack p={[2.6, 0, -3.8]} blink />
+      {OLD ? <Rack p={[2.6, 0, -3.8]} blink /> : <DesktopLed />}
       {/* screensaver until the mouse is wiggled (ch4 4-1), then the login prompt the ssh note points at */}
       {woke
-        ? <Panel key="login" p={[2.6, 1.3, -3.25]} s={[0.6, 0.4]} lines={['gw-credits-01', '10.0.3.1', '', 'login: dimitri', 'Password: _']} opts={{ w: 320, h: 212, bg: '#000', fg: '#8f8', size: 20, mono: true, align: 'left', pad: 22 }} glow={1.2} />
-        : <Panel key="saver" p={[2.6, 1.3, -3.25]} s={[0.6, 0.4]} lines={['still here.']} opts={{ w: 256, h: 160, bg: '#000', fg: '#8f8', size: 34, mono: true, align: 'center', pad: 60 }} glow={1.2} />}
+        ? <Panel key="login" p={SCREEN_P} rot={SCREEN_R} s={[0.6, 0.4]} lines={['gw-credits-01', '10.0.3.1', '', 'login: dimitri', 'Password: _']} opts={{ w: 320, h: 212, bg: '#000', fg: '#8f8', size: 20, mono: true, align: 'left', pad: 22 }} glow={1.2} />
+        : <Panel key="saver" p={SCREEN_P} rot={SCREEN_R} s={[0.6, 0.4]} lines={['still here.']} opts={{ w: 256, h: 160, bg: '#000', fg: '#8f8', size: 34, mono: true, align: 'center', pad: 60 }} glow={1.2} />}
       {/* the address, on a sticky note stuck to the monitor's corner (thing 'sshnote') */}
-      <Decal art="sshNote" p={[2.17, 1.13, -3.243]} s={[0.3, 0.3]} rot={[0.06, 0, 0.05]} glow={0.45} />
+      <Decal art="sshNote" p={OLD ? [2.17, 1.13, -3.243] : onMonitor(0.4, DESKTOP.mon[1] - 0.17, 0.012)} s={[0.3, 0.3]} rot={[0.06, OLD ? 0 : DESKTOP.yaw, 0.05]} glow={0.45} />
       {/* signs on the walls (new look only) */}
       <Decal art="gagFire" p={[0.6, 1.75, -room.d / 2 + 0.02]} s={[0.6, 0.8]} glow={0.3} />
       <Decal art="gagNoFood" p={[5.6, 1.7, -room.d / 2 + 0.02]} s={[0.78, 0.6]} rot={[0, 0, -0.02]} glow={0.3} />
@@ -343,12 +361,12 @@ function Basement() {
       {!OLD && <BasementNames />}
       {OLD && <B p={[4.6, 0.3, -3.4]} s={[2, 0.12, 0.9]} c="#556b5a" />}
       {OLD && <B p={[3.3, 0.5, -3.5]} s={[0.7, 1.0, 0.5]} c="#8a8478" />}
-      <mesh position={[3.3, 1.07, -3.5]}>
+      <mesh position={MUG_P}>
         <cylinderGeometry args={[0.05, 0.045, 0.1, 10]} />
         <meshStandardMaterial color={mug ? '#fff' : '#e8e4da'} map={mug} />
       </mesh>
       {!OLD && (
-        <mesh position={[3.3, 1.07, -3.445]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh position={[MUG_P[0], MUG_P[1], MUG_P[2] + 0.055]} rotation={[0, Math.PI / 2, 0]}>
           <torusGeometry args={[0.03, 0.008, 5, 10, Math.PI]} />
           <meshStandardMaterial color="#e8e4da" roughness={0.6} />
         </mesh>
