@@ -125,3 +125,6 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
 export const G = () => useGame.getState()
 // the state as it was before any game started (quitting to the title resets to it)
 export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
+
+// on a charger: the RV (solar, not under heavy smoke: 3-4 the battery stays at 34%) or the wired basement
+export const plugged = (s) => !!s.charging && ((s.where === 'rv' && !(s.smoke >= 3)) || (s.where === 'basement' && !!s.flags.basementWired))

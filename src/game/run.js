@@ -117,6 +117,9 @@ const CHAPTERS = {
 }
 
 // Common state at the start of a chapter, so chapter select works on its own.
+// straight on from the chapter before in this session (not a chapter picked on the title screen):
+// the battery carries over instead of jumping to the chapter's preset (EN blind run: 100→36→45→78→36)
+export const carryBattery = (n, v) => (G().phase === 'play' && G().chapter === n - 1 ? G().battery : v)
 export function setupChapter(n, patch = {}) {
   clearAllTargets()
   G().set({

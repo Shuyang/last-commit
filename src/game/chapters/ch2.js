@@ -121,7 +121,7 @@ export default async function chapter2() {
     // 2-6 afternoon: the crack, and a green light in the dark basement window
     // 6/29 starts on the north walk with B23 ahead (the walk from the RV had nothing in it);
     // a grey fox suns itself on the walk (2-6f) and trots off under the gantry toward the north wall
-    await newDay({ date: '2046-06-29', label: '6 月 29 日 · 下午', clock: '15:00', time: 'day', where: 'outside', pos: [0.6, -9], yaw: 0, patch: { battery: 70, fox: WALK_FOX, flags: { ...G().flags, foxScripted: true } } })
+    await newDay({ date: '2046-06-29', label: '6 月 29 日 · 下午', clock: '15:00', time: 'day', where: 'outside', pos: [0.6, -9], yaw: 0, patch: { fox: WALK_FOX, flags: { ...G().flags, foxScripted: true } } })
     ;(async () => {
       while (G().fox === WALK_FOX && Math.hypot(player.x - WALK_FOX.pos[0], player.z - WALK_FOX.pos[1]) > 10) await sleep(200)
       if (G().fox !== WALK_FOX) return

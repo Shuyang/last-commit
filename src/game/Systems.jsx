@@ -1,4 +1,5 @@
 import { useFrame } from '@react-three/fiber'
+import { plugged } from './store.js'
 import { G } from './store.js'
 import { emit, player } from './events.js'
 import { APS, ROOMS } from '../world/layout.js'
@@ -69,7 +70,7 @@ export function Systems() {
     const ff = s.fastForward ? 6 : 1
     // Shuyang 12-06/07: charging a little slower (was 1%/0.8 s); drain clearly faster (12-07: still too slow), and a 2013
     // laptop loses charge in standby too (a day of walking used to end at 100%)
-    if (s.charging && (s.where === 'rv' || (s.where === 'basement' && s.flags.basementWired))) drain -= step * ff / 1.0
+    if (plugged(s)) drain -= step * ff / 1.0
     else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 6 : 24)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)

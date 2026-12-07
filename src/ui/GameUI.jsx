@@ -1,6 +1,6 @@
 import { steer } from '../game/nav.js'
 import { useEffect, useRef, useState } from 'react'
-import { G, useGame } from '../game/store.js'
+import { G, plugged, useGame } from '../game/store.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
@@ -254,7 +254,7 @@ function Status() {
   if (!s.hasPrism || s.lid) return null
   return (
     <div className="status">
-      <span className="wifi-label">Wi-Fi</span> <Bars n={s.signal} /> {s.prismOn && <Battery v={s.battery} charging={s.charging && s.where === 'rv'} />}
+      <span className="wifi-label">Wi-Fi</span> <Bars n={s.signal} /> {s.prismOn && <Battery v={s.battery} charging={plugged(s)} />}
     </div>
   )
 }

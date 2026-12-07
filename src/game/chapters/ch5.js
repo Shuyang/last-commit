@@ -1,7 +1,7 @@
 // 第五章 · Last Commit, first half (docs/script/ch5-last-commit.md 5-11 … 5-15); ch6.js plays 5-16 … 5-19
 import { G } from '../store.js'
 import { emit, player } from '../events.js'
-import { cp, setupChapter } from '../run.js'
+import { cp, setupChapter, carryBattery } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
 import { pineText, readPine } from '../things.js'
@@ -27,7 +27,7 @@ async function listen(id, opts) {
 
 export default async function chapter5() {
   setupChapter(5, {
-    date: '2046-08-02', clock: '02:10', time: 'night', battery: 80, fade: 1, where: 'basement', teleport: { pos: BASEMENT_COT, yaw: 160 },
+    date: '2046-08-02', clock: '02:10', time: 'night', battery: carryBattery(5, 80), fade: 1, where: 'basement', teleport: { pos: BASEMENT_COT, yaw: 160 },
     termOpen: true, sshAllowed: true, aps: ALL_ON, sitting: true,
     term: { lines: [], cwd: '~', prompt: `${G().nick}@prismbook:~$`, handler: null },
   })

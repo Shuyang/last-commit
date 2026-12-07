@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { G, useGame } from '../game/store.js'
+import { G, plugged, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
 import { IS_MAC, keys, L, t, useT } from '../game/i18n.js'
 import { foundIn } from '../game/names.js'
@@ -154,6 +154,9 @@ function Term() {
   }, [s.ldap.value, s.ldap.error])
   const submit = (e) => {
     e.preventDefault()
+    // still printing (cat humans.txt): Enter skips to the end, and what was typed waits for the
+    // prompt, like typeahead in a real shell (EN blind run: new input interleaved with the output)
+    if (G().term.busy) return G().termSet({ stop: true })
     const v = text
     setText('')
     if (G().term.raw) return G().term.raw(v)
@@ -166,10 +169,10 @@ function Term() {
       <div className="term-log" ref={list}>
         {lit}
         <form onSubmit={submit} className="term-form">
-          <span>{promptParts(s.term.prompt)}&nbsp;</span>
+          {!s.term.busy && <span>{promptParts(s.term.prompt)}&nbsp;</span>}
           <span className="term-in">
             <input ref={input} type={s.term.secret ? 'password' : 'text'} value={text} onKeyDown={(e) => { if (e.key !== 'Tab') return; e.preventDefault(); if (hint && !text) { setText(hint); emit('typing'); return } const r = termComplete(text); if (r.text != null) { setText(r.text); emit('typing') } else if (r.list) { G().termPrint(`${G().term.prompt} ${text}`); G().termPrint(r.list) } }} onChange={(e) => { setText(e.target.value); emit('typing') }} spellCheck={false} autoComplete="off" />
-            {hint && !text && <span className="ghost">{hint}</span>}
+            {hint && !text && !s.term.busy && <span className="ghost">{hint}</span>}
           </span>
         </form>
       </div>
@@ -298,7 +301,7 @@ export function Prismbook() {
           )}
           <div className="right">
             <span className="wifi">{s.signal > 0 ? 'Logoog-Campus-Guest ' + '▂▄▆█'.slice(0, s.signal) : t('noSignal')}</span>
-            <Battery v={s.battery} charging={s.charging && s.where === 'rv'} />
+            <Battery v={s.battery} charging={plugged(s)} />
             <span className="clock">{s.clock}</span>
           </div>
         </div>

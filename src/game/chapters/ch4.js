@@ -1,6 +1,6 @@
 // 第四章 · 沉默 (docs/script/ch4-zuihoudetijiao.md)
 import { G } from '../store.js'
-import { cp, setupChapter } from '../run.js'
+import { carryBattery, cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
 import { freeText } from '../irc.js'
 import { block, examine, ircNodes } from '../../story/script.js'
@@ -13,7 +13,7 @@ const term = termStep
 
 export default async function chapter4() {
   setupChapter(4, {
-    date: '2046-07-24', clock: '23:50', time: 'night', smoke: 4, battery: 34, fade: 1, where: 'basement',
+    date: '2046-07-24', clock: '23:50', time: 'night', smoke: 4, battery: carryBattery(4, 34), fade: 1, where: 'basement',
     teleport: { pos: BASEMENT_COT, yaw: 160 }, termOpen: true, sshAllowed: true,
     aps: { plaza1: 'yellow', plaza2: 'on', south: 'yellow', lot: 'yellow', b22: 'yellow', north: 'yellow', b23: 'on' },
     term: { lines: [], cwd: '~', prompt: `${G().nick}@prismbook:~$`, handler: null },
@@ -172,16 +172,13 @@ export default async function chapter4() {
     await toTab('irc')
     G().set({ inputLocked: '[许遥看着这句话，没有马上回。]' })
     await irc('4-10')
-    await sleep(3000)
-    await new Promise((r) => {
-      const k = () => {
-        window.removeEventListener('keydown', k)
-        r()
-      }
-      window.addEventListener('keydown', k)
-      setTimeout(k, 15000)
-    })
-    G().set({ inputLocked: null })
+    // EN blind run: "any key" ended the chapter, so the Enter that hurried the lines also cut
+    // to chapter 5 and the channel was gone. Hold on the question; the chapter ends when the
+    // Prismbook is closed (as in ch3), or after a long beat.
+    await sleep(4000)
+    hint('合上 Prismbook')
+    await Promise.race([closeLid(), sleep(30000)])
+    G().set({ inputLocked: null, lidCue: null })
     await endChapter('—— 第四章 完 ——')
     G().set({ lid: false })
   }

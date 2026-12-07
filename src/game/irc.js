@@ -1,4 +1,4 @@
-import { G, useGame } from './store.js'
+import { G, plugged, useGame } from './store.js'
 import { emit, waitFor } from './events.js'
 
 import { sleep } from './events.js'
@@ -64,16 +64,11 @@ async function playLine(l, opts) {
     if (!t) return
     const b = t.match(/^battery:\s*(\d+)%/)
     if (b) {
-      // while plugged in (RV, wired basement) the script's number would contradict the HUD:
-      // show the real charge instead of forcing it down
-      if (G().charging) {
-        const n = Math.round(G().battery)
-        const k = Math.round(n / 10)
-        sys(`battery: ${n}%  ${'▮'.repeat(k)}${'▯'.repeat(10 - k)}  charging`, { status: true })
-      } else {
-        G().set({ battery: Number(b[1]) })
-        sys(t, { status: true })
-      }
+      // the script's number would contradict the HUD: always show the real charge, and
+      // "charging" only on a charger (EN blind run: "charging" outdoors, the HUD jumping to the line)
+      const n = Math.round(G().battery)
+      const k = Math.round(n / 10)
+      sys(`battery: ${n}%  ${'▮'.repeat(k)}${'▯'.repeat(10 - k)}${plugged(G()) ? '  charging' : ''}`, { status: true })
       return
     }
     if (/^charging/.test(t)) return
@@ -95,7 +90,7 @@ async function playLine(l, opts) {
     G().addMessage({ kind: 'act', nick, text: subst(l.text), stamp })
     return
   }
-  if (l.nick === PLAYER && /^\d+%$/.test(l.text.trim()) && G().charging) {
+  if (l.nick === PLAYER && /^\d+%$/.test(l.text.trim())) {
     // "how much battery?" answered with what the HUD actually shows
     l = { ...l, text: `${Math.round(G().battery)}%` }
   }
