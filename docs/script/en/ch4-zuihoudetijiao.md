@@ -344,6 +344,7 @@ $ cat campus-watch.log
 [2035-08-28 23:43] * asha has quit (fine. see you tomorrow)
 [2035-08-28 23:58] * dimitri has quit (Connection reset by peer)
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved
+[2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
 [2046-05-15 10:12] * ian has joined #campus-watch
