@@ -4,6 +4,19 @@ Twenty years from now, AI does all productive work, and Earth has become a human
 In the summer of 2046, volunteer caretaker Lin Yao spends a summer at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
 chatting over IRC with former employee Lao Ji on an old Prismbook. Five chapters, approximately 75 minutes.
 
+[Play in your browser](https://shuyangl.com/last-commit/) · Desktop keyboard and mouse recommended.
+
+## Screenshots
+
+![The overgrown campus in the morning light](docs/screenshots/campus.png)
+*The former workplace, reclaimed by trees and wildflowers.*
+
+![Lao Dan, the dinosaur skeleton in the campus courtyard](docs/screenshots/dinosaur-courtyard.png)
+*Lao Dan keeps watch over the courtyard.*
+
+![The caretaker's RV among the trees in an old parking lot](docs/screenshots/rv.png)
+*An old RV becomes home for the summer.*
+
 ## Getting Started
 
 Requires Node.js 20 or later.
