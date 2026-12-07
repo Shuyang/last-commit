@@ -879,14 +879,48 @@ function buildBasement(s, g) {
   s.push(rod(V(-3.7, h, 3.4), V(-3.7, h - 0.14, 3.4), 0.008, 0.008, P.charcoal, 3))
 
   // someone lived down here: cot with blanket and pillow, a crate table, lamp, books, a heater
-  s.push(bx(2, 0.06, 0.9, P.sage, 4.6, 0.32, -3.4))
-  for (const x of [3.75, 5.45]) {
-    s.push(rod(V(x, 0.3, -3.8), V(x + 0.2, 0, -3.0), 0.02, 0.02, P.greyDark, 4))
-    s.push(rod(V(x, 0.3, -3.0), V(x + 0.2, 0, -3.8), 0.02, 0.02, P.greyDark, 4))
+  // a folding camp cot: alloy side rails, three crossed leg frames, canvas slung between the rails and
+  // sagging in the middle; a pillow, and a sleeping bag left unzipped and pushed back (user 12-07).
+  {
+    const cx = 4.6
+    const cz = -3.4
+    const y = 0.36
+    for (const dz of [-0.42, 0.42]) {
+      s.push(rod(V(cx - 1.0, y, cz + dz), V(cx + 1.0, y, cz + dz), 0.018, 0.018, P.greyPale, 6))
+      for (const e of [-1, 1]) s.push(bx(0.04, 0.045, 0.045, P.charcoal, cx + e * 1.0, y, cz + dz))
+    }
+    for (const dx of [-0.82, 0, 0.82]) {
+      s.push(rod(V(cx + dx, y, cz - 0.42), V(cx + dx, 0.01, cz + 0.36), 0.014, 0.014, P.grey, 5))
+      s.push(rod(V(cx + dx, y, cz + 0.42), V(cx + dx, 0.01, cz - 0.36), 0.014, 0.014, P.grey, 5))
+      s.push(bx(0.03, 0.03, 0.03, P.charcoal, cx + dx, y / 2, cz))
+      for (const dz of [-0.36, 0.36]) s.push(bx(0.05, 0.02, 0.07, P.charcoal, cx + dx, 0.01, cz + dz))
+    }
+    for (const e of [-1, 1]) s.push(rod(V(cx + e * 1.0, y, cz - 0.42), V(cx + e * 1.0, y, cz + 0.42), 0.014, 0.014, P.greyPale, 5))
+    // canvas: three strips across, the middle one lowest; laced to the end bars
+    const CAN = ['#6f7f5c', '#66755a', '#75855f']
+    for (let i = 0; i < 8; i++) {
+      const x = cx - 0.875 + i * 0.25
+      for (const [z0, y0, z1, y1, k] of [[-0.42, 0, -0.14, -0.035, 0], [-0.14, -0.035, 0.14, -0.035, 1], [0.14, -0.035, 0.42, 0, 2]]) {
+        const len = Math.hypot(z1 - z0, y1 - y0)
+        s.push(bx(0.25, 0.012, len, CAN[(i + k) % 3], x, y + (y0 + y1) / 2 + 0.012, cz + (z0 + z1) / 2, [Math.atan2(y0 - y1, z1 - z0), 0, 0]))
+      }
+    }
+    // pillow: a soft lump in a pale case, dented where a head was
+    s.push(bl(0.2, P.paper, cx + 0.72, y + 0.07, cz, [1.0, 0.36, 1.5]))
+    s.push(bl(0.12, P.cream, cx + 0.7, y + 0.1, cz, [1.0, 0.3, 1.3]))
+    // sleeping bag: flat where it lies, the top half thrown back in a heap, lining showing, one corner off the edge
+    s.push(bx(1.25, 0.05, 0.72, P.rust, cx - 0.2, y + 0.02, cz, [0, 0.03, 0]))
+    s.push(bx(1.25, 0.012, 0.03, P.charcoal, cx - 0.2, y + 0.05, cz + 0.33, [0, 0.03, 0])) // the zip
+    for (const [dx, dz, r, sc, c] of [[-0.55, -0.12, 0.2, [1.5, 0.55, 1.2], P.rust], [-0.3, -0.2, 0.17, [1.3, 0.6, 1.0], P.orange], [-0.72, 0.1, 0.16, [1.2, 0.5, 1.3], P.orange], [-0.45, 0.14, 0.15, [1.5, 0.45, 1.0], P.rust], [-0.1, -0.24, 0.12, [1.6, 0.4, 0.9], P.ochre]]) s.push(bl(r, c, cx + dx, y + 0.09, cz + dz, sc))
+    s.push(bx(0.4, 0.03, 0.3, P.ochre, cx + 0.2, y + 0.055, cz - 0.1, [0.05, 0.3, 0.06]))
+    s.push(bx(0.3, 0.03, 0.26, P.rust, cx - 0.86, y - 0.08, cz + 0.42, [0.9, 0.1, 0.0]))
+    // boots under the cot, a paperback on the floor
+    for (const dz of [0, 0.14]) {
+      s.push(bx(0.26, 0.09, 0.1, P.woodDark, cx + 0.3, 0.045, cz + 0.2 + dz, [0, 0.1, 0]))
+      s.push(bx(0.11, 0.2, 0.1, P.woodDark, cx + 0.38, 0.14, cz + 0.2 + dz, [0, 0.1, 0]))
+    }
+    s.push(bx(0.14, 0.02, 0.2, P.tealDeep, cx - 0.3, 0.012, cz + 0.62, [0, 0.5, 0]))
   }
-  s.push(bx(0.5, 0.12, 0.6, P.paper, 5.3, 0.41, -3.4))
-  s.push(bx(1.0, 0.1, 0.86, P.rust, 4.3, 0.4, -3.4))
-  s.push(bx(1.0, 0.03, 0.2, P.ochre, 4.3, 0.46, -3.15))
   s.push(bx(0.4, 0.5, 0.2, P.greyDark, 5.9, 0.25, -2.3, [0, -0.5, 0]))
   for (let i = 0; i < 4; i++) g.push(bx(0.3, 0.02, 0.01, '#ff8a3a', 5.84, 0.14 + i * 0.09, -2.4, [0, -0.5, 0]))
   s.push(quad(1.6, 1.0, P.tealDeep, 4.5, 0.012, -2.5))
