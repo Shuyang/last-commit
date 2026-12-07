@@ -25,7 +25,7 @@ export const CATALOG = [
   ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench on the north walk', 2014], ['Soo-ah Han', 'the plant guide'],
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
-  ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a filing cabinet'],
+  ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a binder on the bookshelf'],
   ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Zoe', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
   ['Giulia Romano', 'a cable tag'], ['Lorenzo Ricci', 'a parking space'],
   ['Nomvula Dlamini', 'a ribbon on a pine'],
@@ -73,7 +73,8 @@ export const EGGS = {
   flamingo: { lines: ['火烈鸟肚子底下写着：', 'adopted by Paloma Ferreira. his name is Kevin.'], names: ['Paloma Ferreira'] },
   guestbook: { lines: ['访客簿的最后一页：', '08/27/2035  Odalys Perez — came to say bye to my desk', '08/27/2035  Thabo Nkosi — returning a stapler. finally.'], names: ['Odalys Perez', 'Thabo Nkosi'] },
   breaker: { lines: ['配电箱门的内侧：', 'tested 03/2034 — Rustam Karimov, electrical'], names: ['Rustam Karimov'] },
-  cabinet: { lines: ['文件柜抽屉上的标签：', 'HR · do not open · Gwen Achebe'], names: ['Gwen Achebe'] },
+  // moved off the filing cabinet (user 12-07: pushing the cabinet aside set it off at once)
+  hrbinder: { lines: ['书架上一排活页夹，其中一本书脊上的标签：', 'HR · do not open · Gwen Achebe'], names: ['Gwen Achebe'] },
   printer: { lines: ['打印机上的贴纸：', 'PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], names: ['Dmitry Sokolov'] },
   cot: { lines: ['毯子上缝着一块布标：', 'NIGHT SHIFT · Emeka Obi'], names: ['Emeka Obi'] },
   swimbook: { lines: ['扉页上写着：', 'To Olu — lane 3 misses you. Coach Tatiana Petrova'], names: ['Tatiana Petrova'] },
@@ -115,7 +116,7 @@ export const EGGS = {
 }
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
-  boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
+  hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
   fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',

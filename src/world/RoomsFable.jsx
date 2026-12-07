@@ -773,7 +773,9 @@ function buildOffice(s, g, sun) {
     s.push(rod(V(x0 - 0.04, 0.5, z0 - 0.02), V(x1, 0.5, z0 - 0.02), 0.012, 0.012, P.steel, 4))
     s.push(rod(V(x1 - 0.05, 0.95, z1 - 0.1), V(x1 - 0.05, 0.95 - 0.19 * n, z0), 0.02, 0.02, P.ochre, 5))
     // the strip north of the opening is closed off: a wall with a fire-hose cabinet
-    s.push(bx(x1 - x0 + 0.7, 3.2, 0.08, P.paper, (x0 + x1) / 2 - 0.3, 1.6, z0 - 0.5))
+    // its west end stops inside the partition (x 7.4–7.6): ending flush with the partition's face drew a
+    // flickering vertical seam beside the OKR poster (user 12-07, z-fighting)
+    s.push(bx(x1 + 0.05 - 7.5, 3.18, 0.08, P.paper, (x1 + 0.05 + 7.5) / 2, 1.59, z0 - 0.5))
     s.push(bx(0.5, 0.7, 0.1, P.rust, x0 + 0.2, 1.3, z0 - 0.44))
     // floor number on the landing wall, nosing strip at the top step
     s.push(bx(x1 - x0, 0.012, 0.06, P.ochre, (x0 + x1) / 2, 0.008, z1 + 0.03))

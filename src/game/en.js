@@ -4,6 +4,8 @@
 // (user 12-07). Dialogue and examine text come from docs/script/en/*.md instead.
 // After adding Chinese text in code, add its English here (DEV: globalThis.__lcMissingEn lists misses).
 export const EN = {
+  "书架上一排活页夹，其中一本书脊上的标签：": "A row of binders on the shelf. The label on one spine:",
+  "看活页夹": "Look at the binders",
   "明天见": "see you tomorrow",
   "待会儿见": "see you in a bit",
   "擦掉太阳能板上的灰": "Wipe the dust off the solar panel",

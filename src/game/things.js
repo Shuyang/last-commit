@@ -316,6 +316,8 @@ export function registerThings() {
     thing({ id: eid, where, pos: where === 'outside' ? [x, y, z] : rp(where, x, y, z), range: low ? 3 : 2, easy: low, prompt: EGG_PROMPTS[id] || '看看',
       text: (s) => (s.flags['egg_' + eid] ? EGGS[eid]?.lines : null) })
   }
+  // the HR binder is a spine on the bookcase front (faces -z): only from in front of the shelf
+  if (things.has('hrbinder')) Object.assign(things.get('hrbinder'), { normal: [0, -1], size: [0.3, 0.3, 0.05] })
   // the ranger log lies in the open table drawer: aim at the tray, not the drawer front
   // (RoomsFable tray: front panel at local x ≈ 0.22 when open, the tray runs back to x ≈ -0.16); once read,
   // the log stops being a target so the whole drawer is just the drawer (user 12-07: still couldn't close it)

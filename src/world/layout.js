@@ -225,6 +225,7 @@ export const EGG_SPOTS = {
   planttag: [5.7, 0.96, -2.13, 'office'], // Jiho Seo
   tabsspaces: [-8.87, 1.07, -1.13, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
+  hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
   hotpotnote: [-4.72, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
   bookedplate: [7.39, 1.33, 2.25, 'office'], // Divya Menon, under the meeting-room sign
   mahjong: [0.95, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
