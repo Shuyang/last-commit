@@ -1,4 +1,3 @@
-import { steer } from '../game/nav.js'
 import { useEffect, useRef, useState } from 'react'
 import { G, plugged, useGame } from '../game/store.js'
 import { emit, player } from '../game/events.js'
@@ -201,10 +200,11 @@ function Compass() {
         const t = G().target
         const mark = el.querySelector('.mark')
         if (t && mark) {
-          // in another place (room / roof)? point at the way there; outdoors, around a building in the way
+          // in another place (room / roof)? point at its door / the way out
           const where = G().where
           const goal = compassAim(t, where === 'roof' ? 'roof' : where) || t
-          const aim = where === 'outside' ? steer(player.x, player.z, goal.x, goal.z) : goal
+          // straight at the target (user 12-07: no routing round buildings; players find their way)
+          const aim = goal
           const dx = aim.x - player.x
           const dz = aim.z - player.z
           const dg = t.distTo || goal
