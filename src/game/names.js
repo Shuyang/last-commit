@@ -15,7 +15,7 @@ export const CATALOG = [
   ['Marisol Vega', 'under the dinosaur', 2003], ['T. Hughes', 'under the dinosaur', 2003],
   ['Tomas Rivera', 'a pine on the south walk', 2019],
   // eggs, first batch
-  ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the crape myrtle', 1999],
+  ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
   ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge', 2027], ['Noor', 'the sky bridge', 2027],
   ['Stan Nowicki', 'the cornerstone of B24'], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
   // second batch
@@ -81,7 +81,7 @@ export const EGGS = {
   // spots built for the hunt (layout.js EGG_SPOTS)
   shuttlesign: { lines: ['站牌上钉着一块小牌子：', 'SHUTTLE DRIVER OF THE YEAR 2031', 'Mehmet Yilmaz', "he waits for you. don't make him."], names: ['Mehmet Yilmaz'] },
   boothboard: { lines: ['门卫亭里的值班板：', 'ON DUTY: Desmond Clarke', 'last round 08/28/2035 23:40 — all quiet'], names: ['Desmond Clarke'] },
-  myrtleplaque: { lines: ['紫薇树下一块小铜牌：', 'Planted by Bea Lindholm, grounds crew, 1999.', "Water it or she'll know."], names: ['Bea Lindholm'] },
+  myrtleplaque: { lines: ['喷泉里那棵树下，一块小铜牌：', 'Planted by Bea Lindholm, grounds crew, 1999.', "Water it or she'll know."], names: ['Bea Lindholm'] },
   frontdesk: { lines: ['前台的桌牌：', 'FRONT DESK', 'You were greeted by: Rosa Delgado'], names: ['Rosa Delgado'] },
   bikebell: { lines: ['车铃上贴着一张贴纸：', "this one is Hana Kobayashi's.", 'yes, I can tell them apart.'], names: ['Hana Kobayashi'] },
   bridgeglass: { lines: ['从天桥上掉下来的一块红色踢脚板，上面刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },

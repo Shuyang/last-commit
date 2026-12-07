@@ -16,7 +16,7 @@
   - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 63`。
 - **成就 = 标题画面的「名字」页**：标题画面（封面）有一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
   - 页眉：`names found: N / 63`。找全时：`names found: 63 / 63 · everyone you could find`。
-  - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the crape myrtle`）。
+  - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the fountain tree`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
   - 一个都没抄到时，这一页只有 `names found: 0 / 63` 和一行 `nobody yet.`
 
@@ -115,7 +115,7 @@
 | Tomas Rivera | `a pine on the south walk` |
 | Mehmet Yilmaz | `the shuttle stop` |
 | Desmond Clarke | `the guard booth` |
-| Bea Lindholm | `the crape myrtle` |
+| Bea Lindholm | `the fountain tree` |
 | Rosa Delgado | `the front desk` |
 | Hana Kobayashi | `a bicycle bell` |
 | Ravi、Noor | `the sky bridge` |
