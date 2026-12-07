@@ -1,4 +1,4 @@
-# Chapter 3 · Routine
+# Chapter 3 · Smoke Season
 
 > English script. Same sections, fenced blocks, choices and 【可交互：…】 keys as `../ch3-xiguan.md`. Stage directions live in the Chinese file.
 > 2046-07-04 to 07-24. Yao is gender-neutral.

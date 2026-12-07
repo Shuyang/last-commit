@@ -1,4 +1,4 @@
-# Chapter 1 · Onboarding
+# Chapter 1 · The Next Ranger
 
 > English script. Same sections, fenced blocks, choices and 【可交互：…】 keys as `../ch1-baodao.md` (the keys stay in Chinese: the game looks them up by that label). Stage directions live in the Chinese file; notes here are short.
 > Voice: chat is lowercase, no full stops, the way people actually type. Dimitri capitalises "I" and names of things he cares about less than you'd think. Yao types less than Dimitri.

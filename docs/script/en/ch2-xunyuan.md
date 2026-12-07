@@ -1,4 +1,4 @@
-# Chapter 2 · Rounds
+# Chapter 2 · Signal
 
 > English script. Same sections, fenced blocks, choices and 【可交互：…】 keys as `../ch2-xunyuan.md`. Stage directions live in the Chinese file.
 > 2046-06-15 to 06-29. Yao is gender-neutral: never "he" or "she" for Yao.

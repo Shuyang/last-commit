@@ -1,4 +1,4 @@
-# Chapter 4 · Signature
+# Chapter 4 · Silence
 
 > English script. Same sections, fenced blocks, choices and 【可交互：…】 keys as `../ch4-zuihoudetijiao.md`. Terminal screens are in-world English and copied as they are.
 > 2046-07-24 late night to 08-02 small hours. Yao is gender-neutral.

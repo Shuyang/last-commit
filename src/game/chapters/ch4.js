@@ -1,4 +1,4 @@
-// 第四章 · 签名 (docs/script/ch4-zuihoudetijiao.md)
+// 第四章 · 沉默 (docs/script/ch4-zuihoudetijiao.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, waitFor, waitUse } from '../director.js'
@@ -20,7 +20,7 @@ export default async function chapter4() {
   })
   G().set({ flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: false } })
   if (cp(0)) {
-    await card('第四章 · 签名', '2046 年 7 月 24 日 · 深夜')
+    await card('第四章 · 沉默', '2046 年 7 月 24 日 · 深夜')
     await fade(0, 1400)
 
     // 4-1 the login

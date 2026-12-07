@@ -1,4 +1,4 @@
-// 第二章 · 巡园 (docs/script/ch2-xunyuan.md)
+// 第二章 · 信号 (docs/script/ch2-xunyuan.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse } from '../director.js'
@@ -14,7 +14,7 @@ export default async function chapter2() {
   setupChapter(2, { date: '2046-06-15', battery: 100, // charged overnight in the RV (testers: dropped to 72 under a ⚡)
     fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 } })
   if (cp(0)) {
-    await card('第二章 · 巡园', '2046 年 6 月 15 日')
+    await card('第二章 · 信号', '2046 年 6 月 15 日')
     await fade(0, 1400)
 
     // 2-1 which pole

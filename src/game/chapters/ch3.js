@@ -1,4 +1,4 @@
-// 第三章 · 习惯 (docs/script/ch3-xiguan.md)
+// 第三章 · 山火季 (docs/script/ch3-xiguan.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, objective, play, popup, setTarget, sleep, things, montage, waitFor, waitUse } from '../director.js'
@@ -16,7 +16,7 @@ export default async function chapter3() {
   G().flag('b23Open')
   G().flag('cabinetMoved', false)
   if (cp(0)) {
-    await card('第三章 · 习惯', '2046 年 7 月 4 日')
+    await card('第三章 · 山火季', '2046 年 7 月 4 日')
     await fade(0, 1400)
 
     // 3-1 B23 2F
