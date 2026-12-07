@@ -165,9 +165,10 @@ export default async function chapter5() {
     await listen('5-12/第三节', { auto: true })
     const four = ircNodes('5-12/第四节')
     await play(four.slice(0, 3))
-    G().set({ dimitriLive: true })
+    // the md's long pause: input stays open; a soft placeholder says so (testers read 15 s of nothing as a hang)
+    G().set({ dimitriLive: true, inputHint: '（他没再打字。你可以说点什么，也可以就这么等着。）' })
     const typed = await freeText(15000)
-    G().set({ dimitriLive: false })
+    G().set({ dimitriLive: false, inputHint: null })
     if (typed) {
       await sleep(1200)
       say('dimitri', '嗯')
