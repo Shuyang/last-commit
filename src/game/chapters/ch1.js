@@ -7,7 +7,7 @@ import { block, examine } from '../../story/script.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
-import { closeLid, cutToRv, lieDown, openLid, pick } from './common.js'
+import { closeLid, cutToRv, lieDown, openLid, pick, sitOnRvBed } from './common.js'
 
 // 1-5 (script 12-06): a few seconds after the bot's checklist Dimitri says hello, then naps.
 // Played while the Prismbook is still open on first boot; if it was closed first, at the next
@@ -161,13 +161,14 @@ export default async function chapter1() {
     await solarRepair()
 
     objective('等它充一会儿电')
-    hint('坐到车里的长椅上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
+    hint('坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
     const rvbed = things.get('rvbed')
     let waited = false
     const sitWait = (async () => {
       await waitUse('rvbed', '坐下等', { replace: true })
       if (waited) return
-      G().set({ sitting: true })
+      sitOnRvBed()
+      await sleep(1500)
       await fade(1, 1200)
       // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
       G().set({ time: 'day', clock: '16:40' })

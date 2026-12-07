@@ -101,19 +101,25 @@ export async function closeLid() {
   G().set({ lidCue: null })
 }
 
-// Lying down on the RV bench: low eye on the bench, looking along the van towards the window
-// (testers: "躺下" showed nothing, the player stood in the dark RV)
 // Basement cot (Shuyang 12-07: sitting didn't change the view). Glide onto the cot and drop the eye
 // to seat (or pillow) height, facing the desk with the machine.
 export function sitOnCot({ lying = false } = {}) {
   const b = ROOMS.basement
-  const at = lying ? [b.x + 3.0, 2.9, b.z - 3.6] : [b.x + 2.85, 1.12, b.z - 4.62]
-  G().set({ sitting: true, lying, face: { at, stand: [b.x + 4.6, b.z - 2.85], glide: true, dur: 1.2, n: Math.random() } })
+  // sit: on the cot's edge, eye at seat height, facing the desk. lie: head on the cot, looking up at
+  // the ceiling where the machine's green light blinks (Shuyang 12-07: the two looked the same)
+  const at = lying ? [b.x + 3.3, 3.2, b.z - 4.0] : [b.x + 2.85, 1.12, b.z - 4.62]
+  const stand = lying ? [b.x + 4.9, b.z - 3.4] : [b.x + 4.6, b.z - 2.85]
+  G().set({ sitting: true, lying, face: { at, stand, glide: true, dur: lying ? 1.6 : 1.2, n: Math.random() } })
+}
+
+// RV bed (12-07: it's a bed now, not a fold-down bench). Sit: on its edge, looking across the van at
+// the table and the window. Lie: head on the pillow, looking up at the ceiling and the window.
+export function sitOnRvBed() {
+  const r = ROOMS.rv
+  G().set({ sitting: true, lying: false, face: { at: [r.x + 0.35, 1.0, r.z + 2.6], stand: [r.x - 0.45, r.z - 2.3], glide: true, dur: 1.1, n: Math.random() } })
 }
 
 export function lieDown() {
-  const x = ROOMS.rv.x - 0.3 // beside the bench's collider, eye at bench height
-  const z = ROOMS.rv.z - 2.3
-  G().set({ sitting: true, lying: true, teleport: { pos: [x, z], yaw: 180 } })
-  setTimeout(() => G().set({ face: { at: [x + 0.2, 1.7, z + 3.5], stand: null, n: Math.random() } }), 120)
+  const r = ROOMS.rv
+  G().set({ sitting: true, lying: true, face: { at: [r.x + 0.5, 2.25, r.z - 0.6], stand: [r.x - 0.7, r.z - 2.9], glide: true, dur: 1.6, n: Math.random() } })
 }

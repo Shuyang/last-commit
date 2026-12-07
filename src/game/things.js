@@ -86,7 +86,7 @@ export function registerThings() {
   // ---- the RV ----
   thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, door: true, face: false, prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, prompt: '出去', onUse: () => exitRoom('rv') })
-  thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下' , text: ['长椅可以翻下来当床。'] })
+  thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张窄床，叠着一条条纹毯子。'] })
   // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them
   const drawer = (id, flag, x, y, z, lines) => {
     thing({ id, where: 'rv', pos: rp('rv', x, y, z), range: 1.6, prompt: '拉开抽屉', when: (s) => !s.flags[flag], onUse: async () => { sfx('pickup'); G().flag(flag); await popup(lines) } })

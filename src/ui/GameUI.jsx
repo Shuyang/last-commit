@@ -413,7 +413,7 @@ export function GameUI() {
     <>
       {s.phase === 'title' && <TitleScreen />}
       {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && <div className={`crosshair ${s.focus ? 'active' : ''}`} />}
-      {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && !s.frozen && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
+      {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && !s.frozen && !s.sitting && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
       {s.phase === 'play' && <Guide />}
       {s.phase === 'play' && <Pick />}
       {!s.cinema && <Compass />}

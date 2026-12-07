@@ -229,7 +229,7 @@ export function Player() {
     }
     const bobY = moving ? Math.sin(bob.current) * 0.045 : 0
     const ground = s.where === 'outside' ? heightAt(camera.position.x, camera.position.z) : 0
-    const eye = (s.floorY || 0) + ground + (s.lying ? 0.95 : s.sitting ? 1.15 : s.where === 'roof' ? 1.4 : EYE) // crouched a little on the RV roof
+    const eye = (s.floorY || 0) + ground + (s.lying ? 0.72 : s.sitting ? 1.05 : s.where === 'roof' ? 1.4 : EYE) // crouched a little on the RV roof
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, eye + bobY, 0.25)
 
     const lp = (window.__lcLastPos ||= { q: new THREE.Quaternion() })
