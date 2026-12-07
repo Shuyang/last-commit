@@ -6,6 +6,7 @@ import { eggLines, gotLine, takeEgg } from './names.js'
 
 export { sleep } from './events.js'
 import { sleep } from './events.js'
+import { L } from './i18n.js'
 
 // ---- interactables -------------------------------------------------------
 // The world registers what can be looked at; the story decides what's active.
@@ -174,9 +175,16 @@ export async function popup(lines, title, style) {
   await waitFor('popupClosed')
 }
 
+// time to read a line: CJK by character, English by word
+export function readMs(l) {
+  const cjk = (l.match(/[\u3400-\u9fff]/g) || []).length
+  const words = l.replace(/[\u3400-\u9fff]/g, ' ').split(/\s+/).filter(Boolean).length
+  return Math.min(7000, Math.max(2600, 1400 + cjk * 130 + words * 330))
+}
 export async function caption(text, ms = 3000) {
   G().set({ caption: text })
-  await sleep(ms)
+  // English runs longer than the Chinese the timing was set for (EN blind run: lines timed out)
+  await sleep(G().lang === 'en' ? Math.max(ms, readMs(L(text))) : ms)
   if (G().caption === text) G().set({ caption: null })
 }
 

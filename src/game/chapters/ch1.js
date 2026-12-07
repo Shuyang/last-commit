@@ -187,7 +187,9 @@ export default async function chapter1() {
     await solarRepair()
 
     objective('等它充一会儿电')
-    hint('坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
+    // EN blind run: stuck on the roof for minutes looking for the way down
+    if (G().where === 'roof') hint('先下车顶：梯子在车尾那头，走过去按 E。再坐到车里的床上等它充好电')
+    else hint('坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
     const rvbed = things.get('rvbed')
     let waited = false
     const sitWait = (async () => {
@@ -221,6 +223,7 @@ export default async function chapter1() {
     // 1-5 first boot
     objective('打开 Prismbook')
     await openLid('按 B 打开 Prismbook，Esc 合上', 'open')
+    objective('') // EN blind run: "Open the Prismbook" stayed up with it open
     await bootAndLdap()
     await irc('1-5', { to: 1 })
     G().set({
@@ -323,6 +326,8 @@ export default async function chapter1() {
       let done = false
       ;(async () => {
         let m = null
+        await sleep(100) // after arrive('rv') has set its mark, so the light mark is on top
+        let far = 0 // the trail only moves forward (blind run: the mark flipped between two lights)
         while (!done) {
           let near = 0
           let bd = Infinity
@@ -330,9 +335,16 @@ export default async function chapter1() {
             const d = Math.hypot(x - player.x, z - player.z)
             if (d < bd) { bd = d; near = i }
           })
-          const [tx, tz] = SOLAR_PATH[Math.min(SOLAR_PATH.length - 1, near + 2)]
-          if (!m || m.x !== tx) { clearTarget(m); m = setTarget(tx, tz, 'go') }
-          if (near >= SOLAR_PATH.length - 2 || G().where === 'rv') break
+          far = Math.max(far, near)
+          // close to the RV: leave the compass on the RV door itself
+          if (Math.hypot(player.x + 42.6, player.z - 26.6) < 18) break
+          const [tx, tz] = SOLAR_PATH[Math.min(SOLAR_PATH.length - 1, far + 2)]
+          if (!m || m.x !== tx) {
+            clearTarget(m)
+            m = setTarget(tx, tz, 'go')
+            m.distTo = { x: -42.6, z: 26.6 } // the number counts down to the RV, not to the next light
+          }
+          if (far >= SOLAR_PATH.length - 2 || G().where === 'rv') break
           await sleep(500)
         }
         clearTarget(m)

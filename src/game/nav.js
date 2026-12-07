@@ -1,6 +1,9 @@
 // Compass steering: when a building stands between the player and the target, point at
 // the corner to walk around instead of straight through the wall (blind playtest 12-06).
-import { BUILDINGS } from '../world/layout.js'
+import { BUILDINGS as B, RV } from '../world/layout.js'
+
+// the RV counts too (EN blind run: the RV mark pointed through its body from the west side)
+const BUILDINGS = [...B, { id: 'RV', x: RV.x, z: RV.z, w: 2.6, d: 8.2 }]
 
 const PAD = 3 // metres of clearance around a footprint
 

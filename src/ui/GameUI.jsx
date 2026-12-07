@@ -207,7 +207,8 @@ function Compass() {
           const aim = where === 'outside' ? steer(player.x, player.z, goal.x, goal.z) : goal
           const dx = aim.x - player.x
           const dz = aim.z - player.z
-          const dist = Math.hypot(goal.x - player.x, goal.z - player.z)
+          const dg = t.distTo || goal
+          const dist = Math.hypot(dg.x - player.x, dg.z - player.z)
           const to = (Math.atan2(-dx, -dz) * 180) / Math.PI
           const rel = wrap(yaw - to)
           const hide = dist < (t.kind === 'use' ? 2.5 : 4)

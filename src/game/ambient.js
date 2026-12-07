@@ -108,7 +108,10 @@ async function show(a) {
     for (const l of a.lines) {
       say(l)
       if (skip) continue
-      const ms = Math.min(3600, Math.max(2200, 1200 + l.length * 70))
+      // reading time: CJK by character, English by word (EN blind run: lines timed out mid-read)
+      const cjk = (l.match(/[\u3400-\u9fff]/g) || []).length
+      const words = l.replace(/[\u3400-\u9fff]/g, ' ').split(/\s+/).filter(Boolean).length
+      const ms = Math.min(7000, Math.max(2600, 1400 + cjk * 130 + words * 330))
       const t0 = performance.now()
       const open = G().lid // Prismbook open: the line is just in the chat
       if (!open) G().set({ caption: l })

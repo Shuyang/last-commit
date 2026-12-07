@@ -13,6 +13,7 @@ export const EN = {
   "车里的抽屉里有电工胶带": "There's electrical tape in a drawer inside",
   "用胶带把线接上": "Tape the cable back together",
   "回到车顶，把线接上": "Back up on the roof, splice the cable",
+  "先下车顶：梯子在车尾那头，走过去按 E。再坐到车里的床上等它充好电": "Climb down first: the ladder's at the back end, walk over and press E. Then sit on the bed inside to wait for the charge",
   "看看车顶。梯子在车尾，罗盘会指过去": "Check the roof. The ladder's at the back; follow the compass",
   "第一章 · 下一任巡护员": "Chapter 1 · The Next Ranger",
   "门卫亭的窗台上好像压着一张纸": "There's a sheet of paper on the guard booth ledge",

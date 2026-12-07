@@ -118,7 +118,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'ladderdown', where: 'roof', pos: [-44.8, 4.55, 22.2], range: 2.8, face: false, easy: true, prompt: '下去',
+    id: 'ladderdown', where: 'roof', pos: [-44.8, 4.55, 22.2], range: 2.8, size: [1.6, 1.6, 1.2], face: false, easy: true, prompt: '下去',
     onUse: async () => {
       sfx('ladder')
       await fade(1, 300)
@@ -140,7 +140,7 @@ export function registerThings() {
       }
       return popup(s.flags.panelClean || s.chapter > 1 ? ['太阳能板擦干净了，能照见天上的云。'] : ['太阳能板上积了一层灰和几片叶子。'])
     } })
-  thing({ id: 'wire', where: 'roof', pos: [RV.x + 0.75, 3.7, RV.z + 2.1], range: 2.5,
+  thing({ id: 'wire', where: 'roof', pos: [RV.x + 0.75, 3.7, RV.z + 2.1], range: 2.5, size: [0.9, 1.3, 0.9], // EN blind run: needed looking straight down
     prompt: (s) => (fixing(s) && s.flags.tapeTaken ? '用胶带把线接上' : '看线头'),
     onUse: async () => {
       const s = G()
