@@ -252,7 +252,8 @@ export function Player() {
         if ((t.where || 'outside') !== s.where || !isActive(t)) continue
         toTarget.set(t.pos[0] - camera.position.x, t.pos[1] - camera.position.y, t.pos[2] - camera.position.z)
         const dist = toTarget.length()
-        if (dist > t.range * 1.35) continue
+        const reach = t.range > 4 ? t.range : 2.6 // one reach for everything; only far views (the plaza screen) differ
+        if (dist > reach + 1.5) continue
         // no prompts through walls (the B23 printer behind the stairwell partition)
         // doors sit in their wall: the wall itself doesn't hide them (playtest: B23 door prompt only from 3 m back)
         // things flat on a wall (papers, plaques, screens) only from in front of them (Shuyang 12-07: the
@@ -262,26 +263,54 @@ export function Player() {
         if (nrm) {
           const vx = camera.position.x - t.pos[0]
           const vz = camera.position.z - t.pos[2]
-          if ((vx * nrm[0] + vz * nrm[1]) / ((Math.hypot(vx, vz) || 1) * (Math.hypot(nrm[0], nrm[1]) || 1)) < 0.3) continue
+          if ((vx * nrm[0] + vz * nrm[1]) / ((Math.hypot(vx, vz) || 1) * (Math.hypot(nrm[0], nrm[1]) || 1)) < 0) continue // never from behind; oblique is fine if the crosshair is on it
         }
         if (!t.door && sightBlocked(camera.position.x, camera.position.z, t.pos[0], t.pos[2], walls)) continue
-        // what the story is waiting on is easier to hit and wins over neighbours (e.g. the RV bench drawers);
-        // and it only needs the right heading, not looking down at it (wires, fallen lamp, the dig spot)
-        // easy: heading-only up close too (the roof ladder: "下去" only showed aimed at the rail top)
+        // Crosshair ray against the thing's (padded) box, like most first-person games (Shuyang 12-07:
+        // "物品在屏幕的像素范围是不是在屏幕中心附近"). Size and facing come for free: a sheet seen edge-on
+        // is a thin sliver that the crosshair hardly touches. Boxes: t.size [w, h, d] or by range
+        // (small 0.35 m, medium 0.6 m, big 1 m); wall things are 8 cm thick along their normal.
         const w = isWanted(t.id) || t.easy
-        let d = toTarget.normalize().dot(fwd)
-        // heading-only only up close (playtest: "拉开抽屉" floated while aiming at a far wall)
-        if (w && dist < 3) {
+        const sz = t.size || (t.range <= 1.7 ? [0.35, 0.35, 0.35] : t.range <= 2.5 ? [0.6, 0.6, 0.6] : [1, 1.2, 1])
+        const pad = 0.12 + (w ? 0.25 : 0) + (focus.current === t.id ? 0.1 : 0) // story targets easier; sticky
+        let ax
+        if (nrm) {
+          const l = Math.hypot(nrm[0], nrm[1]) || 1
+          const nx = nrm[0] / l
+          const nz = nrm[1] / l
+          ax = [[nx, 0, nz, 0.05], [-nz, 0, nx, sz[0] / 2 + pad], [0, 1, 0, sz[1] / 2 + pad]]
+        } else ax = [[1, 0, 0, sz[0] / 2 + pad], [0, 1, 0, sz[1] / 2 + pad], [0, 0, 1, sz[2] / 2 + pad]]
+        const ox = camera.position.x - t.pos[0]
+        const oy = camera.position.y - t.pos[1]
+        const oz = camera.position.z - t.pos[2]
+        let t0 = -Infinity
+        let t1 = Infinity
+        for (const [x, y, z, e] of ax) {
+          const o = ox * x + oy * y + oz * z
+          const dd = fwd.x * x + fwd.y * y + fwd.z * z
+          if (Math.abs(dd) < 1e-6) {
+            if (Math.abs(o) > e) { t0 = Infinity; break }
+            continue
+          }
+          const a1 = (-e - o) / dd
+          const a2 = (e - o) / dd
+          t0 = Math.max(t0, Math.min(a1, a2))
+          t1 = Math.min(t1, Math.max(a1, a2))
+        }
+        let hit = t1 >= Math.max(t0, 0) ? Math.max(t0, 0) : Infinity
+        // easy: the right heading is enough up close (the roof ladder: "下去" only showed aimed at the rail top)
+        if (hit === Infinity && t.easy && dist < 3) {
           const hx = t.pos[0] - camera.position.x
           const hz = t.pos[2] - camera.position.z
-          const hl = Math.hypot(hx, hz) || 1
-          const fl = Math.hypot(fwd.x, fwd.z) || 1
-          d = Math.max(d, (hx * fwd.x + hz * fwd.z) / (hl * fl))
+          if ((hx * fwd.x + hz * fwd.z) / ((Math.hypot(hx, hz) || 1) * (Math.hypot(fwd.x, fwd.z) || 1)) > 0.8) hit = dist
         }
-        // aim: things next to a path you walk past (the on-call roster on the stairwell wall) need a real look
-        const need = t.aim || (dist < 1.5 ? 0.55 : w ? 0.7 : 0.8)
-        const score = d - dist * 0.01 + (w ? 0.2 : 0)
-        if (d > need && score > bestScore) {
+        if (hit > reach) continue
+        // among the boxes the crosshair is on, the one whose centre it is closest to wins (neighbours on a
+        // shelf or a wall overlap a little), then the nearer one; what the story waits on wins ties
+        const along = ox * -fwd.x + oy * -fwd.y + oz * -fwd.z
+        const perp = Math.sqrt(Math.max(0, ox * ox + oy * oy + oz * oz - along * along))
+        const score = 100 - perp / Math.max(0.15, Math.min(sz[0], sz[1]) / 2 + 0.12) - hit * 0.05 + (w ? 0.5 : 0)
+        if (score > bestScore) {
           bestScore = score
           best = t.id
         }
