@@ -4,7 +4,8 @@ Twenty years from now, AI does all productive work, and Earth has become a human
 In the summer of 2046, volunteer ranger Yao Xu arrives at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
 chatting over IRC with former Logoog engineer Dimitri Volkov on an old Prismbook. Five chapters, approximately 75 minutes.
 
-[Play in your browser](https://shuyangl.com/last-commit/) · Desktop keyboard and mouse recommended.
+**Play in your browser:** [English](https://shuyangl.com/last-commit/en/) · [中文](https://shuyangl.com/last-commit/zh/)  
+Desktop keyboard and mouse recommended. Each link opens the game in that language; you can switch on the title screen.
 
 ## Screenshots
 
@@ -28,7 +29,7 @@ npm run dev
 
 Open the URL shown in your terminal (usually http://localhost:5173), then select **New game** or **Chapters** on the title screen.
 
-The interface supports Chinese and English. Story dialogue is currently available in Chinese only.
+The game is fully playable in English and Chinese. The language comes from the URL (`/en/` or `/zh/`); otherwise the last language you picked is used. Switch with the link on the title screen.
 
 - **Performance:** Add `?lite` to the URL to disable post-processing if the game runs slowly.
 - **Saving:** The game saves automatically at the start of each story segment. Your position and collected items are saved every three seconds. Select **Continue** on the title screen to resume.
@@ -55,7 +56,7 @@ You are offline whenever the Prismbook is closed. Wi-Fi is only available near r
 
 ## Story Scripts
 
-Dialogue is read directly from `docs/script/ch*.md`. The parser in `src/story/parse.js` handles code blocks, choices, and interaction markers (`【可交互】`).
+Dialogue is read directly from `docs/script/ch*.md` (Chinese) and `docs/script/en/ch*.md` (English, same structure; a section missing there falls back to Chinese). The parser in `src/story/parse.js` handles code blocks, choices, and interaction markers (`【可交互】`).
 Editing dialogue in the scripts updates it in the game. Preserve the script format:
 
 - Write one `<nick> text` line per message inside a code block.
@@ -63,7 +64,7 @@ Editing dialogue in the scripts updates it in the game. Preserve the script form
 - Use `**[A]**` followed by a code block for a branch.
 - Use `**（回到主线）**` to return to the main storyline.
 
-The Chinese markers above are part of the script syntax and should remain unchanged.
+The Chinese markers above are part of the script syntax and stay unchanged in both languages, as do the `【可交互：…】` labels, which the code uses as keys. Chinese text written in the game code (objectives, hints, prompts) gets its English in `src/game/en.js`.
 
 ## Project Structure
 
@@ -73,14 +74,14 @@ The Chinese markers above are part of the script syntax and should remain unchan
 - `src/game/`: Game logic: `store.js` for state; `director.js` for story utilities (interactions, pop-ups, fades, and time jumps); `irc.js` for dialogue playback; `shell.js` for the basement machine's simulated terminal and Git; `things.js` for all interactable objects; and `chapters/ch1-6.js` for chapter flow (`ch6.js` is the second half of Chapter 5).
 - `src/ui/`: Title screen, HUD, and Prismbook (IRC / Terminal / Notes / LDAP login at startup).
 - `src/world/Rooms.jsx`: Interiors: the RV, B21 lobby, B23 second floor, and B23 basement. These are placed far outside the campus and reached by teleporting.
-- `src/world/StoryProps.jsx`: South gate and minibus, AP boxes, fallen lamppost, RV rooftop wiring, plant information signs, B23 vent, and basement door.
-- `src/Player.jsx`: First-person movement, basic collision detection, and sticky-note interaction detection.
+- `src/world/StoryProps.jsx`: South gate, AP boxes, fallen lamppost, RV rooftop wiring, plant information signs, B23 vent, and basement door.
+- `src/Player.jsx`: First-person movement, basic collision detection, and crosshair targeting for interactions.
 - `src/Atmosphere.jsx`: Gradient sky, distant mountains and golden grassy slopes, distant canopy-roofed buildings and amphitheater tent, fog, sunlight, and floating dust.
 - `src/world/layout.js`: Building, road, and prop positions and colliders. Edit this file to change the layout.
-- `src/world/Buildings.jsx`: B21–B25 office buildings (curved metal roofs, glass atriums, sunshades, colorful stair towers, and glass skybridges), vines, and the collapsed B24.
+- `src/world/Buildings.jsx`: B21–B25 office buildings (curved metal roofs, glass atriums, sunshades, colorful stair towers, and skybridges), vines, and the collapsed B24.
 - `src/world/RV.jsx`: Yao Xu's RV trailer and the old parking lot.
-- `src/world/Dino.jsx`: The dinosaur skeleton Lao Dan, its plinth, and flamingos.
-- `src/world/Nature.jsx`: Ground, roads, trees (coast live oaks, redwoods, plane trees, Chinese pistaches, olives, a few Canary Island pines, and crape myrtles in the fountain), windblown grass, wildflowers, fallen leaves, and rocks.
+- `src/world/Dino.jsx`: The dinosaur skeleton Old Dan, its plinth, and flamingos.
+- `src/world/Nature.jsx`: Ground, roads, trees (coast live oaks, redwoods, plane trees, Chinese pistaches, olives, a few Canary Island pines, and the crape myrtle in the fountain), windblown grass, wildflowers, fallen leaves, and rocks.
 - `src/world/Props.jsx`: Campus signs, fountain, benches, lampposts, abandoned belongings, and sticky notes.
 - `src/world/textures.js`: Procedural textures for grass, concrete, walls, vines, and signs.
 
