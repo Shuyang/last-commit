@@ -65,14 +65,20 @@ export default async function chapter3() {
       // the compass shows the next one (playtest: the card had no marker)
       const bc = things.get('bdaycard')
       const cm = !G().flags.cardNames && bc ? setTarget(bc.pos[0], bc.pos[2], 'use', 'office') : null
+      // every item left gets a mark (EN blind run: the badge took 15 min to find)
+      const dms = Object.fromEntries(Object.keys(DESK_NAMES).filter((k) => !G().flags['desk_' + k]).map((k) => {
+        const th = things.get(k)
+        return [k, th ? setTarget(th.pos[0], th.pos[2], 'use', th.where || 'office') : null]
+      }))
       const dk = things.get('desk6')
       const dm6 = !G().flags.desk_desk6 && dk ? setTarget(dk.pos[0], dk.pos[2], 'use', 'office') : null
       await Promise.all([
-        ...Object.entries(DESK_NAMES).map(([k, v]) => (G().flags['desk_' + k] ? null : waitFor('tick', () => G().flags['desk_' + k]).then(() => t.done(v)))),
+        ...Object.entries(DESK_NAMES).map(([k, v]) => (G().flags['desk_' + k] ? null : waitFor('tick', () => G().flags['desk_' + k]).then(() => { t.done(v); clearTarget(dms[k]) }))),
         G().flags.desk_desk6 ? null : waitFor('tick', () => G().flags.desk_desk6).then(() => { t.done('窗边第六张桌子'); clearTarget(dm6) }),
         G().flags.cardNames ? null : waitFor('tick', () => G().flags.cardNames).then(() => { t.done('显示器底下的生日卡'); clearTarget(cm) }),
       ])
       clearTarget(dm6)
+      Object.values(dms).forEach(clearTarget)
     }
     objective('')
     // let the last popup ("获得 N 个名字") close before the cut (playtest: it sat over the night card)
@@ -159,7 +165,13 @@ export default async function chapter3() {
     // 3-5 the door
     objective('去 B23 东侧楼梯，下到底，把 Prismbook 贴在门边的读卡器上')
     await closeLid()
+    // EN blind run: the objective still said "hold it to the reader" after the reader went green
+    let inBase = false
+    waitFor('tick', () => inBase || G().flags.badged).then(() => {
+      if (!inBase) objective('读卡器绿了。推开楼梯底下的门')
+    })
     await arrive('basement')
+    inBase = true
     objective('')
     G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
     // once only (r26: Continue replayed it)

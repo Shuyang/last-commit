@@ -56,6 +56,13 @@ export function L(text) {
     const parts = text.split(' · ').map(L)
     if (parts.some((p, i) => p !== text.split(' · ')[i])) return parts.join(' · ')
   }
+  // a checklist after a prefix: '走之前再看看：草帽' → each half on its own
+  const ci = text.indexOf('：')
+  if (ci > 0 && ci < text.length - 1) {
+    const a = L(text.slice(0, ci + 1))
+    const b = L(text.slice(ci + 1))
+    if (a !== text.slice(0, ci + 1) && b !== text.slice(ci + 1)) return a + ' ' + b
+  }
   MISSING.add(text) // window.__lcMissingEn: Chinese still showing in the English game
   return text
 }

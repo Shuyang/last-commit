@@ -84,8 +84,8 @@ export function registerThings() {
   })
 
   // ---- the RV ----
-  thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, door: true, face: false, prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
-  thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, prompt: '出去', onUse: () => exitRoom('rv') })
+  thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, size: [0.6, 2.2, 1.3], door: true, face: false, /* the whole door (EN blind run: needed ~1 m and an angle) */ prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
+  thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, size: [0.4, 2.0, 1.0], /* door height: no looking down to leave */ prompt: '出去', onUse: () => exitRoom('rv') })
   thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张窄床，叠着一条条纹毯子。'] })
   // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them
   // `open` = where the pulled-out drawer's front panel is, so 关上 is aimed at the front and what lies

@@ -146,6 +146,7 @@ export const EN = {
   "键盘": "Keyboard",
   "窗边第六张桌子": "The sixth desk by the window",
   "显示器底下的生日卡": "Birthday card under the monitor",
+  "读卡器绿了。推开楼梯底下的门": "The reader's green. Push open the door at the bottom of the stairs",
   "走之前再看看：": "One more look before you go:",
   "再待一会儿，自己走回去": "Stay a while, then walk back",
   "晚上了。问问老季": "Evening. Ask Dimitri",
