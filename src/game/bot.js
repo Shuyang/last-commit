@@ -4,7 +4,7 @@ import { block, ircNodes } from '../story/script.js'
 
 // What happens when the player types freely into #campus-watch.
 // ranger-bot only knows three commands. Dimitri answers only in scripted scenes.
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+import { sleep } from './events.js'
 
 export async function freeLine(text) {
   const s = G()

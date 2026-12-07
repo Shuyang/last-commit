@@ -12,15 +12,39 @@ export function on(fn) {
   return () => listeners.delete(fn)
 }
 
+// Quitting to the title without a page reload (Shuyang 12-07: "为什么每次返回主界面都要重新
+// loading"): the running story is cancelled by bumping run.gen. Every waitFor and sleep of the
+// old run then rejects with ABORT, which unwinds the chapter scripts; startGame swallows it.
+export const run = (globalThis.__lcRun ||= { gen: 0 })
+export const ABORT = (globalThis.__lcAbort ||= Object.assign(new Error('run aborted'), { name: 'LcAbort' }))
+if (typeof window !== 'undefined' && !globalThis.__lcAbortHook) {
+  globalThis.__lcAbortHook = true
+  window.addEventListener('unhandledrejection', (e) => { if (e.reason === ABORT) e.preventDefault() })
+}
+export function abortRun() {
+  run.gen++
+  emit('abort')
+}
+
 export function waitFor(type, pred = () => true) {
-  return new Promise((resolve) => {
+  const g = run.gen
+  return new Promise((resolve, reject) => {
+    if (g !== run.gen) return reject(ABORT)
     const off = on((t, d) => {
-      if (t === type && pred(d)) {
+      if (t === 'abort') {
+        off()
+        reject(ABORT)
+      } else if (t === type && pred(d)) {
         off()
         resolve(d)
       }
     })
   })
+}
+
+export function sleep(ms) {
+  const g = run.gen
+  return new Promise((resolve, reject) => setTimeout(() => (g === run.gen ? resolve() : reject(ABORT)), ms))
 }
 
 // Live player position, written by the Player every frame (not React state).

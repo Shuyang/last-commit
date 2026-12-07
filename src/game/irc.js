@@ -1,7 +1,7 @@
 import { G, useGame } from './store.js'
 import { emit, waitFor } from './events.js'
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+import { sleep } from './events.js'
 
 // Wait until the lid is open and there is signal (for live conversations).
 // While waiting, the HUD shows why (lidCue): lid closed, no signal, or the terminal tab.

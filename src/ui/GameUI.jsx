@@ -7,6 +7,7 @@ import { keys, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
 import { toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
+import { quitToTitle } from '../game/run.js'
 
 export function lockPointer() {
   const c = document.querySelector('canvas')
@@ -383,7 +384,7 @@ function Pause() {
         <p className="eyebrow">{t('paused')}</p>
         <button className="btn">{t('clickResume')}</button>
         <Controls />
-        <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); location.reload() }}>
+        <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); quitToTitle() }}>
           {t('back')}
         </button>
       </div>

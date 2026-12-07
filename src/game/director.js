@@ -4,7 +4,8 @@ import { play } from './irc.js'
 import { ircNodes } from '../story/script.js'
 import { eggLines, gotLine, takeEgg } from './names.js'
 
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+export { sleep } from './events.js'
+import { sleep } from './events.js'
 
 // ---- interactables -------------------------------------------------------
 // The world registers what can be looked at; the story decides what's active.

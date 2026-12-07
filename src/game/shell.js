@@ -7,7 +7,7 @@ import { mulberry32 } from '../world/random.js'
 import { CATALOG } from './names.js'
 
 const out = (t) => G().termPrint(t)
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+import { sleep } from './events.js'
 
 const PASSWORDS = ['紫薇', 'crape myrtle', 'crapemyrtle', 'lagerstroemia', 'crape-myrtle', 'lagerstroemia indica']
 

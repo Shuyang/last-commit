@@ -1,4 +1,6 @@
-import { G } from './store.js'
+import { G, INITIAL, useGame } from './store.js'
+import { ABORT, abortRun } from './events.js'
+import { stopCreditsMusic } from './music.js'
 import { DEFAULT_APS } from '../world/layout.js'
 import { registerThings } from './things.js'
 import { card, clearAllTargets, fade, sleep } from './director.js'
@@ -167,22 +169,33 @@ export async function startGame(ch, save) {
   if (save) G().set({ nick: save.nick, firstNick: save.firstNick, names: save.names || [], flags: save.flags || {}, notes: save.notes || [] })
   resume = save && save.section > 0 && save.snap ? save : null
   G().set({ phase: 'play', fade: 1, loading: true })
-  for (let c = ch; c <= 6; c++) {
-    if (!resume) saveGame(c)
-    let mod
-    try {
-      mod = await CHAPTERS[c]()
-    } catch (e) {
-      console.error(e)
-      break
+  try {
+    for (let c = ch; c <= 6; c++) {
+      if (!resume) saveGame(c)
+      const mod = await CHAPTERS[c]()
+      if (!mod.default) {
+        await card(t('ch')[c], '（这一章还没做完）', 4000)
+        break
+      }
+      await mod.default()
     }
-    if (!mod.default) {
-      await card(t('ch')[c], '（这一章还没做完）', 4000)
-      break
-    }
-    await mod.default()
+    await fade(1, 1500)
+    await sleep(1500)
+  } catch (e) {
+    if (e === ABORT) return // quitToTitle already reset everything
+    console.error(e)
   }
-  await fade(1, 1500)
-  await sleep(1500)
-  location.reload()
+  quitToTitle()
+}
+
+// Back to the title without reloading the page (the world, textures and shaders stay loaded).
+export function quitToTitle() {
+  abortRun()
+  running = false
+  resume = null
+  stopCreditsMusic(1)
+  clearAllTargets()
+  const keep = { lang: G().lang }
+  useGame.setState({ ...INITIAL, ...keep, phase: 'title', fade: 0, loading: false }, true)
+  document.exitPointerLock?.()
 }

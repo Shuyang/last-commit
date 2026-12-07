@@ -111,3 +111,5 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
 })))
 
 export const G = () => useGame.getState()
+// the state as it was before any game started (quitting to the title resets to it)
+export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
