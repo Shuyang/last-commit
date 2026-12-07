@@ -100,7 +100,7 @@ kbd {
 /* with the Prismbook open the hint sits above it, not under it (testers couldn't read it) */
 .hint.over-lid { bottom: auto; top: 3.5%; background: rgba(20, 16, 10, 0.8); }
 .toast { position: fixed; left: 50%; top: 30%; transform: translateX(-50%); padding: 8px 18px; background: rgba(20, 16, 10, 0.7); font-size: 14px; z-index: 13; }
-.caption { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); font-size: 18px; text-shadow: 0 1px 4px #000; z-index: 31; pointer-events: none; text-align: center; max-width: 80vw; }
+.caption { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); font-size: 18px; text-shadow: 0 1px 4px #000; z-index: 31; pointer-events: none; text-align: center; max-width: 80vw; text-wrap: balance; }
 .caption.typed { font-family: ui-monospace, Menlo, monospace; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.45; background: rgba(8,8,10,0.6); padding: 10px 20px; border-radius: 4px; animation: fadein 0.35s; }
 .caption.typed .nick.dim { color: #e9b872; }
 .caption.typed .nick.me { color: #8fc7d8; }
@@ -222,8 +222,8 @@ kbd {
 @keyframes resume-in { to { opacity: 0.85; } }
 
 /* compact time skip: the day's chat over the picture, and the date in a corner */
-.ticker { position: fixed; left: 4vw; bottom: 9vh; max-width: 56vw; z-index: 31; pointer-events: none; font-family: ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.55; }
-.ticker .tk { background: rgba(8,8,10,0.55); padding: 2px 10px; margin-top: 3px; border-radius: 3px; width: fit-content; animation: fadein 0.35s; text-shadow: 0 1px 3px #000; }
+.ticker { position: fixed; left: 4vw; bottom: 9vh; max-width: min(90vw, 1100px); z-index: 31; pointer-events: none; font-family: ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.55; }
+.ticker .tk { background: rgba(8,8,10,0.55); padding: 2px 10px; margin-top: 3px; border-radius: 3px; width: fit-content; max-width: 100%; text-wrap: pretty; animation: fadein 0.35s; text-shadow: 0 1px 3px #000; }
 .ticker .stamp { opacity: 0.5; }
 .ticker .nick.dim { color: #e9b872; }
 .ticker .nick.me { color: #8fc7d8; }
