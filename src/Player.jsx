@@ -168,14 +168,30 @@ export function Player() {
     }
     // montage camera: jump to the shot, then drift slowly
     if (s.shot) {
-      const { pos, look, drift = [0, 0, 0] } = s.shot
+      const { pos, look, drift = [0, 0, 0], path } = s.shot
       if (shotRef.current !== s.shot) {
         shotRef.current = s.shot
         if (pos) camera.position.set(...pos) // no pos: start from where the camera is (no jump)
+        shotRef.t = 0
+        shotRef.from = camera.position.toArray()
       }
-      camera.position.x += drift[0] * dt
-      camera.position.y += drift[1] * dt
-      camera.position.z += drift[2] * dt
+      if (path) {
+        // keyed camera move [[t, x, y, z], ...], Catmull-Rom through the keys; key 0 = where the camera was
+        shotRef.t += dt
+        const K = [[0, ...shotRef.from], ...path]
+        const t = Math.min(shotRef.t, K[K.length - 1][0])
+        let i = 0
+        while (i < K.length - 2 && t > K[i + 1][0]) i++
+        const k = (t - K[i][0]) / Math.max(1e-6, K[i + 1][0] - K[i][0])
+        const P = (j) => K[Math.max(0, Math.min(K.length - 1, j))]
+        const [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)]
+        const cr = (n) => 0.5 * (2 * b[n] + (-a[n] + c[n]) * k + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * k * k + (-a[n] + 3 * b[n] - 3 * c[n] + d[n]) * k * k * k)
+        camera.position.set(cr(1), cr(2), cr(3))
+      } else {
+        camera.position.x += drift[0] * dt
+        camera.position.y += drift[1] * dt
+        camera.position.z += drift[2] * dt
+      }
       if (look) camera.lookAt(...look)
       return
     }

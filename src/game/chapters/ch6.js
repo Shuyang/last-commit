@@ -18,6 +18,7 @@ const SCREEN_AT = [SC.x, 7.2, SC.z]
 // its foot (and the fox, Shuyang 12-07: never saw it) is in frame
 const VIEW_AT = [SC.x, 4.6, SC.z]
 const VIEW_ZOOM = 60
+const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0]]
 const VIEW = [0, SC.z + 10.8] // south edge of the B23 entrance paving, facing the screen (Shuyang 12-06)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
@@ -343,7 +344,9 @@ export default async function chapter6() {
       // make the scroll.js choice visible (playtest: "loop" looked the same as black)
       caption('最后一个名字过去，又从第一个开始。这样不会挂。', 4500)
       await sleep(3000)
-      G().set({ frozen: true, shot: { pos: null, look: null, drift: [0, 0.35, 1.6] } })
+      // pull back south and rise so the camera skims just over the crape myrtle's blossoms
+      // instead of going through them (user 12-07); the tree is at (0, 0), crown top ≈ 6.2 m
+      G().set({ frozen: true, shot: { pos: null, look: null, path: MYRTLE_PASS } })
       await sleep(4500)
       for (let a = 1; a >= 0; a -= 0.05) { G().set({ screenCornerA: a }); await sleep(60) }
       G().set({ screenCorner: null })
