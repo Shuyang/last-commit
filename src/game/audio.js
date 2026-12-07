@@ -401,6 +401,9 @@ function onState(s) {
   last = { hasPrism: s.hasPrism, lid: s.lid, msgCount: s.messages.length, popup: s.popup, ending: s.ending, waiting }
 }
 
+// for music.js (the credits music shares the context and the master volume / mute)
+export const audioOut = () => (ctx ? { ctx, master } : null)
+
 export function toggleMute() {
   muted = !muted
   localStorage.setItem('lastcommit.mute', muted ? '1' : '0')

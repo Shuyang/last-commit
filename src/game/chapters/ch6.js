@@ -9,10 +9,15 @@ import { TOTAL, YEARS as NAME_YEARS, foundCount } from '../names.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { PLAZA_SCREEN as SC } from '../../world/PlazaScreenFable.jsx'
 import { openLid } from './common.js'
+import { startCreditsMusic, stopCreditsMusic } from '../music.js'
 import SCRIPT6 from '../../../docs/script/ch5-last-commit.md?raw'
 
 const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
 const SCREEN_AT = [SC.x, 7.2, SC.z]
+// the ending's fixed view: a little lower and wider than straight at the screen, so the paving at
+// its foot (and the fox, Shuyang 12-07: never saw it) is in frame
+const VIEW_AT = [SC.x, 4.6, SC.z]
+const VIEW_ZOOM = 60
 const VIEW = [0, SC.z + 10.8] // south edge of the B23 entrance paving, facing the screen (Shuyang 12-06)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
@@ -78,7 +83,7 @@ const HOLDS = [
 // the screen a few lines above the next name that matters; it scrolls at the normal slow speed up
 // to that name and holds. The found and chosen names are seen in a close-up.
 const SKY = ['dusk', 'sunset', 'blue', 'night']
-const END_FOX = { pos: [2.6, SC.z + 7.5], yaw: Math.PI, pose: 'sit', y: 0.12 }
+const END_FOX = { pos: [1.1, SC.z + 4.2], yaw: Math.PI + 0.15, pose: 'sit', y: 0.02 } // at the screen's foot, in the glow, facing the player
 // Dimitri can't keep quiet at some names (Shuyang 12-06: more Dimitri in the ending). Read from the
 // md table 名单间隙: | `Name` | `<dimitri> …` / `<dimitri> …` |
 const ASIDES = (() => {
@@ -122,8 +127,11 @@ async function montageNames(lines) {
   const LH = 88
   const H = 720
   const ff = G().fastForward ? 8 : 1
-  const BEFORE = 12 // lines shown before a name reaches the middle (md: 二十来行 a segment)
-  const AFTER = 10 // lines after it, at least
+  // Shuyang 12-07: shorter segments (the whole roll was ~9 min), and he starts talking the moment the
+  // name comes in at the bottom of the screen, not when it reaches the middle
+  const ENTER = H / 2 / LH - 0.4 // lines between the middle and the bottom edge (~3.7)
+  const BEFORE = 5 // after a cut the next name is just below the bottom edge
+  const AFTER = 3 // lines past the middle before the cut (and Dimitri has finished)
   const GAP = BEFORE + AFTER + 4 // names closer than this share one segment
   const want = (l) => HOLDS.some(([re]) => re.test(l)) || ASIDES.some(([re]) => re.test(l)) || /^Claude\b/.test(l)
   const targets = []
@@ -144,18 +152,19 @@ async function montageNames(lines) {
       skyMix: { a: SKY[a], b: SKY[a + 1], k, n: j }, time: k < 0.5 ? SKY[a] : SKY[a + 1],
       clock: `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`,
     })
-    // blue hour: the fox comes and sits at the paving edge, right in front of the player, facing the screen
-    if (p >= 2 && !G().fox) G().set({ fox: END_FOX, flags: { ...G().flags, foxScripted: true } })
+    // from the pink sky on (12-07: in better light, in the middle of the frame): the fox sits on the walk, right in front of the player, facing the screen
+    if (p >= 1 && !G().fox) G().set({ fox: END_FOX, flags: { ...G().flags, foxScripted: true } })
   }
   sky(0)
-  G().set({ frozen: true, creditsSpeed: 40 * ff }) // carries on from where the boot left it, no jump
+  G().set({ frozen: true, creditsSpeed: 48 * ff }) // carries on from where the boot left it, no jump
   let talk = Promise.resolve()
+  const start = mid()
   const said = new Set()
   let lastUp = false
   let j = 0
   for (let k = 0; k < targets.length; k++) {
     const t = targets[k]
-    while (mid() < t - 0.02) await sleep(50)
+    while (mid() < t - ENTER) await sleep(50)
     // each aside once (r26: a name copied by hand comes round again in the hand-copied block,
     // and Lan/Kenji/Olu/Yiming were said twice)
     const aside = ASIDES.find(([re]) => re.test(lines[t] || ''))
@@ -167,15 +176,16 @@ async function montageNames(lines) {
       const last = /^Claude\b/.test(lines[t] || '')
       if (last) lastUp = true // anything still waiting in the queue gives way to it
       talk = talk.then(async () => {
-        if (!last && (lastUp || mid() - t > 9)) return
-        await sleep(700 / ff)
+        if (!last && (lastUp || mid() - t > 4)) return
         await typed(aside[1], ff)
       })
     }
     const next = targets[k + 1]
     if (next == null || next - t <= GAP) continue
     // end of a segment: let the name drift up and Dimitri finish, then cut
-    while (mid() < t + AFTER) await sleep(50)
+    // (the opening segment: a few seconds of plain names first, they start mid-list)
+    const until = k === 0 ? Math.max(t + AFTER, start + 6) : t + AFTER
+    while (mid() < until) await sleep(50)
     await talk
     await fade(1, 700)
     j++
@@ -261,7 +271,7 @@ export default async function chapter6() {
     // of the B23 entrance paving, ~11 m from the screen, and watch it boot from there
     const lines = creditsList()
     // Shuyang 12-06: move the camera there, don't jump; after this it stays put unless the player looks around
-    G().set({ frozen: true, sitting: false, zoom: 52, face: { at: SCREEN_AT, stand: VIEW, glide: true, dur: 4.5, n: Math.random() } })
+    G().set({ frozen: true, sitting: false, zoom: VIEW_ZOOM, face: { at: VIEW_AT, stand: VIEW, glide: true, dur: 4.5, n: Math.random() } })
     await sleep(4700)
     G().set({ flags: { ...G().flags, screenPlugged: true, screenPanel: true, screenBreaker: true, screenOn: true }, credits: ['No Signal'] })
     await sleep(2600)
@@ -295,8 +305,9 @@ export default async function chapter6() {
     // cinema: no HUD at all while the names roll (Shuyang 12-06: an Esc hint sat on screen the
     // whole time). Say once that there's nothing to do, as a caption, then nothing.
     rolling = true
-    G().set({ lid: false, lidCue: null, lidLocked: true, objective: '', hints: [], zoom: 52, cinema: true })
+    G().set({ lid: false, lidCue: null, lidLocked: true, objective: '', hints: [], zoom: VIEW_ZOOM, cinema: true })
     caption('（看着就好。不用做什么。）', 4000)
+    startCreditsMusic() // the only music in the game (Shuyang 12-07)
 
     // the names roll; the sky goes gold → pink → deep blue → night
     G().set({ clock: '19:50' })
@@ -342,6 +353,7 @@ export default async function chapter6() {
 
     // Shuyang 12-06: no separate game credits (Claude is the last row of the list)
     G().set({ shot: null, credits: null, flags: { ...G().flags, screenOn: false } })
+    stopCreditsMusic(9) // fades out over the last cards
     await card('still here.', '', G().fastForward ? 1500 : 6000)
     try { localStorage.setItem('lastcommit.cleared', '1') } catch {} // the title's Names page opens up
     await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 3500)

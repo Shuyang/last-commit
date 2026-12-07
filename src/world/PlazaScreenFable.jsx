@@ -299,7 +299,7 @@ function useScroll(on, lines) {
     // montage cuts (game thread): store.creditsJump = { y, n } puts the scroll at y once per n
     if (st.creditsJump && st.creditsJump.n !== jumped.current) { jumped.current = st.creditsJump.n; y.current = st.creditsJump.y }
     y.current += Math.min(dt, 0.1) * (st.creditsSpeed ?? 40)
-    globalThis.__lcScreen = { y: y.current, lh: 88, h: c.height, n: lines.length }
+    globalThis.__lcScreen = { y: y.current, lh: 88, h: c.height, n: lines.length, lines }
     g.fillStyle = '#05070a'
     g.fillRect(0, 0, c.width, c.height)
     g.fillStyle = '#efe8d6'
