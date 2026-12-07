@@ -1,6 +1,7 @@
 // The machine in the B23 basement (gw-credits-01), reached over ssh from the Prismbook.
 // A tiny fake shell: a few files, a git history, and later (chapters 5-6) edits.
 import { G } from './store.js'
+import { L } from './i18n.js'
 import { emit } from './events.js'
 import { block, ircNodes } from '../story/script.js'
 import { mulberry32 } from '../world/random.js'
@@ -358,7 +359,7 @@ export function termChoose(title, options) {
   const s = G()
   const prev = { handler: s.term.handler, prompt: s.term.prompt }
   if (title) out(title)
-  options.forEach((o, i) => out(`  ${i + 1}) ${o}`))
+  options.forEach((o, i) => out(`  ${i + 1}) ${L(o)}`)) // translated per option (EN run: the numbered lines stayed Chinese)
   return new Promise((resolve) => {
     let done = false
     const pick = (n) => {

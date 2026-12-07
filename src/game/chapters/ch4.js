@@ -6,6 +6,7 @@ import { freeText } from '../irc.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
 import { inList, SSH_NOTE } from '../shell.js'
+import { foundCount } from '../names.js'
 import { closeLid, endChapter, newDay, openLid, sitOnCot, termStep, toTab } from './common.js'
 
 export const BASEMENT_COT = [ROOMS.basement.x + 4.4, ROOMS.basement.z - 2.6]
@@ -114,7 +115,8 @@ export default async function chapter4() {
     await term('cat humans.txt')
     await sleep(800)
     const missing = G().names.filter((n) => !inList(n.name))
-    await popup([`你在园区里捡到的名字，有 ${missing.length} 个不在这份名单里。`], '笔记本自动比对')
+    // the same count as the vim option and Yao's answer in ch5 (EN playtest: 20 / 22 / 28)
+    await popup([`你在园区里捡到 ${foundCount()} 个名字，其中 ${missing.length} 个不在这份名单里。`], '笔记本自动比对')
     G().note(`humans.txt：约 2,000 人。捡到的名字里有 ${missing.length} 个不在名单上。`)
     objective('名单为什么没做完？看看最后一次提交（git log，再 git show 最上面那个编号）')
     hint('git log，然后 git show 3f9a1c2')

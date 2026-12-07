@@ -69,7 +69,7 @@ export function registerThings() {
   thing({ id: 'b21screen', pos: [SC.x, 7.2, SC.z + 0.1], range: 12, prompt: '看大屏幕', when: (s) => s.chapter < 6 && player.z > SC.z + 4, text: () => examine('1-7', '看大屏幕') }) // not from under it at B23's door (r26)
   thing({ id: 'screenback', pos: [SC.x + 3.0, 5.7, SC.z - 0.3], range: 7, lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏背面', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })
   thing({ id: 'screenpanel', pos: [SC.x + 3.45, 0.6, SC.z - 0.9], range: 2.6, prompt: '看那块灯板', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: ['一块拆下来的 LED 灯板，面朝下靠在立柱上，落满了灰。'] })
-  thing({ id: 'screenplug', pos: [SC.x + 5.1, 0.3, SC.z + 1.35], range: 2.4, prompt: '看插头', when: (s) => s.chapter === 6 && !s.flags.screenPlugged, text: () => ['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0)] })
+  thing({ id: 'screenplug', pos: [SC.x + 5.1, 0.3, SC.z + 1.35], range: 2.4, size: [0.6, 0.6, 0.6], door: true, /* EN run: the service box hid it unless looking very low */ prompt: '看插头', when: (s) => s.chapter === 6 && !s.flags.screenPlugged, text: () => ['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0)] })
   thing({ id: 'screenbreaker', pos: [SC.x + 4.85, 1.4, SC.z - 0.1], range: 2.4, prompt: '看 SCREEN SERVICE 柜', when: (s) => s.chapter === 6, text: (s) => (s.flags.screenOn || s.flags.screenBreaker ? ['配电板上 PLAZA SCREEN 那一路的灯是绿的。'] : ['柜门没锁。配电板上，PLAZA SCREEN 那一路的闸是拉下来的。']) })
   thing({ id: 'fountainrim', pos: [0, 0.5, -2.75], range: 3.2, stand: [0, -3.2], lookAt: [SC.x, 7.2, SC.z], prompt: '坐下', when: (s) => s.chapter === 6 && s.flags.screenOn, text: [] })
   // 2-6f: the FOX CROSSING sign on the north walk (FoxFable.jsx FOX_SIGN)

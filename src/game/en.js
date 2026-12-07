@@ -506,6 +506,8 @@ export const EN_PATTERNS = [
   [/^星期(.)$/, (d) => DAYS[d] || d],
   [/^(\d+)\s*个$/, (n) => n],
   [/^已打卡。今日清单完成 (\d+)\/(\d+)。(做得好。)?$/, (a, b, good) => `Checked in. Today's checklist: ${a}/${b}.${good ? ' Nice work.' : ''}`],
+  [/^你在园区里捡到 (\d+) 个名字，其中 (\d+) 个不在这份名单里。$/, (a, n) => `You've picked up ${a} ${a === '1' ? 'name' : 'names'} around campus. ${n} of them ${n === '1' ? "isn't" : "aren't"} on this list.`],
+  [/^插入笔记本里的名字（找到 (\d+) 个，其中 (\d+) 个不在名单上；Dimitri 另外说）$/, (a, n) => `Insert the names from the Prismbook (${a} found, ${n} not on the list yet; Dimitri is a separate question)`],
   [/^你在园区里捡到的名字，有 (\d+) 个不在这份名单里。$/, (n) => `Of the names you've picked up around campus, ${n} ${n === '1' ? "isn't" : "aren't"} on this list.`],
   [/^humans\.txt：约 2,000 人。捡到的名字里有 (\d+) 个不在名单上。$/, (n) => `humans.txt: about 2,000 people. ${n} of the names I found ${n === '1' ? "isn't" : "aren't"} on it.`],
   [/^"(.+)" \[readonly\]  —— 许遥还没想好要往里写什么。先去把剩下的名字找齐。$/, (f) => `"${f}" [readonly]  — Yao doesn't know what to write in it yet. Find the rest of the names first.`],

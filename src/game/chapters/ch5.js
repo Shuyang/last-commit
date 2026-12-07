@@ -47,7 +47,7 @@ export default async function chapter5() {
         out('  # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
         if (didNames || G().repo?.edited) return out('（已经改过了。）')
         const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name)).map((n) => n.name)
-        const k = await termChoose(null, [`插入笔记本里不在名单上的名字（${names.length} 个，Dimitri 另外说）`, ':q'])
+        const k = await termChoose(null, [`插入笔记本里的名字（找到 ${foundCount()} 个，其中 ${names.length} 个不在名单上；Dimitri 另外说）`, ':q'])
         if (k !== 0) return
         G().set({ repo: { ...(G().repo || {}), added: [...names] } })
         for (const n of names) out(`+${handRow(n)}`)
@@ -144,7 +144,12 @@ export default async function chapter5() {
     await closeLid()
     G().set({ sitting: false, lying: false })
     objective('上去透口气')
-    if (G().where === 'basement') await arrive('outside')
+    // a mark on the way out (EN run: "Go up for some air" had none); from the basement it points at the exit
+    if (G().where === 'basement') {
+      const m = setTarget(STAIR_SPOT[0], STAIR_SPOT[1], 'go', 'outside')
+      await arrive('outside')
+      clearTarget(m)
+    }
     // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
     G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')

@@ -9,6 +9,8 @@ export async function online() {
   let cue = null
   // a montage plays the days' chats wherever the player happened to stand: no signal check there
   // (playtest blocker: Continue into the ch4 montage, no signal at that spot, lid locked open)
+  // the end credits (cinema): nothing to open, so no "new message · B" cue (EN run: it contradicted "just watch")
+  if (G().cinema) return
   while (!(G().lid && (G().signal > 0 || G().montage) && G().tab !== 'term')) {
     const s = G()
     const want = !s.lid ? 'msg' : s.signal <= 0 && !s.montage ? 'signal' : 'tab'

@@ -117,7 +117,7 @@ function Irc() {
             const tail = word.startsWith('/') ? ' ' : head.trim() ? ' ' : ': '
             setText(head + hit + tail)
           }}
-          placeholder={s.ircGhost || s.inputHint || t('typeHere')}
+          placeholder={s.ircGhost || L(s.inputHint) || t('typeHere')}
           className={s.suggest ? 'suggest' : ''}
         />
         {s.suggest && <span className="send">{t('sendHint')}</span>}
