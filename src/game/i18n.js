@@ -15,7 +15,7 @@ const S = {
     noPower: 'Prismbook 没电了。', lowBattery: '电量低', charging: '充电中',
     close: 'E / 点击 关闭', lite: '画面卡的话，在网址后加 ?lite',
     langNote: '', lang: 'English',
-    ch: ['', '第一章 · 下一任巡护员', '第二章 · 信号', '第三章 · 山火季', '第四章 · 沉默', '第五章 · 最后的 commit', '第五章 · 最后的 commit'],
+    ch: ['', '第一章 · 下一任巡护员', '第二章 · 信号', '第三章 · 山火季', '第四章 · 沉默', '第五章 · Last Commit', '第五章 · Last Commit'],
     choose: '选一个（按数字键）', inputLocked: '……',
     sound: '声音开 / 关', soundOn: '声音：开', soundOff: '声音：关',
   },

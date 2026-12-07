@@ -1,4 +1,4 @@
-// 第五章 · 最后的 commit, second half (docs/script/ch5-last-commit.md 5-16 … 5-19): the screen at B23's entrance.
+// 第五章 · Last Commit, second half (docs/script/ch5-last-commit.md 5-16 … 5-19): the screen at B23's entrance.
 // Runs as internal chapter 6 right after ch5.js; the player sees one chapter.
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
