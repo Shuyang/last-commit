@@ -1,4 +1,4 @@
-// 第五章 · 最后的提交, first half (docs/script/ch5-last-commit.md 5-11 … 5-15); ch6.js plays 5-16 … 5-19
+// 第五章 · 最后的 commit, first half (docs/script/ch5-last-commit.md 5-11 … 5-15); ch6.js plays 5-16 … 5-19
 import { G } from '../store.js'
 import { emit, player } from '../events.js'
 import { cp, setupChapter } from '../run.js'
@@ -126,7 +126,7 @@ export default async function chapter5() {
   })
 
   if (cp(0)) {
-    await card('第五章 · 最后的提交', '2046 年 8 月 2 日 · 凌晨')
+    await card('第五章 · 最后的 commit', '2046 年 8 月 2 日 · 凌晨')
     await fade(0, 1400)
 
     // 5-11 that night, in the basement: her; the last night; then he goes for water

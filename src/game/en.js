@@ -200,7 +200,7 @@ export const EN = {
   "要不要加上许遥自己？": "Add Yao too?",
   "回到第一个（\"这样不会挂\"）": "Loop back to the first name (\"so it never crashes\")",
   "停在黑屏（电影 credits 本来的样子）": "End on black (like film credits)",
-  "第五章 · 最后的提交": "Chapter 5 · Last Commit",
+  "第五章 · 最后的 commit": "Chapter 5 · Last Commit",
   "上去透口气。": "You go up for some air.",
   "上去透口气": "Go up for some air",
   "抬头": "Look up",
