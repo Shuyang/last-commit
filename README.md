@@ -1,8 +1,8 @@
 # Last Commit · Playable Version 0.3
 
 Twenty years from now, AI does all productive work, and Earth has become a human reserve. Former workplaces are preserved as historic sites.
-In the summer of 2046, volunteer caretaker Lin Yao spends a summer at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
-chatting over IRC with former employee Lao Ji on an old Prismbook. Five chapters, approximately 75 minutes.
+In the summer of 2046, volunteer ranger Yao Xu arrives at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
+chatting over IRC with former Logoog engineer Dimitri Volkov on an old Prismbook. Five chapters, approximately 75 minutes.
 
 [Play in your browser](https://shuyangl.com/last-commit/) · Desktop keyboard and mouse recommended.
 
@@ -14,7 +14,7 @@ chatting over IRC with former employee Lao Ji on an old Prismbook. Five chapters
 ![A front view of the Commons video wall above the B23 entrance](docs/screenshots/commons-screen.png)
 *The Commons screen, still standing above the overgrown north walk.*
 
-![The caretaker's RV among the trees in an old parking lot](docs/screenshots/rv.png)
+![The ranger's RV among the trees in an old parking lot](docs/screenshots/rv.png)
 *An old RV becomes home for the summer.*
 
 ## Getting Started
@@ -78,7 +78,7 @@ The Chinese markers above are part of the script syntax and should remain unchan
 - `src/Atmosphere.jsx`: Gradient sky, distant mountains and golden grassy slopes, distant canopy-roofed buildings and amphitheater tent, fog, sunlight, and floating dust.
 - `src/world/layout.js`: Building, road, and prop positions and colliders. Edit this file to change the layout.
 - `src/world/Buildings.jsx`: B21–B25 office buildings (curved metal roofs, glass atriums, sunshades, colorful stair towers, and glass skybridges), vines, and the collapsed B24.
-- `src/world/RV.jsx`: Lin Yao's RV trailer and the old parking lot.
+- `src/world/RV.jsx`: Yao Xu's RV trailer and the old parking lot.
 - `src/world/Dino.jsx`: The dinosaur skeleton Lao Dan, its plinth, and flamingos.
 - `src/world/Nature.jsx`: Ground, roads, trees (coast live oaks, redwoods, plane trees, Chinese pistaches, olives, a few Canary Island pines, and crape myrtles in the fountain), windblown grass, wildflowers, fallen leaves, and rocks.
 - `src/world/Props.jsx`: Campus signs, fountain, benches, lampposts, abandoned belongings, and sticky notes.
