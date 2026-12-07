@@ -61,8 +61,21 @@ export function registerThings() {
   thing({ id: 'tree', pos: [0, 2.2, 0], range: 4.5, prompt: '看树', text: () => examine('1-6', '看树') })
   thing({ id: 'coins', pos: [0.8, 0.3, 1.6], range: 3.5, prompt: '看硬币', text: () => examine('1-6', '看硬币') })
   thing({
-    id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: '推门',
-    onUse: () => (G().flags.lobbyOpen ? enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90) : (sfx('locked'), popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。']))),
+    id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: (s) => (s.flags.lobbyOpen ? '进大厅' : '推门'),
+    onUse: async () => {
+      const s = G()
+      if (s.flags.lobbyOpen) return enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90)
+      // user 12-07: from chapter 3 on, Yao Xu shoulders the door and shoves the fallen racks aside
+      if (s.chapter >= 3) {
+        sfx('door')
+        const md = examine('3-b21', 'B21 正门')
+        await popup(md.length ? md : ['许遥用肩膀顶住门，一点一点往里推。', '门后的展示架在地上刮出一道白印，挪开了一个人能过的缝。'])
+        G().flag('lobbyOpen')
+        return enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90)
+      }
+      sfx('locked')
+      return popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。'])
+    },
   })
   // The Commons screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
   const SC = PLAZA_SCREEN

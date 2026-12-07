@@ -45,6 +45,8 @@ const WHEN = {
   // before going up to 2F (the office visit marks it done, see tick)
   'a-friday': (s, ap) => s.chapter === 3 && s.date === '2046-07-04' && ap === 'b23',
   'a-coin': (s, ap) => s.chapter === 5 && s.date === '2046-08-02' && plaza(ap),
+  // first time inside the B21 lobby (opened from chapter 3 on, user 12-07)
+  'a-lobby': (s) => s.chapter >= 3 && s.where === 'lobby',
   'a-curry': (s, ap) => s.chapter === 5 && s.flags['amb_a-cafe'] && ap === 'b22' && b22Front(player.x, player.z),
 }
 const MOVING_OUT = { 'a-roof': true }

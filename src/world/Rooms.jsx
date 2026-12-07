@@ -214,8 +214,16 @@ function BigScreen({ p, w = 7, h = 3.9 }) {
 
 function Lobby() {
   const room = ROOMS.lobby
+  const open = useGame((s) => !!s.flags.lobbyOpen)
   return (
     <Shell room={room} wall="#d9d4c8" floor="#a49a8a" li={8}>
+      {/* the pale scrape the racks left when Yao Xu shoved the door open (from chapter 3, user 12-07) */}
+      {open && [0, 0.09].map((d) => (
+        <mesh key={d} rotation={[-Math.PI / 2, 0, 0.42 + d]} position={[5.4 - d * 4, 0.012 + d * 0.01, -1.6 - d * 3]}>
+          <planeGeometry args={[4.4, 0.07]} />
+          <meshBasicMaterial color="#efe9dc" transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
       {/* glass front with the plaza light coming in */}
       <Window p={[room.w / 2 - 0.02, 2.5, 0]} s={[room.d - 1, 4.6]} rot={[0, -Math.PI / 2, 0]} />
       <group rotation={[0, Math.PI / 2, 0]} position={[-room.w / 2 + 0.12, 3.4, 0]}>
