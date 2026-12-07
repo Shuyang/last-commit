@@ -207,8 +207,8 @@ export const EGG_SPOTS = {
   rvposter: [-1.08, 1.28, 0.66, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall)
   rangerlog: [0.0, 0.6, 0.1, 'rv'], // Kwame / Leilani / Astrid: in the table drawer, visible once flags.rvDrawer is set
   rvvest: [1.02, 1.6, 0.95, 'rv'], // Hector Salazar, collar tag
-  boothkey: [GATE.x + 3.27, 1.36, GATE.z + 1.05, 'outside'], // Farid Haidari, on the booth window under the notice
-  shuttlebench: [-6.4, 0.8, 50.66, 'outside'], // Deja & Imani, bench back faces the road
+  boothkey: [-32.5, 1.35, 19.4, 'outside'], // Farid Haidari, key box on the west face of B25's red stair tower, facing the old lot (moved from the guard booth 12-07; id kept)
+  shuttlebench: [15.4, 0.8, -3.15, 'outside'], // Deja & Imani, bench on the south side of the walk to B22, read it from the path (moved from the gate 12-07; id kept)
   northbench: [9.9, 0.8, -51.8, 'outside'], // Abebe Girma, brass plate on the bench back (faces -z)
   wifinotice: [-0.62, 1.14, -1.32, 'lobby'], // Siobhan Kelly, note on the front desk
   techjar: [-8.9, 1.2, 1.6, 'office'], // Anjali Deshmukh, jar on the whiteboard tray + note on the wall
@@ -217,7 +217,7 @@ export const EGG_SPOTS = {
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
   heightmarks: [8.98, 1.12, 4.75, 'office'], // Zoe, pencil marks on the east wall of the landing
   cabletag: [-2, 1.15, -1.47, 'basement'], // Giulia Romano
-  parkingspot: [-40.5, 0.15, 21.5, 'outside'], // Lorenzo Ricci, stencil on the asphalt
+  parkingspot: [-40.5, 0.17, 21.5, 'outside'], // Lorenzo Ricci, stencil on the asphalt
   pineribbon: [-5.58, 1.3, 28.47, 'outside'], // Nomvula Dlamini, ribbon faces the south walk (+x)
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door

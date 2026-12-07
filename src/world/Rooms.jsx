@@ -32,6 +32,7 @@ export const ROOM_COLLIDERS = {
     box('office', 6.95, -5.3, 0.9, 0.7), // printer
     box('office', 8.3, 1.45, 1.4, 4.0), // stair opening and its rail (RoomsFable OFFICE_STAIR)
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
+    box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
   ],
 }
 
@@ -408,7 +409,7 @@ function Office() {
       <Decal art="gagOkr" p={[7.39, 1.8, 0.55]} s={[1.5, 1.08]} rot={[0, -Math.PI / 2, 0]} glow={0.22} />
       <Decal art="gagStandup" p={[-room.w / 2 + 0.07, 1.7, -2.6]} s={[1.1, 0.71]} rot={[0, Math.PI / 2, 0.01]} glow={0.22} />
       <Decal art="gagBreak" p={[-room.w / 2 + 0.07, 1.75, 2.5]} s={[0.8, 0.8]} rot={[0, Math.PI / 2, -0.02]} glow={0.22} />
-      <Decal art="gagKitchen" p={[-room.w / 2 + 0.07, 1.7, 3.7]} s={[0.66, 0.9]} rot={[0, Math.PI / 2, 0.015]} glow={0.22} />
+      <Decal art="gagKitchen" p={[-room.w / 2 + 0.07, 2.2, 3.55]} s={[0.66, 0.9]} rot={[0, Math.PI / 2, 0.015]} glow={0.22} />
       <Decal art="gagMenu" p={[-room.w / 2 + 0.07, 1.7, 4.7]} s={[0.66, 0.9]} rot={[0, Math.PI / 2, 0]} glow={0.22} />
       <Decal art="gagConfRoom" p={[7.39, 1.6, 2.25]} s={[0.56, 0.26]} rot={[0, -Math.PI / 2, 0]} glow={0.22} />
       <Decal art="stickAgent" p={[-5, 1.02, -2.375]} s={[0.2, 0.083]} rot={[0, 0, 0.06]} glow={0.2} />

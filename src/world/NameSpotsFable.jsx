@@ -201,20 +201,33 @@ const SIZE = Object.fromEntries(EGG_ARTS.map(([name, , , w, h]) => [name, [w, h]
 const HALF = Math.PI / 2
 const Egg = ({ art, p, rot, glow = 0.22 }) => <Decal art={art} p={p} s={SIZE[art]} rot={rot} glow={glow} />
 
-const BENCH = { x: -6.4, z: 50.85 } // by the shuttle stop, back to the fence
+const BENCH = { x: 15.4, z: -3.35 } // south side of the walk to B22, back to the lawn, facing the path (north) (moved from the gate: too many finds there)
+const KEYBOX = { x: -32.43, y: 1.4, z: 19.4 } // on the west face of B25's red stair tower, facing the old lot (moved from the guard booth)
 const RIBBON_PINE = { x: -5.91, z: 28.47, r: 0.3 }
 const LOT_STALL = { x: -40.5, z: 21.5 }
 
 function outdoorGeo2() {
   const p = []
-  // 15: the bench at the shuttle stop
+  // 14: key box on B25's west wall, facing the old lot: steel case, door hanging open, hooks, one key left
+  {
+    const { x, y, z } = KEYBOX
+    const o = -1 // the box opens towards -x
+    p.push(at(box(0.05, 0.46, 0.36, '#8d9496'), x, y, z))
+    for (const dz of [-0.18, 0.18]) p.push(at(box(0.09, 0.46, 0.015, '#737a7c'), x + o * 0.045, y, z + dz))
+    for (const dy of [-0.23, 0.23]) p.push(at(box(0.09, 0.015, 0.375, '#737a7c'), x + o * 0.045, y + dy, z))
+    p.push(at(box(0.012, 0.46, 0.36, '#9aa1a2'), x + o * 0.2, y, z + 0.31, [0, 1.05, 0]))
+    for (let i = 0; i < 4; i++) p.push(at(box(0.03, 0.012, 0.012, '#3c4042'), x + o * 0.04, y + 0.15, z - 0.12 + i * 0.08))
+    p.push(at(box(0.008, 0.07, 0.022, '#c9a64a'), x + o * 0.05, y + 0.105, z - 0.12))
+    p.push(at(box(0.008, 0.03, 0.04, '#c9a64a'), x + o * 0.05, y + 0.14, z - 0.12))
+  }
+  // 15: the bench on the walk to B22
   {
     const y = heightAt(BENCH.x, BENCH.z)
     p.push(at(box(1.7, 0.07, 0.46, '#7a6a55'), BENCH.x, y + 0.45, BENCH.z))
-    p.push(at(box(1.7, 0.36, 0.06, '#7a6a55'), BENCH.x, y + 0.8, BENCH.z - 0.23, [-0.1, 0, 0]))
+    p.push(at(box(1.7, 0.36, 0.06, '#7a6a55'), BENCH.x, y + 0.8, BENCH.z + 0.23, [0.1, 0, 0]))
     for (const sx of [-0.75, 0.75]) {
       p.push(at(box(0.07, 0.45, 0.44, '#4a4d4f'), BENCH.x + sx, y + 0.22, BENCH.z))
-      p.push(at(box(0.07, 0.6, 0.06, '#4a4d4f'), BENCH.x + sx, y + 0.7, BENCH.z - 0.26, [-0.1, 0, 0]))
+      p.push(at(box(0.07, 0.6, 0.06, '#4a4d4f'), BENCH.x + sx, y + 0.7, BENCH.z + 0.26, [0.1, 0, 0]))
     }
   }
   // 34: the band of the ribbon round the pine
@@ -236,19 +249,19 @@ export function NameSpots2() {
   return (
     <group>
       <mesh geometry={geo} material={bandMat} castShadow receiveShadow />
-      {/* 14: key tag on the booth window, under the visitors notice */}
-      <Egg art="eggBoothKey" p={[GATE.x + 4.4 - 1.129, 1.36, GATE.z + 0.6 + 0.45]} rot={[0, -HALF, 0.02]} />
+      {/* 14: key tag in the key box on B25's west wall */}
+      <Egg art="eggBoothKey" p={[KEYBOX.x - 0.03, KEYBOX.y - 0.08, KEYBOX.z + 0.02]} rot={[0, -HALF, 0.03]} />
       {/* 15: carved into the bench back */}
-      <group position={[BENCH.x, yb + 0.8, BENCH.z - 0.23]} rotation={[-0.1, 0, 0]}>
-        <Egg art="eggBench" p={[0, 0, 0.032]} glow={0.1} />
+      <group position={[BENCH.x, yb + 0.8, BENCH.z + 0.23]} rotation={[0.1, 0, 0]}>
+        <Egg art="eggBench" p={[0, 0, -0.032]} rot={[0, Math.PI, 0]} glow={0.1} />
       </group>
       {/* 17: brass plate on the back of the north bench (the bench faces B23, so the plate faces -z) */}
       <Egg art="eggNorthBench" p={[9.9, 0.8, -51.792]} rot={[0, Math.PI, 0]} glow={0.14} />
       {/* 33: the vanpool captain's stall in the old lot */}
       {stencil && (
-        <mesh position={[LOT_STALL.x, heightAt(LOT_STALL.x, LOT_STALL.z) + 0.14, LOT_STALL.z]} rotation={[-HALF, 0, 0]}>
+        <mesh position={[LOT_STALL.x, 0.172, LOT_STALL.z]} rotation={[-HALF, 0, 0]}>
           <planeGeometry args={[2.6, 0.82]} />
-          <meshStandardMaterial map={stencil} transparent roughness={1} depthWrite={false} polygonOffset polygonOffsetFactor={-2} />
+          <meshStandardMaterial map={stencil} transparent alphaTest={0.08} roughness={1} depthWrite={false} />
         </mesh>
       )}
       {/* 34: the tail of the ribbon, facing the south walk */}

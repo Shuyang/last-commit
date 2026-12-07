@@ -50,6 +50,147 @@ const bl = (r, c, x, y, z, s) => xform(ball(r, c, 0), { scale: s, pos: [x, y, z]
 // flat quad lying on the floor (or any y)
 const quad = (w, d, c, x, y, z, ry = 0) => xform(paint(new THREE.PlaneGeometry(w, d), c), { rot: [-Math.PI / 2, 0, ry], pos: [x, y, z] })
 
+// seeded 0..1
+const rng = (seed) => () => {
+  seed = (seed * 16807) % 2147483647
+  return seed / 2147483647
+}
+const SPINES = [P.rust, P.teal, P.ochre, P.blue, P.tealDeep, P.purple, P.sage, P.orange, P.cream, P.woodDark, P.greyDark]
+
+// An office bookcase against the south wall (front faces -z): timber carcass, back panel,
+// five bays of real-looking books (mixed sizes, title bands, leaners, flat stacks), binders and a few boxes.
+// 1.8 wide, 1.9 high, 0.36 deep: the trophy and other finds stand on its top at y 1.9.
+function bookcase(s, x, z, seed) {
+  const r = rng(seed)
+  const W = 1.8
+  const D = 0.36
+  const H = 1.9
+  const front = z - D / 2
+  s.push(bx(W, 0.1, D - 0.04, P.woodDark, x, 0.05, z + 0.02)) // plinth
+  for (const sx of [-1, 1]) s.push(bx(0.045, H - 0.1, D, P.wood, x + sx * (W / 2 - 0.0225), 0.1 + (H - 0.1) / 2, z))
+  s.push(bx(W + 0.04, 0.045, D + 0.03, P.wood, x, H - 0.0225, z - 0.005))
+  s.push(bx(W - 0.08, H - 0.16, 0.02, P.woodDark, x, 0.96, z + D / 2 - 0.02))
+  const ys = [0.1, 0.47, 0.83, 1.19, 1.54]
+  for (const y of ys) s.push(bx(W - 0.09, 0.035, D - 0.03, P.wood, x, y + 0.0175, z - 0.005))
+  const x0 = x - W / 2 + 0.06
+  const x1 = x + W / 2 - 0.06
+  ys.forEach((y0, bay) => {
+    const y = y0 + 0.035
+    const room = (bay === 4 ? H - 0.045 : ys[bay + 1]) - y - 0.02
+    let cx = x0
+    const kind = (bay + seed) % 5
+    while (cx < x1 - 0.05) {
+      const left = x1 - cx
+      const t = r()
+      if (kind === 1 && cx === x0) {
+        // a row of lever-arch binders: white spines, colour labels, finger holes
+        const n = 5 + Math.floor(r() * 3)
+        for (let i = 0; i < n; i++) {
+          const c = [P.paper, P.greyPale, P.charcoal][i % 3 === 2 ? 2 : i % 2]
+          s.push(bx(0.07, 0.3, 0.26, c, cx + 0.036, y + 0.15, front + 0.15))
+          s.push(bx(0.045, 0.09, 0.004, SPINES[(i + seed) % 5], cx + 0.036, y + 0.2, front + 0.018))
+          s.push(cy(0.011, 0.004, P.greyDark, cx + 0.036, y + 0.06, front + 0.018, 8, 0.011, [Math.PI / 2, 0, 0]))
+          cx += 0.074
+        }
+        cx += 0.03
+      } else if (t < 0.1 && left > 0.4) {
+        // storage box with a label and a lid
+        const w = 0.3 + r() * 0.08
+        const h = Math.min(room - 0.02, 0.2 + r() * 0.06)
+        s.push(bx(w, h, 0.27, P.tan, cx + w / 2, y + h / 2, front + 0.155))
+        s.push(bx(w + 0.015, 0.035, 0.285, P.sand, cx + w / 2, y + h - 0.0175, front + 0.155))
+        s.push(bx(0.12, 0.06, 0.004, P.paper, cx + w / 2, y + h * 0.45, front + 0.018))
+        cx += w + 0.03
+      } else if (t < 0.22 && left > 0.36) {
+        // books lying flat in a pile
+        const n = 3 + Math.floor(r() * 3)
+        let yy = y
+        for (let i = 0; i < n; i++) {
+          const th = 0.028 + r() * 0.03
+          const w = 0.24 + r() * 0.06
+          s.push(bx(w, th, 0.19 + r() * 0.04, SPINES[Math.floor(r() * SPINES.length)], cx + 0.16 + (r() - 0.5) * 0.02, yy + th / 2, front + 0.14, [0, (r() - 0.5) * 0.25, 0]))
+          yy += th
+        }
+        cx += 0.34
+      } else if (t < 0.3 && left > 0.25) {
+        cx += 0.08 + r() * 0.1 // a gap
+      } else {
+        // a run of upright books, the last one leaning on the rest
+        const n = 4 + Math.floor(r() * 7)
+        for (let i = 0; i < n && cx < x1 - 0.05; i++) {
+          const th = 0.022 + r() * 0.04
+          const h = Math.min(room, 0.19 + r() * 0.11)
+          const d = 0.16 + r() * 0.07
+          const c = SPINES[Math.floor(r() * SPINES.length)]
+          const lean = i === n - 1 && r() < 0.6 && x1 - cx > 0.16
+          if (lean) {
+            s.push(bx(th, h, d, c, cx + th / 2 + h * 0.13, y + h * 0.49, front + 0.03 + d / 2, [0, 0, 0.27]))
+            cx += th + h * 0.27
+          } else {
+            s.push(bx(th, h, d, c, cx + th / 2, y + h / 2, front + 0.03 + d / 2))
+            // title band and a publisher's mark on the wider spines
+            if (th > 0.034) {
+              const band = c === P.cream ? P.rust : P.cream
+              s.push(bx(th * 0.72, 0.035, 0.004, band, cx + th / 2, y + h * 0.72, front + 0.029))
+              s.push(bx(th * 0.4, 0.012, 0.004, band, cx + th / 2, y + 0.03, front + 0.029))
+            }
+            cx += th + 0.002
+          }
+        }
+        cx += 0.012
+      }
+    }
+  })
+  // on top: an archive box, a rolled poster, a dead plant in a pot
+  const side = seed % 2 ? 1 : -1
+  s.push(bx(0.42, 0.26, 0.3, P.tan, x - side * 0.5, H + 0.13, z))
+  s.push(bx(0.435, 0.04, 0.315, P.sand, x - side * 0.5, H + 0.245, z))
+  s.push(bx(0.14, 0.07, 0.004, P.paper, x - side * 0.5, H + 0.11, z - 0.152))
+  s.push(cy(0.035, 0.7, P.paper, x - side * 0.05, H + 0.036, z + 0.06, 8, 0.035, [0, 0.2, Math.PI / 2]))
+}
+
+// The snack rack beside the coffee counter, against the west wall (front faces +x):
+// wire shelves, baskets and tubs that were emptied years ago, a few packets nobody wanted.
+function snackRack(s, x, z) {
+  const W = 1.0 // along z
+  const D = 0.38
+  const H = 1.65
+  for (const dz of [-1, 1]) for (const dx of [-1, 1]) s.push(bx(0.03, H, 0.03, P.greyDark, x + dx * (D / 2 - 0.015), H / 2, z + dz * (W / 2 - 0.015)))
+  const ys = [0.18, 0.56, 0.94, 1.3]
+  for (const y of ys) {
+    s.push(bx(D, 0.02, W, P.greyPale, x, y, z))
+    s.push(bx(0.02, 0.05, W - 0.04, P.greyDark, x + D / 2 - 0.01, y + 0.03, z))
+  }
+  s.push(bx(D, 0.02, W, P.greyDark, x, H, z))
+  // shelf 4: three clear tubs with scoops, one still a third full of something beige
+  for (const [dz, fill, c] of [[-0.32, 0.03, P.ochre], [0, 0.09, P.sand], [0.32, 0, P.rust]]) {
+    s.push(cy(0.11, 0.24, P.tealPale, x, ys[3] + 0.13, z + dz, 10, 0.12))
+    s.push(cy(0.125, 0.025, P.charcoal, x, ys[3] + 0.262, z + dz, 10))
+    if (fill) s.push(cy(0.112, fill, c, x + 0.001, ys[3] + 0.012 + fill / 2, z + dz, 10, 0.113))
+  }
+  // shelf 3: baskets of bars and chip bags
+  for (const [dz, c] of [[-0.25, P.wood], [0.25, P.wood]]) {
+    s.push(bx(0.3, 0.12, 0.44, c, x, ys[2] + 0.07, z + dz))
+    s.push(bx(0.26, 0.02, 0.4, P.woodDark, x, ys[2] + 0.125, z + dz))
+  }
+  for (const [dz, c, ry] of [[-0.36, P.orange, 0.2], [-0.24, P.teal, -0.1], [-0.13, P.ochre, 0.3], [0.2, P.purple, 0.1]]) s.push(bx(0.14, 0.03, 0.06, c, x + 0.03, ys[2] + 0.15, z + dz, [0, ry, 0.15]))
+  s.push(bx(0.05, 0.2, 0.15, P.rust, x + 0.02, ys[2] + 0.2, z + 0.34, [0.1, 0.3, 0.1]))
+  // shelf 2: cereal boxes, a tipped one, instant noodle cups
+  for (const [dz, c, h] of [[-0.38, P.blue, 0.3], [-0.29, P.ochre, 0.28], [-0.2, P.rust, 0.3]]) {
+    s.push(bx(0.2, h, 0.075, c, x, ys[1] + 0.01 + h / 2, z + dz))
+    s.push(bx(0.004, 0.08, 0.05, P.cream, x + 0.101, ys[1] + h * 0.7, z + dz))
+  }
+  s.push(bx(0.2, 0.075, 0.28, P.sage, x + 0.02, ys[1] + 0.048, z + 0.02, [0, 0.25, 0]))
+  for (const [dz, dy] of [[0.28, 0], [0.4, 0], [0.34, 0.1]]) {
+    s.push(cy(0.04, 0.1, P.paper, x + 0.03, ys[1] + 0.06 + dy, z + dz, 8, 0.055))
+    s.push(cy(0.057, 0.012, P.orange, x + 0.03, ys[1] + 0.115 + dy, z + dz, 8))
+  }
+  // bottom: a crate of sparkling water cans and a flattened carton
+  s.push(bx(0.3, 0.16, 0.42, P.teal, x, ys[0] + 0.09, z - 0.2))
+  for (let i = 0; i < 6; i++) s.push(cy(0.03, 0.11, i % 2 ? P.tealPale : P.steel, x - 0.07 + (i % 2) * 0.14, ys[0] + 0.2, z - 0.34 + Math.floor(i / 2) * 0.13, 8))
+  s.push(bx(0.3, 0.02, 0.4, P.tan, x, ys[0] + 0.022, z + 0.25, [0, 0.15, 0]))
+}
+
 const flatMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, flatShading: true })
 const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
 
@@ -459,13 +600,9 @@ function buildOffice(s, g, sun) {
   s.push(bl(0.45, P.orange, -7.6, 0.3, -3.6, [1, 0.6, 1]))
   s.push(bl(0.4, P.teal, -7.4, 0.26, 3.8, [1, 0.6, 1]))
   // shelves on the back wall with binders and boxes, a recycling bin, a water cooler
-  for (const x of [-6, -3.2]) {
-    s.push(bx(1.8, 1.9, 0.36, P.paper, x, 0.95, Z - 0.2))
-    for (const y of [0.5, 1.0, 1.5]) s.push(bx(1.7, 0.03, 0.34, P.greyPale, x, y, Z - 0.21))
-    for (let i = 0; i < 9; i++) s.push(bx(0.09, 0.32, 0.26, [P.rust, P.teal, P.ochre, P.blue, P.greyDark][(i + (x < -4 ? 0 : 2)) % 5], x - 0.7 + i * 0.11, 1.19 + (i % 2) * 0.01, Z - 0.26, i === 8 ? [0, 0, 0.3] : undefined))
-    s.push(bx(0.5, 0.26, 0.3, P.tan, x + 0.4, 0.65, Z - 0.24))
-    s.push(bx(0.4, 0.3, 0.3, P.tan, x - 0.4, 1.67, Z - 0.24))
-  }
+  bookcase(s, -6, Z - 0.2, 11)
+  bookcase(s, -3.2, Z - 0.2, 29)
+  snackRack(s, -X + 0.24, 3.55)
   s.push(cy(0.2, 0.5, P.blue, 1.2, 0.25, Z - 0.35, 10, 0.24))
   s.push(bx(0.34, 1.0, 0.34, P.paper, 2.3, 0.5, Z - 0.3))
   s.push(cy(0.14, 0.4, P.tealPale, 2.3, 1.2, Z - 0.3, 10))
