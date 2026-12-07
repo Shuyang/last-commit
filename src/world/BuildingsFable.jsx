@@ -111,28 +111,63 @@ function lettersTexture(label, color) {
   })
 }
 
-// White monument sign on the walk: four-colour strip, the number, the way in.
+// White monument sign on the walk: four-colour strip, the company and campus, the number,
+// who is inside, the way in. Sun-bleached and rain-streaked like every outdoor sign.
+const TENANTS = {
+  B21: ['Visitor Lobby', 'Badging · Mail Room'],
+  B22: ['Café B22', 'Fitness · Micro-kitchens'],
+  B23: ['Engineering', 'Human Voices · Server Room'],
+  B25: ['Facilities', 'Shuttle Dispatch'],
+}
 function monumentTexture(label) {
-  return canvasTex(384, 512, (g, w, h) => {
+  return canvasTex(768, 1024, (g, w, h) => {
     g.fillStyle = '#f4efe2'
     g.fillRect(0, 0, w, h)
     DOTS.forEach((c, i) => {
       g.fillStyle = c
-      g.fillRect(i * (w / 4), 0, w / 4, 34)
+      g.fillRect(i * (w / 4), 0, w / 4, 60)
     })
-    g.fillStyle = '#2f2c27'
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    g.font = `800 96px ${SIGN_FONT}`
-    g.fillText(label, w / 2, 130)
-    g.fillStyle = '#8a857a'
-    g.fillRect(40, 220, w - 80, 4)
     g.fillStyle = '#2f2c27'
-    g.font = `700 58px ${SIGN_FONT}`
-    g.fillText('ENTRANCE', w / 2, 320)
+    g.font = `700 76px ${SIGN_FONT}`
+    g.fillText('Logoog', w / 2, 150)
+    g.fillStyle = '#5d594f'
+    g.font = `600 44px ${SIGN_FONT}`
+    g.fillText('BAYSIDE CAMPUS', w / 2, 226)
+    g.fillStyle = '#8a857a'
+    g.fillRect(80, 282, w - 160, 6)
+    g.fillStyle = '#2f2c27'
+    g.font = `800 200px ${SIGN_FONT}`
+    g.fillText(label, w / 2, 430)
+    const lines = TENANTS[label] || []
+    g.fillStyle = '#4a463e'
+    g.font = `600 46px ${SIGN_FONT}`
+    lines.forEach((t, i) => g.fillText(t, w / 2, 590 + i * 62))
+    g.fillStyle = '#8a857a'
+    g.fillRect(80, 716, w - 160, 6)
+    g.fillStyle = '#2f2c27'
+    g.font = `700 84px ${SIGN_FONT}`
+    g.fillText('ENTRANCE', w / 2, 812)
     g.fillStyle = '#6a665c'
-    g.font = `600 28px ${SIGN_FONT}`
-    g.fillText('Logoog', w / 2, 474)
+    g.font = `500 36px ${SIGN_FONT}`
+    g.fillText('Mountain Park, CA', w / 2, 952)
+    // weather: bleaching at the top, rain streaks, dirt creeping up from the plinth
+    const rnd = mulberry32(label.charCodeAt(2) * 7 + 3)
+    const b = g.createLinearGradient(0, 0, 0, h)
+    b.addColorStop(0, 'rgba(250,246,236,0.38)')
+    b.addColorStop(0.5, 'rgba(250,246,236,0)')
+    b.addColorStop(1, 'rgba(96,84,60,0.3)')
+    g.fillStyle = b
+    g.fillRect(0, 0, w, h)
+    for (let i = 0; i < 22; i++) {
+      g.fillStyle = `rgba(110,96,70,${0.04 + rnd() * 0.08})`
+      g.fillRect(rnd() * w, 50 + rnd() * 200, 4 + rnd() * 10, 200 + rnd() * 700)
+    }
+    for (let i = 0; i < 260; i++) {
+      g.fillStyle = `rgba(90,80,60,${0.05 + rnd() * 0.12})`
+      g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 4, 2 + rnd() * 4)
+    }
   })
 }
 
