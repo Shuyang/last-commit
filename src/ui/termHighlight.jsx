@@ -11,6 +11,7 @@ function modeFor(cmd) {
   const [c, ...a] = cmd.trim().split(/\s+/)
   const arg = a.filter((x) => !x.startsWith('-')).pop() || ''
   if (c === 'ls' || c === 'll' || c === 'dir') return 'ls'
+  if (c === 'git' && a[0] === 'commit' && !a.some((x) => x === '-m' || x === '-am')) return 'commitmsg'
   if (c === 'git') return a[0] === 'log' ? 'gitlog' : a[0] === 'show' || a[0] === 'diff' ? 'diff' : a[0] === 'status' ? 'status' : 'plain'
   if (c === 'vim' || c === 'vi' || c === 'nano') return /\.js$/.test(arg) ? 'vimjs' : 'vim'
   if (c === 'cat' || c === 'less' || c === 'more') {
@@ -149,6 +150,7 @@ export function highlight(lines) {
         case 'vim': body = vim(l, false); break
         case 'vimjs': body = vim(l, true); break
         case 'status': body = /^\s+(modified|new file|deleted):/.test(l) ? S('del', l) : /^(On branch|Changes|  \(use)/.test(l) ? S('dim', l) : l; break
+        case 'commitmsg': body = /^#/.test(l) ? S('com', l) : /^-- INSERT --|^hint:|^——/.test(l) ? S('dim', l) : /^\[main /.test(l) ? hash(l) : l; break
         default: body = /^\+/.test(l) ? S('add', l) : l
       }
     }

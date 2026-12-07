@@ -103,6 +103,14 @@ export async function closeLid() {
 
 // Lying down on the RV bench: low eye on the bench, looking along the van towards the window
 // (testers: "躺下" showed nothing, the player stood in the dark RV)
+// Basement cot (Shuyang 12-07: sitting didn't change the view). Glide onto the cot and drop the eye
+// to seat (or pillow) height, facing the desk with the machine.
+export function sitOnCot({ lying = false } = {}) {
+  const b = ROOMS.basement
+  const at = lying ? [b.x + 3.0, 2.9, b.z - 3.1] : [b.x + 2.6, 1.25, b.z - 3.25]
+  G().set({ sitting: true, lying, face: { at, stand: [b.x + 4.6, b.z - 2.85], glide: true, dur: 1.2, n: Math.random() } })
+}
+
 export function lieDown() {
   const x = ROOMS.rv.x - 0.3 // beside the bench's collider, eye at bench height
   const z = ROOMS.rv.z - 2.3

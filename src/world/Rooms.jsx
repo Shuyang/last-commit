@@ -317,6 +317,7 @@ function BasementLights({ room, lit }) {
 function Basement() {
   const room = ROOMS.basement
   const lit = useGame((s) => s.flags.basementWired)
+  const woke = useGame((s) => !!s.flags.screenWoke && s.chapter === 4)
   const mug = useArt('mug')
   return (
     <Shell room={room} wall="#9fa3a2" floor="#5d6164" ceil="#7d8180" light={lit ? '#e4eeff' : '#9ab0e8'} li={lit ? 10 : 4}>
@@ -325,7 +326,10 @@ function Basement() {
       {[-5, -4, -3, -2, -1].map((x) => <Rack key={'b' + x} p={[x, 0, 1.6]} seed={3 - x} />)}
       {/* the one machine that never went off */}
       <Rack p={[2.6, 0, -3.8]} blink />
-      <Panel p={[2.6, 1.3, -3.25]} s={[0.6, 0.4]} lines={['still here.']} opts={{ w: 256, h: 160, bg: '#000', fg: '#8f8', size: 34, mono: true, align: 'center', pad: 60 }} glow={1.2} />
+      {/* screensaver until the mouse is wiggled (ch4 4-1), then the login prompt the ssh note points at */}
+      {woke
+        ? <Panel key="login" p={[2.6, 1.3, -3.25]} s={[0.6, 0.4]} lines={['gw-credits-01', '10.0.3.1', '', 'login: dimitri', 'Password: _']} opts={{ w: 320, h: 212, bg: '#000', fg: '#8f8', size: 20, mono: true, align: 'left', pad: 22 }} glow={1.2} />
+        : <Panel key="saver" p={[2.6, 1.3, -3.25]} s={[0.6, 0.4]} lines={['still here.']} opts={{ w: 256, h: 160, bg: '#000', fg: '#8f8', size: 34, mono: true, align: 'center', pad: 60 }} glow={1.2} />}
       {/* the address, on a sticky note stuck to the monitor's corner (thing 'sshnote') */}
       <Decal art="sshNote" p={[2.17, 1.13, -3.243]} s={[0.3, 0.3]} rot={[0.06, 0, 0.05]} glow={0.45} />
       {/* signs on the walls (new look only) */}

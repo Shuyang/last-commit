@@ -271,3 +271,12 @@ kbd {
 .tk-iaddr { color: #8fc7d8; text-decoration: underline dotted rgba(143, 199, 216, 0.5); }
 .tk-ifile { color: #e9b872; }
 .irc-msg.mention { background: rgba(240, 168, 96, 0.07); box-shadow: inset 2px 0 0 rgba(240, 168, 96, 0.55); padding-left: 6px; margin-left: -8px; }
+
+/* ---- one guidance system (12-07): objective top-left, one "do this now" line bottom centre,
+   one bar above the open Prismbook. GameUI Guide() decides which single line shows. */
+.guide { position: fixed; left: 50%; bottom: 9%; transform: translateX(-50%); z-index: 12; font-size: 15px; padding: 9px 20px; background: rgba(20, 16, 10, 0.68); border-radius: 4px; color: #f1e6cf; pointer-events: none; white-space: nowrap; max-width: 86vw; overflow: hidden; text-overflow: ellipsis; animation: fadein 0.4s; text-shadow: none; }
+.guide.cue { border: 1px solid rgba(255, 207, 122, 0.55); color: #ffe3ad; padding-left: 16px; animation: fadein 0.4s, cuepulse 2.2s ease-in-out infinite; }
+.guide.cue::before { content: '●'; color: #ffb347; margin-right: 9px; }
+.guide.top { bottom: auto; top: 2.2%; z-index: 14; font-size: 14px; background: rgba(20, 16, 10, 0.82); }
+.guide.top.goal::before { content: '◆ '; color: #ffcf7a; }
+.guide.top.cue { animation: fadein 0.4s; }

@@ -290,10 +290,21 @@ function Popup() {
   )
 }
 
-function Objective() {
+// All on-screen guidance in one place (Shuyang 12-07: "instruction 出现的位置很混乱"):
+// - the objective (what to do) is top-left, while the Prismbook is closed;
+// - one line for "do this now" (Prismbook cue > short hint > toast), bottom centre, never under a caption;
+// - while the Prismbook is open there is a single bar above it: cue > hint > objective. Never two at once.
+function Guide() {
   const o = useGame((s) => s.objective)
   const hints = useGame((s) => s.hints)
   const lid = useGame((s) => s.lid)
+  const need = useGame((s) => s.needTab)
+  const tab = useGame((s) => s.tab)
+  const toast = useGame((s) => s.toast)
+  const caption = useGame((s) => s.caption)
+  const busy = useGame((s) => !!(s.popup || s.card || s.shot || s.cinema || s.pick))
+  let cue = useGame((s) => s.lidCue)
+  useT()
   const [shown, setShown] = useState(null)
   const last = hints[hints.length - 1]
   useEffect(() => {
@@ -302,10 +313,27 @@ function Objective() {
     const id = setTimeout(() => setShown(null), 6000)
     return () => clearTimeout(id)
   }, [last, hints.length])
+  // a hint only lives with the Prismbook state it was given in
+  const lidAt = useRef(lid)
+  useEffect(() => {
+    if (lidAt.current !== lid) setShown(null)
+    lidAt.current = lid
+  }, [lid])
+  if (!cue && need) cue = !lid ? 'open' : tab !== need ? (need === 'term' ? 'termtab' : 'tab') : null
+  if (cue && lid !== (cue === 'close' || cue === 'signal' || cue === 'tab' || cue === 'termtab')) cue = null
+  const cueText = cue && { msg: t('cueMsg'), open: t('cueOpen'), close: t('cueClose'), signal: t('cueSignal'), tab: t('cueTab'), termtab: t('cueTerm') }[cue]
+  const same = (a, b) => a && b && a.replace(/[。.\s]/g, '') === b.replace(/[。.\s]/g, '')
+  const tip = shown && !same(shown, o) ? shown : null
+  if (lid) {
+    const text = cueText || toast || tip || o
+    if (!text || busy) return null
+    return <div className={'guide top' + (cueText ? ' cue' : text === o ? ' goal' : '')}>{keys(text)}</div>
+  }
+  const line = cueText || toast || tip
   return (
     <>
-      {o && <div className="objective">{keys(o)}</div>}
-      {shown && <div className={lid ? 'hint over-lid' : 'hint'}>{keys(shown)}</div>}
+      {o && !busy && <div className="objective">{keys(o)}</div>}
+      {line && !busy && !caption && <div className={'guide' + (cueText ? ' cue' : '')}>{keys(line)}</div>}
     </>
   )
 }
@@ -335,20 +363,6 @@ function Pick() {
       ))}
     </div>
   )
-}
-
-// What the story is waiting on the Prismbook for, always visible until it happens.
-function LidCue() {
-  const lid = useGame((s) => s.lid)
-  const need = useGame((s) => s.needTab)
-  const tab = useGame((s) => s.tab)
-  let cue = useGame((s) => s.lidCue)
-  useT()
-  // a tab the story waits on: open the lid first, then the right tab
-  if (!cue && need) cue = !lid ? 'open' : tab !== need ? (need === 'term' ? 'termtab' : 'tab') : null
-  if (!cue || lid !== (cue === 'close' || cue === 'signal' || cue === 'tab' || cue === 'termtab')) return null
-  const text = { msg: t('cueMsg'), open: t('cueOpen'), close: t('cueClose'), signal: t('cueSignal'), tab: t('cueTab'), termtab: t('cueTerm') }[cue]
-  return <div className={`lidcue ${cue}`}>{text}</div>
 }
 
 function Pause() {
@@ -400,8 +414,7 @@ export function GameUI() {
       {s.phase === 'title' && <TitleScreen />}
       {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && <div className={`crosshair ${s.focus ? 'active' : ''}`} />}
       {s.phase === 'play' && !s.cinema && !s.lid && !s.popup && !s.shot && !s.frozen && !s.montage && !s.card && s.fade < 0.5 && <Prompt />}
-      {s.phase === 'play' && !s.shot && !s.cinema && <Objective />}
-      {s.phase === 'play' && !s.shot && !s.popup && !s.card && !s.cinema && <LidCue />}
+      {s.phase === 'play' && <Guide />}
       {s.phase === 'play' && <Pick />}
       {!s.cinema && <Compass />}
       {!s.cinema && <Status />}
@@ -426,7 +439,7 @@ export function GameUI() {
           ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'yaox' ? (s.nick || m[1]) : m[1]}&gt;</span> {m[2]}</div>
           : <div className="caption">{s.caption}</div>
       })()}
-      {s.toast && <div className="toast">{s.toast}</div>}
+      {s.toast && s.phase !== 'play' && <div className="toast">{s.toast}</div>}
       <div className="fade" style={{ opacity: s.fade, pointerEvents: s.fade > 0.95 ? 'auto' : 'none' }} />
       {s.card && (
         <div className="card">

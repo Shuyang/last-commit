@@ -198,9 +198,35 @@ export function registerThings() {
   thing({ id: 'northbench', pos: [9.5, 0.6, -52], range: 2.2, prompt: '坐下', text: ['一张长椅，正对着 B23 的北墙。'] })
   thing({
     id: 'b23stairs', pos: [B23_STAIRS.x + 0.35, -0.4, B23_STAIRS.z], range: 2.4, door: true, face: false, prompt: (st) => (st.flags.basementOpen ? '开门' : '看门'),
-    onUse: () => (G().flags.basementOpen ? enterRoom('basement', [ROOMS.basement.x + 5.4, ROOMS.basement.z + 2.6], 90) : (sfx('locked'), popup(examine('2-7', '门')))),
+    // 3-5 (Shuyang 12-07): the door only opens after the Prismbook is held to the reader, every time
+    onUse: () => {
+      const f = G().flags
+      if (!f.basementOpen) return (sfx('locked'), popup(examine('2-7', '门')))
+      if (!f.badged) return (sfx('locked'), popup(['门锁着。旁边读卡器的屏幕亮着，黄色：', 'HOLD DEVICE TO READER']))
+      G().flag('badged', false)
+      return enterRoom('basement', [ROOMS.basement.x + 5.4, ROOMS.basement.z + 2.6], 90)
+    },
   })
-  thing({ id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2, prompt: '看读卡器', text: (s) => (s.flags.basementOpen ? ['读卡器亮着绿灯。屏幕上一行字：', `TEMP ACCESS · ${s.nick} · UNTIL 08/31`] : examine('2-7', '读卡器')) })
+  thing({
+    id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 2,
+    prompt: (st) => (st.flags.basementOpen ? (st.flags.badged ? '看读卡器' : '把 Prismbook 贴上去') : '看读卡器'),
+    onUse: async () => {
+      const s = G()
+      if (!s.flags.basementOpen) return popup(examine('2-7', '读卡器'))
+      if (s.flags.badged) return popup(['读卡器亮着绿灯。屏幕上一行字：', `TEMP ACCESS · ${s.nick} · UNTIL 08/31`])
+      sfx('door')
+      G().flag('badged')
+      // the full beat the first time, one line after that
+      if (!s.flags.badgedOnce) {
+        G().flag('badgedOnce')
+        await popup(['许遥没有卡。把 Prismbook 贴上去。', '读卡器的屏幕从黄变绿：', `TEMP ACCESS · ${s.nick} · UNTIL 08/31`, '', '咔哒一声。'])
+      } else {
+        const t = '咔哒一声。门开了。'
+        G().set({ toast: t })
+        setTimeout(() => G().toast === t && G().set({ toast: null }), 1800)
+      }
+    },
+  })
   thing({
     id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 2, prompt: '看墙上的值班表',
     onUse: async () => {

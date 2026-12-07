@@ -8,6 +8,7 @@ import { pineText, readPine } from '../things.js'
 import { MANY, TOTAL, foundCount, gain, gotLine, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
+import { heightAt } from '../../world/terrain.js'
 import { handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
 import { closeLid, newDay, openLid, pick, termStep, toTab, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
@@ -15,7 +16,9 @@ import { BASEMENT_COT } from './ch4.js'
 
 const term = termStep
 // 5-12: the fox sits on the walk below the B23 stair exit, facing it (the exit's top is near (20.25, -42))
-const STAIR_FOX = { pos: [21.2, -38.4], yaw: Math.PI, pose: 'sit', y: 0.05 }
+// Shuyang 12-07: the fox sits right at the edge of the steps (top right corner of the stairwell), close enough to see
+const STAIR_FOX = { pos: [21.45, -43.0], yaw: Math.PI + 0.45, pose: 'sit', y: 0.02 }
+const STAIR_SPOT = [20.25, -45.7] // on the landing, looking up the steps
 const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
 
 async function listen(id, opts) {
@@ -147,13 +150,16 @@ export default async function chapter5() {
     objective('抬头')
     await waitUse('lookup', '抬头', { replace: true })
     // Shuyang 12-06: the camera has to actually go up (stars), then come down to the fox
+    // 12-07: step to a fixed spot on the landing first, so the fox is always in the same place in frame
     const [fx, , fz] = [STAIR_FOX.pos[0], 0, STAIR_FOX.pos[1]]
-    G().set({ face: { at: [fx + (fx - player.x) * 0.4, 34, fz + (fz - player.z) * 2.5], dur: 2.6, n: Math.random() } })
+    G().set({ frozen: true, face: { at: [fx - 0.6, 30, fz + 14], stand: STAIR_SPOT, glide: true, dur: 2.6, n: Math.random() } })
     await sleep(3000)
     await popup(['星星。很多。', '烟散了以后，这是第一次看见。'])
-    G().set({ face: { at: [fx, 0.35, fz], dur: 2.2, n: Math.random() } })
+    // down to the fox, and close in a little (narrower fov)
+    G().set({ zoom: 46, face: { at: [fx, heightAt(fx, fz) + 0.35, fz], dur: 2.2, n: Math.random() } })
     await sleep(2400)
-    await caption('台阶下面的步道上，坐着一只狐狸。它也在看你。', 4000)
+    await caption('台阶最上面，坐着一只狐狸。它也在看你。', 4000)
+    G().set({ zoom: null, frozen: false })
     objective('')
   }
   if (cp(2)) {
@@ -381,21 +387,43 @@ function allowCommit(done) {
 export function commitLine(done, given = null) {
   const PROMPT = G().term.prompt
   G().set({ commitPending: true })
+  // Shuyang 12-07: like real git, `git commit` opens the editor on COMMIT_EDITMSG; the input line is
+  // the buffer's first line (no shell prompt), Enter saves and quits, :q aborts.
+  const EDIT = '>'
+  const back = () => {
+    G().set({ commitPending: false })
+    G().termSet({ raw: null, hint: null, prompt: PROMPT, handler: remoteShell })
+  }
   G().termSet({
-    prompt: `${PROMPT} git commit -m "`,
+    prompt: given ? PROMPT : EDIT,
     handler: null,
     hint: null,
     raw: (typed, echoed = false) => {
+      const line = typed.trim()
+      if (!echoed && /^:(q!?|cq)$/i.test(line)) {
+        G().termPrint(':q')
+        G().termPrint('Aborting commit due to empty commit message.')
+        G().termPrint('# 没有提交。想好了再 git commit。')
+        return back()
+      }
+      if (!echoed && (!line || line.startsWith('#') || /^:(wq?|x)!?$/i.test(line))) {
+        G().termPrint(`${EDIT} ${typed}`)
+        G().termPrint('# 第一行写提交说明（# 开头的行会被忽略）。写完按回车保存。')
+        return
+      }
       // a command typed here isn't a message (r26: `git status` became the commit message)
-      if (!echoed && /^(git|ls|ll|cd|cat|vim|vi|ssh|pwd|clear|help|exit)(\s|$)/i.test(typed.trim())) {
-        G().termPrint(`${G().term.prompt}${typed}`)
-        G().termPrint('# 这里要写的是提交说明，一句话，不是命令。写完按回车。')
+      if (!echoed && /^(git|ls|ll|cd|cat|vim|vi|ssh|pwd|clear|help|exit)(\s|$)/i.test(line)) {
+        G().termPrint(`${EDIT} ${typed}`)
+        G().termPrint('# 这里是提交说明的编辑器，要写的是一句话，不是命令。写完按回车保存。')
         return
       }
       const msg = typed.replace(/^["']+|["']+$/g, '').trim() || 'today'
-      G().set({ commitPending: false })
-      G().termSet({ raw: null, hint: null, prompt: PROMPT, handler: remoteShell })
-      if (!echoed) G().termPrint(`${PROMPT} git commit -m "${msg}"`) // a one-shot command was echoed already
+      back()
+      if (!echoed) {
+        G().termPrint(`${msg}`)
+        G().termPrint(':wq')
+        G().termPrint('".git/COMMIT_EDITMSG" 1L written')
+      }
       const r = G().repo || {}
       const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.linyao ? 1 : 0) + (r.todo === 'priya' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
       const del = (r.todo === 'priya' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
@@ -412,8 +440,21 @@ export function commitLine(done, given = null) {
     },
   })
   if (given) return G().term.raw(given, true)
-  // say what the open quote wants (r26: the prompt change alone went unnoticed)
-  G().termPrint('# 写一句提交说明（这次改了什么），按回车提交。')
+  const r = G().repo || {}
+  const files = ['humans.txt', ...(r.scroll ? ['scroll.js'] : [])]
+  G().termPrint('hint: Waiting for your editor to close the file...')
+  G().termPrint('—— vim .git/COMMIT_EDITMSG ——')
+  for (const l of [
+    '',
+    '# Please enter the commit message for your changes. Lines starting',
+    "# with '#' will be ignored, and an empty message aborts the commit.",
+    '#',
+    '# On branch main',
+    '# Changes to be committed:',
+    ...files.map((f) => `#\tmodified:   ${f}`),
+    '#',
+    '-- INSERT --   写一句提交说明（这次改了什么），按回车保存并提交。:q 放弃',
+  ]) G().termPrint(l)
   // grey "today" after 20 s without typing
   ;(async () => {
     // wall-clock time, not loop counts: on a slow machine the timer runs once per frame

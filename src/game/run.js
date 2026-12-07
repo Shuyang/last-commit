@@ -5,6 +5,12 @@ import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
 import { player } from './events.js'
 import { remoteShell } from './shell.js'
+import * as ch1 from './chapters/ch1.js'
+import * as ch2 from './chapters/ch2.js'
+import * as ch3 from './chapters/ch3.js'
+import * as ch4 from './chapters/ch4.js'
+import * as ch5 from './chapters/ch5.js'
+import * as ch6 from './chapters/ch6.js'
 import './ambient.js' // Dimitri's short lines while walking (docs/script/ambient.md)
 
 const KEY = 'lastcommit.save'
@@ -40,7 +46,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce'])
 
 let resume = null // the save being continued, until its section is reached
 
@@ -101,13 +107,11 @@ setInterval(() => {
 // While continuing, chapter intros (title card etc.) are skipped too.
 export const resuming = () => !!(resume && resume.section > 0 && resume.chapter === G().chapter)
 
+// Chapters are imported up front (Shuyang 12-07: from chapter select the game went back to the
+// title after each chapter; a lazy chunk that fails to load, or the dev server reloading the page
+// when it first sees a chapter, both ended the run). They are small; the world is what's heavy.
 const CHAPTERS = {
-  1: () => import('./chapters/ch1.js'),
-  2: () => import('./chapters/ch2.js'),
-  3: () => import('./chapters/ch3.js'),
-  4: () => import('./chapters/ch4.js'),
-  5: () => import('./chapters/ch5.js'),
-  6: () => import('./chapters/ch6.js'),
+  1: () => ch1, 2: () => ch2, 3: () => ch3, 4: () => ch4, 5: () => ch5, 6: () => ch6,
 }
 
 // Common state at the start of a chapter, so chapter select works on its own.

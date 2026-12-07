@@ -4,7 +4,7 @@ import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, objective, play, popup, setTarget, sleep, things, montage, waitFor, waitUse } from '../director.js'
 import { ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
-import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN, todo } from './common.js'
+import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN, sitOnCot, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 
 export default async function chapter3() {
@@ -157,19 +157,21 @@ export default async function chapter3() {
   }
   if (cp(4)) {
     // 3-5 the door
-    objective('去 B23 东侧楼梯，下到底，门在左手边的墙上')
+    objective('去 B23 东侧楼梯，下到底，把 Prismbook 贴在门边的读卡器上')
     await closeLid()
     await arrive('basement')
     objective('')
     G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
     // once only (r26: Continue replayed it)
-    if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，只有零星几盏小灯还亮着。最里面，一台老式的塔式机器，侧面的绿灯一秒亮，一秒灭。', '旁边一张折叠床，床上叠着一条毯子。'])
+    if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，全黑。最里面靠墙是一张折叠床，床上叠着一条毯子。', '床边一张小桌子，桌上一台老式的台式机：机箱侧面的绿灯一秒亮，一秒灭。', '显示器亮着，屏幕保护是一行字在慢慢移动：still here.'])
     G().flag('basementSeen')
-    objective('看看最里面那台塔式机器')
+    objective('看看折叠床边那台台式机')
     await waitUse('tower', '看显示器', { early: true })
     objective('坐在折叠床上')
     await waitUse('cot', '坐下', { replace: true })
-    G().set({ sitting: true, flags: { ...G().flags, basementWired: true } })
+    sitOnCot()
+    G().flag('basementWired')
+    await sleep(1300)
     await openLid()
     await irc('3-5')
     // hold on the fan noise; the chapter ends when the lid closes (playtest: Enter-skipping the
