@@ -1,0 +1,16 @@
+# On the way
+
+> English lines for `../ambient.md`: short messages from Dimitri while Yao walks around. Same ids and table shape; triggers and rules are in the Chinese file. He only knows which AP the Prismbook is on, so he only ever mentions poles and places.
+
+## Lines
+
+| id | ch | trigger | lines |
+| --- | --- | --- | --- |
+| `a-south` | 1, 2 | on `south` | `<dimitri> you're on the south pole` / `<dimitri> the lamp pole. relax. all I can see is which one you're connected to` / `<dimitri> Lan, our team lead, called that caring. HR called it something else` |
+| `a-plaza` | 2 | 6/15, on `plaza1` or `plaza2` | `<dimitri> made it to the plaza` / `<dimitri> that stretch of fountain ledge used to be Olu's. he hung his swim trunks there to dry at lunch` / `<dimitri> got reported. twice` |
+| `a-cafe` | 2 | after `b22` is fixed, in front of B22 | `<dimitri> B22 ground floor was the cafeteria` / `<dimitri> one of my coworkers said the curry there wasn't curry` / `<dimitri> she ate it every week anyway. said so every week too` |
+| `a-roof` | 2 | 6/15 or 6/29, on `lot`, walking out from the RV | `<dimitri> you used to be able to get up on the B25 roof` / `<dimitri> Kenji practiced drums up there. said nobody could complain` / `<dimitri> somebody complained. me` |
+| `a-north` | 2, 3 | from 6/29, on `north`, after the fox | `<dimitri> Lan walked this north path every afternoon at four` / `<dimitri> she called it a walk` / `<dimitri> it was hiding from meetings` |
+| `a-friday` | 3 | 7/4, on `b23`, before going upstairs | `<dimitri> those bricks you're on used to be packed on friday afternoons` / `<dimitri> I stood in the back row. Olu said I was keeping an exit open` |
+| `a-coin` | 5 | 8/2 morning, on `plaza1` or `plaza2` | `<dimitri> you went past the fountain` / `<dimitri> Asha threw a coin in before every launch` / `<dimitri> the newest one in there is probably hers` |
+| `a-curry` | 5 | 8/2 morning, in front of B22, after `a-cafe` | `<dimitri> the cafeteria. I told you about the curry` / `<dimitri> that coworker was her` |
