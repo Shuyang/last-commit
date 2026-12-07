@@ -29,7 +29,7 @@ export default async function chapter4() {
     await waitUse('tower', '晃一下鼠标', { replace: true })
     // Shuyang 12-07: turn to face the monitor and see the login screen and the sticky note on it
     const b = ROOMS.basement
-    G().set({ frozen: true, zoom: 40, face: { at: [b.x + 2.45, 1.25, b.z - 3.25], stand: [b.x + 2.7, b.z - 2.05], glide: true, dur: 1.4, n: Math.random() } })
+    G().set({ frozen: true, zoom: 40, face: { at: [b.x + 2.95, 1.08, b.z - 4.66], stand: [b.x + 3.3, b.z - 3.6], glide: true, dur: 1.4, n: Math.random() } })
     await sleep(1600)
     await popup(['桌上的键盘缺了一半键帽，按下去没反应。', '晃一下鼠标。'])
     G().flag('screenWoke')

@@ -274,17 +274,17 @@ export function registerThings() {
 
   // ---- B23 basement (chapters 3-5) ----
   const bm = (x, y, z) => rp('basement', x, y, z)
-  thing({ id: 'tower', where: 'basement', pos: bm(2.6, 1.3, -3.2), range: 2.2, prompt: '看显示器', text: (st) => st.flags.loggedIn
+  thing({ id: 'tower', where: 'basement', pos: bm(2.85, 1.12, -4.6), range: 2.2, prompt: '看显示器', text: (st) => st.flags.loggedIn
     ? ['显示器上是一个登录着的终端。', '光标在闪。']
     : st.flags.used_4_tower || st.chapter > 4
       ? ['显示器上是登录界面。', 'gw-credits-01 login: _', '键盘按不动。要从 Prismbook 连过去。']
       : ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
   // a sticky note on the monitor bezel with the address (user 12-06: so a reload never strands the player)
-  thing({ id: 'sshnote', where: 'basement', pos: bm(2.17, 1.13, -3.2), range: 1.8, prompt: '看便利贴',
+  thing({ id: 'sshnote', where: 'basement', pos: bm(3.17, 0.95, -4.85), range: 1.8, prompt: '看便利贴',
     onUse: async () => { await popup(['显示器边上贴着一张便利贴：', 'ssh dimitri@10.0.3.1', '(from a laptop on campus Wi-Fi)'], null, 'note'); G().note(SSH_NOTE) } })
   thing({ id: 'cot', where: 'basement', pos: bm(4.6, 0.5, -3.4), range: 2, prompt: '坐在折叠床上', text: ['一张折叠床，床上叠着一条毯子。'] })
-  thing({ id: 'chair', where: 'basement', pos: bm(2.4, 0.7, -2.4), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
-  thing({ id: 'mug', where: 'basement', pos: bm(3.3, 1.1, -3.5), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
+  thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
+  thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
 
   // ---- B21 lobby (chapter 5) ----
   const lb = (x, y, z) => rp('lobby', x, y, z)

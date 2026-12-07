@@ -107,7 +107,7 @@ export async function closeLid() {
 // to seat (or pillow) height, facing the desk with the machine.
 export function sitOnCot({ lying = false } = {}) {
   const b = ROOMS.basement
-  const at = lying ? [b.x + 3.0, 2.9, b.z - 3.1] : [b.x + 2.6, 1.25, b.z - 3.25]
+  const at = lying ? [b.x + 3.0, 2.9, b.z - 3.6] : [b.x + 2.85, 1.12, b.z - 4.62]
   G().set({ sitting: true, lying, face: { at, stand: [b.x + 4.6, b.z - 2.85], glide: true, dur: 1.2, n: Math.random() } })
 }
 
