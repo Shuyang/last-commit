@@ -387,6 +387,9 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     for (const l of lines) {
       const who = l.nick === 'yaox' ? nick : l.nick
       const text = sub2(l.text || '')
+      // the corner date follows the chat's own stamps (EN blind run: 07-26 lines under "7 月 27 日")
+      const sd = /^(?:\d{4}-)?(\d{2})-(\d{2})/.exec(l.stamp || '')
+      if (sd) G().set({ montageDate: `${+sd[1]} 月 ${+sd[2]} 日` })
       const row = { nick: who, text, kind: l.kind || 'msg', stamp: l.stamp || null, mine: l.nick === 'yaox' }
       G().set({ ticker: [...G().ticker.slice(-5), row] })
       // the chat log keeps them too

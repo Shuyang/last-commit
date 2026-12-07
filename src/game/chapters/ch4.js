@@ -1,7 +1,7 @@
 // 第四章 · 沉默 (docs/script/ch4-zuihoudetijiao.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
-import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
 import { freeText } from '../irc.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
@@ -24,7 +24,7 @@ export default async function chapter4() {
     await fade(0, 1400)
 
     // 4-1 the login
-    await popup(['Prismbook 插上墙上的插座。', 'charging · 34%'])
+    await popup(['Prismbook 插上墙上的插座。', `charging · ${Math.round(G().battery)}%`]) // the HUD's number (EN blind run: 34% vs 59%)
     objective('看看那台机器')
     await waitUse('tower', '晃一下鼠标', { replace: true })
     // Shuyang 12-07: turn to face the monitor and see the login screen and the sticky note on it
@@ -44,50 +44,64 @@ export default async function chapter4() {
     G().termPrint(`Prismbook terminal · type help`)
     const first = await Promise.race([term('badpw').then(() => 'bad'), term('login').then(() => 'ok')])
     if (first === 'bad') {
+      // EN blind run: the night hung on an unsent IRC line while the player had already found the
+      // password. Logging in at any point now skips straight on; the line plays by itself.
+      const inNow = () => !!G().flags.loggedIn
+      const loggedIn = () => waitFor('tick', inNow)
       objective('密码提示：喷泉里那棵树是什么树？')
       await sleep(2500)
       hint('切回 IRC（Alt+1）问问老季')
-      await waitFor('tick', () => G().tab === 'irc' || G().flags.loggedIn)
-      if (!G().flags.loggedIn) {
-        await irc('4-1')
+      await Promise.race([waitFor('tick', () => G().tab === 'irc' || inNow()), sleep(12000)])
+      if (!inNow()) {
+        if (G().lid) G().set({ tab: 'irc' })
+        await irc('4-1', { auto: true })
         G().set({ away: { dimitri: true } })
         await sleep(1500)
-        await closeLid()
+      }
+      if (!inNow()) {
+        await Promise.race([closeLid(), loggedIn()])
         // in the objective itself, top left (Shuyang 12-07: as a caption it was hard to see)
-        objective('很晚了。明天再出去找找，先躺下睡吧。')
-        await waitUse('cot', '躺下', { replace: true })
-        sitOnCot({ lying: true })
-        await sleep(2200)
-        await fade(1, 1500)
+        if (!inNow()) objective('很晚了。明天再出去找找，先躺下睡吧。')
+        const slept = await Promise.race([waitUse('cot', '躺下', { replace: true }).then(() => true), loggedIn().then(() => false)])
+        if (!slept) unwant('cot')
+        if (slept && !inNow()) {
+          sitOnCot({ lying: true })
+          await sleep(2200)
+          await fade(1, 1500)
 
-        // 4-2 an hour in the smoke
-        await newDay({ date: '2046-07-25', label: '7 月 25 日', clock: '08:20', time: 'morning', where: 'basement', pos: BASEMENT_COT, yaw: 160, patch: { smoke: 3 } })
-        await openLid('早上了')
-        G().set({ tab: 'irc' })
-        await irc('4-2')
-        objective('哪里会写树的名字？')
-        await closeLid()
-        let found = false
-        ;(async () => {
-          const tips = ['那棵树开着粉紫色的花。', '园区里有没有介绍植物的东西？', '喷泉那棵树旁边好像有一块小牌子，被落叶盖住了。']
-          for (const tip of tips) {
-            for (let i = 0; i < 700 && !found; i++) await waitFor('tick')
-            if (found) return
-            G().note(tip)
-            hint(tip)
+          // 4-2 an hour in the smoke
+          await newDay({ date: '2046-07-25', label: '7 月 25 日', clock: '08:20', time: 'morning', where: 'basement', pos: BASEMENT_COT, yaw: 160, patch: { smoke: 3 } })
+          await openLid('早上了')
+          G().set({ tab: 'irc' })
+          await irc('4-2')
+          objective('哪里会写树的名字？')
+          await Promise.race([closeLid(), loggedIn()])
+          let found = false
+          ;(async () => {
+            const tips = ['那棵树开着粉紫色的花。', '园区里有没有介绍植物的东西？', '喷泉那棵树旁边好像有一块小牌子，被落叶盖住了。']
+            for (const tip of tips) {
+              for (let i = 0; i < 700 && !found && !inNow(); i++) await waitFor('tick')
+              if (found || inNow()) return
+              G().note(tip)
+              hint(tip)
+            }
+          })()
+          const sign = things.get('plantsign')
+          sign.hold = 1.5
+          const read = await Promise.race([waitUse('plantsign', '拨开落叶', { replace: true }).then(() => true), loggedIn().then(() => false)])
+          sign.hold = false
+          found = true
+          if (read) {
+            G().flag('vinesCleared')
+            await popup(block('4-2', 0).split('\n'), null, 'note')
+          } else unwant('plantsign')
+          G().note('喷泉里那棵树：紫薇 / crape myrtle')
+          things.get('tree').text = ['许遥挠了挠树干。叶子好像真的动了一下。也可能是风。']
+          if (!inNow()) {
+            objective('登录（终端：ssh dimitri@10.0.3.1，有信号的地方都能连）')
+            await term('login')
           }
-        })()
-        const sign = things.get('plantsign')
-        sign.hold = 1.5
-        await waitUse('plantsign', '拨开落叶', { replace: true })
-        sign.hold = false
-        found = true
-        G().flag('vinesCleared')
-        await popup(block('4-2', 0).split('\n'), null, 'note')
-        G().note('喷泉里那棵树：紫薇 / crape myrtle')
-        things.get('tree').text = ['许遥挠了挠树干。叶子好像真的动了一下。也可能是风。']
-        objective('登录（终端：ssh dimitri@10.0.3.1，有信号的地方都能连）')
-        await term('login')
+        }
       }
     }
 
@@ -132,8 +146,8 @@ export default async function chapter4() {
     const L = ircNodes('4-8')[0]?.lines || []
     const at = (i, j) => ({ type: 'irc', lines: L.slice(i, j) })
     await montage([
-      { nodes: [at(0, 2)], date: '2046-07-27', clock: '10:20', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 2, aps: { ...G().aps, b22: 'on' } } },
-      { nodes: [at(2, 4)], date: '2046-07-29', clock: '11:10', shot: { pos: [-41, 1.3, 28.5], look: [-44, 0.9, 26], drift: [0, 0, 0.05] }, patch: { time: 'day', smoke: 0.5, aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' } } },
+      { nodes: [at(0, 2)], date: '2046-07-26', clock: '10:20', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 2, aps: { ...G().aps, b22: 'on' } } },
+      { nodes: [at(2, 4)], date: '2046-07-28', clock: '11:10', shot: { pos: [-41, 1.3, 28.5], look: [-44, 0.9, 26], drift: [0, 0, 0.05] }, patch: { time: 'day', smoke: 0.5, aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' } } },
       { nodes: [at(4, 6)], date: '2046-07-30', clock: '15:30', shot: { pos: [DINO.x - 8, 1.3, DINO.z + 7], look: [DINO.x - 3, 5, DINO.z], drift: [0.08, 0, 0] }, patch: { time: 'day', smoke: 0 } },
       // 8/1 dusk: Yao Xu walks back to B23 (not playable)
       { nodes: [at(6, 7)], date: '2046-08-01', clock: '19:30', shot: { pos: [0, 1.6, -12], look: [0, 1.8, -36], drift: [0, 0, -0.18] }, patch: { time: 'dusk', smoke: 0 } },
