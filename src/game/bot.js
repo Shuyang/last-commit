@@ -26,6 +26,7 @@ export async function freeLine(text) {
     bot('!checkin  打卡')
     bot('!weather  天气与空气质量')
     bot('!help     显示本帮助')
+    bot('本助手为规则脚本。依《历史遗址保护条例》，遗址内不运行自主 agent。')
     bot('如需其他帮助，请联系您所在地区的服务中心。')
   } else if (text === '!checkin') {
     const c = G().checklist
@@ -74,7 +75,7 @@ function slash(text) {
       const ws = ircNodes('2-9')
       const pick = who === 'dimitri' ? ws[0] : who === s.nick ? ws[1] : null
       if (pick) for (const l of pick.lines) sys(`${l.nick} ${l.text}`.replace(/\byaox\b/g, s.nick))
-      else if (who === 'ranger-bot') sys('[ranger-bot] (bot@reserve-gw): Historic Site Ranger Assistant')
+      else if (who === 'ranger-bot') sys('[ranger-bot] (bot@reserve-gw): Historic Site Ranger Assistant · rule-based · no agent')
       else sys(`${who}: No such nick/channel`)
       if (who === 'dimitri') s.flag('whoisDimitri')
       break

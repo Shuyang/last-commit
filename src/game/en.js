@@ -68,6 +68,7 @@ export const EN = {
   "!checkin  打卡": "!checkin  check in",
   "!weather  天气与空气质量": "!weather  weather and air quality",
   "!help     显示本帮助": "!help     show this help",
+  "本助手为规则脚本。依《历史遗址保护条例》，遗址内不运行自主 agent。": "This assistant is a rule-based script. Under the Historic Sites Act, no autonomous agents run on heritage sites.",
   "如需其他帮助，请联系您所在地区的服务中心。": "For anything else, please contact your regional service center.",
   "已打卡。": "Checked in.",
   "今日天气：晴，最高 27°C。空气质量：良（AQI 41）。": "Today: sunny, high 81°F. Air quality: good (AQI 41).",

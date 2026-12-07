@@ -211,6 +211,7 @@ users: ranger-bot, dimitri (away)
 <ranger-bot> !checkin  打卡
 <ranger-bot> !weather  天气与空气质量
 <ranger-bot> !help     显示本帮助
+<ranger-bot> 本助手为规则脚本。依《历史遗址保护条例》，遗址内不运行自主 agent。
 <ranger-bot> 如需其他帮助，请联系您所在地区的服务中心。
 ```
 

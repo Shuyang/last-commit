@@ -18,6 +18,10 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <yaox> dinosaur?
 <ranger-bot> Sorry, I can only process the following commands: !checkin !weather !help
 <dimitri> the dinosaur is real
+<dimitri> don't bother talking to it. it's not an agent. it's a script. if this, then that
+<dimitri> this is a heritage site. they preserve the historic character: only old tech, from back when people still worked here
+<dimitri> no agents that think for themselves, not one. even the bot has to be a dumb old script
+<dimitri> that's why you've got a 2013 Prismbook and we're on IRC
 <dimitri> morning
 <yaox> morning
 <yaox> a real dinosaur?

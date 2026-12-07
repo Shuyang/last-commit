@@ -126,6 +126,7 @@ users: ranger-bot, dimitri (away)
 <ranger-bot> !checkin  Check in
 <ranger-bot> !weather  Weather and air quality
 <ranger-bot> !help     Show this help
+<ranger-bot> This assistant is a rule-based script. Under the Historic Sites Act, no autonomous agents run on heritage sites.
 <ranger-bot> For anything else, please contact your regional service center.
 ```
 
