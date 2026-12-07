@@ -2,7 +2,7 @@ import { steer } from '../game/nav.js'
 import { useEffect, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit, player } from '../game/events.js'
-import { compassAim, things, promptFor, use } from '../game/director.js'
+import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
 import { toggleMute } from '../game/audio.js'
@@ -112,9 +112,10 @@ function useKeys() {
         const id = s.focus
         const th = id && things.get(id)
         if (!th) return
-        if (th.hold) {
+        const hv = holdOf(th)
+        if (hv) {
           const t0 = performance.now()
-          const dur = (th.hold === true ? 1.4 : th.hold) * 1000
+          const dur = (hv === true ? 1.4 : hv) * 1000
           clearInterval(holdRef.current)
           holdRef.current = setInterval(() => {
             const k = (performance.now() - t0) / dur
@@ -266,7 +267,7 @@ function Prompt() {
   const text = promptFor(th)
   return (
     <div className="prompt">
-      {th.hold ? <>{t('hold')} <kbd>E</kbd> · </> : <kbd>E</kbd>}{' '}
+      {holdOf(th) ? <>{t('hold')} <kbd>E</kbd> · </> : <kbd>E</kbd>}{' '}
       {L(typeof text === 'function' ? text(G()) : text)}
       {hold > 0 && <span className="holdbar"><span style={{ width: `${hold * 100}%` }} /></span>}
     </div>

@@ -79,7 +79,8 @@ function repairStep() {
 async function solarRepair() {
   const panel = things.get('panel')
   const wire = things.get('wire')
-  panel.hold = wire.hold = true
+  panel.hold = (s) => !s.flags.panelClean
+  wire.hold = (s) => !!s.flags.tapeTaken && !s.flags.cableFixed // just looking at the snapped cable is a plain E (user 12-07)
   let key = ''
   let mark = null
   let hinted = false

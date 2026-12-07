@@ -9,7 +9,7 @@ import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
 import { PINE_CARVED } from '../world/vegetation.js'
-import { B23_STAIRS, PLANT_SIGN } from '../world/StoryProps.jsx'
+import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
@@ -160,7 +160,8 @@ export function registerThings() {
   // ---- chapter 2: the AP on the B22 path ----
   thing({ id: 'ap22', pos: [17.1, 1.2, -3.6], range: 2.2, prompt: '看保险丝盒', text: (s) => (s.aps.b22 === 'on' ? ['小盒子的灯是绿的。'] : ['杆子中段有一个灰色的小盒子，指示灯是灭的。']) })
   // the fuse can be taken before the broken box was opened (Shuyang 12-06: no fixed order)
-  thing({ id: 'fallenfuse', pos: [13.7, 0.4, -6.95], range: 3, prompt: (s) => (s.chapter === 2 && !s.flags.fuseTaken && s.aps.b22 !== 'on' ? '拆下保险丝' : '看倒掉的路灯'),
+  // the whole fallen pole is the target (user 12-07: hard to hit): a 5 m box along it (StoryProps FALLEN_LAMP)
+  thing({ id: 'fallenfuse', pos: [FALLEN_LAMP.x + Math.sin(FALLEN_LAMP.rot) * 2.2, 0.3, FALLEN_LAMP.z + Math.cos(FALLEN_LAMP.rot) * 2.2], yaw: FALLEN_LAMP.rot, size: [0.5, 0.55, 5.2], range: 3, prompt: (s) => (s.chapter === 2 && !s.flags.fuseTaken && s.aps.b22 !== 'on' ? '拆下保险丝' : '看倒掉的路灯'),
     onUse: async () => {
       const s = G()
       if (s.chapter !== 2 || s.flags.fuseTaken || s.aps.b22 === 'on') return popup(['一根倒掉的路灯。底部也有一个保险丝盒。'])

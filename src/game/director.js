@@ -49,6 +49,9 @@ export function isWanted(id) {
   return wanted.has(id)
 }
 
+// hold may depend on state (a function of the store): the roof cable only needs a hold once there's tape
+export const holdOf = (t) => (typeof t?.hold === 'function' ? t.hold(G()) : t?.hold)
+
 export function promptFor(t) {
   return wanted.get(t.id)?.prompt || (typeof t.prompt === 'function' ? t.prompt(G()) : t.prompt)
 }
@@ -133,7 +136,7 @@ export async function use(id) {
   const w = wanted.get(id)
   busy = true
   // turn to face it (and, for things with something to read, step round to the front: stand)
-  if (t && !t.hold && t.face !== false) G().set({ face: { at: t.lookAt || t.pos, stand: t.stand || null, n: Math.random() } })
+  if (t && !holdOf(t) && t.face !== false) G().set({ face: { at: t.lookAt || t.pos, stand: t.stand || null, n: Math.random() } })
   try {
     if (t?.stand) await new Promise((r) => setTimeout(r, 480))
     if (!w || !w.replace) {

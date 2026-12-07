@@ -300,6 +300,11 @@ export function Player() {
           const nx = nrm[0] / l
           const nz = nrm[1] / l
           ax = [[nx, 0, nz, 0.05], [-nz, 0, nx, sz[0] / 2 + pad], [0, 1, 0, sz[1] / 2 + pad]]
+        } else if (t.yaw != null) {
+          // a box turned about y (the fallen lamp post lies at an angle): its depth runs along the yaw
+          const c = Math.cos(t.yaw)
+          const sn = Math.sin(t.yaw)
+          ax = [[c, 0, -sn, sz[0] / 2 + pad], [0, 1, 0, sz[1] / 2 + pad], [sn, 0, c, sz[2] / 2 + pad]]
         } else ax = [[1, 0, 0, sz[0] / 2 + pad], [0, 1, 0, sz[1] / 2 + pad], [0, 0, 1, sz[2] / 2 + pad]]
         const ox = camera.position.x - t.pos[0]
         const oy = camera.position.y - t.pos[1]
