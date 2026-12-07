@@ -361,9 +361,15 @@ export function termChoose(title, options) {
       prompt: `choose [1-${options.length}]:`,
       handler: (line) => {
         if (!line.trim()) return // a stray Enter after a number key (playtest: extra "please enter" lines)
-        const n = Number(line.trim())
+        // full-width digits and "1)" count; vim habits too: :wq / :x / ZZ take the first (the edit),
+        // :q / :q! / q the ':q' entry if there is one (players who know vim type these)
+        const v = line.trim().replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[).、.]$/, '')
+        let n = Number(v)
+        const quit = options.findIndex((o) => /^:q/.test(o)) + 1
+        if (/^(:wq!?|:x|ZZ|:w)$/i.test(v)) n = 1
+        else if (/^(:q!?|q|ZQ|:qa!?)$/i.test(v) && quit) n = quit
         if (n >= 1 && n <= options.length) pick(n)
-        else out(`please enter 1-${options.length}`)
+        else out(`please enter 1-${options.length}${quit ? `  (or :q)` : ''}`)
       },
     })
   })
@@ -438,7 +444,8 @@ async function catHumans() {
 export async function remoteShell(line) {
   const s = G()
   const cwd = s.term.cwd
-  const [cmd, ...args] = line.split(/\s+/)
+  const [c0, ...args] = line.trim().split(/\s+/)
+  const cmd = (c0 || '').toLowerCase() // "LS", "Git log": players' caps lock / phone habits
   switch (cmd) {
     case '':
       return

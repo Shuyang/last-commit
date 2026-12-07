@@ -17,7 +17,8 @@ export async function termLine(line) {
 }
 
 export function localShell(line) {
-  const [cmd, ...args] = line.split(/\s+/)
+  const [c0, ...args] = line.trim().split(/\s+/)
+  const cmd = (c0 || '').toLowerCase()
   const s = G()
   switch (cmd) {
     case '':

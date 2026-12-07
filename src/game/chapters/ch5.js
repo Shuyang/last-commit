@@ -1,5 +1,6 @@
 // 第五章 · 最后的提交, first half (docs/script/ch5-last-commit.md 5-11 … 5-15); ch6.js plays 5-16 … 5-19
 import { G } from '../store.js'
+import { emit, player } from '../events.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
@@ -14,7 +15,7 @@ import { BASEMENT_COT } from './ch4.js'
 
 const term = termStep
 // 5-12: the fox sits on the walk below the B23 stair exit, facing it (the exit's top is near (20.25, -42))
-const STAIR_FOX = { pos: [21.5, -36.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
+const STAIR_FOX = { pos: [21.2, -38.4], yaw: Math.PI, pose: 'sit', y: 0.05 }
 const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
 
 async function listen(id, opts) {
@@ -145,7 +146,14 @@ export default async function chapter5() {
     G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')
     await waitUse('lookup', '抬头', { replace: true })
+    // Shuyang 12-06: the camera has to actually go up (stars), then come down to the fox
+    const [fx, , fz] = [STAIR_FOX.pos[0], 0, STAIR_FOX.pos[1]]
+    G().set({ face: { at: [fx + (fx - player.x) * 0.4, 34, fz + (fz - player.z) * 2.5], dur: 2.6, n: Math.random() } })
+    await sleep(3000)
     await popup(['星星。很多。', '烟散了以后，这是第一次看见。'])
+    G().set({ face: { at: [fx, 0.35, fz], dur: 2.2, n: Math.random() } })
+    await sleep(2400)
+    await caption('台阶下面的步道上，坐着一只狐狸。它也在看你。', 4000)
     objective('')
   }
   if (cp(2)) {
@@ -270,6 +278,9 @@ export default async function chapter5() {
       if (!n2 && (didScroll || G().repo?.scroll)) { n2 = true; work.done('vim scroll.js 修 bug') }
     }
     const fix = G().repo.scroll
+    // both files are done: `git commit` works from here on, even during the chat below
+    // (Shuyang 12-06: typing git commit didn't ask for the message)
+    allowCommit()
     objective('切回 IRC（Alt+1）')
     await sleep(800)
     await toTab('irc')
@@ -283,26 +294,26 @@ export default async function chapter5() {
   if (cp(5)) {
     // 5-15 commit, the same afternoon, right away
     G().set({ clock: '18:10' })
-    let msg = null
-    // an early `git add` counts (playtest: added before the chat, then commit kept refusing)
-    G().set({
-      commitHandler: (rest = []) => {
-        if (msg != null) return G().termPrint('nothing to commit, working tree clean')
-        if (!G().repo?.staged) return G().termPrint('no changes added to commit (use "git add" and/or "git commit -a")')
-        // `git commit -m "msg"` in one go works too (playtest: the message was dropped)
-        const mi = rest.findIndex((a) => a === '-m' || a === '-am')
-        const given = mi >= 0 ? rest.slice(mi + 1).join(' ').replace(/^["']|["']$/g, '').trim() : ''
-        commitLine((m) => { msg = m }, given || null)
-      },
-    })
-    if (!G().repo?.staged) {
-      objective('终端：git add，然后 git commit')
-      hint('切到终端（Alt+2）：git add humans.txt scroll.js')
-      await termStep('git add')
+    let msg = G().repo?.committed ? G().repo.msg : null
+    allowCommit((m) => { msg = m })
+    // no separate git add (Shuyang 12-06: hard for players who never used git): `git commit` stages
+    // both files itself; `git add …` / `git add .` still work if typed
+    if (msg == null) {
+      objective('终端：git commit')
+      hint('切到终端（Alt+2），输入 git commit，把改好的两个文件提交上去')
+      G().set({ needTab: 'term' })
+      // grey `git commit` at an idle prompt after 20 s (Tab takes it), like the `today` ghost
+      ;(async () => {
+        const t0 = Date.now()
+        while (msg == null && !G().commitPending) {
+          await sleep(250)
+          if (Date.now() - t0 > 20000 && G().term?.prompt?.startsWith('dimitri@') && !G().term.hint) G().termSet({ hint: 'git commit' })
+        }
+        if (G().term?.hint === 'git commit') G().termSet({ hint: null })
+      })()
     }
-    objective('终端：git commit')
     while (msg == null) await waitFor('tick')
-    G().set({ commitHandler: null })
+    G().set({ commitHandler: null, needTab: null })
     objective('')
     await sleep(2500)
     objective('切回 IRC（Alt+1）')
@@ -332,6 +343,28 @@ export default async function chapter5() {
   }
 }
 
+// `git commit` is live once humans.txt and scroll.js are edited. No `git add` needed first
+// (it stages them, like commit -a): the message line opens straight away.
+let onCommit = null
+globalThis.__lcAllowCommit = (done) => allowCommit(done) // terminal tests (tools/playtest/terminal.mjs)
+function allowCommit(done) {
+  onCommit = done || null
+  G().set({
+    commitHandler: (rest = []) => {
+      const r = G().repo || {}
+      if (r.committed) return G().termPrint('nothing to commit, working tree clean')
+      if (!r.staged) {
+        G().set({ repo: { ...r, staged: true } })
+        emit('term', 'git add')
+      }
+      // `git commit -m "msg"` in one go works too (playtest: the message was dropped)
+      const mi = rest.findIndex((a) => a === '-m' || a === '-am')
+      const given = mi >= 0 ? rest.slice(mi + 1).join(' ').replace(/^["']|["']$/g, '').trim() : ''
+      commitLine((m) => onCommit?.(m), given || null)
+    },
+  })
+}
+
 // `git commit` on the basement machine: the -m line, grey "today" after 20 s, then the real output
 export function commitLine(done, given = null) {
   const PROMPT = G().term.prompt
@@ -339,8 +372,15 @@ export function commitLine(done, given = null) {
   G().termSet({
     prompt: `${PROMPT} git commit -m "`,
     handler: null,
+    hint: null,
     raw: (typed, echoed = false) => {
-      const msg = typed.replace(/"+$/, '').trim() || 'today'
+      // a command typed here isn't a message (r26: `git status` became the commit message)
+      if (!echoed && /^(git|ls|ll|cd|cat|vim|vi|ssh|pwd|clear|help|exit)(\s|$)/i.test(typed.trim())) {
+        G().termPrint(`${G().term.prompt}${typed}`)
+        G().termPrint('# 这里要写的是提交说明，一句话，不是命令。写完按回车。')
+        return
+      }
+      const msg = typed.replace(/^["']+|["']+$/g, '').trim() || 'today'
       G().set({ commitPending: false })
       G().termSet({ raw: null, hint: null, prompt: PROMPT, handler: remoteShell })
       if (!echoed) G().termPrint(`${PROMPT} git commit -m "${msg}"`) // a one-shot command was echoed already
@@ -360,6 +400,8 @@ export function commitLine(done, given = null) {
     },
   })
   if (given) return G().term.raw(given, true)
+  // say what the open quote wants (r26: the prompt change alone went unnoticed)
+  G().termPrint('# 写一句提交说明（这次改了什么），按回车提交。')
   // grey "today" after 20 s without typing
   ;(async () => {
     // wall-clock time, not loop counts: on a slow machine the timer runs once per frame
