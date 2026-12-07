@@ -424,7 +424,7 @@ export const EN = {
   "把 Prismbook 贴上去": "Hold the Prismbook to it",
   "读卡器": "Badge reader",
   "读卡器亮着绿灯。屏幕上一行字：": "The reader's light is green. One line on the screen:",
-  "许遥没有卡。把 Prismbook 贴上去。": "Yao doesn't have a badge. You hold the Prismbook to the reader instead.",
+  "许遥没有卡。把 Prismbook 贴上去。": "Yao doesn't have a badge. Yao holds the Prismbook to the reader instead.",
   "读卡器的屏幕从黄变绿：": "The reader's screen turns from yellow to green:",
   "咔哒一声。": "Click.",
   "咔哒一声。门开了。": "Click. The door opens.",
