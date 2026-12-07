@@ -6,7 +6,8 @@
 
 ## 规则
 
-- **怎么抄：** 和现在一样。走近，按 E，弹出那样东西上的字，最后一行 `（抄下来了。）`，名字进 Prismbook 笔记本的「名字」页。
+- **怎么记：** 走近，按 E，弹出那样东西上的字，最后一行 `（得到 N 个名字，记在 Prismbook 里了。）`（N 是这一处新得到的名字数；这一处的名字都已经有了就不出这一行），名字进 Prismbook 笔记本的「名字」页。提示里不说"抄下来了"。
+- **没拿到 Prismbook 之前不能记名字：** 第一章在 RV 里拿到 Prismbook 之前，路上的东西照样可以看，但不记名字，也不出上面那一行；拿到以后再回来看一次才记。唯一的例外是 Ian 的便签：许遥把它带在身上，第一次开机时自动记下 `Ian C.`（提示：`得到 1 个名字，记在 Prismbook 里了。`）。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Yiming、Asha、Camille、Sven）不重复加行，只计数。值班表上的 `Dimitri V.` 也只计数：他那一行加不加回去是第五章的选择。
 - **计数：** 一共 **64 个名字**（主线 13 + 彩蛋 51）。
@@ -56,8 +57,8 @@
 | 11 | RV 墙上的园区海报，右下角记号笔签名（第一章起） | `first one here. it's quiet. you'll like it.` / `— Marguerite Dubois, ranger no. 1, 2043` | Marguerite Dubois | 2043 |
 | 12 | RV 抽屉里的巡护员登记本（第一章起） | `RANGER LOG — sign when you leave` / `2043 Marguerite D.` / `2044 Kwame Mensah` / `2044 Leilani Kahale` / `2045 Astrid Nilsen` / `2046 Ian C.` / `2046 ____________` | Kwame Mensah；Leilani Kahale；Astrid Nilsen | 2044；2044；2045 |
 | 13 | RV 门后那件反光背心的领标（`rvvest`） | `GROUNDS CREW · property of Hector Salazar` | Hector Salazar | 无 |
-| 14 | 门卫亭钥匙柜的挂牌（`booth`） | `B25 roof key — sign out with Farid Haidari` | Farid Haidari | 无 |
-| 15 | 班车站的长椅，刻痕 | `Deja & Imani missed the 5:15. again.` | Deja；Imani | 无 |
+| 14 | B25 侧门边的钥匙盒（RV 那片停车场旁，第一章起） | `B25 roof key — sign out with Farid Haidari` | Farid Haidari | 无 |
+| 15 | B22 路口的长椅，刻痕（第二章起） | `Deja & Imani missed the 5:15. again.` | Deja；Imani | 无 |
 | 16 | 喷泉池底的硬币里有一枚纪念章（`coins`） | `10 YEARS · LOGOOG · Ingrid Halvorsen` | Ingrid Halvorsen | 无 |
 | 17 | 北步道长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
 | 18 | 喷泉边植物指示牌的最下面一行小字 | `Campus plant guide · drawn by Soo-ah Han` | Soo-ah Han | 无 |
@@ -78,7 +79,7 @@
 | 33 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
 | 34 | 南步道另一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
 
-（24 处，28 个名字。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
+（24 处，28 个名字。南门一带只留三样有名字的东西：Ian 的便签、班车站牌（1）、门卫亭的值班板（2），不要再往那儿加。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
 
 ## 彩蛋 · B23 二楼办公室，12 个
 
@@ -126,8 +127,8 @@
 | Marguerite Dubois | `a poster in the RV` |
 | Kwame Mensah、Leilani Kahale、Astrid Nilsen | `the ranger log` |
 | Hector Salazar | `a hi-vis vest` |
-| Farid Haidari | `the key cabinet` |
-| Deja、Imani | `the shuttle bench` |
+| Farid Haidari | `a key box at B25` |
+| Deja、Imani | `a bench by B22` |
 | Ingrid Halvorsen | `the bottom of the fountain` |
 | Abebe Girma | `a bench on the north walk` |
 | Soo-ah Han | `the plant guide` |
