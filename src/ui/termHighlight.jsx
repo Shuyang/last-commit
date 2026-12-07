@@ -1,3 +1,4 @@
+import { L } from '../game/i18n.js'
 // Syntax colours for the Prismbook terminal (Shuyang 12-06: "terminal里面要加语法高亮").
 // Line based, with a little state: the command on the last prompt line decides how the
 // output below it is read (ls, cat of a .js/.md/.txt/.log, git log/show/diff, vim).
@@ -124,6 +125,7 @@ export function promptParts(p) {
 export function highlight(lines) {
   let mode = 'plain'
   return lines.map((l, i) => {
+    l = L(l) // the game's own Chinese narration lines, in English when the game is (en.js)
     let body
     const p = PROMPT.exec(l)
     const pw = !p && PASSWORD.exec(l)

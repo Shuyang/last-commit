@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, things, promptFor, use } from '../game/director.js'
-import { keys, t, useT } from '../game/i18n.js'
+import { keys, L, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
 import { toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
@@ -267,7 +267,7 @@ function Prompt() {
   return (
     <div className="prompt">
       {th.hold ? <>{t('hold')} <kbd>E</kbd> · </> : <kbd>E</kbd>}{' '}
-      {typeof text === 'function' ? text(G()) : text}
+      {L(typeof text === 'function' ? text(G()) : text)}
       {hold > 0 && <span className="holdbar"><span style={{ width: `${hold * 100}%` }} /></span>}
     </div>
   )
@@ -281,9 +281,9 @@ function Popup() {
   return (
     <div className="popup-wrap">
       <div className={cls}>
-        {p.title && <h3>{p.title}</h3>}
+        {p.title && <h3>{L(p.title)}</h3>}
         {p.lines.map((l, i) => (
-          <p key={i} className={p.style === 'note' && /^[（(].*[）)]$|：$/.test(l) ? 'note-narr' : undefined}>{l || ' '}</p>
+          <p key={i} className={p.style === 'note' && /^[（(].*[）)]$|：$/.test(l) ? 'note-narr' : undefined}>{L(l) || ' '}</p>
         ))}
         <div className="close-hint">{t('close')}</div>
       </div>
@@ -359,10 +359,10 @@ function Pick() {
   if (!p) return null
   return (
     <div className="pick">
-      <div className="pick-q">{p.question}</div>
+      <div className="pick-q">{L(p.question)}</div>
       {p.options.map((o, i) => (
         <button key={i} onClick={() => { p.resolve(i); lockPointer() }}>
-          <kbd>{i + 1}</kbd> {o}
+          <kbd>{i + 1}</kbd> {L(o)}
         </button>
       ))}
     </div>
@@ -442,10 +442,10 @@ export function GameUI() {
         // '<nick> text' captions are lines typed in IRC (the ending's asides): show the nick like the chat does
         const m = /^<([^>]+)>\s?(.*)$/.exec(s.caption)
         return m
-          ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'yaox' ? (s.nick || m[1]) : m[1]}&gt;</span> {m[2]}</div>
-          : <div className="caption">{s.caption}</div>
+          ? <div className="caption typed"><span className={'nick ' + (m[1] === 'dimitri' ? 'dim' : 'me')}>&lt;{m[1] === 'yaox' ? (s.nick || m[1]) : m[1]}&gt;</span> {L(m[2])}</div>
+          : <div className="caption">{L(s.caption)}</div>
       })()}
-      {s.toast && s.phase !== 'play' && <div className="toast">{s.toast}</div>}
+      {s.toast && s.phase !== 'play' && <div className="toast">{L(s.toast)}</div>}
       <div className="fade" style={{ opacity: s.fade, pointerEvents: s.fade > 0.95 ? 'auto' : 'none' }} />
       {s.card && s.card.type && (
         <div className="card intro">
@@ -455,8 +455,8 @@ export function GameUI() {
       )}
       {s.card && !s.card.type && (
         <div className="card">
-          <h2>{s.card.title}</h2>
-          {s.card.sub && <p>{s.card.sub}</p>}
+          <h2>{L(s.card.title)}</h2>
+          {s.card.sub && <p>{L(s.card.sub)}</p>}
         </div>
       )}
       <Loading />

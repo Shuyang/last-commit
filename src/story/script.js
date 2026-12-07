@@ -6,17 +6,29 @@ import ch3 from '../../docs/script/ch3-xiguan.md?raw'
 import ch4 from '../../docs/script/ch4-zuihoudetijiao.md?raw'
 import ch5 from '../../docs/script/ch5-last-commit.md?raw' // chapters 5 + 6 merged (12-06); ch6.js plays 5-16 … 5-19
 
-const all = {}
-for (const md of [ch1, ch2, ch3, ch4, ch5]) Object.assign(all, parseScript(md).sections)
+import { G } from '../game/store.js'
+
+const zh = {}
+for (const md of [ch1, ch2, ch3, ch4, ch5]) Object.assign(zh, parseScript(md).sections)
+// English script (user 12-07): docs/script/en/<same file name>.md, same section ids and the same
+// shape (blocks, nodes, choices, 【可交互：label】 keys in Chinese). Missing sections fall back to zh.
+const EN_MD = import.meta.glob('../../docs/script/en/ch*.md', { query: '?raw', import: 'default', eager: true })
+const en = {}
+for (const md of Object.values(EN_MD)) Object.assign(en, parseScript(md).sections)
+export const EN_SCRIPT = Object.keys(en).length > 0
 
 export function section(id) {
-  // exact id, then a subsection given by its prefix ('5-11/第一节' → '5-11/第一节 · 她')
-  const s = all[id] || Object.values(all).find((x) => x.id.startsWith(id + ' ') || x.id.startsWith(id + '/')) || Object.values(all).find((x) => x.id.endsWith(id) || x.id.includes(id))
+  const s = (G().lang === 'en' && find(en, id)) || find(zh, id)
   if (!s) {
     console.warn('[script] missing section', id)
     return { id, nodes: [], interacts: {}, blocks: [] }
   }
   return s
+}
+function find(all, id) {
+  // exact id, then a subsection given by its prefix ('5-11/第一节' → '5-11/第一节 · 她')
+  const s = all[id] || Object.values(all).find((x) => x.id.startsWith(id + ' ') || x.id.startsWith(id + '/')) || Object.values(all).find((x) => x.id.endsWith(id) || x.id.includes(id))
+  return s || null
 }
 
 // IRC node lists only (choices included), optionally a slice of them.
@@ -39,8 +51,12 @@ export function blockEn(id) {
   return m ? m[1].trim() : ''
 }
 
+export const hasEn = (id) => !!find(en, id)
+
 export function examine(id, label) {
-  return (section(id).interacts[label]?.lines ?? []).map((l) => l.replace(/`/g, ''))
+  const s = section(id)
+  const it = s.interacts[label] || find(zh, id)?.interacts[label] // en file missing this label: zh
+  return (it?.lines ?? []).map((l) => l.replace(/`/g, ''))
 }
 
-export const scriptSections = all
+export const scriptSections = zh

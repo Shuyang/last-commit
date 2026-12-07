@@ -1,4 +1,5 @@
-import md from '../../docs/script/ambient.md?raw'
+import zhMd from '../../docs/script/ambient.md?raw'
+const EN_AMB = Object.values(import.meta.glob('../../docs/script/en/ambient.md', { query: '?raw', import: 'default', eager: true }))[0]
 import { G } from './store.js'
 import { player } from './events.js'
 import { RV } from '../world/layout.js'
@@ -13,7 +14,7 @@ import { chime } from './audio.js'
 // each id once (flag amb_<id>, kept by saves); ≥90 s between two; no queueing.
 
 // | `id` | chapters | trigger | `<nick> line` / `<nick> line` |
-export const AMBIENT = (() => {
+const parseAmb = (md) => {
   const out = []
   for (const row of md.split('\n')) {
     const m = /^\|\s*`(a-[\w-]+)`\s*\|/.exec(row)
@@ -23,7 +24,11 @@ export const AMBIENT = (() => {
     if (lines.length) out.push({ id: m[1], lines })
   }
   return out
-})()
+}
+const AMB_ZH = parseAmb(zhMd)
+const AMB_EN = EN_AMB ? parseAmb(EN_AMB) : []
+// per language; an id missing from the English table keeps the Chinese line
+export const ambientList = () => (G().lang === 'en' ? AMB_ZH.map((a) => AMB_EN.find((b) => b.id === a.id) || a) : AMB_ZH)
 
 const plaza = (ap) => ap === 'plaza1' || ap === 'plaza2'
 // in front of B22 (x 11..33, south face z -6), on its path or the paving below it
@@ -74,7 +79,7 @@ function tick() {
   if (s.chapter === 3 && s.where === 'office' && !s.flags['amb_a-friday']) s.flag('amb_a-friday') // upstairs: too late
   if (!season(s) || !quiet(s) || performance.now() - last < 90000) return void (cand = null)
   const ap = apAt(player.x, player.z, s.where)
-  const hit = AMBIENT.find((a) => !s.flags['amb_' + a.id] && WHEN[a.id]?.(s, ap))
+  const hit = ambientList().find((a) => !s.flags['amb_' + a.id] && WHEN[a.id]?.(s, ap))
   if (!hit) return void (cand = null)
   if (cand?.id !== hit.id) return void (cand = { id: hit.id, t0: performance.now(), d0: rvDist() })
   if (performance.now() - cand.t0 < 3000) return

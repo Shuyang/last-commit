@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { G, useGame } from '../game/store.js'
+import { G, langUrl, useGame } from '../game/store.js'
 import { t, useT } from '../game/i18n.js'
 import { loadSave, startGame } from '../game/run.js'
 import { CATALOG, TOTAL, everFound } from '../game/names.js'
@@ -45,6 +45,8 @@ export function TitleScreen() {
     const l = lang === 'zh' ? 'en' : 'zh'
     localStorage.setItem('lastcommit.lang', l)
     G().set({ lang: l })
+    history.replaceState(null, '', langUrl(l))
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN'
   }
   return (
     <div className="overlay title">

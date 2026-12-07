@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { G, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
-import { IS_MAC, keys, t, useT } from '../game/i18n.js'
+import { IS_MAC, keys, L, t, useT } from '../game/i18n.js'
 import { foundIn } from '../game/names.js'
 import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
@@ -12,8 +12,8 @@ import { highlight, promptParts, ircText } from './termHighlight.jsx'
 const NICK_COLORS = { dimitri: '#f0a860', 'ranger-bot': '#7fb8c8', 'warden-bot': '#7fb8c8' }
 
 function Line({ m, nick }) {
-  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{ircText(m.text, true)}</div>
-  if (m.kind === 'act') return <div className="irc-act">{m.stamp && <span className="stamp">{m.stamp} </span>}* {m.nick && !m.text.startsWith(m.nick) ? `${m.nick} ` : ''}{m.text}</div>
+  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{ircText(L(m.text), true)}</div>
+  if (m.kind === 'act') return <div className="irc-act">{m.stamp && <span className="stamp">{m.stamp} </span>}* {m.nick && !m.text.startsWith(m.nick) ? `${m.nick} ` : ''}{L(m.text)}</div>
   const col = m.mine ? '#c8e6a0' : NICK_COLORS[m.nick] || '#ddd'
   // someone says the player's nick: the line lights up a little, like a real client
   const me = G().nick
@@ -21,7 +21,7 @@ function Line({ m, nick }) {
   return (
     <div className={'irc-msg' + (mention ? ' mention' : '')}>
       {m.stamp && <span className="stamp">{m.stamp} </span>}
-      <span className="nick" style={{ color: col }}>&lt;{m.nick}&gt;</span> {ircText(m.text, m.nick === 'ranger-bot')}
+      <span className="nick" style={{ color: col }}>&lt;{m.nick}&gt;</span> {ircText(L(m.text), m.nick === 'ranger-bot')}
     </div>
   )
 }
@@ -83,7 +83,7 @@ function Irc() {
       <div className="irc-choices">
         {s.choice.options.map((o, i) => (
           <button key={o.key} onClick={() => s.choice.resolve(o.key)}>
-            <kbd>{i + 1}</kbd> {o.text}
+            <kbd>{i + 1}</kbd> {L(o.text)}
           </button>
         ))}
       </div>
@@ -192,14 +192,14 @@ function Notes() {
         <section>
           <h4>{t('checklist')}</h4>
           {s.checklist.map((c, i) => (
-            <p key={i}>{c.done ? '[x]' : '[ ]'} {c.text}{c.note ? ` —— ${c.note}` : ''}</p>
+            <p key={i}>{c.done ? '[x]' : '[ ]'} {L(c.text)}{c.note ? ` —— ${L(c.note)}` : ''}</p>
           ))}
         </section>
       )}
       {s.notes.length > 0 && (
         <section>
           {s.notes.map((n, i) => (
-            <p key={i}>· {n}</p>
+            <p key={i}>· {L(n)}</p>
           ))}
         </section>
       )}

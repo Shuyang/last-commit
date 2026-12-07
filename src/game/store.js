@@ -1,5 +1,16 @@
 import { create } from 'zustand'
 
+// the language is in the URL: …/last-commit/en/ or …/zh/ (user 12-07), else the last one picked
+export function urlLang() {
+  const m = typeof location !== 'undefined' && location.pathname.match(/\/(en|zh)\/?(?:index\.html)?$/)
+  return m ? m[1] : null
+}
+// the same page in the other language (shareable), switched without a reload
+export function langUrl(l) {
+  const base = location.pathname.replace(/(en|zh)\/?(index\.html)?$/, '').replace(/\/?$/, '/')
+  return base + l + '/' + location.search + location.hash
+}
+
 // All game state in one place. The director (story) and the UI both read it.
 const ALIAS = { 沈岚: 'Lan Shen' } // the dino signature in 汉字 is Lan's (script 12-06)
 const canon = (n) => ALIAS[n] || n
@@ -70,7 +81,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   montage: false,
   // choices made, for the final diff
   flags: {},
-  lang: localStorage.getItem('lastcommit.lang') || 'zh',
+  lang: urlLang() || localStorage.getItem('lastcommit.lang') || 'zh',
   // engine plumbing
   teleport: null, // { pos:[x,z] or [x,y,z], yaw } consumed by the Player
   floorY: 0, // ground height for the player (RV roof is higher)

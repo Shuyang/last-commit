@@ -3,7 +3,7 @@ import { G } from '../store.js'
 import { cp, isNewGame, setupChapter } from '../run.js'
 import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, things, unwant, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
-import { block, blockEn, examine } from '../../story/script.js'
+import { block, blockEn, examine, hasEn } from '../../story/script.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
@@ -129,7 +129,7 @@ export default async function chapter1() {
     // down from the sky while Yao's lines type out, and lands in Yao's own eyes outside the south gate.
     // New game only; chapter select and Continue start at the gate.
     if (isNewGame()) {
-      const text = G().lang === 'en' ? blockEn('1-0') || block('1-0', 0) : block('1-0', 0)
+      const text = G().lang === 'en' && !hasEn('1-0') ? blockEn('1-0') || block('1-0', 0) : block('1-0', 0)
       const paras = text.split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean)
       // about how long the typing takes, so the descent lands as the last line ends
       const secs = Math.max(20, paras.join('').length * 0.1 + paras.length * 1.6 + 2)

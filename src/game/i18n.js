@@ -1,4 +1,5 @@
 import { useGame } from './store.js'
+import { EN, EN_PATTERNS } from './en.js'
 
 // UI strings. Dialogue comes from docs/script (Chinese); English dialogue files can be
 // added later as docs/script/en/*.md with the same structure.
@@ -28,7 +29,7 @@ const S = {
     objective: 'Objective', checklist: "Today's checklist", names: 'Names', nameCount: (n) => `${n} copied`, namesPage: 'Names', nobody: 'nobody yet.',
     noPower: 'The Prismbook is dead.', lowBattery: 'low battery', charging: 'charging',
     close: 'E / click to close', lite: 'If it runs slowly, add ?lite to the URL',
-    langNote: 'Story text is Chinese-only for now; English dialogue is not translated yet.', lang: '中文',
+    langNote: '', lang: '中文',
     ch: ['', 'Chapter 1 · Onboarding', 'Chapter 2 · Rounds', 'Chapter 3 · Routine', 'Chapter 4 · Signature', 'Chapter 5 · Last Commit', 'Chapter 5 · Last Commit'],
     choose: 'Pick one (number keys)', inputLocked: '…',
     sound: 'sound on / off', soundOn: 'Sound on', soundOff: 'Sound off',
@@ -37,7 +38,28 @@ const S = {
 
 // Mac keyboards have Option (⌥), not Alt: show the key the player actually has (Shuyang 12-06)
 export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
-export const keys = (text) => (IS_MAC && typeof text === 'string' ? text.replace(/Alt\+/g, '⌥') : text)
+export const keys = (text) => { text = L(text); return IS_MAC && typeof text === 'string' ? text.replace(/Alt\+/g, '⌥') : text }
+
+// Story strings written in the game code (objectives, hints, popups, prompts …) are Chinese in the
+// code; L() swaps in the English line from src/game/en.js when the game is in English. The English
+// is written for English readers, not word for word (user 12-07). Unknown text stays as it is.
+export function L(text) {
+  if (typeof text !== 'string' || !text || useGame.getState().lang !== 'en' || !/[\u3000-\u9fff\uff00-\uffef]/.test(text)) return text
+  const hit = EN[text] ?? EN[text.trim()]
+  if (hit != null) return hit
+  for (const [re, f] of EN_PATTERNS) {
+    const m = text.match(re)
+    if (m) return f == null ? text : typeof f === 'function' ? f(...m.slice(1)) : f
+  }
+  // date cards and the like: '6 月 29 日 · 下午' → each part on its own
+  if (text.includes(' · ')) {
+    const parts = text.split(' · ').map(L)
+    if (parts.some((p, i) => p !== text.split(' · ')[i])) return parts.join(' · ')
+  }
+  MISSING.add(text) // window.__lcMissingEn: Chinese still showing in the English game
+  return text
+}
+const MISSING = (globalThis.__lcMissingEn ||= new Set())
 
 export function t(key, ...args) {
   const lang = useGame.getState().lang
