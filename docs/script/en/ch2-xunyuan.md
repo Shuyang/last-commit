@@ -14,7 +14,7 @@
 ```
 battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <ranger-bot> Good morning, yaox. Today's patrol checklist:
-<ranger-bot>   [ ] Dinosaur: confirm structure is stable
+<ranger-bot>   [ ] Dinosaur: confirm it's structurally sound
 <yaox> dinosaur?
 <ranger-bot> Sorry, I can only process the following commands: !checkin !weather !help
 <dimitri> the dinosaur is real
@@ -142,7 +142,7 @@ Tom "Tommy" Brandt
 
 **（回到主线）**
 ```
-<dimitri> sun's getting low. that's enough for today
+<dimitri> ok. that's a day's work
 <dimitri> head back. I'll sleep a bit and be on this evening
 ```
 
@@ -184,7 +184,7 @@ Tom "Tommy" Brandt
 **（回到主线）**
 ```
 <dimitri> later the agent took the page first. it only woke a human if it couldn't handle it
-<dimitri> the last few years it didn't wake me up once a year
+<dimitri> the last few years it didn't wake me up even once a year
 <dimitri> I still kept the phone next to my pillow
 ```
 

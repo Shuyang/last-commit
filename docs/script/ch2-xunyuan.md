@@ -179,7 +179,7 @@ Tom "Tommy" Brandt
 
 **（回到主线）**
 ```
-<dimitri> 太阳偏西了。今天就到这儿
+<dimitri> 好。今天的活干完了
 <dimitri> 回去吧。我睡一觉，傍晚上线
 ```
 
