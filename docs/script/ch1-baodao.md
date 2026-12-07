@@ -10,6 +10,44 @@
 
 ---
 
+## 1-0 开场字幕
+
+【场景】黑屏。远处有轮胎压过路面的声音（许遥在小巴上）。白字一张一张淡入淡出，每张停约 4 秒，按 Enter 跳到下一张。五张，空行分隔。按游戏语言显示（英文版在注释里）。放完接 1-1 小巴停下。只在新游戏时放，继续游戏和选章节不放。
+
+```
+2046 年。
+
+所有的工作都由 AI 来做了。
+地球留给人生活。
+
+以前上班的地方，成了历史遗址。
+偶尔有人自愿去看着它们。
+
+你叫许遥。
+你报了名，去一个旧科技园区当一个夏天的巡护员。
+
+没有人要求你做什么。
+你只是喜欢修旧东西。
+```
+
+<!-- EN:
+2046.
+
+AI does all the work now.
+Earth is left for people to live on.
+
+The places where people used to work are historic sites.
+Now and then, someone volunteers to look after one.
+
+You are Yao Xu.
+You signed up to be the ranger of an old tech campus, for one summer.
+
+Nobody needs you to do anything.
+You just like fixing old things.
+-->
+
+（只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
+
 ## 1-1 南门
 
 【场景】黑屏。轮胎压过碎石的声音。一辆无人驾驶小巴停下，门打开。
