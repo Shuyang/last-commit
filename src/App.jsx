@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { KeyboardControls, PointerLockControls } from '@react-three/drei'
 import * as THREE from 'three'
 import { Atmosphere } from './Atmosphere.jsx'
@@ -74,6 +74,16 @@ function UiScale({ children }) {
   return <div className="ui-scale" style={{ zoom: k }}>{children}</div>
 }
 
+// phones ran hot (user 12-07): draw at most 30 frames a second there (frameloop 'demand' + a timer)
+function FrameCap({ fps }) {
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => {
+    const id = setInterval(() => { if (!document.hidden) invalidate() }, 1000 / fps)
+    return () => clearInterval(id)
+  }, [invalidate, fps])
+  return null
+}
+
 export default function App() {
   const focusNote = useGame((s) => s.focus === 'note')
   return (
@@ -82,7 +92,8 @@ export default function App() {
         shadows={TEST ? false : 'percentage'}
         camera={{ fov: 70, near: 0.1, far: 700 }}
         gl={LITE ? { antialias: true, toneMapping: THREE.ACESFilmicToneMapping } : { antialias: false }}
-        dpr={TEST ? 0.15 : [1, 2]}
+        dpr={TEST ? 0.15 : IS_TOUCH ? [1, 1.5] : [1, 2]}
+        frameloop={IS_TOUCH ? 'demand' : 'always'}
       >
         <Suspense fallback={null}>
           <Atmosphere />
@@ -96,6 +107,7 @@ export default function App() {
           {!LITE && <Effects />}
           <Player />
           <Systems />
+          {IS_TOUCH && <FrameCap fps={30} />}
         </Suspense>
         <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => G().set({ locked: true, afterLid: false, paused: false })} onUnlock={onUnlock} />
       </Canvas>
