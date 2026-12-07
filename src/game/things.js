@@ -76,7 +76,7 @@ export function registerThings() {
   thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', text: () => examine('2-6f', '小牌子') })
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && s.time === 'night', text: [] })
-  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 2, prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
+  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
     onUse: async () => { const got = gain(['Julian Morales'], '楼梯间的保洁排班表'); await popup([...block('5-14a', 0).split('\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note') } })
   thing({
     id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
@@ -208,7 +208,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 1.8, aim: 0.85,
+    id: 'reader', pos: [B23_STAIRS.x + 0.4, -0.3, B23_STAIRS.z - 0.9], range: 1.8, aim: 0.85, normal: [1, 0],
     prompt: (st) => (st.flags.basementOpen ? (st.flags.badged ? '看读卡器' : '把 Prismbook 贴上去') : '看读卡器'),
     onUse: async () => {
       const s = G()
@@ -228,7 +228,7 @@ export function registerThings() {
     },
   })
   thing({
-    id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 1.5, aim: 0.9, // 12-07: showed on every trip down the stairs prompt: '看墙上的值班表',
+    id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看墙上的值班表', // on the stairwell's west wall, facing east (12-07),
     onUse: async () => {
       await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
       if (!G().flags.oncallNames) {

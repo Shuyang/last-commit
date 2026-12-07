@@ -255,6 +255,15 @@ export function Player() {
         if (dist > t.range * 1.35) continue
         // no prompts through walls (the B23 printer behind the stairwell partition)
         // doors sit in their wall: the wall itself doesn't hide them (playtest: B23 door prompt only from 3 m back)
+        // things flat on a wall (papers, plaques, screens) only from in front of them (Shuyang 12-07: the
+        // on-call sheet on the side wall of the stairwell showed while walking past it). The front is
+        // t.normal [x, z], or the direction to t.stand for things above the ground.
+        const nrm = t.normal || (t.stand && t.pos[1] > 0.6 ? [t.stand[0] - t.pos[0], t.stand[1] - t.pos[2]] : null)
+        if (nrm) {
+          const vx = camera.position.x - t.pos[0]
+          const vz = camera.position.z - t.pos[2]
+          if ((vx * nrm[0] + vz * nrm[1]) / ((Math.hypot(vx, vz) || 1) * (Math.hypot(nrm[0], nrm[1]) || 1)) < 0.3) continue
+        }
         if (!t.door && sightBlocked(camera.position.x, camera.position.z, t.pos[0], t.pos[2], walls)) continue
         // what the story is waiting on is easier to hit and wins over neighbours (e.g. the RV bench drawers);
         // and it only needs the right heading, not looking down at it (wires, fallen lamp, the dig spot)
