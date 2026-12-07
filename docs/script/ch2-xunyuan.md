@@ -31,10 +31,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <yaox> 恐龙？
 <ranger-bot> 抱歉，我只能处理以下指令：!checkin !weather !help
 <dimitri> 恐龙是真的
-<dimitri> 别跟它聊了。它不是 agent，就是个脚本。if 这个，就那个
-<dimitri> 这儿是遗址，要保护历史风貌：只能用人还在这儿上班那个年代的老技术
-<dimitri> 会自己想事情的 agent，一个都不许跑。连 bot 都只能是个老式脚本
-<dimitri> 所以你手上是 2013 年的 Prismbook，我们在用 IRC
+<dimitri> 别跟它聊。它就是个脚本
+<dimitri> 遗址嘛，要保护历史风貌。连 bot 都得是老古董
 <dimitri> 早
 <yaox> 早
 <yaox> 真的恐龙？
