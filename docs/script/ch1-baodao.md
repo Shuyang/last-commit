@@ -17,23 +17,27 @@
 ```
 我叫许遥。
 
-2046年的夏天，我报名去一个旧科技园区当一个夏天的巡护员。
-
-这是我的第一份“工作”。
-其实也不是工作，是志愿者。
+2046 年夏天，我报名去一个旧科技园区当巡护员。
+这是我的第一份"工作"。
+其实也不算工作，是志愿者。
 
 我还没长大的时候，工作就都由 AI 来做了。地球留给人生活。
+以前上班的地方，成了历史遗址。
+
+没有人要求我做什么。我只是喜欢修旧东西。
 ```
 
 <!-- EN:
 My name is Yao Xu.
 
-In the summer of 2046, I signed up to be the ranger of an old tech campus for one summer.
-
+In the summer of 2046, I signed up to be the ranger of an old tech campus.
 It's my first "job."
 Not really a job. I'm a volunteer.
 
 Before I was grown, AI was already doing all the work. Earth was left for people to live on.
+The places where people used to work became historic sites.
+
+Nobody needs me to do anything. I just like fixing old things.
 -->
 
 （用许遥的第一人称写，像许遥自己打出来的字：全剧里许遥的"内心"只通过打字表现，这里也一样。只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
