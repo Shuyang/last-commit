@@ -12,5 +12,6 @@
 | `a-roof` | 2 | 6/15 or 6/29, on `lot`, walking out from the RV | `<dimitri> you used to be able to get up on the B25 roof` / `<dimitri> Kenji practiced drums up there. said nobody could complain` / `<dimitri> somebody complained. me` |
 | `a-north` | 2, 3 | from 6/29, on `north`, after the fox | `<dimitri> Lan walked this north path every afternoon at four` / `<dimitri> she called it a walk` / `<dimitri> it was hiding from meetings` |
 | `a-friday` | 3 | 7/4, on `b23`, before going upstairs | `<dimitri> those bricks you're on used to be packed on friday afternoons` / `<dimitri> I stood in the back row. Olu said I was keeping an exit open` |
+| `a-lobby` | 3, 4, 5 | from chapter 3, first time inside the B21 lobby | `<dimitri> somebody just showed up on the B21 lobby AP` / `<dimitri> last client on that one was back in 2035` / `<dimitri> I did say don't go in there` / `<dimitri> leave the racks alone. eleven years on the floor, they're used to it` |
 | `a-coin` | 5 | 8/2 morning, on `plaza1` or `plaza2` | `<dimitri> you went past the fountain` / `<dimitri> Asha threw a coin in before every launch` / `<dimitri> that 2035 coin in there is probably hers` |
 | `a-curry` | 5 | 8/2 morning, in front of B22, after `a-cafe` | `<dimitri> the cafeteria. I told you about the curry` / `<dimitri> that coworker was her` |

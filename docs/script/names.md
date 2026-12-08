@@ -69,7 +69,7 @@
 | 23 | B23 二楼白板边的"技术债罐子"便签 | `tech debt jar · IOU $5 — Anjali Deshmukh` | Anjali Deshmukh | 无 |
 | 24 | B23 二楼 Human Voices 上线海报右下角 | `poster by Kalani Akana` | Kalani Akana | 无 |
 | 25 | Olu 那本游泳教材的扉页 | `To Olu — lane 3 misses you. Coach Tatiana Petrova` | Tatiana Petrova | 无 |
-| 26 | 楼梯上那只文件柜的抽屉标签（`cabinet`） | `HR · do not open · Gwen Achebe` | Gwen Achebe | 无 |
+| 26 | B23 二楼东侧书架上那排活页夹，其中一本的书脊标签（`hrbinder`） | `HR · do not open · Gwen Achebe` | Gwen Achebe | 无 |
 | 27 | B23 二楼打印机上的贴纸（`printer`） | `PAPER JAM? call Dmitry. no, the other one.` / `Dmitry Sokolov, IT` | Dmitry Sokolov | 无 |
 | 28 | B23 楼梯间的消防责任牌 | `FLOOR WARDEN: Yusuf Aydin` | Yusuf Aydin | 无 |
 | 29 | B23 楼梯转角墙上的铅笔身高线 | `Zoe 2019` / `Zoe 2021` / `Zoe 2024 (bring your kid to work day)` | Zoe | 2019 |
@@ -138,7 +138,7 @@
 | Anjali Deshmukh | `the tech debt jar` |
 | Kalani Akana | `the launch poster` |
 | Tatiana Petrova | `a swimming book` |
-| Gwen Achebe | `a filing cabinet` |
+| Gwen Achebe | `a binder on the bookshelf` |
 | Dmitry Sokolov | `the printer` |
 | Yusuf Aydin | `the stairwell` |
 | Zoe | `a pencil mark on the wall` |

@@ -44,7 +44,7 @@ in order of start date
 Lan Shen                 lans       2011
 Olu Adeyemi              olu        2014
 Kenji Watanabe           kwatanabe  2016
-Asha Raman              asha      2016
+Asha Raman               asha       2016
 Yiming Chen              yimingc    2035
 [printing interrupted]
 ```
@@ -288,3 +288,10 @@ still here.
 ```
 
 **— End of Chapter 3 —**
+
+## 3-b21
+
+【可交互：B21 正门】
+> The door still only gives a crack. The fallen display racks are wedged behind it.
+> The checklist said "confirm main entrance is closed." It never said stay out.
+> Yao leans a shoulder into the glass and pushes, a little at a time. The racks scrape a pale line across the floor and leave a gap just wide enough for one person.
