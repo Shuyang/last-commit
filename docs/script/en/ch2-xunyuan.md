@@ -17,11 +17,11 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <ranger-bot>   [ ] Dinosaur: confirm it's structurally sound
 <yaox> dinosaur?
 <ranger-bot> Sorry, I can only process the following commands: !checkin !weather !help
-<dimitri> the dinosaur is real
-<dimitri> don't bother. it's just a script
-<dimitri> heritage site. historic character. even the bot has to be an antique
 <dimitri> morning
 <yaox> morning
+<dimitri> don't bother. it's just a script
+<dimitri> heritage site. historic character. even the bot has to be an antique
+<dimitri> the dinosaur's real, though
 <yaox> a real dinosaur?
 <dimitri> real skeleton. fake bones. resin casts
 <dimitri> t. rex. in the courtyard between B22 and B23
