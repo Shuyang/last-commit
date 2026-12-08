@@ -78,7 +78,13 @@ function UiScale({ children }) {
 function FrameCap({ fps }) {
   const invalidate = useThree((s) => s.invalidate)
   useEffect(() => {
-    const id = setInterval(() => { if (!document.hidden) invalidate() }, 1000 / fps)
+    // the Prismbook fills a phone screen: the world behind it only needs a frame now and then
+    let n = 0
+    const id = setInterval(() => {
+      if (document.hidden) return
+      if (G().lid && n++ % 15) return
+      invalidate()
+    }, 1000 / fps)
     return () => clearInterval(id)
   }, [invalidate, fps])
   return null

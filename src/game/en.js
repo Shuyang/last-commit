@@ -357,6 +357,8 @@ export const EN = {
   "看硬币": "Look at the coins",
   "推门": "Push the door",
   "进大厅": "Go into the lobby",
+  "恐龙上午已经去看过了。": "You already went to see the dinosaur this morning.",
+  "老季还在等你回话：打开 Prismbook（B）": "Dimitri's waiting for your reply: open the Prismbook (B)",
   "前台上摊着一本访客登记簿，落了一层灰。": "A visitor log lies open on the front desk under a layer of dust.",
   "墙上一块很大的屏幕，黑的。": "A huge screen on the wall. Dark.",
   "玻璃上一层灰，映出大厅门口的光。": "Dust on the glass, and the light from the doors reflected in it.",

@@ -1,7 +1,21 @@
 import { G, plugged, useGame } from './store.js'
-import { emit, waitFor } from './events.js'
+import { emit, on, waitFor } from './events.js'
 
 import { sleep } from './events.js'
+
+// A reply is waiting (a choice, or a line of Yao's to send) but the Prismbook got closed: keep the
+// "new message" cue and its chime up until it's open again (user 12-07: closed it before replying,
+// went to the dinosaur, and nothing happened)
+export const replyPending = (s) => s.phase === 'play' && !s.lid && !s.montage && !s.cinema && (!!s.choice || s.suggest != null)
+if (!globalThis.__lcPendingHook) {
+  globalThis.__lcPendingHook = true
+  on((type) => {
+    if (type !== 'tick') return
+    const s = G()
+    if (replyPending(s)) { if (!s.lidCue) s.set({ lidCue: 'msg', pendingCue: true }) }
+    else if (s.pendingCue) s.set({ pendingCue: false, ...(s.lidCue === 'msg' ? { lidCue: null } : {}) })
+  })
+}
 
 // Wait until the lid is open and there is signal (for live conversations).
 // While waiting, the HUD shows why (lidCue): lid closed, no signal, or the terminal tab.

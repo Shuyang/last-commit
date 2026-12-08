@@ -1,7 +1,7 @@
 // 第二章 · 信号 (docs/script/ch2-xunyuan.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
-import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse, assign, usedSince } from '../director.js'
 import { examine, ircNodes } from '../../story/script.js'
 import { DINO } from '../../world/layout.js'
 import { player } from '../events.js'
@@ -21,6 +21,7 @@ export default async function chapter2() {
     // 09:30, full daylight (playtest: 07:40 'morning' read as dusk, and Dimitri sleeps afternoons, not mornings)
     G().set({ clock: '09:30', time: 'day' })
     checklist('恐龙：确认结构稳定')
+    assign('dino') // the bot's list hands out the dinosaur check now: looks from here on count
     objective('早上了。打开 Prismbook（B），看看今天的安排')
     await openLid('早上了')
     objective('')
@@ -65,16 +66,23 @@ export default async function chapter2() {
   }
   if (cp(2)) {
     // 2-3 the dinosaur
-    objective('去 B22 和 B23 中间的院子，看看恐龙')
+    // looked at the dinosaur already today (user 12-07: went there before the lamp, then was sent
+    // back): what's been read counts, and with both read there's no walk back at all
+    const seen = (id) => usedSince(id, 'dino')
+    const before = seen('signatures') || seen('plaque')
+    if (!before) objective('去 B22 和 B23 中间的院子，看看恐龙')
     await closeLid()
-    await reach(DINO.x, DINO.z, 9)
+    if (before) await caption('恐龙上午已经去看过了。', 2600)
+    else await reach(DINO.x, DINO.z, 9)
     // the pedestal's back is where the story is; say so (playtest: looking at the skeleton didn't count)
-    objective('台座背面好像写满了签名，绕过去看看')
-    hint('绕到台座背面')
+    if (!seen('signatures')) {
+      objective('台座背面好像写满了签名，绕过去看看')
+      hint('绕到台座背面')
+    } else if (!seen('plaque')) objective('台座正面还有一块铭牌，看看')
     // the front plaque too: the chat quotes it (r26: "铭牌我看了" though it was never read)
     const need = new Set(['signatures', 'plaque'])
     while (need.size) {
-      need.delete(await waitUse([...need], null, { early: true }))
+      need.delete(await waitUse([...need], null, { early: true, since: 'dino' }))
       if (need.has('plaque')) objective('台座正面还有一块铭牌，看看')
       else if (need.has('signatures')) objective('台座背面好像写满了签名，绕过去看看')
     }

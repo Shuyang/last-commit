@@ -63,10 +63,20 @@ export function promptFor(t) {
 // the player do things out of order; usedEarly() flags live in store.flags, so saves keep them).
 export const usedKey = (id) => `used_${G().chapter}_${id}`
 export const usedEarly = (id) => !!G().flags[usedKey(id)]
-export async function waitUse(id, prompt, { replace = false, early = false } = {}) {
+// Task timeline (user 12-07): doing something early only counts once the task was given. assign()
+// stamps when a task is handed out (kept across Continue), usedSince() checks the use came after it.
+// used_* flags hold the time of the use (older saves: true, which never counts as "after").
+export function assign(task) {
+  if (!G().flags['task_' + task]) G().flag('task_' + task, Date.now())
+}
+export const usedSince = (id, task) => {
+  const u = G().flags[usedKey(id)]
+  return typeof u === 'number' && u >= (G().flags['task_' + task] || Infinity)
+}
+export async function waitUse(id, prompt, { replace = false, early = false, since = null } = {}) {
   const ids = Array.isArray(id) ? id : [id]
   if (early) {
-    const done = ids.find(usedEarly)
+    const done = ids.find((i) => (since ? usedSince(i, since) : usedEarly(i)))
     if (done) return done
   }
   for (const i of ids) wanted.set(i, { prompt: prompt || things.get(i)?.prompt || '查看', replace })
@@ -157,7 +167,7 @@ export async function use(id) {
   } finally {
     busy = false
   }
-  if (t) G().flag(usedKey(id))
+  if (t) G().flag(usedKey(id), Date.now())
   if (w) emit('use', id)
 }
 

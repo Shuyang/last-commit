@@ -101,7 +101,7 @@ setInterval(() => {
   save.snap.sitting = false
   // things picked up or fixed out of order (12-06 freedom): keep them, so Continue
   // doesn't ask for them again. Story flags stay at the section start.
-  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || k.startsWith('amb_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
+  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || k.startsWith('task_') || k.startsWith('amb_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
   if (s.flags.cableFixed) save.snap.charging = s.charging
   localStorage.setItem(KEY, JSON.stringify(save))
 }, 3000)

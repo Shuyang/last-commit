@@ -8,6 +8,7 @@ import { isMuted, toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
 import { quitToTitle } from '../game/run.js'
 import { IS_TOUCH } from '../game/touch.js'
+import { replyPending } from '../game/irc.js'
 
 export function lockPointer() {
   // phones have no pointer lock: "locked" just means playing (not paused)
@@ -301,7 +302,7 @@ function Popup() {
 // - one line for "do this now" (Prismbook cue > short hint > toast), bottom centre, never under a caption;
 // - while the Prismbook is open there is a single bar above it: cue > hint > objective. Never two at once.
 function Guide() {
-  const o = useGame((s) => s.objective)
+  const o = useGame((s) => (replyPending(s) ? '老季还在等你回话：打开 Prismbook（B）' : s.objective))
   const hints = useGame((s) => s.hints)
   const lid = useGame((s) => s.lid)
   const need = useGame((s) => s.needTab)
