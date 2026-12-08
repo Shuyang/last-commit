@@ -421,6 +421,7 @@ export function Controls() {
       <ul className="controls">
         <li><kbd>◯</kbd> {t('move')}</li>
         <li><kbd>↔</kbd> {t('look')}</li>
+        <li><kbd>⤒</kbd> {t('jump')}</li>
         <li><kbd>E</kbd> {t('use')}</li>
         <li><kbd>▤</kbd> {t('lidKey').replace(/[（(].*$/, '')}</li>
         <li><kbd>❚❚</kbd> {t('pause')}</li>
@@ -430,6 +431,7 @@ export function Controls() {
     <ul className="controls">
       <li><kbd>W A S D</kbd> {t('move')}</li>
       <li><kbd>Shift</kbd> {t('run')}</li>
+      <li><kbd>Space</kbd> {t('jump')}</li>
       <li><kbd>🖱</kbd> {t('look')}</li>
       <li><kbd>E</kbd> {t('use')}</li>
       <li><kbd>M</kbd> {t('sound')}</li>

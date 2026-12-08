@@ -6,7 +6,7 @@ export const IS_TOUCH = Q.has('touch') || (mm('(pointer: coarse)') && !mm('(any-
 if (IS_TOUCH && typeof document !== 'undefined') document.documentElement.classList.add('touch')
 
 // shared with Player.jsx: stick (mx right, my forward, -1..1) and look deltas in px since last frame
-export const touch = (globalThis.__lcTouch ||= { mx: 0, my: 0, dx: 0, dy: 0, run: false })
+export const touch = (globalThis.__lcTouch ||= { mx: 0, my: 0, dx: 0, dy: 0, run: false, jump: false })
 
 const KEY = { Enter: 'Enter', Escape: 'Escape', Tab: 'Tab', KeyE: 'e', KeyB: 'b', ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown' }
 // The game's keyboard handlers listen on window; inputs (terminal Tab, history) on the element.

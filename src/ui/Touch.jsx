@@ -117,6 +117,11 @@ export function TouchControls() {
           E
         </button>
       )}
+      {canWalk && s.where === 'outside' && !s.lying && (
+        <button className="t-btn t-jump" onPointerDown={(e) => { e.preventDefault(); touch.jump = true }} aria-label={t('jump')}>
+          ⤒
+        </button>
+      )}
       {/* whenever B would open it (same rules as GameUI tryOpenLid), also lying / sitting / frozen:
           the story often waits for the Prismbook there (user 12-07: lying down in ch1 left no button) */}
       {canOpen && (

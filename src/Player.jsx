@@ -19,6 +19,14 @@ const EYE = 1.7
 const WALK = 3.2
 const RUN = 6.0
 const RADIUS = 0.35
+// Jump (Space / the ⤒ button; playtester 12-08): outdoors only. While the feet are above
+// HOP_CLEAR the player passes over colliders marked hop (railings, fences, benches, bins).
+// Landing inside one pushes the player out to the nearest free side (unstick), so nobody
+// ends up standing on a fence. Map bounds and story blockers always hold.
+const JUMP_V = 4.4
+const GRAVITY = 14
+const HOP_CLEAR = 0.3
+const jump = { y: 0, v: 0, held: false }
 
 const up = new THREE.Vector3(0, 1, 0)
 const fwd = new THREE.Vector3()
@@ -84,7 +92,7 @@ export function Player() {
     place(camera, x, y, z, yaw)
   }, [camera])
 
-  const blocked = (x, z, where) => {
+  const blocked = (x, z, where, air = jump.y > HOP_CLEAR) => {
     if (where === 'roof') return x < ROOF.minX || x > ROOF.maxX || z < ROOF.minZ || z > ROOF.maxZ
     if (where !== 'outside') {
       const r = ROOMS[where]
@@ -98,7 +106,7 @@ export function Player() {
     return (
       Math.abs(x) > WORLD_HALF ||
       Math.abs(z) > WORLD_HALF + 6 ||
-      colliders.some((c) => hitsCollider(c, x, z, RADIUS)) ||
+      colliders.some((c) => !(air && c.hop) && hitsCollider(c, x, z, RADIUS)) ||
       extra.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS)
     )
   }
@@ -208,7 +216,24 @@ export function Player() {
     shotRef.current = null
 
     const frozen = s.phase !== 'play' || !s.locked || s.lid || s.popup || s.frozen || s.sitting
-    const { forward, backward, left, rightKey, run: runKey } = get()
+    const { forward, backward, left, rightKey, run: runKey, jump: jumpKey } = get()
+    const wantJump = jumpKey || touch.jump
+    touch.jump = false
+    if (wantJump && !jump.held && !frozen && jump.y === 0 && jump.v === 0 && s.where === 'outside' && !s.lying && !s.montage && !s.cinema) {
+      jump.v = JUMP_V
+      step(camera.position.x, camera.position.z, s.where, true)
+    }
+    jump.held = !!jumpKey
+    if (s.where !== 'outside' || s.teleport) jump.y = jump.v = 0
+    if (jump.y > 0 || jump.v > 0) {
+      jump.v -= GRAVITY * dt
+      jump.y += jump.v * dt
+      if (jump.y <= 0) {
+        jump.y = jump.v = 0
+        unstick(camera.position, s.where) // came down on a bench or a fence: step off it
+        step(camera.position.x, camera.position.z, s.where, true)
+      }
+    }
     // touch: drag to look, the stick to walk (pushed to the rim = run)
     let run = runKey
     if (IS_TOUCH) {
@@ -272,12 +297,13 @@ export function Player() {
       const before = Math.sin(bob.current)
       bob.current += dt * (run ? 13 : 9)
       // a footstep each time the head bob bottoms out
-      if (before < 0 !== Math.sin(bob.current) < 0) step(p.x, p.z, s.where, run)
+      if (jump.y === 0 && before < 0 !== Math.sin(bob.current) < 0) step(p.x, p.z, s.where, run)
     }
     const bobY = moving ? Math.sin(bob.current) * 0.045 : 0
     const ground = s.where === 'outside' ? heightAt(camera.position.x, camera.position.z) : 0
     const eye = (s.floorY || 0) + ground + (s.lying ? 0.72 : s.sitting ? 1.05 : s.where === 'roof' ? 1.4 : EYE) // crouched a little on the RV roof
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, eye + bobY, 0.25)
+    if (jump.y > 0) camera.position.y = eye + jump.y // the arc as it is: a lerp would flatten it
+    else camera.position.y = THREE.MathUtils.lerp(camera.position.y, eye + bobY, 0.25)
 
     const lp = (window.__lcLastPos ||= { q: new THREE.Quaternion() })
     lp.x = camera.position.x

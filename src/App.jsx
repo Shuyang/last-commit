@@ -35,6 +35,7 @@ const KEYS = [
   { name: 'left', keys: ['KeyA', 'ArrowLeft'] },
   { name: 'rightKey', keys: ['KeyD', 'ArrowRight'] },
   { name: 'run', keys: ['ShiftLeft', 'ShiftRight'] },
+  { name: 'jump', keys: ['Space'] },
 ]
 
 // for debugging in the console

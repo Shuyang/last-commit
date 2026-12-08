@@ -105,10 +105,10 @@ export function buildColliders(trees) {
     c.push({ minX: t.x - r, maxX: t.x + r, minZ: t.z - r, maxZ: t.z + r })
   }
   for (const b of BENCHES) {
-    c.push({ minX: b.x - 1, maxX: b.x + 1, minZ: b.z - 0.5, maxZ: b.z + 0.5 })
+    c.push({ minX: b.x - 1, maxX: b.x + 1, minZ: b.z - 0.5, maxZ: b.z + 0.5, hop: true })
   }
   for (const [x, z] of [[8, 22], [-9, 18], [9, 29]]) {
-    c.push({ minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1 })
+    c.push({ minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1, hop: true })
   }
   // Dinosaur plinth and the RV
   c.push({ minX: DINO.x - 3.4, maxX: DINO.x + 3.4, minZ: DINO.z - 1.4, maxZ: DINO.z + 1.4 })
@@ -127,6 +127,8 @@ export function buildColliders(trees) {
   for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
   // Smaller props (Shuyang 12-08: "栏杆这些直接穿过去"). These are thin: they block walking
   // but never hide an E prompt (Player leaves `thin` ones out of the line-of-sight test).
+  // hop: low enough to jump over (Space; playtester 12-08 wanted fences jumpable). Posts, signs,
+  // the booth and everything big stay solid.
   for (const p of propColliders()) c.push(p)
   return c
 }
@@ -134,6 +136,7 @@ export function buildColliders(trees) {
 // A capsule on the ground: the segment a-b, r thick. Lines of fence, benches turned at an angle.
 const seg = (ax, az, bx, bz, r) => ({ ax, az, bx, bz, r, thin: true })
 const post = (x, z, r) => seg(x, z, x, z, r)
+const hop = (c) => ({ ...c, hop: true })
 // a line of length len through (x, z), turned by yaw like a three.js group rotation [0, yaw, 0]
 const bar = (x, z, yaw, len, r) => {
   const dx = (Math.cos(yaw) * len) / 2
@@ -147,22 +150,22 @@ function propColliders() {
   for (const l of LAMPS) c.push(post(l.x, l.z, 0.1))
   for (const ap of APS) if (!LAMPS.some((l) => Math.hypot(l.x - ap.x, l.z - ap.z) < 0.5)) c.push(post(ap.x, ap.z, 0.08))
   // bins (Props.jsx Bin); the tipped one lies on its side
-  c.push(post(-2.8, 10, 0.3), post(2.8, -10, 0.45), post(-12, -1.2, 0.3))
+  c.push(hop(post(-2.8, 10, 0.3)), hop(post(2.8, -10, 0.45)), hop(post(-12, -1.2, 0.3)))
   // bike racks with their bikes (BikesFable.jsx, rack along local x)
-  c.push(bar(-15, 9, 0.2, 3.2, 0.35), bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35))
+  c.push(hop(bar(-15, 9, 0.2, 3.2, 0.35)), hop(bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35)))
   // benches that aren't in BENCHES: north of B23 (StoryProps NorthBench) and on the walk to B22 (NameSpots2)
-  c.push(bar(9.5, -52, Math.PI, 1.9, 0.3), bar(15.4, -3.35, Math.PI, 1.9, 0.3))
+  c.push(hop(bar(9.5, -52, Math.PI, 1.9, 0.3)), hop(bar(15.4, -3.35, Math.PI, 1.9, 0.3)))
   // the server rack lying by the north walk (Props.jsx Debris)
-  c.push(bar(4.2, -19, -0.4, 2.0, 0.5))
+  c.push(hop(bar(4.2, -19, -0.4, 2.0, 0.5)))
   // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)
   for (const [x0, z0, x1, z1, up] of [[-40, 40, -10, 46, 5], [38, -30, 44, 10, 9]]) {
     const len = Math.hypot(x1 - x0, z1 - z0)
     const k = Math.min(1, (up * 3) / len)
-    c.push(seg(x0, z0, x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0.08))
+    c.push(hop(seg(x0, z0, x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0.08)))
   }
   // south gate (StoryProps Gate): railings either side of the turnstiles, the turnstiles, the guard booth
-  for (const sx of [-1, 1]) c.push(seg(GATE.x + sx * 2.5, GATE.z, GATE.x + sx * 15.5, GATE.z, 0.06))
-  for (const tx of [-1.6, 0, 1.6]) c.push(seg(GATE.x + tx, GATE.z - 0.35, GATE.x + tx, GATE.z + 0.35, 0.1)) // slim, so the lanes between stay easy to walk
+  for (const sx of [-1, 1]) c.push(hop(seg(GATE.x + sx * 2.5, GATE.z, GATE.x + sx * 15.5, GATE.z, 0.06)))
+  for (const tx of [-1.6, 0, 1.6]) c.push(hop(seg(GATE.x + tx, GATE.z - 0.35, GATE.x + tx, GATE.z + 0.35, 0.1))) // slim, so the lanes between stay easy to walk
   c.push({ minX: GATE.x + 3.3, maxX: GATE.x + 5.5, minZ: GATE.z - 0.5, maxZ: GATE.z + 1.7 })
   // white monument signs beside each entrance (BuildingsFable Entrance: local (side * 4.7, 3.4) from the atrium front)
   for (const b of BUILDINGS) {
