@@ -125,7 +125,71 @@ export function buildColliders(trees) {
   c.push({ minX: 3.1, maxX: 6.1, minZ: 45.7, maxZ: 46.9 })
   // The Commons screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
   for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
+  // Smaller props (Shuyang 12-08: "栏杆这些直接穿过去"). These are thin: they block walking
+  // but never hide an E prompt (Player leaves `thin` ones out of the line-of-sight test).
+  for (const p of propColliders()) c.push(p)
   return c
+}
+
+// A capsule on the ground: the segment a-b, r thick. Lines of fence, benches turned at an angle.
+const seg = (ax, az, bx, bz, r) => ({ ax, az, bx, bz, r, thin: true })
+const post = (x, z, r) => seg(x, z, x, z, r)
+// a line of length len through (x, z), turned by yaw like a three.js group rotation [0, yaw, 0]
+const bar = (x, z, yaw, len, r) => {
+  const dx = (Math.cos(yaw) * len) / 2
+  const dz = (-Math.sin(yaw) * len) / 2
+  return seg(x - dx, z - dz, x + dx, z + dz, r)
+}
+
+function propColliders() {
+  const c = []
+  // lamp posts and the two bare AP poles (a tilted lamp still stands on its base)
+  for (const l of LAMPS) c.push(post(l.x, l.z, 0.1))
+  for (const ap of APS) if (!LAMPS.some((l) => Math.hypot(l.x - ap.x, l.z - ap.z) < 0.5)) c.push(post(ap.x, ap.z, 0.08))
+  // bins (Props.jsx Bin); the tipped one lies on its side
+  c.push(post(-2.8, 10, 0.3), post(2.8, -10, 0.45), post(-12, -1.2, 0.3))
+  // bike racks with their bikes (BikesFable.jsx, rack along local x)
+  c.push(bar(-15, 9, 0.2, 3.2, 0.35), bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35))
+  // benches that aren't in BENCHES: north of B23 (StoryProps NorthBench) and on the walk to B22 (NameSpots2)
+  c.push(bar(9.5, -52, Math.PI, 1.9, 0.3), bar(15.4, -3.35, Math.PI, 1.9, 0.3))
+  // the server rack lying by the north walk (Props.jsx Debris)
+  c.push(bar(4.2, -19, -0.4, 2.0, 0.5))
+  // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)
+  for (const [x0, z0, x1, z1, up] of [[-40, 40, -10, 46, 5], [38, -30, 44, 10, 9]]) {
+    const len = Math.hypot(x1 - x0, z1 - z0)
+    const k = Math.min(1, (up * 3) / len)
+    c.push(seg(x0, z0, x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0.08))
+  }
+  // south gate (StoryProps Gate): railings either side of the turnstiles, the turnstiles, the guard booth
+  for (const sx of [-1, 1]) c.push(seg(GATE.x + sx * 2.5, GATE.z, GATE.x + sx * 15.5, GATE.z, 0.06))
+  for (const tx of [-1.6, 0, 1.6]) c.push(seg(GATE.x + tx, GATE.z - 0.35, GATE.x + tx, GATE.z + 0.35, 0.1)) // slim, so the lanes between stay easy to walk
+  c.push({ minX: GATE.x + 3.3, maxX: GATE.x + 5.5, minZ: GATE.z - 0.5, maxZ: GATE.z + 1.7 })
+  // white monument signs beside each entrance (BuildingsFable Entrance: local (side * 4.7, 3.4) from the atrium front)
+  for (const b of BUILDINGS) {
+    const a = atriumOf(b)
+    if (!a) continue
+    const rot = a.nx !== 0 ? (a.nx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0
+    const off = a.nx !== 0 ? a.w / 2 : a.d / 2
+    const side = b.id === 'B23' ? -1 : 1
+    const lx = side * 4.7
+    const lz = 3.4
+    const x = a.x + a.nx * off + lx * Math.cos(rot) + lz * Math.sin(rot)
+    const z = a.z + a.nz * off - lx * Math.sin(rot) + lz * Math.cos(rot)
+    c.push(bar(x, z, rot - side * 0.18, 1.7, 0.3))
+  }
+  return c
+}
+
+// Is the point (x, z) within R of collider c? Boxes { minX, maxX, minZ, maxZ } or capsules { ax, az, bx, bz, r }.
+export function hitsCollider(c, x, z, R) {
+  if (c.ax === undefined) return x > c.minX - R && x < c.maxX + R && z > c.minZ - R && z < c.maxZ + R
+  const vx = c.bx - c.ax
+  const vz = c.bz - c.az
+  const l2 = vx * vx + vz * vz
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - c.ax) * vx + (z - c.az) * vz) / l2)) : 0
+  const dx = x - (c.ax + vx * t)
+  const dz = z - (c.az + vz * t)
+  return dx * dx + dz * dz < (c.r + R) * (c.r + R)
 }
 
 // Footprint of the outdoor video wall on its gantry in front of the B23 entrance (legs at x = ±4.75).

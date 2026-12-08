@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useKeyboardControls } from '@react-three/drei'
 import * as THREE from 'three'
-import { buildColliders, ROOMS, WORLD_HALF } from './world/layout.js'
+import { buildColliders, hitsCollider, ROOMS, WORLD_HALF } from './world/layout.js'
 import { TREES } from './world/vegetation.js'
 import { heightAt } from './world/terrain.js'
 import { G, useGame } from './game/store.js'
@@ -61,6 +61,8 @@ export function Player() {
   const { camera } = useThree()
   const [, get] = useKeyboardControls()
   const colliders = useMemo(() => buildColliders(TREES), [])
+  // small props (posts, railings, benches) block walking but never hide an E prompt
+  const sightWalls = useMemo(() => colliders.filter((c) => !c.thin), [colliders])
   const bob = useRef(0)
   const focus = useRef(null)
   const shotRef = useRef(null)
@@ -96,7 +98,7 @@ export function Player() {
     return (
       Math.abs(x) > WORLD_HALF ||
       Math.abs(z) > WORLD_HALF + 6 ||
-      colliders.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS) ||
+      colliders.some((c) => hitsCollider(c, x, z, RADIUS)) ||
       extra.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS)
     )
   }
@@ -248,10 +250,14 @@ export function Player() {
       const bz = blocked(p.x, p.z + move.z, s.where)
       if (!bx) p.x += move.x
       if (!bz) p.z += move.z
-      if (bx && bz) {
+      // head-on into something round (a post, a turnstile) only one axis is blocked and the
+      // other barely moves: veer round it as well
+      const want = Math.abs(move.x) + Math.abs(move.z)
+      const got = (bx ? 0 : Math.abs(move.x)) + (bz ? 0 : Math.abs(move.z))
+      if ((bx && bz) || ((bx || bz) && got < 0.35 * want)) {
         // head-on into a trunk or a corner: try veering left or right so the
         // player slides round it instead of sticking
-        for (const a of [0.6, -0.6, 1.1, -1.1]) {
+        for (const a of [0.6, -0.6, 1.1, -1.1, 1.5, -1.5]) {
           const c = Math.cos(a)
           const sn = Math.sin(a)
           const vx = (move.x * c - move.z * sn) * 0.8
@@ -288,7 +294,7 @@ export function Player() {
     let best = null
     let bestScore = 0
     if (!s.popup && !s.lid) {
-      const walls = s.where === 'outside' ? [...colliders, ...(s.blockers || [])] : s.where === 'roof' ? [] : [...(ROOM_COLLIDERS[s.where] || []), ...((s.roomBlockers || {})[s.where] || [])]
+      const walls = s.where === 'outside' ? [...sightWalls, ...(s.blockers || [])] : s.where === 'roof' ? [] : [...(ROOM_COLLIDERS[s.where] || []), ...((s.roomBlockers || {})[s.where] || [])]
       for (const t of things.values()) {
         if ((t.where || 'outside') !== s.where || !isActive(t)) continue
         toTarget.set(t.pos[0] - camera.position.x, t.pos[1] - camera.position.y, t.pos[2] - camera.position.z)
