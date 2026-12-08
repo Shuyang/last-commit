@@ -357,6 +357,7 @@ export const EN = {
   "看硬币": "Look at the coins",
   "推门": "Push the door",
   "进大厅": "Go into the lobby",
+  "值守期间，巡护员需保持在线。已为您自动重新连接。": "Rangers on duty must stay online. You have been reconnected automatically.",
   "恐龙上午已经去看过了。": "You already went to see the dinosaur this morning.",
   "老季还在等你回话：打开 Prismbook（B）": "Dimitri's waiting for your reply: open the Prismbook (B)",
   "前台上摊着一本访客登记簿，落了一层灰。": "A visitor log lies open on the front desk under a layer of dust.",

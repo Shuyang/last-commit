@@ -110,7 +110,7 @@ function Irc() {
             if (!word) return
             const st = G()
             const pool = word.startsWith('/')
-              ? ['/help', '/whois', '/names', '/me', '/away', '/topic']
+              ? ['/help', '/whois', '/names', '/me', '/away', '/topic', '/quit']
               : ['dimitri', 'ranger-bot', st.nick]
             const hit = pool.find((w) => w.toLowerCase().startsWith(word) && w.toLowerCase() !== word)
             if (!hit) return

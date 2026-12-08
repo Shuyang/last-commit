@@ -80,6 +80,17 @@ function slash(text) {
       if (who === 'dimitri') s.flag('whoisDimitri')
       break
     }
+    case 'quit':
+    case 'part':
+    case 'leave':
+      // in the help list (user 12-07: "/quit" said unknown command). The ranger's client rejoins:
+      // the volunteer has to stay reachable on site
+      s.addMessage({ kind: 'act', nick: s.nick, text: `${s.nick} has quit (${rest.join(' ') || 'Client Quit'})` })
+      setTimeout(() => {
+        G().addMessage({ kind: 'act', nick: G().nick, text: `${G().nick} has joined #campus-watch` })
+        say('ranger-bot', '值守期间，巡护员需保持在线。已为您自动重新连接。')
+      }, 1800)
+      break
     default:
       sys(`unknown command: /${cmd}`)
   }
