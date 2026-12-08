@@ -9,7 +9,8 @@ import { B23_STAIRS } from '../../world/StoryProps.jsx'
 
 export default async function chapter3() {
   setupChapter(3, {
-    date: '2046-07-04', battery: 100, // a night on the RV charger fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 },
+    // battery: a night on the RV charger
+    date: '2046-07-04', battery: 100, fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 },
     aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' },
     roomBlockers: { office: [{ minX: ROOMS.office.x + 7.2, maxX: ROOMS.office.x + 7.8, minZ: ROOMS.office.z + 3.2, maxZ: ROOMS.office.z + 5.8 }] },
   })
