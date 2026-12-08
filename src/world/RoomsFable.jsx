@@ -619,9 +619,6 @@ function buildLobby(s, g, sun) {
   s.push(rod(V(0.6, 0.9, -1.6), V(0.7, 0.05, -0.4), 0.012, 0.012, P.rust, 4))
   leaves(s, 6.2, 0.2, 26, 3.4, 3)
   leaves(s, 2.5, -1, 10, 5, 5)
-  // cable run from the screen down to the socket
-  s.push(rod(V(-X + 0.1, 1.4, -1.6), V(-X + 0.1, 0.25, -1.6), 0.02, 0.02, P.charcoal, 4))
-  s.push(rod(V(-X + 0.1, 0.25, -1.6), V(-X + 0.1, 0.25, 2.95), 0.02, 0.02, P.charcoal, 4))
 }
 
 // ------------------------------------------------------------------ B23 2F office

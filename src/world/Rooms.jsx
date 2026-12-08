@@ -7,7 +7,7 @@ import { textTexture } from './textures.js'
 import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
 import { BasementDecor, DESKTOP, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, onMonitor, RVDecor } from './RoomsFable.jsx'
-import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks, ScreenPlug } from './RoomPropsFable.jsx'
+import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
 // Interiors: small rooms far outside the campus. Coordinates inside are relative to
@@ -165,9 +165,9 @@ function RVInterior() {
   )
 }
 
-function BigScreen({ p, w = 7, h = 3.9 }) {
+function BigScreen({ p, w = 7, h = 3.9, dead = false }) {
   const ref = useRef()
-  const on = useGame((s) => s.flags.screenOn)
+  const on = useGame((s) => s.flags.screenOn) && !dead
   const scroll = useGame((s) => s.credits)
   const tex = useMemo(() => {
     const c = document.createElement('canvas')
@@ -227,7 +227,8 @@ function Lobby() {
       {/* glass front with the plaza light coming in */}
       <Window p={[room.w / 2 - 0.02, 2.5, 0]} s={[room.d - 1, 4.6]} rot={[0, -Math.PI / 2, 0]} />
       <group rotation={[0, Math.PI / 2, 0]} position={[-room.w / 2 + 0.12, 3.4, 0]}>
-        <BigScreen p={[0, 0, 0]} />
+        {/* dead: the names roll on the outdoor screen now (the ending moved outside) */}
+        <BigScreen p={[0, 0, 0]} dead />
       </group>
       {/* reception desk */}
       {!OLD && <LobbyDecor />}
@@ -244,9 +245,6 @@ function Lobby() {
       {/* breaker box on the north wall */}
       {OLD ? <B p={[3, 1.5, -room.d / 2 + 0.12]} s={[0.6, 0.8, 0.15]} c="#8c8f88" /> : <BreakerBox z={-room.d / 2} />}
       <Panel p={[3, 1.5, -room.d / 2 + (OLD ? 0.21 : 0.072)]} s={[0.5, 0.65]} art="roster" lines={['CLEANING', 'Julian Morales  M W F', '…']} opts={{ w: 256, h: 320, bg: '#e8e2d0', fg: '#333', size: 24 }} glow={0.15} />
-      {/* plug and its note */}
-      {OLD ? <B p={[-room.w / 2 + 0.15, 0.4, 3]} s={[0.1, 0.12, 0.08]} c="#eee" /> : <ScreenPlug x={-room.w / 2} z={3} />}
-      <Panel p={[-room.w / 2 + (OLD ? 0.21 : 0.02), 0.66, 3]} s={[0.3, 0.2]} rot={[0, Math.PI / 2, 0]} art="stickyPlug" lines={["DON'T UNPLUG —A"]} opts={{ w: 256, h: 160, bg: '#f3e27a', fg: '#333', size: 40 }} glow={0.2} />
       <Decal art="guestbook" p={[-0.8, 1.193, 1.2]} s={[0.4, 0.3]} rot={[-Math.PI / 2, 0, -Math.PI / 2]} />
       {/* two faded posters on the south wall (new look only) */}
       <Decal art="posterCampus" p={[-3.2, 2.3, room.d / 2 - 0.02]} s={[1.3, 1.85]} rot={[0, Math.PI, 0]} glow={0.25} />

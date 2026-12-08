@@ -302,14 +302,13 @@ export function registerThings() {
   thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
   thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
 
-  // ---- B21 lobby (chapter 5) ----
+  // ---- B21 lobby (open from chapter 3, user 12-07). The old lobby-screen ending moved outdoors:
+  // the lobby is just a dead lobby now (no plug, cable or names on its screen) ----
   const lb = (x, y, z) => rp('lobby', x, y, z)
   thing({ id: 'lobbyexit', where: 'lobby', pos: lb(7.9, 1.2, 0), range: 2.2, prompt: '出去', onUse: () => enterRoom('outside', [-10.8, -8], -90) })
-  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', text: () => examine('5-3c', '前台') })
-  thing({ id: 'plug', where: 'lobby', pos: lb(-7.85, 0.45, 3), range: 2, prompt: '看插头', text: ['插头上贴着一张便利贴，字迹被晒得发白：', "DON'T UNPLUG —A"] })
+  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', text: () => { const md = examine('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
   thing({ id: 'breaker', where: 'lobby', pos: lb(3, 1.5, -5.85), range: 2.2, prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
-  thing({ id: 'cable', where: 'lobby', pos: lb(-7.8, 1.0, -1.6), range: 2, prompt: '看大屏后面的线', text: (s) => (s.flags.lobbyCable ? ['胶带缠得很结实。'] : ['大屏后面的线被老鼠咬过。']) })
-  thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', when: (s) => s.flags.screenOn, text: ['黑底，手写体的名字，慢慢地、慢慢地往上移。'] })
+  thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 
   // ---- the pine with names on it ----
