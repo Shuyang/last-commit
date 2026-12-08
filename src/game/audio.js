@@ -408,6 +408,7 @@ function onState(s) {
 // for music.js (the credits music shares the context and the master volume / mute)
 export const audioOut = () => (ctx ? { ctx, master } : null)
 
+export const isMuted = () => muted
 export function toggleMute() {
   muted = !muted
   localStorage.setItem('lastcommit.mute', muted ? '1' : '0')
@@ -415,6 +416,34 @@ export function toggleMute() {
   return muted
 }
 
-// start on the first gesture
-for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => initAudio(), { once: false, capture: true })
+// start on the first gesture. Phones (user 12-07: no sound on the phone): iOS only lets audio start
+// from touchend/click and suspends it in the background, and Web Audio follows the silent switch
+// unless the page says it plays media (audioSession 'playback', or a silent <audio> element playing)
+let silent = null
+function silentWav() {
+  const n = 800 // 0.1 s at 8 kHz, 8-bit mono, value 128 = silence
+  const b = new DataView(new ArrayBuffer(44 + n))
+  const str = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)))
+  str(0, 'RIFF'); b.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ')
+  b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true)
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true)
+  str(36, 'data'); b.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128)
+  return new Blob([b], { type: 'audio/wav' })
+}
+function unlock() {
+  initAudio()
+  if (!ctx) return
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {}
+  if (ctx.state !== 'running') ctx.resume?.().catch(() => {})
+  if (!silent && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+    // 0.1 s of silence, looped: keeps iOS in "media playback" so the ring/silent switch doesn't mute the game
+    silent = new Audio(URL.createObjectURL(silentWav()))
+    silent.loop = true
+    silent.setAttribute('playsinline', '')
+    silent.play().catch(() => { silent = null })
+  }
+}
+for (const ev of ['pointerdown', 'keydown', 'touchstart', 'touchend', 'click']) window.addEventListener(ev, unlock, { capture: true, passive: true })
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume?.().catch(() => {}) })
 if (typeof window !== 'undefined') window.__audio = { sfx, bird, step, initAudio }

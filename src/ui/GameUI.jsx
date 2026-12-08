@@ -4,7 +4,7 @@ import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
-import { toggleMute } from '../game/audio.js'
+import { isMuted, toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
 import { quitToTitle } from '../game/run.js'
 import { IS_TOUCH } from '../game/touch.js'
@@ -374,6 +374,16 @@ function Pick() {
   )
 }
 
+// phones have no M key: a sound switch in the pause menu
+function SoundToggle() {
+  const [m, setM] = useState(isMuted())
+  return (
+    <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); setM(toggleMute()) }}>
+      {m ? t('soundOff') : t('soundOn')}
+    </button>
+  )
+}
+
 function Pause() {
   const s = useGame()
   useT()
@@ -394,6 +404,7 @@ function Pause() {
         <p className="eyebrow">{t('paused')}</p>
         <button className="btn">{t('clickResume')}</button>
         <Controls />
+        {IS_TOUCH && <SoundToggle />}
         <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); quitToTitle() }}>
           {t('back')}
         </button>
