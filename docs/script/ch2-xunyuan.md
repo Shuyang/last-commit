@@ -30,8 +30,6 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <ranger-bot>   [ ] 恐龙：确认结构稳定
 <yaox> 恐龙？
 <ranger-bot> 抱歉，我只能处理以下指令：!checkin !weather !help
-<dimitri> 早
-<yaox> 早
 <dimitri> 别跟它聊。它就是个脚本
 <dimitri> 遗址嘛，要保护历史风貌。连 bot 都得是老古董
 <dimitri> 恐龙倒是真的
