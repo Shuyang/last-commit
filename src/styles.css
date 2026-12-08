@@ -321,3 +321,4 @@ html.touch .guide { bottom: 190px; white-space: normal; max-width: 92vw; text-al
 html.touch .guide.top { bottom: auto; }
 html.touch .caption { bottom: 200px; max-width: 92vw; }
 html.touch .prism-foot { display: none; }
+html.touch .t-b.cue { border-color: #ffcf7a; box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.45); animation: cuepulse 2.2s ease-in-out infinite; }

@@ -106,6 +106,7 @@ export function TouchControls() {
   const th = s.focus && things.get(s.focus)
   // not over the pause menu / "tap to go on" layer, the open Prismbook or an on-screen choice
   const playing = s.locked && !s.lid && !s.pick && (!s.cinema || !!s.card)
+  const canOpen = s.locked && s.hasPrism && !s.lid && !s.popup && !s.shot && !s.card && !s.pick && s.fade <= 0.9 && !s.montage && !s.cinema && !s.ending && !s.lidLocked
   const canWalk = playing && !s.popup && !s.shot && !s.frozen && !s.sitting && !s.montage && !s.card && s.fade < 0.5
   return (
     <div className="touch-ui">
@@ -116,8 +117,10 @@ export function TouchControls() {
           E
         </button>
       )}
-      {canWalk && s.hasPrism && (
-        <button className="t-btn t-b" {...press('KeyB')}>
+      {/* whenever B would open it (same rules as GameUI tryOpenLid), also lying / sitting / frozen:
+          the story often waits for the Prismbook there (user 12-07: lying down in ch1 left no button) */}
+      {canOpen && (
+        <button className={'t-btn t-b' + (s.lidCue === 'msg' || s.lidCue === 'open' ? ' cue' : '')} {...press('KeyB')}>
           ▤
         </button>
       )}
