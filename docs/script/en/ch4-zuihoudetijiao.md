@@ -96,7 +96,7 @@ Font: not the company font. Something that looks handwritten.
 Background: black.
 Music: none. Once everyone's gone, there's no sound here anyway.
 
-Put it on the big screen in the plaza.
+Put it on the big screen in Geek Square.
 After the last person leaves and the lights go off, it keeps playing.
 Not for anyone. Just playing.
 

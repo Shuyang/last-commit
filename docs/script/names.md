@@ -42,7 +42,7 @@
 | 5 | 园区单车的车铃贴纸（任意一辆，第二章起） | `this one is Hana Kobayashi's.` / `yes, I can tell them apart.` | Hana Kobayashi | 无 | 认得出自己那辆公共单车的人 |
 | 6 | 天桥玻璃栏杆上的刻痕（第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
 | 7 | B24 废墟里露出来的奠基石（第二章起） | `B24 · 1996` / `site foreman: Stan Nowicki` | Stan Nowicki | 无 | 盖这栋楼的工头，比公司来得还早 |
-| 8 | 大屏钢架检修梯上的贴纸（第二章起） | `THE COMMONS AV` / `if it's too loud, tell Bao Tran. he won't fix it.` | Bao Tran | 无 | 音响师。The 502s 就是在这块屏底下演的 |
+| 8 | 大屏钢架检修梯上的贴纸（第二章起） | `GEEK SQUARE AV` / `if it's too loud, tell Bao Tran. he won't fix it.` | Bao Tran | 无 | 音响师。The 502s 就是在这块屏底下演的 |
 | 9 | B23 二楼茶水间的马克杯（第三章起） | `#coffee-incident SURVIVOR` / `(it was me) —Camille Moreau` | Camille Moreau | 目录里已有 | 咖啡机是她弄坏的。结尾老季会说 |
 | 10 | B23 地下室机柜上的标签（第三章起） | `rack 7 · if lost, return to Sven Lindqvist` | Sven Lindqvist | 目录里已有 | 和老季同一辆班车来的 |
 
@@ -60,7 +60,7 @@
 | 14 | B25 红色楼梯塔西墙上的钥匙盒（朝着 RV 那片旧停车场，第一章起） | `B25 roof key — sign out with Farid Haidari` | Farid Haidari | 无 |
 | 15 | B22 路口的长椅，刻痕（第二章起） | `Deja & Imani missed the 5:15. again.` | Deja；Imani | 无 |
 | 16 | 喷泉池底的硬币里有一枚纪念章（`coins`） | `10 YEARS · LOGOOG · Ingrid Halvorsen` | Ingrid Halvorsen | 无 |
-| 17 | 北步道长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
+| 17 | 广场北段长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
 | 18 | 喷泉边植物指示牌的最下面一行小字 | `Campus plant guide · drawn by Soo-ah Han` | Soo-ah Han | 无 |
 | 19 | 老丹旁边一只火烈鸟的肚子底下（`flamingo`） | `adopted by Paloma Ferreira. his name is Kevin.` | Paloma Ferreira | 无 |
 | 20 | B21 大厅访客簿最后一页（`guestbook`） | `08/27/2035  Odalys Perez — came to say bye to my desk` / `08/27/2035  Thabo Nkosi — returning a stapler. finally.` | Odalys Perez；Thabo Nkosi | 无 |
@@ -129,7 +129,7 @@
 | Farid Haidari | `a key box at B25` |
 | Deja、Imani | `a bench by B22` |
 | Ingrid Halvorsen | `the bottom of the fountain` |
-| Abebe Girma | `a bench on the north walk` |
+| Abebe Girma | `a bench in Geek Square` |
 | Soo-ah Han | `the plant guide` |
 | Paloma Ferreira | `under a flamingo` |
 | Odalys Perez、Thabo Nkosi | `the guest book` |

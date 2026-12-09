@@ -1235,7 +1235,7 @@ Object.assign(GAGS, {
     const [c, g] = sheet(600, 380, '#16181a')
     g.fillStyle = '#e9b44c'
     g.fillRect(0, 0, 600, 120)
-    T(g, 'THE COMMONS AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
+    T(g, 'GEEK SQUARE AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
     T(g, "if it's too loud,", 300, 196, 46, '#f1ead8', { weight: '700', maxW: 540 })
     T(g, 'tell Bao Tran.', 300, 256, 54, '#e9b44c', { weight: '800', maxW: 540 })
     T(g, "he won't fix it.", 300, 326, 46, '#f1ead8', { weight: '700', maxW: 540 })

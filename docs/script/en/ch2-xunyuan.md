@@ -25,7 +25,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> t. rex. in the courtyard between B22 and B23
 <dimitri> you'll see
 <dimitri> oh, and if you want another bar of signal
-<dimitri> east from the plaza, the path to B22, second lamp post
+<dimitri> east from the square, the path to B22, second lamp post
 <dimitri> I watched that one go in. guy who installed it was Kenji, on my team
 <dimitri> great drummer. less great at APs. the fuse box isn't locked
 ```
@@ -245,7 +245,7 @@ Tom "Tommy" Brandt
 > `Please don't feed them. They were here first.`
 
 ```
-<yaox> there's a fox on the walkway. gray. it looked at me and didn't run
+<yaox> there's a fox in the square. gray. it looked at me and didn't run
 <dimitri> that's one of the locals. they were here before the company
 <dimitri> there used to be a channel called #foxwatch. four hundred-some people. Olu started it
 <dimitri> he named every one of them after a database. the one with the notch in its ear was Redis

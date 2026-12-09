@@ -33,7 +33,7 @@
 | Mountain Park, CA | 园区所在的城市 | 遗址牌、立牌 |
 | 遗址牌 | `LOGOOG BAYSIDE CAMPUS HISTORIC SITE · A-0291`，`Preserved as its people left it. Please do the same.` | 南门内 |
 | 访客告示 | `Agents do not count as escorts.` | 第一章门口 |
-| THE COMMONS | 大屏下的横幅：`TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
+| Geek Square | 广场的名字，从喷泉到大屏整片都是。大屏下的横幅：`GEEK SQUARE · TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
 | 火烈鸟 | 老丹周围的塑料火烈鸟，一只写着 `PROPERTY OF QA`，一只肚子底下写着 `adopted by Paloma Ferreira. his name is Kevin.` | 老丹的院子 |
 | 导览牌 | `CAMPUS TREE WALK`。紫薇那块是第四章的密码；红杉：`Planted in 1999 at knee height. Still growing. It is in no hurry.`；橡树：`Please do not park under it.`；加那利松：`Drops its cones without warning.` | 各种树下 |
 | 紫薇的铜牌 | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | 喷泉 |

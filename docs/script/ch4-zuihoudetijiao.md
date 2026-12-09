@@ -158,7 +158,7 @@ $ cat README.md
 背景：黑。
 音乐：没有。人走了以后，园区里本来就没有声音。
 
-放在广场上那块大屏上。
+放在 Geek Square 那块大屏上。
 等最后一个人离开，灯关了，它还在放。
 不为谁。就是放着。
 
@@ -179,7 +179,7 @@ Font: not the company font. Something that looks handwritten.
 Background: black.
 Music: none. Once everyone's gone, there's no sound here anyway.
 
-Put it on the big screen in the plaza.
+Put it on the big screen in Geek Square.
 After the last person leaves and the lights go off, it keeps playing.
 Not for anyone. Just playing.
 
@@ -383,7 +383,7 @@ function scroll(names) {
 1. 烟薄了。B22 路口那根 AP 的灯自己从黄变绿。（不出字。）
 2. RV 门口：毯子叠好放在台阶上（许遥搬回来了）。天是蓝的。
 3. 老丹。派对帽重新是彩色的。
-4. 8 月 1 日傍晚，北步道，镜头朝着 B23 慢慢往前（许遥又走过去了。不可操作）。
+4. 8 月 1 日傍晚，广场北段，镜头朝着 B23 慢慢往前（许遥又走过去了。不可操作）。
 
 【可选】见 4-7：给老季留的那一句话，在跳跃开始之前留。
 

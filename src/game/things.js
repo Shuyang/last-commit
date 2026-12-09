@@ -77,7 +77,7 @@ export function registerThings() {
       return popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。'])
     },
   })
-  // The Commons screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
+  // The Geek Square screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
   const SC = PLAZA_SCREEN
   thing({ id: 'b21screen', pos: [SC.x, 7.2, SC.z + 0.1], range: 12, prompt: '看大屏幕', when: (s) => s.chapter < 6 && player.z > SC.z + 4, text: () => examine('1-7', '看大屏幕') }) // not from under it at B23's door (r26)
   thing({ id: 'screenback', pos: [SC.x + 3.0, 5.7, SC.z - 0.3], range: 7, lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏背面', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })

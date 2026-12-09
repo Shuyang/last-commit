@@ -123,7 +123,7 @@ export function buildColliders(trees) {
   c.push({ minX: 18.9, maxX: 21.25, minZ: -47.4, maxZ: -47.2 })
   // historic-site sign inside the south gate (HistoricSignFable.jsx)
   c.push({ minX: 3.1, maxX: 6.1, minZ: 45.7, maxZ: 46.9 })
-  // The Commons screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
+  // The Geek Square screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
   for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
   // Smaller props (Shuyang 12-08: "栏杆这些直接穿过去"). These are thin: they block walking
   // but never hide an E prompt (Player leaves `thin` ones out of the line-of-sight test).

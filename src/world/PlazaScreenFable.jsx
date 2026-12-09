@@ -6,7 +6,7 @@ import { ball, box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { ivyLeaf } from './PlantSignFable.jsx'
 import { Decal } from './PosterArt.jsx'
 
-// The Commons screen: Logoog's outdoor video wall, hung from a steel gantry over
+// The Geek Square screen: Logoog's outdoor video wall, hung from a steel gantry over
 // the end of the north walk, above and in front of the B23 entrance; the Friday all-hands used
 // to be held under it. A 7.2 m LED wall of 24 cabinets between two braced legs.
 // Eleven summers on: one cabinet has been lifted out and left against a leg, one hangs by
@@ -209,7 +209,7 @@ function bandTexture() {
   })
   g.fillStyle = '#2f2c27'
   g.font = '800 62px "Helvetica Neue", Arial, sans-serif'
-  g.fillText('THE COMMONS', 270, 86)
+  g.fillText('GEEK SQUARE', 270, 86)
   g.font = '600 40px "Helvetica Neue", Arial, sans-serif'
   g.fillStyle = '#5a564c'
   g.textAlign = 'right'

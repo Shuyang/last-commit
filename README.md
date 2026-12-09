@@ -12,8 +12,8 @@ Desktop keyboard and mouse recommended. Each link opens the game in that languag
 ![The Last Commit title screen overlooking the campus plaza](docs/screenshots/title-screen.png)
 *A summer at the human reserve begins.*
 
-![The Commons video wall and red skybridge beside the B23 entrance](docs/screenshots/commons-screen.png)
-*The Commons screen and red skybridge above the overgrown north walk.*
+![The Geek Square video wall and red skybridge beside the B23 entrance](docs/screenshots/commons-screen.png)
+*The Geek Square screen and red skybridge above the overgrown square.*
 
 ![The ranger's RV among the trees in an old parking lot](docs/screenshots/rv.png)
 *An old RV becomes home for the summer.*

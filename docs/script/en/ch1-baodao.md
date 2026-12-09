@@ -112,7 +112,7 @@ users: ranger-bot, dimitri (away)
 <ranger-bot> You are registered as a volunteer ranger at Logoog Bayside Campus Historic Site (#A-0291). Term: 2046-06-14 to 2046-08-31.
 <ranger-bot> Thank you for helping preserve human cultural heritage.
 <ranger-bot> Today's patrol checklist:
-<ranger-bot>   [ ] Plaza: record fountain status
+<ranger-bot>   [ ] Geek Square: record fountain status
 <ranger-bot>   [ ] B21: confirm main entrance is closed
 <ranger-bot>   [ ] Check in on this channel
 <ranger-bot> Weather: clear, high 81°F. Air quality: Good (AQI 41).
@@ -244,7 +244,7 @@ users: ranger-bot, dimitri (away)
 
 ```
 <dimitri> how far'd you get today
-<yaox> the plaza. B21's front door
+<yaox> the square. B21's front door
 <dimitri> don't go in the B21 lobby. those display racks fall over
 <yaox> they already fell over
 <dimitri> then don't go in and stand them back up
