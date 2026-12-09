@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { PALETTE } from '../palette.js'
 import { SKY_NOW } from '../Atmosphere.jsx'
 import { useGame } from '../game/store.js'
+import { flightsSuspended } from '../game/supply.js'
 import { box, fuse, xform } from './fableGeo.js'
 import { droneGeometry } from './DroneFable.jsx'
 import { mulberry32 } from './random.js'
@@ -184,7 +185,9 @@ const DRONES = (() => {
   LANES.forEach((l, li) => {
     for (let i = 0; i < l.n; i++) {
       // even spacing with a little slack: they keep their slots, like a timetable
-      out.push({ l, li, s0: ((i + (rnd() - 0.5) * 0.35) / l.n) * SPAN, bob: rnd() * 6.28 })
+      // keep: still flies while the smoke has the delivery flights grounded (ch3 7/24 – 7/27): the
+      // slow bulk lift high up, nothing small (user 12-09: fewer craft in the sky those days)
+      out.push({ l, li, s0: ((i + (rnd() - 0.5) * 0.35) / l.n) * SPAN, bob: rnd() * 6.28, keep: l.kind === 'airship' || (l.kind === 'barge' && i === 0) })
     }
   })
   return out
@@ -235,6 +238,7 @@ function Drones() {
     _tint.lerp(SKY_NOW.fog, smoke * 0.8)
     _far.copy(SKY_NOW.fog).lerp(SKY_NOW.veil, SKY_NOW.veilA * 0.92)
     const lamp = lampGeo.attributes.position
+    const grounded = flightsSuspended(st)
     for (let i = 0; i < DRONES.length; i++) {
       const d = DRONES[i], l = d.l
       const s = ((d.s0 + t * l.v) % SPAN) - SPAN / 2
@@ -245,13 +249,14 @@ function Drones() {
       const end = THREE.MathUtils.smoothstep(SPAN / 2 - Math.abs(s), 0, 50)
       const haze = THREE.MathUtils.smoothstep(dist, 110, 330) * 0.85 + smoke * THREE.MathUtils.smoothstep(dist, 30, 140) * 0.15
       _q.setFromAxisAngle(Y, l.yaw)
-      _s.setScalar(end * DRAW[l.kind][0])
+      const on = grounded && !d.keep ? 0 : end
+      _s.setScalar(on * DRAW[l.kind][0])
       _m.compose(_p, _q, _s)
       _c.copy(_tint).lerp(_far, Math.min(1, haze))
       const mesh = meshes.current[d.set.key]
       mesh.setMatrixAt(d.k, _m)
       mesh.setColorAt(d.k, _c)
-      lamp.setXYZ(i, _p.x, end > 0.5 ? _p.y - DRAW[l.kind][1] * DRAW[l.kind][0] : -999, _p.z)
+      lamp.setXYZ(i, _p.x, on > 0.5 ? _p.y - DRAW[l.kind][1] * DRAW[l.kind][0] : -999, _p.z)
     }
     for (const x of sets) {
       const m = meshes.current[x.key]

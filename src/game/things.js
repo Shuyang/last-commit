@@ -14,6 +14,7 @@ import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
 import { SUPPLY_BOX } from '../world/SupplyDrone.jsx'
+import { boxHere, boxLabel, boxOpen, deliveryKey, openedLabel } from './supply.js'
 import { heightAt } from '../world/terrain.js'
 
 // which kind of door sits between outside and each interior
@@ -113,8 +114,8 @@ export function registerThings() {
   {
     const p = [SUPPLY_BOX[0], heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1]) + 0.25, SUPPLY_BOX[1]]
     const box = { pos: p, range: 2.2, size: [0.7, 0.5, 0.7] }
-    thing({ id: 'supplybox', ...box, prompt: '打开补给箱', when: (s) => s.chapter === 1 && !!s.flags.supplyDrop && !s.flags.supplyOpen, onUse: async () => { sfx('pickup'); G().flag('supplyOpen'); await popup(examine('1-9a', '打开补给箱')) } })
-    thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => s.chapter === 1 && !!s.flags.supplyOpen, text: () => examine('1-9a', '打开补给箱') })
+    thing({ id: 'supplybox', ...box, prompt: '打开补给箱', when: (s) => boxHere(s) && !boxOpen(s), onUse: async () => { sfx('pickup'); G().set({ flags: { ...G().flags, supplyOpen: true, supplyOpenKey: deliveryKey(G()) } }); await popup(examine('1-9a', boxLabel(G()))) } })
+    thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => boxHere(s) && boxOpen(s), text: (s) => examine('1-9a', openedLabel(s)) })
   }
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, size: [0.4, 2.0, 1.0], /* door height: no looking down to leave */ prompt: '出去', onUse: () => exitRoom('rv') })
   thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.65, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张单人床，叠着一条条纹毯子。'] })
