@@ -54,6 +54,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   lid: false,
   tab: 'irc', // irc | term | notes
   battery: 31,
+  flat: false, // ran down to 0%: won't open again until it's charged back to 5% (user 12-09)
   charging: false,
   lidCue: null,
   needTab: null, // 'irc' | 'term': the story is waiting on that Prismbook tab (HUD cue)
@@ -129,4 +130,8 @@ export const G = () => useGame.getState()
 export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
 
 // on a charger: the RV (solar, not under heavy smoke: 3-4 the battery stays at 34%) or the wired basement
-export const plugged = (s) => !!s.charging && ((s.where === 'rv' && !(s.smoke >= 3)) || (s.where === 'basement' && !!s.flags.basementWired))
+// Under smoke the panel still trickles up to 10%, so a flat Prismbook can always be revived (no soft-lock).
+export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!s.flags.basementWired))
+// flat and away from a charger: the HUD sends the player back (objective + compass)
+export const needsCharge = (s) => !!s.flat && !plugged(s)
+export const chargeWhere = (s) => (s.flags?.basementWired ? '回 RV 或 B23 地下室充电' : '回 RV 充电')

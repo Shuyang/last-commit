@@ -180,7 +180,7 @@ async function supplyDrop() {
 
 export default async function chapter1() {
   setupChapter(1, {
-    date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
+    date: '2046-06-14', clock: '06:50', time: 'morning', battery: 0, hasPrism: false, prismOn: false, // flat: "按电源键。没有反应"
     charging: false, aps: { ...DEFAULT_APS }, bus: null, teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
     flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: true, away: { dimitri: true },
   })
@@ -247,8 +247,8 @@ export default async function chapter1() {
 
     objective('等它充一会儿电')
     // EN blind run: stuck on the roof for minutes looking for the way down
-    if (G().where === 'roof') hint('先下车顶：梯子在车尾那头，走过去按 E。再坐到车里的床上等它充好电')
-    else hint('坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
+    if (G().where === 'roof') hint('先下车顶：梯子在车尾那头，走过去按 E。充到 5% 就能开机，可以坐到车里的床上等')
+    else hint('充到 5% 就能开机。坐到车里的床上（按 E）可以直接等；出去走走也行，一会儿就好')
     const rvbed = things.get('rvbed')
     let waited = false
     const sitWait = (async () => {
@@ -258,19 +258,19 @@ export default async function chapter1() {
       await sleep(1500)
       await fade(1, 1200)
       // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
-      G().set({ time: 'day', clock: '16:40' })
+      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31) }) // a few hours of sun
       await card('下午', null, 2000)
       G().set({ sitting: false })
       await fade(0, 1200)
     })()
     const walkWait = (async () => {
-      for (let i = 0; i < 200 && !waited; i++) await waitFor('tick')
+      // user 12-09: it boots at 5% (about 15 s on the panel), no fixed wait
+      while (G().battery < 5 && !waited) await waitFor('tick')
       if (!waited) G().set({ time: 'day', clock: '16:40' })
     })()
     await Promise.race([sitWait, walkWait])
     waited = true
     unwant('rvbed')
-    G().set({ battery: 31 })
     objective('拿上 Prismbook')
     if (G().where !== 'rv') hint('回 RV 拿上 Prismbook')
     await waitUse('rvprism', '拿起 Prismbook', { replace: true })

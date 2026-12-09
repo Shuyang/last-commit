@@ -13,7 +13,7 @@ export const EN = {
   "车里的抽屉里有电工胶带": "There's electrical tape in a drawer inside",
   "用胶带把线接上": "Tape the cable back together",
   "回到车顶，把线接上": "Back up on the roof, splice the cable",
-  "先下车顶：梯子在车尾那头，走过去按 E。再坐到车里的床上等它充好电": "Climb down first: the ladder's at the back end, walk over and press E. Then sit on the bed inside to wait for the charge",
+  "先下车顶：梯子在车尾那头，走过去按 E。充到 5% 就能开机，可以坐到车里的床上等": "Climb down first: the ladder's at the back end, walk over and press E. It boots at 5%. You can wait on the bed inside",
   "看看车顶。梯子在车尾，罗盘会指过去": "Check the roof. The ladder's at the back; follow the compass",
   "第一章 · 下一任巡护员": "Chapter 1 · The Next Ranger",
   "门卫亭的窗台上好像压着一张纸": "There's a sheet of paper on the guard booth ledge",
@@ -21,7 +21,7 @@ export const EN = {
   "桌上是 Prismbook": "The Prismbook is on the table",
   "拿起 Prismbook": "Pick up the Prismbook",
   "等它充一会儿电": "Let it charge for a bit",
-  "坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好": "Sit on the bed (E) to wait it out, or go for a walk. It won't take long",
+  "充到 5% 就能开机。坐到车里的床上（按 E）可以直接等；出去走走也行，一会儿就好": "It boots at 5%. Sit on the bed (E) to wait, or go for a walk. It won't take long",
   "坐下等": "Sit and wait",
   "下午": "Afternoon",
   "拿上 Prismbook": "Take the Prismbook",
@@ -517,7 +517,12 @@ const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'Jul
 const DAYS = { 日: 'Sunday', 一: 'Monday', 二: 'Tuesday', 三: 'Wednesday', 四: 'Thursday', 五: 'Friday', 六: 'Saturday' }
 
 // strings with numbers or names in them: [regex on the Chinese, English (or a function of the groups)]
+// battery (user 12-09): where to charge, inside the low / flat lines built in Systems.jsx and GameUI
+const CHARGE_EN = { '回 RV 充电': 'head back to the RV to charge it', '回 RV 或 B23 地下室充电': 'charge it in the RV or the B23 basement' }
 export const EN_PATTERNS = [
+  [/^电量 (\d+)%：记得(.+)$/, (n, w) => `Battery at ${n}%. Time to ${CHARGE_EN[w] || w}`],
+  [/^Prismbook 没电了：(.+)$/, (w) => `The Prismbook is flat: ${CHARGE_EN[w] || w}`],
+  [/^充电中：充到 5% 就能打开 Prismbook$/, 'Charging. It will open again at 5%'],
   [/^(\d{4}) 年 (\d+) 月 (\d+) 日$/, (y, m, d) => `${MONTHS[+m]} ${+d}, ${y}`],
   [/^(\d+) 月 (\d+) 日$/, (m, d) => `${MONTHS[+m]} ${+d}`],
   [/^星期(.)$/, (d) => DAYS[d] || d],

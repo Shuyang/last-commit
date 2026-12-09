@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { plugged } from './store.js'
+import { chargeWhere, plugged } from './store.js'
 import { G } from './store.js'
 import { emit, player } from './events.js'
 import { APS, ROOMS } from '../world/layout.js'
@@ -70,15 +70,27 @@ export function Systems() {
     const ff = s.fastForward ? 6 : 1
     // Shuyang 12-06/07: charging a little slower (was 1%/0.8 s); drain clearly faster (12-07: still too slow), and a 2013
     // laptop loses charge in standby too (a day of walking used to end at 100%)
-    if (plugged(s)) drain -= step * ff / 1.0
+    // user 12-09: charging three times slower again (1%/3 s); ch1's first boot only needs 5%
+    if (plugged(s)) drain -= step * ff / 3.0
     else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 6 : 24)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d
-      const b = Math.max(s.batteryFloor ?? 4, Math.min(100, s.battery - d))
-      if (b !== s.battery) patch.battery = b
+      // user 12-09: it really runs flat. Never while it's open, though: a scene could be waiting on
+      // the chat or the terminal, so it holds at 1% until it's closed, then dies in standby.
+      // ch1 is the tutorial day and boots at 5%: it can't go flat there (it would die on the first walk)
+      const low = s.chapter === 1 ? 3 : s.lid ? 1 : 0
+      const b = d > 0 ? Math.max(Math.min(s.battery, low), s.battery - d) : Math.min(100, s.battery - d)
+      if (b !== s.battery) {
+        patch.battery = b
+        // warnings on the way down
+        if (s.chapter > 1) for (const w of [15, 5]) if (s.battery > w && b <= w) patch.toast = `电量 ${w}%：记得${chargeWhere(s)}`
+        if (b <= 0 && s.prismOn && !s.flat) Object.assign(patch, { flat: true, toast: `Prismbook 没电了：${chargeWhere(s)}` })
+      }
     }
+    if (s.flat && (patch.battery ?? s.battery) >= 5) patch.flat = false
     if (Object.keys(patch).length) s.set(patch)
+    if (patch.toast) setTimeout(() => G().toast === patch.toast && G().set({ toast: null }), 4500)
     emit('tick')
   })
   return null
