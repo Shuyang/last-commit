@@ -21,6 +21,8 @@ export const EN = {
   "桌上是 Prismbook": "The Prismbook is on the table",
   "拿起 Prismbook": "Pick up the Prismbook",
   "等它充一会儿电": "Let it charge for a bit",
+  "看立牌背面": "Look at the back of the sign",
+  "背面还有一块招牌，漆快掉光了。": "There's another sign on the back. The paint is nearly gone.",
   "充到 5% 就能开机。坐到车里的床上（按 E）可以直接等；出去走走也行，一会儿就好": "It boots at 5%. Sit on the bed (E) to wait, or go for a walk. It won't take long",
   "坐下等": "Sit and wait",
   "下午": "Afternoon",

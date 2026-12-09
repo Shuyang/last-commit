@@ -49,7 +49,16 @@ export function registerThings() {
   // ---- chapter 1 route ----
   thing({ id: 'booth', pos: [GATE.x + 3.28, 1.75, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 2.05, GATE.z + 1.05], prompt: '看门卫亭', text: ['窗玻璃上贴着一张褪色的 A4 纸：', 'VISITORS must be escorted by a badged employee at all times.', 'Agents do not count as escorts.'] })
   thing({ id: 'graffiti', pos: [GATE.x + 4.4, 1.25, GATE.z + 1.7], range: 4, prompt: '看涂鸦', text: ['门卫亭侧面喷着橙色的漆：RV，一个往西的箭头。', '漆还挺新。大概是上一任看护人喷的。'] })
-  thing({ id: 'sign', pos: [0, 1.1, 14.5], range: 3.2, prompt: '看立牌', text: () => examine('1-2', '看立牌') })
+  // each face is its own thing (user 12-09: E at the back read the front): the front faces the gate (+z),
+  // the back still carries the previous tenant's sign (Props.jsx Sign, art 'moonMacro')
+  thing({ id: 'sign', pos: [0, 1.1, 14.5], normal: [0, 1], size: [3.2, 1.4, 0.2], range: 3.2, prompt: '看立牌', text: () => examine('1-2', '看立牌') })
+  thing({
+    id: 'signback', pos: [0, 1.1, 13.5], normal: [0, -1], size: [3.2, 1.4, 0.2], range: 3.2, prompt: '看立牌背面',
+    text: () => {
+      const md = examine('1-2', '看立牌背面')
+      return md.length ? md : ['背面还有一块招牌，漆快掉光了。', 'Moon Macrosystems', 'THE NETWORK IS THE COMMUTE', 'Mountain Park, CA · Est. 1994']
+    },
+  })
   thing({ id: 'o', pos: [2.4, 0.2, 16.2], range: 2.2, prompt: '看地上的 o', text: () => examine('1-2', '看地上的 o') })
   thing({
     id: 'note', pos: NOTE.position, range: 2.2, prompt: '阅读便签',
