@@ -611,7 +611,7 @@ Gordon Hartley           gordon     1999
 <yaox> yeah. slowly
 <dimitri> yes. that's the speed she wanted
 <dimitri> where are you standing
-<yaox> out front. edge of the bricks
+<yaox> in the square. SQUARE under my feet, GEEK up ahead
 <dimitri> best spot there is
 <dimitri> that's where I stood for TGIF. any closer you can't see it all, any farther you can't hear
 <dimitri> I can't see the screen from here. just the log. one name plays, one line prints

@@ -15,7 +15,7 @@ export const BUILDINGS = [
 export const PATHS = [
   { x: 0, z: 0, w: 22, d: 22 }, // central plaza
   { x: 0, z: 31, w: 5, d: 42 }, // south walk from the gate (z 52) to the plaza
-  { x: 0, z: -24, w: 5, d: 16 }, // north walk to B23
+  { x: 0, z: -21.5, w: 16, d: 21 }, // the north half of Geek Square, up to B23 and the big screen (was a 5 m walk; Shuyang 12-09: one open square)
   { x: -14, z: -2, w: 8, d: 4 }, // to B21
   { x: 14, z: -6, w: 8, d: 4 }, // to B22
   { x: 16, z: 12, w: 4, d: 10 }, // to B24

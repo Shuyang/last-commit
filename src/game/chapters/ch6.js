@@ -22,7 +22,7 @@ const SCREEN_AT = [SC.x, 7.2, SC.z]
 const VIEW_AT = [SC.x, 4.6, SC.z]
 const VIEW_ZOOM = 60
 const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0]]
-const VIEW = [0, SC.z + 10.8] // south edge of the B23 entrance paving, facing the screen (Shuyang 12-06)
+const VIEW = [0, SC.z + 10.8] // on the SQUARE row of the paving letters, facing the screen (Shuyang 12-06; repaved 12-09)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
 
