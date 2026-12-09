@@ -4,6 +4,7 @@ import { cp, isNewGame, setupChapter } from '../run.js'
 import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, teleport, things, unwant, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
 import { block, blockEn, examine, hasEn, ircNodes } from '../../story/script.js'
+import { liveStatus } from '../irc.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
@@ -37,7 +38,10 @@ export async function bootAndLdap() {
   G().set({ screen: 'boot', bootLines: [] })
   const push = (l) => G().set({ bootLines: [...G().bootLines, l] })
   for (const l of block('1-5', 0).split('\n')) {
-    push(l)
+    // the battery / wifi lines show the live HUD values (user 12-09: boot screen 31% vs HUD 5%)
+    const live = liveStatus(l.trim())
+    if (live === '') continue
+    push(live ?? l)
     await sleep(500)
   }
   await sleep(900)

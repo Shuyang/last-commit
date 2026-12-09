@@ -24,27 +24,30 @@ const BAYS = [-7, -5, -3, -1, 1, 3, 5, 7].map((x, i) => ({ x0: x - 0.95, x1: x +
 
 // light per time of day: dir = where the sunlight travels (into the room is +z)
 const LOOK = {
+  // soft and even, like a real emptied office on a bright afternoon: the blinds glow, the
+  // ceiling is warm, the light from outside only faintly shows as shafts (user 12-09: the
+  // first version's hard shafts felt abrupt)
   morning: {
-    dir: [0.55, -0.62, 1], sun: '#ffc888', ray: 0.26, patch: 0.7, room: '#ffd6a6', roomI: 6.5,
-    skyTop: '#a9c6d6', skyBot: '#f4d8b0', far: '#94ab98', near: '#40604c', lit: '#f8e0b8', shade: '#b7a98e', ceil: '#efdcbc',
+    dir: [0.55, -0.62, 1], sun: '#ffd9a8', ray: 0.07, patch: 0.3, room: '#ffdcae', roomI: 7, amb: '#ffe0b8', ambI: 0.9,
+    skyTop: '#c4d6da', skyBot: '#f6e4c4', far: '#b4bfa6', near: '#6f806a', lit: '#fbeacc', shade: '#e2cfae', ceil: '#f4e4c6',
   },
   day: {
-    dir: [0.18, -1.0, 1], sun: '#fff0d4', ray: 0.24, patch: 0.8, room: '#fff0dc', roomI: 7,
-    skyTop: '#9fc1d8', skyBot: '#e6e8dc', far: '#8aa58e', near: '#3b5b46', lit: '#fbf1dc', shade: '#bdb7a2', ceil: '#ebe5d4',
+    dir: [0.18, -1.0, 1], sun: '#ffeccc', ray: 0.06, patch: 0.3, room: '#ffe4bc', roomI: 7.5, amb: '#ffe6c4', ambI: 1.0,
+    skyTop: '#c6d8dc', skyBot: '#f2ead6', far: '#aebda4', near: '#69806a', lit: '#fcf0d8', shade: '#e4d6ba', ceil: '#f5e8cc',
   },
   dusk: {
-    dir: [-0.55, -0.3, 1], sun: '#ffa058', ray: 0.34, patch: 0.85, room: '#ffbc84', roomI: 5,
-    skyTop: '#d9926e', skyBot: '#ffd08c', far: '#b47a5e', near: '#563a3c', lit: '#ffc888', shade: '#a77a62', ceil: '#e8c39c',
+    dir: [-0.55, -0.3, 1], sun: '#ffb06a', ray: 0.1, patch: 0.38, room: '#ffc690', roomI: 6.5, amb: '#ffc898', ambI: 0.85,
+    skyTop: '#e2aa82', skyBot: '#ffd9a0', far: '#c39478', near: '#7a5a4e', lit: '#ffd8a0', shade: '#e8b888', ceil: '#f2cfa2',
   },
   night: {
-    dir: [-0.2, -0.75, 1], sun: '#5f78b0', ray: 0.07, patch: 0.14, room: '#ffd9a8', roomI: 4,
-    skyTop: '#121a2e', skyBot: '#2b3858', far: '#1c2740', near: '#0e141e', lit: '#26344e', shade: '#1d2740', ceil: '#2a3040',
+    dir: [-0.2, -0.75, 1], sun: '#7a8cb8', ray: 0.03, patch: 0.08, room: '#ffd29c', roomI: 4.5, amb: '#c9a888', ambI: 0.35,
+    skyTop: '#1a2238', skyBot: '#33405e', far: '#242f48', near: '#141a26', lit: '#323e56', shade: '#2c374e', ceil: '#2a3040',
   },
 }
 LOOK.sunset = LOOK.dusk
 LOOK.blue = LOOK.night
 const SMOKE = { sun: new THREE.Color('#ff9a5a'), sky: new THREE.Color('#c99a72'), far: new THREE.Color('#a98468') }
-const COLS = ['sun', 'room', 'skyTop', 'skyBot', 'far', 'near', 'lit', 'shade', 'ceil']
+const COLS = ['sun', 'room', 'amb', 'skyTop', 'skyBot', 'far', 'near', 'lit', 'shade', 'ceil']
 
 // ---------------------------------------------------------------- textures
 function canvas(cw, ch, draw) {
@@ -143,14 +146,14 @@ const common = /* glsl */ `
     // two samples at unrelated scales so the bays don't repeat each other
     float a = texture2D(uLeaf, p * vec2(0.42, 0.5) + sway).r;
     float b = texture2D(uLeaf, vec2(p.x * 0.23 + p.y * 0.07, p.y * 0.31 - p.x * 0.05) + vec2(0.37, 0.61) + sway * 0.7).r;
-    return smoothstep(0.38, 0.52, min(a, b + 0.25));
+    return smoothstep(0.25, 0.65, min(a, b + 0.25));
   }
   // light let through at window point (x, y) for a bay with its blind down to 'drop'
   float through(vec2 p, float drop) {
     float v = (p.y - ${WIN.y0.toFixed(2)}) / ${(WIN.y1 - WIN.y0).toFixed(2)};
     float open = step(v, 1.0 - drop);
-    float slats = step(0.55, fract(p.y / 0.09)) * 0.22; // light between tilted slats
-    return mix(slats, 1.0, open) * (0.35 + 0.65 * leafAt(p));
+    float slats = (0.5 + 0.5 * smoothstep(0.3, 0.7, fract(p.y / 0.09))) * 0.35; // light between tilted slats
+    return mix(slats, 1.0, open) * (0.6 + 0.4 * leafAt(p));
   }
   // where a ray from window point p ends after travelling t (0..1 of the way to the floor)
   vec3 project(vec2 p, float t) {
@@ -220,7 +223,7 @@ const blindMat = (leaf) =>
         vec2 sway = vec2(sin(uTime * 0.45 + vP.y) * 0.012, cos(uTime * 0.37) * 0.01);
         float a = texture2D(uLeaf, vP * vec2(0.42, 0.5) + sway).r;
         float b = texture2D(uLeaf, vec2(vP.x * 0.23 + vP.y * 0.07, vP.y * 0.31 - vP.x * 0.05) + vec2(0.37, 0.61) + sway * 0.7).r;
-        float leaf = smoothstep(0.38, 0.52, min(a, b + 0.25));
+        float leaf = smoothstep(0.25, 0.65, min(a, b + 0.25));
         float slat = smoothstep(0.0, 0.12, fract(vP.y / 0.09)) * 0.12 + 0.88;
         gl_FragColor = vec4(mix(uShade, uLit, leaf) * slat, 1.0);
       }`,
@@ -334,7 +337,7 @@ function ceilingGeometry() {
   for (let k = 0; k < p.count; k++) {
     const z = p.getZ(k)
     const x = p.getX(k)
-    const v = 0.62 + 0.38 * Math.pow(1 - (z + Z) / d, 1.6) - Math.max(0, Math.abs(x) - 6) * 0.03
+    const v = 0.84 + 0.16 * Math.pow(1 - (z + Z) / d, 1.4) - Math.max(0, Math.abs(x) - 6) * 0.015
     col.set([v, v, v * 0.98], k * 3)
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3))
@@ -360,7 +363,7 @@ function mergeGeoms(list) {
 }
 
 // ---------------------------------------------------------------- the rig
-const cur = { dir: new THREE.Vector3(...LOOK.day.dir).normalize(), ray: 0, patch: 0, ceilA: 1, ...Object.fromEntries(COLS.map((k) => [k, new THREE.Color(LOOK.day[k])])) }
+const cur = { ambI: 0, dir: new THREE.Vector3(...LOOK.day.dir).normalize(), ray: 0, patch: 0, ceilA: 1, ...Object.fromEntries(COLS.map((k) => [k, new THREE.Color(LOOK.day[k])])) }
 let snap = true
 
 export function OfficeLight({ pointLight }) {
@@ -377,6 +380,7 @@ export function OfficeLight({ pointLight }) {
     }
   }, [])
   const ceilRef = useRef()
+  const amb = useRef()
 
   useFrame((state, dt) => {
     const st = useGame.getState()
@@ -389,7 +393,7 @@ export function OfficeLight({ pointLight }) {
     // smoke: the sun goes amber and the shafts thicken (dust in the air makes them visible)
     cur.ray += (L.ray * (1 + smoke * 1.4) - cur.ray) * k
     cur.patch += (L.patch * (1 - smoke * 0.45) - cur.patch) * k
-    cur.ceilA += ((L.ray > 0.1 ? 1 : 0) - cur.ceilA) * k
+    cur.ceilA += ((L === LOOK.night ? 0 : 1) - cur.ceilA) * k
     for (const c of COLS) cur[c].lerp(new THREE.Color(L[c]), k)
     const sun = cur.sun.clone().lerp(SMOKE.sun, smoke * 0.5)
     const t = state.clock.elapsedTime
@@ -417,6 +421,11 @@ export function OfficeLight({ pointLight }) {
     r.ceilM.opacity = cur.ceilA
     if (ceilRef.current) ceilRef.current.visible = cur.ceilA > 0.02
     // the room light: warm daylight bounce by day, low orange at dusk, the old ceiling panels at night
+    // a warm, even fill for the whole room (kept at 0 elsewhere so the light count never changes)
+    if (amb.current) {
+      amb.current.color.copy(cur.amb)
+      amb.current.intensity = st.where === 'office' ? (cur.ambI = cur.ambI + ((L.ambI ?? 0) - cur.ambI) * k) : 0
+    }
     const pl = pointLight?.current
     if (pl) {
       pl.color.copy(cur.room)
@@ -427,6 +436,7 @@ export function OfficeLight({ pointLight }) {
   const lit = time !== 'night' && time !== 'blue'
   return (
     <group>
+      <ambientLight ref={amb} intensity={0} />
       <mesh position={[0, (WIN.y0 + WIN.y1) / 2, -Z + 0.01]} material={r.viewM}>
         <planeGeometry args={[w - 2, WIN.y1 - WIN.y0]} />
       </mesh>
@@ -440,7 +450,7 @@ export function OfficeLight({ pointLight }) {
       <mesh geometry={r.patches} material={r.patchM} frustumCulled={false} renderOrder={2} />
       <mesh geometry={r.rays} material={r.rayM} frustumCulled={false} renderOrder={3} />
       {where === 'office' && lit && (
-        <Sparkles count={90} scale={[14, 1.8, 5]} position={[0, 1.2, -3.2]} size={1.6} speed={0.08} opacity={0.5} color="#ffe2b0" />
+        <Sparkles count={50} scale={[14, 1.8, 5]} position={[0, 1.2, -3.2]} size={1.3} speed={0.06} opacity={0.3} color="#ffe2b0" />
       )}
     </group>
   )
