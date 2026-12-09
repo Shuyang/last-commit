@@ -337,6 +337,82 @@ function useScroll(on, lines) {
   return tex
 }
 
+// The square's name set into the ground in front of the screen, the way Hacker Square has HACK in
+// its paving (Shuyang 12-08): a red-brick apron from the gantry to the south edge where the ending
+// is watched from, with GEEK / SQUARE in pale stone pavers, reading as you walk up from the fountain.
+export const APRON = { w: 5, d: 10.7, z0: 0.1 } // local to PLAZA_SCREEN; d runs south (+z)
+function apronTexture() {
+  const c = document.createElement('canvas')
+  c.width = 1024
+  c.height = 2192
+  const g = c.getContext('2d')
+  let s = 2035
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+  const BRICK = ['#a4553b', '#b3603f', '#96492f', '#a95a44']
+  const STONE = ['#e6d9bd', '#dccdae', '#ece1c8']
+  const bw = 64, bh = 30.4
+  // plain running bond (herringbone is too busy for the poster look): joints, then four flat brick tones
+  const pave = (tones, gone) => {
+    for (let r = 0; r * bh < c.height; r++) {
+      for (let k = -1; k * bw < c.width; k++) {
+        const x = k * bw + (r % 2 ? bw / 2 : 0), y = r * bh
+        g.fillStyle = tones[(rnd() * tones.length) | 0]
+        if (rnd() < gone) continue // a paver gone: the joint colour shows
+        g.fillRect(x + 1.5, y + 1.5, bw - 3, bh - 3)
+      }
+    }
+  }
+  g.fillStyle = '#5b3a2c'
+  g.fillRect(0, 0, c.width, c.height)
+  pave(BRICK, 0.012)
+  // the letters: pale stone in the same bond, cut to the glyphs with clean edges. They are stretched
+  // north-south like road markings, so they read from eye height
+  const m = document.createElement('canvas')
+  m.width = c.width
+  m.height = c.height
+  const mg = m.getContext('2d')
+  mg.fillStyle = '#b9aa8c' // the stone's own joints
+  mg.fillRect(0, 0, m.width, m.height)
+  for (let r = 0; r * bh < c.height; r++) {
+    for (let k = -1; k * bw < c.width; k++) {
+      mg.fillStyle = STONE[(rnd() * 3) | 0]
+      mg.fillRect(k * bw + (r % 2 ? bw / 2 : 0) + 1, r * bh + 1, bw - 2, bh - 2)
+    }
+  }
+  const glyphs = document.createElement('canvas')
+  glyphs.width = c.width
+  glyphs.height = c.height
+  const gg = glyphs.getContext('2d')
+  gg.textAlign = 'center'
+  gg.textBaseline = 'middle'
+  gg.font = '800 200px "Helvetica Neue", Arial, sans-serif'
+  for (const [word, y] of [['GEEK', 640], ['SQUARE', 1570]]) {
+    gg.save()
+    gg.translate(512, y)
+    gg.scale(880 / gg.measureText(word).width, 5.2)
+    gg.fillText(word, 0, 0)
+    gg.restore()
+  }
+  mg.globalCompositeOperation = 'destination-in'
+  mg.drawImage(glyphs, 0, 0)
+  g.drawImage(m, 0, 0)
+  // eleven summers: grey-green growth in the joints, heavier along the two edges, and dust over the stone
+  for (let i = 0; i < 1800; i++) {
+    const edge = rnd() < 0.8
+    const x = edge ? (rnd() < 0.5 ? rnd() * 90 : c.width - rnd() * 90) : rnd() * c.width
+    g.fillStyle = `rgba(${86 + rnd() * 30},${104 + rnd() * 30},${70 + rnd() * 20},${0.25 + rnd() * 0.4})`
+    g.fillRect(x, ((rnd() * c.height / bh) | 0) * bh - 2, 8 + rnd() * 40, 4)
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = `rgba(70,50,36,${rnd() * 0.1})`
+    g.fillRect(rnd() * c.width, rnd() * c.height, 10 + rnd() * 80, 6 + rnd() * 50)
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 16
+  return t
+}
+
 export function PlazaScreen() {
   const on = useGame((s) => !!s.flags.screenOn)
   const plugged = useGame((s) => !!(s.flags.screenPlugged || s.flags.screenOn))
@@ -349,12 +425,18 @@ export function PlazaScreen() {
   const structure = useMemo(structureGeo, [])
   const ivy = useMemo(ivyGeo, [])
   const band = useMemo(bandTexture, [])
+  const apron = useMemo(apronTexture, [])
   const tex = useScroll(on, lines)
   const dark = time !== 'day' && time !== 'morning'
   const [hx, hy] = cell(...HANG)
   return (
     <group position={[PLAZA_SCREEN.x, 0, PLAZA_SCREEN.z]}>
       <mesh geometry={structure} material={steelMat} castShadow receiveShadow />
+      {/* GEEK SQUARE in the brick apron; canvas top is north, so it reads walking up from the fountain */}
+      <mesh position={[0, 0.127, APRON.z0 + APRON.d / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[APRON.w, APRON.d]} />
+        <meshStandardMaterial map={apron} roughness={0.95} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+      </mesh>
       <mesh geometry={ivy} material={leafMat} castShadow />
       {/* the picture */}
       <mesh position={[0, YC, 0.005]} material={on ? undefined : darkGlass}>
