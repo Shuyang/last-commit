@@ -365,15 +365,22 @@ const ART = {
     g.stroke()
     // the headcount line, wiped and rewritten a few times
     g.fillStyle = 'rgba(120,125,135,0.13)'
-    g.fillRect(826, 486, 250, 46)
-    text(g, 'team: humans', 640, 522, { font: MARKER, size: 28, color: INK })
-    ;[['40', 858], ['22', 932], ['11', 1004]].forEach(([n, x]) => {
+    g.fillRect(746, 486, 350, 46)
+    text(g, 'team: humans', 560, 522, { font: MARKER, size: 28, color: INK })
+    ;[['40', 778], ['22', 846], ['11', 914], ['5', 978]].forEach(([n, x]) => {
       text(g, n, x, 522, { font: MARKER, size: 28, color: '#7d8087', alpha: 0.6, align: 'center' })
       stroke(g, [[x - 20, 518], [x + 20, 506]], '#7d8087', 3, rnd)
-      text(g, '→', x + 37, 521, { font: PRINT, size: 24, color: '#7d8087', alpha: 0.7, align: 'center' })
+      text(g, '→', x + 34, 521, { font: PRINT, size: 24, color: '#7d8087', alpha: 0.7, align: 'center' })
     })
-    text(g, '6', 1070, 524, { font: MARKER, size: 40, color: red, align: 'center' })
-    text(g, 'agents 4,000+', 1106, 522, { font: MARKER, size: 24, color: blue })
+    text(g, '6', 1040, 524, { font: MARKER, size: 40, color: red, align: 'center' })
+    // the smiley somebody added the day the intern showed up
+    g.strokeStyle = red
+    g.lineWidth = 3
+    g.beginPath(); g.arc(1078, 508, 13, 0, Math.PI * 2); g.stroke()
+    g.beginPath(); g.arc(1078, 509, 7, 0.25, Math.PI - 0.25); g.stroke()
+    g.fillStyle = red
+    g.fillRect(1072.5, 502, 3, 3); g.fillRect(1080.5, 502, 3, 3)
+    text(g, 'agents 4,000+', 1104, 522, { font: MARKER, size: 24, color: blue })
     // magnets, a printout, the tray
     disc(g, 60, 60, 16, G4[0]); disc(g, 100, 64, 16, G4[2])
     fill(g, '#fbf7ea', 40, 440, 90, 110)

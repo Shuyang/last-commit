@@ -46,7 +46,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> bring tape. you seem to like tape
 <yaox> how do you know
 <dimitri> who spliced the solar panel wire?
-<dimitri> that wire was broken the whole time the last ranger was here
+<dimitri> that wire was broken when the last ranger left
 ```
 
 ---

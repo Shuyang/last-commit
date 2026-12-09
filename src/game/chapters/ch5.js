@@ -271,7 +271,7 @@ export default async function chapter5() {
     await sleep(1200)
     await closeLid()
     const found = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name))
-    G().note(`剩下的人：已找到 ${found.length} 位`)
+    G().note(`名字 · 已抄下 ${found.length} 个`)
     // far from B23: no walk back needed (same choice as ch1)
     if (G().where !== 'basement' && !near(B23_STAIRS.x, B23_STAIRS.z, 18)) {
       const k = await pick('回地下室', ['直接回地下室', '自己走回去'])

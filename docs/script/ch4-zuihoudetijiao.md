@@ -43,7 +43,7 @@
 
 【场景】接第三章末尾。许遥坐在折叠床上，Prismbook 插上墙上的插座：`charging · 34%`。（全剧第一次在室内稳定充电。）
 
-【可交互：机器】桌上的键盘缺了一半键帽，按下去没反应（老季那把坏掉的机械键盘在 B23 二楼，第三章见过）。晃一下鼠标（按 E）：**镜头转过去正对显示器**，屏保 `still here.` 消失，露出登录界面：`gw-credits-01 login: dimitri`，下面一行 `Password:`。显示器边框上贴着一张便签，老季的大写字：`ssh dimitri@10.0.3.1`。（地址要让玩家在画面上亲眼看到，不能只出现在提示里。看过以后这行字记进笔记本。）
+【可交互：机器】桌上键盘的线被剪断了，按下去没反应（老季那把掉了键帽的机械键盘在 B23 二楼，第三章见过，不是这一把）。晃一下鼠标（按 E）：**镜头转过去正对显示器**，屏保 `still here.` 消失，露出登录界面：`gw-credits-01 login: dimitri`，下面一行 `Password:`。显示器边框上贴着一张便签，老季的大写字：`ssh dimitri@10.0.3.1`。（地址要让玩家在画面上亲眼看到，不能只出现在提示里。看过以后这行字记进笔记本。）
 
 【可交互：Prismbook】许遥开盖，在 Prismbook 的终端里连过去（**之后所有终端操作都在 Prismbook 上进行**，所以终端同样受电量和 Wi-Fi 限制）：
 
@@ -343,7 +343,7 @@ function scroll(names) {
 【场景】看完 `git show` 之后，就在原地、当时就开盖。不淡出，不跳到"那天晚上"：地下室里看不到天，许遥也不会等到晚上才问。
 
 ```
-<yaox> 我进来了
+<yaox> 我登进去了
 <yaox> 密码是紫薇
 <yaox> 我看到 humans.txt 了
 <yaox> 还有你最后的那条 commit
@@ -405,38 +405,32 @@ $ cat campus-watch.log
 ```
 [2035-08-03 09:00] <review-agent> 昨日已合并 312 个 PR，0 个需要人工 review
 [2035-08-03 09:00] <oncall-agent> INC-48211 已自动处理，无需人工介入
-[2035-08-03 11:40] <kenji> 我这周唯一的工作是给 agent 点 approve
-[2035-08-03 11:41] <kenji> 上周也是
+[2035-08-03 11:40] <kwatanabe> 我这周唯一的工作是给 agent 点 approve
+[2035-08-03 11:41] <kwatanabe> 上周也是
 [2035-08-03 11:41] <olu> 你还有 approve 可以点
-[2035-08-03 12:02] <kenji> 午饭吃什么
-[2035-08-03 12:02] <lan> 鸡肉
-[2035-08-03 12:03] <kenji> 昨天也是鸡肉
-[2035-08-03 12:03] <lan> 食堂 agent 算过了，鸡肉是最优解
+[2035-08-03 12:02] <kwatanabe> 午饭吃什么
+[2035-08-03 12:02] <lans> 鸡肉
+[2035-08-03 12:03] <kwatanabe> 昨天也是鸡肉
+[2035-08-03 12:03] <lans> 食堂 agent 算过了，鸡肉是最优解
 [2035-08-03 12:03] <olu> 能不能别在频道里问午饭了
 [2035-08-03 12:04] * olu changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
 [2035-08-03 14:12] <asha> 今天的会取消了
 [2035-08-03 14:12] <asha> 以后的会也取消了
 [2035-08-03 14:12] <asha> 永久取消
-[2035-08-03 14:13] <kenji> 我等这句话等了十年
-[2035-08-03 14:13] <lan> 我等了十五年
+[2035-08-03 14:13] <kwatanabe> 我等这句话等了十年
+[2035-08-03 14:13] <lans> 我等了十五年
 [2035-08-03 14:14] <dimitri> 那下午做什么
 [2035-08-03 14:14] <asha> D 你是认真的吗
 [2035-08-03 14:14] <asha> 你是一只恐龙
 ```
 
 ```
-[2035-08-19 10:47] * olu has quit (去游泳了。真的去了)
-[2035-08-21 18:30] * lan has quit (山羊在等我)
-[2035-08-24 09:02] * kenji has quit (see you, space cowboy)
-```
-
-```
-[2035-08-25 11:20] * yiming has joined #campus-watch
-[2035-08-25 11:20] <yiming> 大家好！我是新来的实习生
+[2035-08-25 11:20] * yimingc has joined #campus-watch
+[2035-08-25 11:20] <yimingc> 大家好！我是新来的实习生
 [2035-08-25 11:21] <asha> 欢迎！你知道公司下周关门吗
-[2035-08-25 11:21] <yiming> 知道
+[2035-08-25 11:21] <yimingc> 知道
 [2035-08-25 11:21] <asha> 那你为什么来
-[2035-08-25 11:22] <yiming> 想看看上班是什么样子
+[2035-08-25 11:22] <yimingc> 想看看上班是什么样子
 [2035-08-25 11:22] <asha> ……
 [2035-08-25 11:22] <asha> 好。下午带你去恐龙那里签名
 ```
@@ -462,6 +456,12 @@ $ cat campus-watch.log
 ```
 
 ```
+[2035-08-27 10:47] * olu has quit (去游泳了。真的去了)
+[2035-08-27 18:30] * lans has quit (山羊在等我)
+[2035-08-28 09:02] * kwatanabe has quit (see you, space cowboy)
+```
+
+```
 [2035-08-28 22:58] <asha> 下楼了。带咖啡
 [2035-08-28 22:58] <asha> 咖啡机又坏了
 [2035-08-28 22:58] <asha> 带的是水
@@ -471,7 +471,7 @@ $ cat campus-watch.log
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
-[2046-05-15 10:12] * ian has joined #campus-watch
+[2046-05-15 10:12] * ianc has joined #campus-watch
 ```
 
 （注意几件事，剧本不让许遥说出来：
@@ -505,7 +505,7 @@ $ cat campus-watch.log
 | 内容 | 回收了什么 | 之后 |
 | --- | --- | --- |
 | 植物导览牌 → 紫薇 | 第一章喷泉、导览牌 | — |
-| README "三天也算" | 第三章 Yiming | 第五章许遥引用 |
+| Asha 的 commit `add yiming. three days counts` | 第三章 Yiming | 第五章许遥引用："她 commit 里写了，三天也算" |
 | `—A` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
 | `-Dimitri Volkov` | 第二章"我的名字在最底下" | 第五章是否加回；名单里 `Dimitri Volkov` 那一行 |
 | `# TODO: me —A` | — | 第五章那一行怎么办 |

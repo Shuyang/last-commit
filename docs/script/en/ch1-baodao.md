@@ -135,7 +135,7 @@ users: ranger-bot, dimitri (away)
 * dimitri is back
 <dimitri> oh
 <dimitri> a new one
-<dimitri> I figured this channel was dead
+<dimitri> I figured nobody was coming this summer
 ```
 
 > [A] who are you

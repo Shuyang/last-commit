@@ -16,7 +16,7 @@
 - **时间线基准**：
   - 这片楼是上一个租户 Moon Macrosystems 从 1994 年起盖的（B24 的奠基石是 1996 年）；Logoog 1999 年搬进来启用，到 2004 年盖完；IRC server 2009 年搭建；恐龙老丹至少 2004 年前就在（老季 2004 年的签名在台座最底层），签名传统三十多年。
   - 园区高峰约两千人；**账号（username）是全公司通用的，约二十万个（`203,771`），不属于哪个园区，全公司唯一、永不回收。** 园区有的只是一份名册：三十六年里在这个园区工作过的人，一共 `4,316` 个（在职的和已经离开的都算，离开的在归档里）。关园当晚零点，这个园区的名册连同归档一起删除，账号系统不动（日志：`site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved`）。关园时还在职的只剩两百多人，一条命令就能导出；难的是归档里的四千多个：隐私规定一次只能查一个，每次要填理由。老季写了脚本去填，跑了三天，28 号晚上十一点权限被提前收回，humans.txt 停在约 2,000 个名字（一半）。外包的人（保洁、食堂、班车、保安）从来不在目录里，只能手抄。
-  - 老季 1978 年生，2004 年入职，2035 年关园时 57 岁，2046 年 68 岁。Asha 比他小十岁，2007 年在印度的 office 入职，2016 年调来这个园区；关园后搬去北边，2040 年（"六年前"）买了一张单程票去了火星。火星和地球之间没有民用通讯，她还在，只是谁也联系不上她。Lan 2011、Olu 2014、Kenji 2016、Yiming 2035-08-25 入职。
+  - 老季 1978 年生，2004 年入职，2035 年关园时 57 岁，2046 年夏天 67 岁（8 月 26 日满 68）。Asha 比他小十岁，2010 年在印度的 office 入职，2016 年调来这个园区；关园后搬去北边，2040 年（"六年前"）买了一张单程票去了火星。火星和地球之间没有民用通讯，她还在，只是谁也联系不上她。Lan 2011、Olu 2014、Kenji 2016、Yiming 2035-08-25 入职。
   - 关园前最后三年基本由 agent 干活；最后两年 on-call 一次都没叫醒人。
   - 2039 年地下室积水，后来干了。
   - B23 地下一层那台机器：2035 年交接时老季把它登记成"历史设备"，保留供电；楼封了以后园区网络断开，直到 2043 年巡护员计划重新接通。老季最后一次登录 shell 是 2035-08-28 23:44，此后只连着上面的 ircd。
@@ -26,10 +26,10 @@
   - 许遥 2020 年生，关园时 15 岁，2046 年 26 岁。
 - 人类工作是可选的，纯出于兴趣。大部分人不工作，少数人工作是为了它带来的情感满足。
 - 基调：**舒适的末世（comfortable apocalypse）**。安静、空旷、衰败。不是温暖怀旧。
-- **AI 进入工作的过程**：关园前几年，代码由 agent 写、review 由 agent 做、on-call 由 oncall-agent 接，人类只是 escalation 后备，活越来越少（白板上 humans 40 → 6，agents 4,000+）。credits 是他们特意不用 agent、手写的最后一件东西（README "No agents"，`agent.autocommit = false`）。
+- **AI 进入工作的过程**：关园前几年，代码由 agent 写、review 由 agent 做、on-call 由 oncall-agent 接，人类只是 escalation 后备，活越来越少（白板上 humans 40 → 22 → 11 → 5，最后三天 → 6；agents 4,000+）。credits 是他们特意不用 agent、手写的最后一件东西（README "No agents"，`agent.autocommit = false`）。
 - AI 是善意的，**没有阴谋**。它只是礼貌、准时、有点空洞。
 - 地点：虚构公司 **Logoog** 的旧园区 **Logoog Bayside Campus**，在 Mountain Park, CA（B21–B25，中央广场 **Geek Square**，B24 已坍塌）。现在的正式名称是 **Logoog Bayside Campus Historic Site**（#A-0291；专有名词，中文版也不翻译），驻守的志愿者叫 **ranger / 巡护员**。关园前的文字（如 2035 年的 README）只写 "Logoog Bayside Campus"。
-- **故事集中在老季的组**：园区里玩家捡到的痕迹尽量指向这六个人（白板上的 `humans … → 6`）：Lan Shen / 沈岚（组长）、Kenji Watanabe、Olu Adeyemi、Asha Raman、Dimitri、实习生 Yiming Chen。
+- **故事集中在老季的组**：园区里玩家捡到的痕迹尽量指向这六个人（白板上的 `humans … → 5 → 6`：最后那年是五个人，最后三天加上 Yiming）：Lan Shen / 沈岚（组长）、Kenji Watanabe、Olu Adeyemi、Asha Raman、Dimitri、实习生 Yiming Chen。
   - 老丹台座背面：唯一的汉字签名是"沈岚"；能读清的还有 Kenji、Olu、Yiming。
   - 楼梯间 on-call 值班表：四周全是这个组的人（Kenji / Lan，Olu / Asha，Lan / Kenji，Dimitri / Asha + shadow: Yiming）。
   - AP 盒盖里 Kenji 贴的条子（第二章蒙太奇第一拍）：`if this is blinking, call Kenji. if Kenji is blinking, call Lan`。
@@ -47,7 +47,7 @@
 
 | | 许遥 / Yao Xu | 老季 / Dimitri |
 | --- | --- | --- |
-| 年龄 | 26 | 68 |
+| 年龄 | 26 | 67（8 月 26 日满 68） |
 | 身份 | 志愿遗址巡护员，只待一个夏天 | 前 Logoog 后端工程师，最后一个离开园区的人 |
 | 性格 | 安静，有点怪，喜欢修旧东西。在 AI 接管后长大。**性别中立**：文本不用他/她，外观中性 | 话多但会回避，志愿给巡护员当陪聊 |
 | 内核 | 没有创伤，只是喜欢修东西 | 和同事 Asha 一起做的最后一个项目没做完；后来她去了火星，再也联系不上 |
@@ -137,7 +137,7 @@
 **全公司不重名**：username 在整个 Logoog 唯一（约二十万个），不是在这个园区唯一。humans.txt 和结尾的名单**只有这个园区的人**（约两千行），但撞名是和全公司撞的：
 - 生成时预先占掉一批"别的 office 的人"：常见的名（`john`、`david`、`wei`、`maria`、`raj` …）在 2003 年以后一律视为已被占用；常见的"名首字母 + 姓"（`jsmith`、`wchen`、`jlee`、`mgarcia` …）在 2010 年以后视为已被占用。
 - 所以 2006 年以后还能拿到纯名的，只有少见的名字（`olu`、`shuyang`）。
-- Asha 的 `asha` 是她 2007 年在印度的 office 入职时拿到的，2016 年调来这个园区。**名单上的年份是到这个园区的年份。**
+- Asha 的 `asha` 是她 2010 年在印度的 office 入职时拿到的，2016 年调来这个园区。**名单上的年份是到这个园区的年份。**
 - 对白里的区分：第一章老季说"全公司二十来万个……光在这个园区待过的就有四千多人"；第四章日志 `site roster removed (4,316 people). 203,771 usernames remain reserved`；第五章"账号是全公司的，那个不动。零点要删的是这个园区的名册，四千多个人"。
 
 **名字池的构成**：湾区科技公司写程序的人里亚裔很多。生成的两千个名字里，亚裔（华人、印度、韩国、越南、日本、台湾、菲律宾等）合计应在 **45–50%**，其中华人和印度裔各约 15–18%；关园前十几年入职的比例更高。名和姓仍然必须来自同一个文化（英文名 + 亚裔姓的组合可以有，约两成）。
@@ -194,7 +194,7 @@
 | Shuyang Lin | 2013 | `shuyang` | F（固定） |
 | Olu Adeyemi | 2014 | `olu` | F（固定） |
 | Kenji Watanabe | 2016 | `kwatanabe` | IL（固定） |
-| Asha Raman | 2016 | `asha` | F（固定；2007 年在印度的 office 入职时拿到的，2016 年调来） |
+| Asha Raman | 2016 | `asha` | F（固定；2010 年在印度的 office 入职时拿到的，2016 年调来） |
 | Nadia Haddad | 2018 | `nadiah` | FI |
 | Sam Garcia | 2019 | `samg` | 抽到 IL，`sgarcia` 被占 → FI |
 | Kevin Nguyen | 2021 | `knguyen` | 抽到 FL，`kevinnguyen` 超过 10 个字符 → IL |

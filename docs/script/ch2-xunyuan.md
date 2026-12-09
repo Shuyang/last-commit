@@ -59,7 +59,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> 带上胶带。你好像很喜欢胶带
 <yaox> 你怎么知道
 <dimitri> 太阳能板的线是谁接的？
-<dimitri> 上一个巡护员走之前那根线就是断的
+<dimitri> 上一个巡护员走的时候那根线是断的
 ```
 
 ---
@@ -339,7 +339,7 @@ Tom "Tommy" Brandt
 【可交互：读卡器】
 > 拆开外壳能看到线路，但这里修不了：它需要一张有权限的卡。
 
-【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`获得 5 个名字`（Kenji W.、Lan S.、Olu A.、Dimitri V.、Asha R.；值班的就是老季那个组，没有别人了。白板上的 `humans … → 6` 就是这五个人加 Yiming）。
+【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`得到 2 个名字，记在 Prismbook 里了`（表上是 Kenji W.、Lan S.、Olu A.、Dimitri V.、Asha R.；前三个在老丹台座上已经记过，新的只有 Dimitri V. 和 Asha R.。值班的就是老季那个组，没有别人了。白板上的 `humans … → 5 → 6` 就是这五个人，最后三天加上 Yiming）。
 
 ```
 HUMAN ESCALATION · 2035
@@ -413,7 +413,7 @@ primary: oncall-agent · humans paged only if it gives up
 * dimitri is away
 ```
 
-（这是老季第一次主动 away。之前他从不先走。下午四点多就说"明天见"，本身就不对劲。）
+（这是老季第一次话没说完就走。下午四点多就说"明天见"，本身就不对劲。）
 
 【转场】合盖后淡出，不让玩家走回去：`那天晚上` → 直接切到 RV 里，夜里。
 

@@ -59,7 +59,8 @@ Camila Silva             csilva     2016
 ```
 <yaox> I looked at all your team's desks today
 <dimitri> they're all still there, huh
-<dimitri> that last year it was down to six of us. they never cleared out a single desk
+<dimitri> that last year it was down to five of us. six, for the last three days
+<dimitri> they never cleared out a single desk
 <dimitri> which one do you want to know about
 ```
 
@@ -98,7 +99,7 @@ Camila Silva             csilva     2016
 <yaox> the keyboard in the back is missing half its keycaps
 <dimitri> mine. don't touch it, the keys fall off
 <yaox> how'd it break
-<dimitri> dropped it. 2031, the last time on-call woke me up in the middle of the night
+<dimitri> dropped it. 2033, the last time on-call woke me up in the middle of the night
 <dimitri> I jumped out of my chair and it hit the floor
 <dimitri> turned out the agent was paging me to ask if it should keep paging me
 ```
@@ -127,8 +128,8 @@ Camila Silva             csilva     2016
 
 **[F]**
 ```
-<yaox> there's one more desk by the window. nobody packed it up
-<yaox> the sticky note says TODO: learn to cook
+<yaox> there's one more desk by the window. cleared off
+<yaox> just a sticky note left. TODO: learn to cook
 <dimitri> mm
 <yaox> whose was it
 <dimitri> how's your battery tonight
@@ -223,7 +224,7 @@ Camila Silva             csilva     2016
 <dimitri> hat still on?
 <yaox> yeah
 <dimitri> good
-<dimitri> that's from the last launch. our team's last one
+<dimitri> our team put that hat up there. the last one
 <yaox> what did you launch
 <dimitri> something nobody used
 ```

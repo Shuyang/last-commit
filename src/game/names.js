@@ -16,7 +16,7 @@ export const CATALOG = [
   ['Tomas Rivera', 'a pine on the south walk', 2019],
   // eggs, first batch
   ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
-  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge', 2027], ['Noor', 'the sky bridge', 2027],
+  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'a kick plate off the sky bridge', 2027], ['Noor', 'a kick plate off the sky bridge', 2027],
   ['Stan Nowicki', 'the cornerstone of B24'], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],

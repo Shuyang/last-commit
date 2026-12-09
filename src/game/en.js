@@ -170,7 +170,7 @@ export const EN = {
   "Prismbook 插上墙上的插座。": "You plug the Prismbook into the wall socket.",
   "看看那台机器": "Look at the machine",
   "晃一下鼠标": "Nudge the mouse",
-  "桌上的键盘缺了一半键帽，按下去没反应。": "Half the keycaps are missing from the keyboard. Nothing happens when you press them.",
+  "桌上键盘的线被剪断了，按下去没反应。": "The keyboard's cable has been cut. Nothing happens when you press the keys.",
   "晃一下鼠标。": "You nudge the mouse.",
   "屏保 still here. 消失，露出登录界面。显示器边上贴着一张便签：ssh dimitri@10.0.3.1": "The \"still here.\" screensaver vanishes, leaving a login screen. A sticky note on the monitor: ssh dimitri@10.0.3.1",
   "在 Prismbook 的终端里连过去：ssh dimitri@10.0.3.1": "Connect from the Prismbook's terminal: ssh dimitri@10.0.3.1",
@@ -522,6 +522,6 @@ export const EN_PATTERNS = [
   [/^humans\.txt：约 2,000 人。捡到的名字里有 (\d+) 个不在名单上。$/, (n) => `humans.txt: about 2,000 people. ${n} of the names I found ${n === '1' ? "isn't" : "aren't"} on it.`],
   [/^"(.+)" \[readonly\]  —— 许遥还没想好要往里写什么。先去把剩下的名字找齐。$/, (f) => `"${f}" [readonly]  — Yao doesn't know what to write in it yet. Find the rest of the names first.`],
   [/^插入笔记本里不在名单上的名字（(\d+) 个，Dimitri 另外说）$/, (n) => `Insert the names from the Prismbook that aren't on the list (${n}; Dimitri is a separate question)`],
-  [/^剩下的人：已找到 (\d+) 位$/, (n) => `The rest of them: ${n} found`],
+  [/^名字 · 已抄下 (\d+) 个$/, (n) => `Names · ${n} copied`],
   [/^(.+): command not found$/, null],
 ]
