@@ -352,6 +352,50 @@ export function sfx(name, kind) {
   }
 }
 
+// The ch1 supply drone (SupplyDrone.jsx): a soft, steady rotor hum the scene steers by distance and side.
+// Two detuned saws under a low-pass, plus a breath of noise. Returns { set(vol, pan, pitch), stop() }.
+export function droneHum() {
+  if (!ctx) return { set() {}, stop() {} }
+  const g = ctx.createGain()
+  g.gain.value = 0
+  const p = ctx.createStereoPanner()
+  const lp = ctx.createBiquadFilter()
+  lp.type = 'lowpass'
+  lp.frequency.value = 820
+  lp.Q.value = 0.7
+  const oscs = [158, 163.5, 316].map((f, i) => {
+    const o = ctx.createOscillator()
+    o.type = i === 2 ? 'triangle' : 'sawtooth'
+    o.frequency.value = f
+    const og = ctx.createGain()
+    og.gain.value = i === 2 ? 0.25 : 0.5
+    o.connect(og).connect(lp)
+    o.start()
+    return o
+  })
+  const n = noise()
+  const nf = ctx.createBiquadFilter()
+  nf.type = 'bandpass'
+  nf.frequency.value = 520
+  nf.Q.value = 0.8
+  const ng = ctx.createGain()
+  ng.gain.value = 0.9
+  n.connect(nf).connect(ng).connect(g)
+  lp.connect(g)
+  g.connect(p).connect(master)
+  return {
+    set(vol, pan = 0, pitch = 1) {
+      set(g.gain, muted ? 0 : vol, 0.25)
+      set(p.pan, Math.max(-1, Math.min(1, pan)), 0.25)
+      oscs.forEach((o, i) => set(o.frequency, [158, 163.5, 316][i] * pitch, 0.4))
+    },
+    stop() {
+      set(g.gain, 0, 0.6)
+      setTimeout(() => { oscs.forEach((o) => o.stop()); n.stop(); g.disconnect() }, 900)
+    },
+  }
+}
+
 export function keyClick() {
   if (!ctx || muted) return
   burst({ freq: 3500, q: 2, dur: 0.018, vol: 0.06 + Math.random() * 0.03, type: 'bandpass', pan: (Math.random() - 0.5) * 0.3 })

@@ -157,6 +157,8 @@ export function setupChapter(n, patch = {}) {
     shot: null,
     sitting: false,
     frozen: false,
+    drop: null, // ch1 supply drone flight in progress { t0 }
+    track: null, // { at: () => [x,y,z] } camera eases onto a moving thing
     noLid: null,
     lidLocked: false,
     ircGhost: null,

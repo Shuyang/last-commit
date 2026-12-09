@@ -42,6 +42,8 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   nick: 'yaox',
   firstNick: 'yao',
   frozen: false,
+  drop: null, // ch1 supply drone: { t0 } while it flies (SupplyDrone.jsx)
+  track: null, // { at: () => [x,y,z], speed }: the camera eases onto a moving thing (Player.jsx)
   locked: false,
   afterLid: false,
   paused: false, // the pause menu is up (only after a deliberate Esc in play)
