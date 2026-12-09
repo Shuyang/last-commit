@@ -659,21 +659,17 @@ function buildOffice(s, g, sun) {
     s.push(bx(1.2, 0.04, 0.6, P.greyPale, x, h - 0.03, z))
     ;(on ? g : s).push(bx(1.1, 0.01, 0.5, on ? '#fff1d2' : P.grey, x, h - 0.055, z))
   }
-  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if (!(i === 5 && j === 5)) sun.push(ceil(1.94, 1.94, '#d6cfbd', -X + 1 + i * 2, h - 0.032, -Z + 1 + j * 2))
+  // the ceiling tiles' daylight, the blinds and the sun on the carpet are in OfficeLightFable.jsx
   s.push(bx(1.9, 0.04, 1.9, P.charcoal, 3, h + 0.01, 5))
   s.push(bx(1.2, 0.04, 0.9, P.paper, 2.6, 0.03, 4.9, [0, 0.4, 0]))
   s.push(bx(0.7, 0.04, 0.9, P.paper, 3.5, 0.05, 4.4, [0.06, -0.7, 0]))
   for (let i = 0; i < 3; i++) s.push(rod(V(2.6 + i * 0.3, h, 4.8 + i * 0.1), V(2.5 + i * 0.35, h - 0.5 - i * 0.2, 4.9), 0.01, 0.01, P.charcoal, 3))
 
-  // window wall (north): mullions, sill, blinds half down, radiator shelf
+  // window wall (north): mullions, sill, radiator shelf (blinds: OfficeLightFable.jsx)
   for (let x = -8; x <= 8; x += 2) s.push(bx(0.1, 1.7, 0.1, P.steel, x, 1.8, -Z + 0.06))
   s.push(bx(w - 2, 0.08, 0.1, P.steel, 0, 2.62, -Z + 0.06))
   s.push(bx(w - 1.8, 0.06, 0.3, P.paper, 0, 0.98, -Z + 0.16))
   s.push(bx(w - 1.8, 0.95, 0.2, P.greyPale, 0, 0.48, -Z + 0.12))
-  for (const [x, drop, tilt] of [[-7, 0.5, 0], [-5, 0.9, 0], [-1, 0.35, 0], [3, 1.2, 0.06], [5, 0.6, 0]]) {
-    for (let k = 0; k < Math.round(drop / 0.1); k++) s.push(bx(1.86, 0.02, 0.05, P.cream, x, 2.55 - k * 0.1, -Z + 0.12, [0.5, 0, tilt]))
-  }
-  for (const x of [-6, -2, 2, 6]) sun.push(xform(paint(new THREE.PlaneGeometry(1.7, 2.6), '#ffe2b0'), { rot: [-Math.PI / 2, 0, 0.22], pos: [x + 0.4, 0.014, -Z + 2.2] }))
   // base boards and an accent stripe on the long back wall
   s.push(bx(w, 0.12, 0.05, P.greyDark, 0, 0.06, Z - 0.03))
   s.push(bx(w - 3, 0.5, 0.03, P.ochre, -1.5, 2.2, Z - 0.02))
