@@ -209,6 +209,8 @@ const cur = {
   fog: new THREE.Color(PALETTE.fog), density: 0.016, sun: new THREE.Color(PALETTE.sun), sunI: 3.2,
   dir: sunDir.clone(), hemi: 1.45, sky: new THREE.Color(PALETTE.hemiSky), veil: new THREE.Color('#000'), veilA: 0,
 }
+// the sky as it is this frame (eased), for things that tint themselves by hand (OutsideWorldFable)
+export const SKY_NOW = cur
 const tmp = new THREE.Color()
 const tmpV = new THREE.Vector3()
 let first = true
