@@ -169,8 +169,32 @@ function Shuttle() {
   )
 }
 
+// Ch2 2-5a, 6/17 beat (user 12-09: the nest wasn't in the shot): the north AP's box hangs open and
+// a nest spills out of it, three pale eggs in the cup. Only while store.nestShot is set.
+const twig = new THREE.MeshStandardMaterial({ color: '#7a5a36', roughness: 1, flatShading: true })
+const twig2 = new THREE.MeshStandardMaterial({ color: '#a07a48', roughness: 1, flatShading: true })
+const egg = new THREE.MeshStandardMaterial({ color: '#cfe0dc', roughness: 0.6 })
+function ApNest() {
+  return (
+    <group position={[0.14, 3.36, 0]} scale={1.4}>
+      {/* the box's front cover, swung open on its hinge */}
+      <B p={[0.11, -0.16, 0.1]} rot={[0, 1.2, 0]} s={[0.012, 0.28, 0.16]} c="#e4e0d4" />
+      <mesh material={twig} position={[0.02, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.12, 0.055, 5, 9]} /></mesh>
+      <mesh material={twig2} position={[0.02, 0.06, 0]} rotation={[Math.PI / 2, 0, 0.6]}><torusGeometry args={[0.135, 0.03, 4, 8]} /></mesh>
+      <mesh material={twig} position={[0.02, -0.01, 0]}><cylinderGeometry args={[0.1, 0.07, 0.05, 8]} /></mesh>
+      {/* stray straws hanging down the front */}
+      <B p={[0.15, -0.08, 0.03]} rot={[0.2, 0, 0.4]} s={[0.01, 0.16, 0.01]} c="#a07a48" />
+      <B p={[0.13, -0.1, -0.05]} rot={[-0.3, 0, -0.3]} s={[0.01, 0.2, 0.01]} c="#7a5a36" />
+      {[[0.0, 0.035, 0.03], [0.05, 0.035, -0.03], [-0.03, 0.035, -0.035]].map((p, i) => (
+        <mesh key={i} material={egg} position={p} scale={[1, 1.3, 1]}><sphereGeometry args={[0.025, 8, 6]} /></mesh>
+      ))}
+    </group>
+  )
+}
+
 function ApBoxes() {
   const aps = useGame((s) => s.aps)
+  const nest = useGame((s) => !!s.nestShot)
   return (
     <>
       {APS.map((ap) => {
@@ -186,6 +210,7 @@ function ApBoxes() {
                 (playtest: nothing visibly changed when the fuse went in) */}
             <B p={[0.1, 1.2, 0]} s={[0.14, 0.3, 0.2]} c="#8b8f86" />
             <B p={[0.1, 1.31, 0]} s={[0.15, 0.025, 0.21]} c={st && st !== 'off' ? col : '#2a2a26'} e={st && st !== 'off' ? col : null} ei={4} />
+            {nest && ap.id === 'north' && <ApNest />}
           </group>
         )
       })}

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { box, fuse, xform } from './fableGeo.js'
@@ -133,7 +133,68 @@ function Crate({ open }) {
 }
 // The whole drop, driven by store.drop = { t0 } (performance.now() ms when it started).
 // After it, store.flags.supplyDrop keeps the box at the door for the rest of chapter 1.
+// Ch2 2-5a, 6/21 beat (user 12-09): lunch on the fountain rim, the box open beside Yao, and a
+// courier passing far off in the sky (not the one that brought it: boxes land at the RV door).
+// store.lunchShot is true for that beat; the courier's crossing starts when it mounts.
+const RIM_BOX = [0.55, 0.74, -2.5] // north rim of the fountain, facing the montage camera
+function LunchShot() {
+  const t0 = useRef(performance.now()).current
+  const drone = useRef()
+  const rotors = useRef([])
+  useFrame(({ camera }, dt) => {
+    globalThis.__lcCam = camera // headless checks project points with it
+    globalThis.__lcLunchDrone = drone.current
+    if (!drone.current) return
+    const t = globalThis.__lcDropT ?? (performance.now() - t0) / 1000 // pinned for headless shots
+    drone.current.position.set(-40 + 1.0 * t, 18 + 1.1 * t, -44) // ~60 m out, climbing away through the open sky over B21 (stays in frame)
+    for (const r of rotors.current) if (r) r.rotation.y += dt * 38
+  })
+  return (
+    <group>
+      <group position={RIM_BOX} rotation={[0, Math.PI + 0.2, 0]}>
+        <Crate open />
+      </group>
+      <group ref={drone} position={[-40, 18, -44]} rotation={[0, Math.PI / 2, 0]}>
+        <DroneModel span={DRONE_SPAN} loaded />
+      </group>
+    </group>
+  )
+}
+
+// Ch2 2-5a, 6/27 beat ("same sky"): a big bank of sunset clouds, poster style: flat stacked
+// shapes, lit gold-orange underneath, cool mauve on top, no fog. Only while store.cloudShot is set.
+const CLOUD_COLS = ['#f6d4a2', '#f0a868', '#e07a4c', '#b97a8a', '#8a6f93']
+function CloudBank({ at = [122, 105, -132], face = [16, 1.2, -23.5] }) {
+  const ref = useRef()
+  useEffect(() => { ref.current?.lookAt(...face) }, [])
+  const g = useMemo(() => {
+    let s = 11
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+    const puffs = []
+    for (let i = 0; i < 26; i++) {
+      const x = (rnd() - 0.5) * 220
+      const row = Math.floor(rnd() * 3)
+      puffs.push({ x, y: row * 9 + rnd() * 6, w: 26 + rnd() * 40, h: 7 + rnd() * 7, row })
+    }
+    return puffs
+  }, [])
+  return (
+    <group ref={ref} position={at}>
+      {g.map((p, i) => (
+        <group key={i} position={[p.x, p.y, -p.row * 4]}>
+          {/* each puff: a cool top, a warm lit belly, a hot rim at the bottom */}
+          <mesh position={[0, p.h * 0.25, 0]} scale={[p.w, p.h, 1]}><circleGeometry args={[0.5, 18]} /><meshBasicMaterial color={CLOUD_COLS[3 + (p.row % 2)]} fog={false} /></mesh>
+          <mesh position={[0, -p.h * 0.05, 0.2]} scale={[p.w * 0.92, p.h * 0.7, 1]}><circleGeometry args={[0.5, 18]} /><meshBasicMaterial color={CLOUD_COLS[1]} fog={false} /></mesh>
+          <mesh position={[0, -p.h * 0.3, 0.4]} scale={[p.w * 0.7, p.h * 0.28, 1]}><circleGeometry args={[0.5, 18]} /><meshBasicMaterial color={CLOUD_COLS[p.row === 0 ? 2 : 0]} fog={false} /></mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
 export function SupplyDrop() {
+  const clouds = useGame((s) => !!s.cloudShot)
+  const lunch = useGame((s) => s.lunchShot)
   const drop = useGame((s) => s.drop)
   const landed = useGame((s) => s.chapter === 1 && !!s.flags.supplyDrop)
   const opened = useGame((s) => !!s.flags.supplyOpen)
@@ -199,6 +260,8 @@ export function SupplyDrop() {
     }
   })
 
+  if (clouds) return <CloudBank />
+  if (lunch) return <LunchShot />
   if (!drop && !landed) return null
   return (
     <group>

@@ -159,6 +159,9 @@ export function setupChapter(n, patch = {}) {
     frozen: false,
     drop: null, // ch1 supply drone flight in progress { t0 }
     track: null, // { at: () => [x,y,z] } camera eases onto a moving thing
+    lunchShot: null, // ch2 2-5a 6/21 beat: open box on the fountain rim + a far courier
+    cloudShot: null, // ch2 2-5a 6/27 beat: sunset cloud bank (SupplyDrone.jsx CloudBank)
+    nestShot: null, // ch2 2-5a 6/17 beat: nest in the open north AP box (StoryProps ApNest)
     noLid: null,
     lidLocked: false,
     ircGhost: null,

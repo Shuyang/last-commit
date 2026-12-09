@@ -43,6 +43,9 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   firstNick: 'yao',
   frozen: false,
   drop: null, // ch1 supply drone: { t0 } while it flies (SupplyDrone.jsx)
+  lunchShot: null, // ch2 2-5a lunch beat (SupplyDrone.jsx LunchShot)
+  cloudShot: null, // ch2 2-5a 6/27 beat: sunset cloud bank (SupplyDrone.jsx CloudBank)
+  nestShot: null, // ch2 2-5a 6/17 beat: nest in the open north AP box (StoryProps ApNest)
   track: null, // { at: () => [x,y,z], speed }: the camera eases onto a moving thing (Player.jsx)
   locked: false,
   afterLid: false,

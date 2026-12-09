@@ -118,11 +118,17 @@ export default async function chapter2() {
     // 2-5a the two weeks in three beats (12-06 pacing pass): a shot, a short chat typed over it,
     // no day cards, no Enter per line; about 50 s
     const n = ircNodes('2-5a')
-    const lampShot = (x, z) => ({ pos: [x + 2.2, 3.4, z + 2.2], look: [x, 3.2, z], drift: [0.05, 0, -0.05] })
+    // 6/17: close on the north AP box (its pole leans: tilt 0.12), the nest in it reads in a few seconds
+    const NEST_SHOT = { pos: [-2.3, 4.15, -21.1], look: [-3.15, 3.4, -21.84], drift: [0.015, 0, -0.015] }
+    // 6/21: from beside the tree, out over the box on the north rim to the open sky above B23
+    const LUNCH_SHOT = { pos: [0.2, 1.6, -0.75], look: [0.9, 2.3, -10], drift: [0.05, 0, 0] }
+    // 6/27: at the dinosaur's feet, looking up past it into the sunset cloud bank (SupplyDrone.jsx CloudBank)
+    const SKY_SHOT = { pos: [DINO.x - 6, 1.2, DINO.z + 6], look: [DINO.x, 5, DINO.z], drift: [0.08, 0.02, 0] }
     await montage([
-      { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: lampShot(-3, -22), patch: { time: 'day', aps: { ...G().aps, north: 'on' } } },
-      { nodes: [n[1]], date: '2046-06-21', clock: '12:20', shot: { pos: [-4, 1.4, 6], look: [0, 1, 0], drift: [0.1, 0, 0] }, patch: { time: 'day' } },
-      { nodes: [n[2]], date: '2046-06-27', clock: '18:50', shot: { pos: [DINO.x - 6, 1.2, DINO.z + 6], look: [DINO.x, 4, DINO.z], drift: [0.08, 0.02, 0] }, patch: { time: 'dusk', aps: { ...G().aps, north: 'on', b23: 'on' } } },
+      // the nest in the open box, close enough to read in a few seconds; the light goes green as Yao closes it
+      { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: NEST_SHOT, patch: { time: 'day', nestShot: true }, later: [[9500, () => ({ nestShot: false, aps: { ...G().aps, north: 'on' } })]] },
+      { nodes: [n[1]], date: '2046-06-21', clock: '12:20', shot: LUNCH_SHOT, patch: { time: 'day', nestShot: false, lunchShot: true, aps: { ...G().aps, north: 'on' } } }, // box open on the rim, a courier far off in the sky (SupplyDrone.jsx)
+      { nodes: [n[2]], date: '2046-06-27', clock: '18:50', shot: SKY_SHOT, patch: { time: 'dusk', lunchShot: null, nestShot: null, cloudShot: true, aps: { ...G().aps, north: 'on', b23: 'on' } } },
     ], { title: '之后的两个星期' })
   }
   if (cp(5, { dark: true })) {

@@ -363,7 +363,7 @@ export async function timeSkip(groups) {
 // Compact time skip (12-06 pacing pass): one title card at most, then shots with their day's chat
 // typed over the picture (store.ticker, bottom left, IRC style), ~1.5 s a line, Enter hurries.
 // No per-day date cards (the date sits small in a corner, store.montageDate), no "next day" step.
-// groups: [{ date, shot, nodes, patch, caption, hold, clock }]
+// groups: [{ date, shot, nodes, patch, later, caption, hold, clock }]
 export async function montage(groups, { title, sub, pace = 1500 } = {}) {
   const back = { x: player.x, z: player.z, where: G().where, floorY: G().floorY }
   const ff = G().fastForward ? 6 : 1
@@ -390,6 +390,8 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     })
     await sleep(120)
     await fade(0, 700)
+    // things that change while the shot is up: later [[ms, patch], ...] (ch2: the AP light goes green)
+    for (const [ms, p] of g.later || []) setTimeout(() => G().montage && G().set(typeof p === 'function' ? p() : p), ms / ff)
     if (g.caption) caption(g.caption, 3500)
     const lines = (g.nodes || []).flatMap((n) => (n.type === 'irc' ? n.lines : []))
     if (!lines.length) await wait(g.hold || 3500)
@@ -411,5 +413,5 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     await fade(1, 600)
   }
   window.removeEventListener('keydown', onKey, true)
-  G().set({ ticker: null, montageDate: null, shot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
+  G().set({ ticker: null, montageDate: null, shot: null, cloudShot: null, lunchShot: null, nestShot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
 }
