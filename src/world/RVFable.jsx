@@ -4,7 +4,7 @@ import { RV } from './layout.js'
 import { RVTrailer as RVTrailerOld } from './RV.jsx'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 
-// Lin Yao's trailer, rebuilt as one merged vertex-colour model: a cream
+// Yao Xu's trailer, rebuilt as one merged vertex-colour model: a cream
 // travel trailer with a faded orange band, a striped awning over the door,
 // framed windows with curtains, propane on the tongue, cinder blocks under the
 // jacks and the small mess of somebody actually living here.

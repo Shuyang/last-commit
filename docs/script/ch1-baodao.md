@@ -46,7 +46,7 @@ Nobody asked me to come here.
 I just like fixing old things.
 -->
 
-（用许遥的第一人称写，像许遥自己打出来的字：全剧里许遥的"内心"只通过打字表现，这里也一样。只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。下车以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
+（用许遥的第一人称写，像许遥自己打出来的字：全剧里许遥的"内心"只通过打字表现，这里也一样。只交代世界和"我是谁、来干什么"，不提老季，不提那台机器。落地以后的第一个目标由笔记本给：`门卫亭的窗台上压着一张纸。` 看完便签后：`去西边的旧停车场，找到 RV。`）
 
 ## 1-1 南门
 
@@ -139,7 +139,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 ```
 Prismbook OS 3.2 (unsupported since 2021)
 battery: 31%  ▮▮▮▯▯▯▯▯▯▯
-wifi: Logoog-Campus-Guest  ▂▄▆_
+wifi: Logoog-Campus-Guest  ▂▄__
 assistant: disabled (heritage site · period tech only)
 
 ```
@@ -195,7 +195,7 @@ users: ranger-bot, dimitri (away)
 <ranger-bot> 您已登记为 Logoog Bayside Campus Historic Site（#A-0291）志愿巡护员，任期：2046-06-14 至 2046-08-31。
 <ranger-bot> 感谢您对人类文化遗产保护的贡献。
 <ranger-bot> 今日巡查清单：
-<ranger-bot>   [ ] 广场：记录喷泉状态
+<ranger-bot>   [ ] Geek Square：记录喷泉状态
 <ranger-bot>   [ ] B21：确认正门是否关闭
 <ranger-bot>   [ ] 回到本频道打卡
 <ranger-bot> 今日天气：晴，最高 27°C。空气质量：良（AQI 41）。
@@ -226,7 +226,7 @@ users: ranger-bot, dimitri (away)
 * dimitri is back
 <dimitri> 哦
 <dimitri> 新人
-<dimitri> 我以为这个 channel 已经没人了
+<dimitri> 我以为这个夏天没人来了
 ```
 
 > [A] 你是？
@@ -271,7 +271,7 @@ users: ranger-bot, dimitri (away)
 
 ## 1-6 喷泉
 
-【场景】广场中央。喷泉的水池干了，池底裂开，一棵小树从裂缝里长出来，已经比池沿高了一人。树皮光滑，一块一块剥落，枝头开着皱巴巴的粉紫色小花。树下有几枚硬币，长了铜绿。
+【场景】广场（Geek Square）南端，喷泉。水池干了。池心的花池里站着一棵树，树根把石座撑裂了，树冠比池沿高出一人多。树皮光滑，一块一块剥落，枝头开着皱巴巴的粉紫色小花。树下有几枚硬币，长了铜绿。
 
 【可交互：看树】
 > 一棵开花的树。树干光溜溜的，像被人摸了很多年。
@@ -287,7 +287,7 @@ users: ranger-bot, dimitri (away)
 【可交互：看硬币】
 > 有人在这里许过愿。最新的一枚是 2035 年的。
 
-【清单更新】`[x] 广场：记录喷泉状态`
+【清单更新】`[x] Geek Square：记录喷泉状态`
 
 ## 1-7 B21 正门
 
@@ -295,7 +295,7 @@ users: ranger-bot, dimitri (away)
 
 透过玻璃能看到大厅：前台、一排倒下的展示架。
 
-从广场往北看，北步道尽头、B23 门口的上方，一座钢架横跨步道，挂着一块很大的户外屏幕，朝着广场。屏下的横幅：`THE COMMONS · TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。
+从喷泉往北看，广场的另一头、B23 门口的上方，一座钢架横跨过去，挂着一块很大的户外屏幕，朝着喷泉这边。从喷泉到大屏，中间这一整片都是广场。屏下的横幅：`GEEK SQUARE · TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。
 
 【可交互：看大屏幕】
 > 一块很大的屏幕。黑的。屏幕上倒映着天空，和喷泉里那棵树。
@@ -479,7 +479,7 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 | 埋点 | 在哪 | 之后 |
 | --- | --- | --- |
 | 喷泉里的树 | 1-6，1-8 | 第四章登录密码提示（答案：紫薇） |
-| B23 门口钢架上的大屏（THE COMMONS） | 1-7 | 第五章修好，用来放 credits |
+| B23 门口钢架上的大屏（GEEK SQUARE） | 1-7 | 第五章修好，用来放 credits |
 | 屏幕上倒映着天空 | 1-7 | 第五章名单放完（停在黑屏的那一版）：映出来的是星星 |
 | 喷泉边的植物导览牌 | 1-6 | 第四章拨开落叶读到答案 |
 | 2035 年的硬币 | 1-6 | 只是氛围，最后一个人许的愿 |

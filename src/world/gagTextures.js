@@ -1006,7 +1006,7 @@ export const GAGS = {
     T(g, '"Burn the first ten. After that it is', 150, 762, 25, INK, { align: 'left', weight: '600', maxW: 480 })
     T(g, 'the best part of my day."', 150, 796, 25, INK, { align: 'left', weight: '600' })
     T(g, 'LAUNCH DAY · JUNE 12, 2035', 350, 908, 34, RED, { weight: '800' })
-    T(g, 'built by 6 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
+    T(g, 'built by 5 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
     T(g, 'poster by Kalani Akana', 672, 984, 17, '#7a7264', { align: 'right', font: SERIF, weight: 'italic 700' })
     return done(c, g, { seed: 66, specks: 200 })
   },
@@ -1052,7 +1052,7 @@ export const GAGS = {
   hvDash() {
     const [c, g] = sheet(660, 900, '#fbfaf5')
     T(g, 'Human Voices · launch week', 40, 70, 34, INK, { align: 'left', weight: '800' })
-    T(g, 'dashboard export · Jun 19, 2035 · printed by dvolkov', 40, 104, 18, '#8a8478', { align: 'left', font: MONO, weight: '500', maxW: 580 })
+    T(g, 'dashboard export · Jun 19, 2035 · printed by dimitri', 40, 104, 18, '#8a8478', { align: 'left', font: MONO, weight: '500', maxW: 580 })
     const tile = (x, y, big, small, col) => {
       g.fillStyle = '#efece2'; g.fillRect(x, y, 280, 130)
       T(g, big, x + 20, y + 72, 54, col, { align: 'left', weight: '800', maxW: 240 })
@@ -1089,7 +1089,6 @@ export const GAGS = {
     g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(382, 322); g.lineTo(262, 410); g.closePath(); g.fill()
     T(g, 'CONGRATS ON LAUNCH!', 300, 110, 46, RED, { weight: '800', maxW: 540 })
     T(g, 'Human Voices 1.0', 300, 176, 44, INK, { weight: '800' })
-    T(g, 'save a slice for Yiming', 300, 510, 34, '#2a4a8a', { font: HAND, weight: '700', rot: -0.04 })
     dots(g, 262, 556, 7)
     return done(c, g, { seed: 69, specks: 120, edge: 0.14 })
   },
@@ -1235,7 +1234,7 @@ Object.assign(GAGS, {
     const [c, g] = sheet(600, 380, '#16181a')
     g.fillStyle = '#e9b44c'
     g.fillRect(0, 0, 600, 120)
-    T(g, 'THE COMMONS AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
+    T(g, 'GEEK SQUARE AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
     T(g, "if it's too loud,", 300, 196, 46, '#f1ead8', { weight: '700', maxW: 540 })
     T(g, 'tell Bao Tran.', 300, 256, 54, '#e9b44c', { weight: '800', maxW: 540 })
     T(g, "he won't fix it.", 300, 326, 46, '#f1ead8', { weight: '700', maxW: 540 })

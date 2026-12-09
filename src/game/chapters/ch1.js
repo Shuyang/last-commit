@@ -228,7 +228,7 @@ export default async function chapter1() {
     await irc('1-5', { to: 1 })
     G().set({
       checklist: [
-        { text: '广场：记录喷泉状态', done: false },
+        { text: 'Geek Square：记录喷泉状态', done: false },
         { text: 'B21：确认正门是否关闭', done: false },
         { text: '回到本频道打卡', done: false },
       ],

@@ -309,7 +309,7 @@ function gitStatus() {
   const mod = []
   if ((r.added || []).length) mod.push('humans.txt')
   if (r.scroll) mod.push('scroll.js')
-  if (r.todo || r.dimitri || r.linyao) mod.includes('humans.txt') || mod.push('humans.txt')
+  if (r.todo || r.dimitri || r.self) mod.includes('humans.txt') || mod.push('humans.txt')
   out('On branch main')
   if (r.committed) return out('nothing to commit, working tree clean')
   if (!mod.length) return out('nothing to commit, working tree clean')
@@ -320,7 +320,7 @@ function gitStatus() {
 export function diffLines() {
   const r = G().repo || {}
   const o = []
-  const humans = (r.added || []).length || r.todo || r.dimitri || r.linyao
+  const humans = (r.added || []).length || r.todo || r.dimitri || r.self
   if (humans) {
     o.push('diff --git a/humans.txt b/humans.txt')
     if (r.dimitri) {
@@ -328,7 +328,7 @@ export function diffLines() {
       for (const l of humansBody()) if (/^(Chidi Okafor|Ruth Abernathy)/.test(l)) o.push(' ' + l)
       o.splice(o.length - 1, 0, '+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
     }
-    if (r.linyao) {
+    if (r.self) {
       o.push('@@ -2001,3 +2002,4 @@')
       o.push(' ' + humansBody()[humansBody().length - 1])
       o.push('+' + humanRow('Yao Xu', G().nick, 2046))
@@ -336,7 +336,7 @@ export function diffLines() {
     o.push('@@ -2004,6 +2006,' + (6 + (r.added || []).length) + ' @@')
     o.push(' # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
     for (const a of r.added || []) o.push(`+${handRow(a)}`)
-    if (r.todo === 'priya') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
+    if (r.todo === 'asha') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
     else if (r.todo === 'delete') o.push('-# TODO: me  —A')
     else o.push(' # TODO: me  —A')
   }
@@ -463,10 +463,10 @@ async function catHumans() {
   out(`... (${body.length - 70} more lines) ...`)
   const r = G().repo || {}
   for (const l of body.slice(-10)) out(l)
-  if (r.linyao) out(humanRow('Yao Xu', G().nick, 2046))
+  if (r.self) out(humanRow('Yao Xu', G().nick, 2046))
   for (const l of TODO.slice(0, 4)) out(l)
   for (const a of added) out(handRow(a))
-  if (r.todo === 'priya') out("# Asha's already up there. she always was")
+  if (r.todo === 'asha') out("# Asha's already up there. she always was")
   else if (r.todo !== 'delete') out(TODO[4])
   G().termSet({ busy: false, stop: false })
   emit('term', 'cat humans.txt')

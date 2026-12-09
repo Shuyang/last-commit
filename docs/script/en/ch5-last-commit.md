@@ -213,7 +213,7 @@
 <dimitri> ...
 <dimitri> the names will never be complete. the directory's gone. it'll never be complete
 <yaox> then it won't be
-<yaox> her README says three days counts
+<yaox> her commit says three days counts
 <yaox> Yiming was here three days. I've been here seven weeks
 <dimitri> you want to put yourself on it?
 <yaox> thinking about it
@@ -642,10 +642,10 @@ Gordon Hartley           gordon     1999
 | `Mehmet Yilmaz` | `<dimitri> Mehmet. drove the shuttle` / `<dimitri> he waited for me. a lot` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki. this one I really don't know` / `<dimitri> here before the company was. fine. the people who built the place count too` |
 | `Dmitry Sokolov` | `<dimitri> Dmitry. the other Dmitry` / `<dimitri> I got his email for ten years. he got mine` |
-| `Marguerite Dubois` | `<dimitri> Marguerite. the first ranger` / `<dimitri> first day, she asked me if I was a bot` |
 | `Jiayi Tang` | `<dimitri> Jiayi. friday mahjong` / `<dimitri> I lost more to her than they ever paid me` |
+| `Marguerite Dubois` | `<dimitri> Marguerite. the first ranger` / `<dimitri> first day, she asked me if I was a bot` |
 | `Ian C.` | `<dimitri> Ian. the one before you. two weeks, said it was too quiet` / `<dimitri> two weeks counts too` |
-| `Yao Xu` | `<dimitri> Yao Xu, 2046. that's you` / `<dimitri> eleven-year gap in the middle. Asha would complain about the layout` / `<dimitri> you sign, you buy ice cream. four thousand-some cones. no rush` |
+| `Yao Xu` | `<dimitri> Yao Xu, 2046. that's you` / `<dimitri> eleven years before anybody showed up for work again. Asha would complain about the layout` / `<dimitri> you sign, you buy ice cream. four thousand-some cones. no rush` |
 | `Claude` | `<dimitri> Claude? you didn't add this one, did you` / `<yaox> no` / `<dimitri> ...eh. anyone who did the work counts` |
 
 【名单放完（道别）】

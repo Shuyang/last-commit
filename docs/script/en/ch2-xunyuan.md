@@ -25,7 +25,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> t. rex. in the courtyard between B22 and B23
 <dimitri> you'll see
 <dimitri> oh, and if you want another bar of signal
-<dimitri> east from the plaza, the path to B22, second lamp post
+<dimitri> east from the square, the path to B22, second lamp post
 <dimitri> I watched that one go in. guy who installed it was Kenji, on my team
 <dimitri> great drummer. less great at APs. the fuse box isn't locked
 ```
@@ -46,7 +46,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> bring tape. you seem to like tape
 <yaox> how do you know
 <dimitri> who spliced the solar panel wire?
-<dimitri> that wire was broken the whole time the last ranger was here
+<dimitri> that wire was broken when the last ranger left
 ```
 
 ---
@@ -245,7 +245,7 @@ Tom "Tommy" Brandt
 > `Please don't feed them. They were here first.`
 
 ```
-<yaox> there's a fox on the walkway. gray. it looked at me and didn't run
+<yaox> there's a fox in the square. gray. it looked at me and didn't run
 <dimitri> that's one of the locals. they were here before the company
 <dimitri> there used to be a channel called #foxwatch. four hundred-some people. Olu started it
 <dimitri> he named every one of them after a database. the one with the notch in its ear was Redis
@@ -344,7 +344,7 @@ primary: oncall-agent · humans paged only if it gives up
 * [dimitri] #campus-watch
 * [dimitri] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 * [dimitri] is away: see you tomorrow
-* [dimitri] idle 0h 12m, signon: Wed Mar 18 2043
+* [dimitri] idle 5h 40m, signon: Wed Mar 18 2043
 ```
 
 ```

@@ -27,7 +27,7 @@ export const PATHS = [
 
 // The dinosaur skeleton "老丹" stands in the courtyard between B22 and B23.
 export const DINO = { x: 22, z: -29.5 }
-// Lin Yao's home for the summer: an old RV trailer parked at the edge of the lot.
+// Yao Xu's home for the summer: an old RV trailer parked at the edge of the lot.
 export const RV = { x: -45, z: 26, rot: 0.08 }
 
 export const PLAZA_RADIUS = 11
@@ -69,7 +69,7 @@ export const LAMPS = [
   { x: 3, z: 46, tilt: 0 },
 ]
 
-// The south gate where the shuttle drops Lin Yao off (and where chapter 6 can end).
+// The south gate where the shuttle drops Yao Xu off (and where chapter 6 can end).
 export const GATE = { x: 0, z: 50 }
 
 // Wi-Fi access points live on lamp posts. state comes from the store (aps[id]).
@@ -123,7 +123,7 @@ export function buildColliders(trees) {
   c.push({ minX: 18.9, maxX: 21.25, minZ: -47.4, maxZ: -47.2 })
   // historic-site sign inside the south gate (HistoricSignFable.jsx)
   c.push({ minX: 3.1, maxX: 6.1, minZ: 45.7, maxZ: 46.9 })
-  // The Commons screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
+  // The Geek Square screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
   for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
   // Smaller props (Shuyang 12-08: "栏杆这些直接穿过去"). These are thin: they block walking
   // but never hide an E prompt (Player leaves `thin` ones out of the line-of-sight test).

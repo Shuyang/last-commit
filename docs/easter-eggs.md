@@ -33,7 +33,7 @@
 | Mountain Park, CA | 园区所在的城市 | 遗址牌、立牌 |
 | 遗址牌 | `LOGOOG BAYSIDE CAMPUS HISTORIC SITE · A-0291`，`Preserved as its people left it. Please do the same.` | 南门内 |
 | 访客告示 | `Agents do not count as escorts.` | 第一章门口 |
-| THE COMMONS | 大屏下的横幅：`TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
+| Geek Square | 广场的名字，从喷泉到大屏整片都是。大屏前的红砖地上嵌着两行大字 `GEEK` / `SQUARE`，参考 Meta 园区 Hacker Square 地上的 HACK。大屏下的横幅：`GEEK SQUARE · TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
 | 火烈鸟 | 老丹周围的塑料火烈鸟，一只写着 `PROPERTY OF QA`，一只肚子底下写着 `adopted by Paloma Ferreira. his name is Kevin.` | 老丹的院子 |
 | 导览牌 | `CAMPUS TREE WALK`。紫薇那块是第四章的密码；红杉：`Planted in 1999 at knee height. Still growing. It is in no hurry.`；橡树：`Please do not park under it.`；加那利松：`Drops its cones without warning.` | 各种树下 |
 | 紫薇的铜牌 | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | 喷泉 |
@@ -60,7 +60,7 @@
 | 绩效季：`You: MEETS EXPECTATIONS` / `Your agent: GREATLY EXCEEDS` / `Calibration is final. Calibration was done by agents.` | B23 二楼 |
 | `TAKE A BREAK` / `Your agent hasn't taken one since 2031. Don't be like your agent.` | B23 二楼 |
 | `MICROKITCHEN HOUSE RULES` · `— Facilities (an agent)` | 茶水间 |
-| 白板 `humans 40 → 6`，`agents 4,000+`；三种笔迹：`tabs.` / `spaces.` / `the agents don't care. — the agents` | B23 二楼白板 |
+| 白板 `humans 40 → 22 → 11 → 5 → 6 ☺`（最后的 6 是 Yiming 来那天加的），`agents 4,000+`；三种笔迹：`tabs.` / `spaces.` / `the agents don't care. — the agents` | B23 二楼白板 |
 | `IN CASE OF FIRE`（`in that order`）；`← COLD AISLE` / `HOT AISLE →` / `HUMAN AISLE: there isn't one`；`UPTIME: 11 years` / `do NOT say it out loud (knock on rack)` | B23 地下室 |
 | `RANGER'S DAILY LOOP` / `nobody checks this list. do it anyway. —Ian` | RV |
 
@@ -70,10 +70,10 @@
 
 | 东西 | 字 |
 | --- | --- |
-| 上线海报 | `NEW IN LOGOOG SEARCH`；示例搜索 `is it worth learning to cook`，结果是 `Mei T. · forum post · 2029 · 14 humans found this useful`；`built by 6 humans and 4,000 agents (the agents had notes)`；右下角 `poster by Kalani Akana` |
+| 上线海报 | `NEW IN LOGOOG SEARCH`；示例搜索 `is it worth learning to cook`，结果是 `Mei T. · forum post · 2029 · 14 humans found this useful`；`built by 5 humans and 4,000 agents (the agents had notes)`；右下角 `poster by Kalani Akana` |
 | 白板上的 roadmap | `who asks: agents 99.7%`；`who answers: us, mostly`；`need more humans first`；`DO NOT ERASE` |
 | 老季打印的 dashboard | `new human posts per day`，旁边手写：`they're asking about us. nobody's answering. —D` |
-| 蛋糕盒 | `CONGRATS ON LAUNCH! Human Voices 1.0` / `save a slice for Yiming`（Yiming 八月底才来） |
+| 蛋糕盒 | `CONGRATS ON LAUNCH! Human Voices 1.0`，盒盖的窗里还剩一块 |
 | T 恤和贴纸 | `LAUNCH CREW '35 · I asked a human`；`ASK A HUMAN` |
 
 ## 老季的组

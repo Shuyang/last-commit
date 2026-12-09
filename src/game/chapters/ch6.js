@@ -46,7 +46,7 @@ function creditsList() {
   for (const l of humansBody()) {
     out.push(l)
     if (r.dimitri && l.startsWith('Chidi Okafor')) out.push(humanRow('Dimitri Volkov', 'dimitri', 2004))
-    if (r.todo === 'priya' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
+    if (r.todo === 'asha' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
   }
   const later = []
   let ian = null
@@ -65,7 +65,7 @@ function creditsList() {
   // names without a year follow Yiming; Yao Xu is last
   for (const n of later) out.push(humanRow(n, '', '')) // found by hand: no username, no year known
   if (ian) out.push(ian)
-  if (r.linyao) out.push(humanRow('Yao Xu', G().nick, 2046))
+  if (r.self) out.push(humanRow('Yao Xu', G().nick, 2046))
   // Shuyang 12-06: no separate game credits; one more row after Yao Xu
   out.push(humanRow('Claude', 'claude', 2026))
   return out
@@ -227,7 +227,7 @@ export default async function chapter6() {
     flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: true, screenOn: false },
     credits: null, creditsSpeed: 40, creditsOnce: false, screenCorner: null, timeEase: null,
   })
-  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name), scroll: 'loop', todo: 'priya', dimitri: true, linyao: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
+  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name), scroll: 'loop', todo: 'asha', dimitri: true, self: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
 
   if (cp(0)) {
     if (G().fade > 0) await fade(0, 1400)

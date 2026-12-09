@@ -149,7 +149,7 @@ function Term() {
   useEffect(() => {
     if (!IS_TOUCH) input.current?.focus() // phones: the keyboard only when the input is tapped
   })
-  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  // the prefilled name is selected, so typing replaces it (playtest: "yao" + "ro" = "yaoro")
   useEffect(() => {
     const t = setTimeout(() => input.current?.select(), 30)
     return () => clearTimeout(t)
@@ -239,7 +239,7 @@ function Ldap() {
   useEffect(() => {
     if (!IS_TOUCH) input.current?.focus() // phones: the keyboard only when the input is tapped
   })
-  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  // the prefilled name is selected, so typing replaces it (playtest: "yao" + "ro" = "yaoro")
   useEffect(() => {
     const t = setTimeout(() => input.current?.select(), 30)
     return () => clearTimeout(t)

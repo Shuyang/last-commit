@@ -40,15 +40,15 @@
 | 3 | 喷泉边紫薇树下的小铜牌（第一章起） | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | Bea Lindholm | 1999 | 1999 年建园时种下那棵紫薇的园丁；喷泉是围着树修的。紫薇是第四章的密码。结尾老季会说 |
 | 4 | B21 大厅前台的桌牌（第一章起） | `FRONT DESK` / `You were greeted by: Rosa Delgado` | Rosa Delgado | 无 | 前台 |
 | 5 | 园区单车的车铃贴纸（任意一辆，第二章起） | `this one is Hana Kobayashi's.` / `yes, I can tell them apart.` | Hana Kobayashi | 无 | 认得出自己那辆公共单车的人 |
-| 6 | 天桥玻璃栏杆上的刻痕（第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
+| 6 | 庭院步道上，从天桥掉下来的一块红色踢脚板，上面的刻痕（第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
 | 7 | B24 废墟里露出来的奠基石（第二章起） | `B24 · 1996` / `site foreman: Stan Nowicki` | Stan Nowicki | 无 | 盖这栋楼的工头，比公司来得还早 |
-| 8 | 大屏钢架检修梯上的贴纸（第二章起） | `THE COMMONS AV` / `if it's too loud, tell Bao Tran. he won't fix it.` | Bao Tran | 无 | 音响师。The 502s 就是在这块屏底下演的 |
+| 8 | 大屏钢架检修梯上的贴纸（第二章起） | `GEEK SQUARE AV` / `if it's too loud, tell Bao Tran. he won't fix it.` | Bao Tran | 无 | 音响师。The 502s 就是在这块屏底下演的 |
 | 9 | B23 二楼茶水间的马克杯（第三章起） | `#coffee-incident SURVIVOR` / `(it was me) —Camille Moreau` | Camille Moreau | 目录里已有 | 咖啡机是她弄坏的。结尾老季会说 |
 | 10 | B23 地下室机柜上的标签（第三章起） | `rack 7 · if lost, return to Sven Lindqvist` | Sven Lindqvist | 目录里已有 | 和老季同一辆班车来的 |
 
 （10 处，11 个名字。位置以现有模型能放得下为准，放不下的可以挪到相近的地方，字不变。）
 
-## 彩蛋 · RV、各栋楼和路上，28 个
+## 彩蛋 · RV、各栋楼和路上，27 个
 
 尽量用已有的道具和房间（括号里是 `things.js` 里现成的 id）。一处可以有几个名字，按一次 E 全抄下来。
 
@@ -60,7 +60,7 @@
 | 14 | B25 红色楼梯塔西墙上的钥匙盒（朝着 RV 那片旧停车场，第一章起） | `B25 roof key — sign out with Farid Haidari` | Farid Haidari | 无 |
 | 15 | B22 路口的长椅，刻痕（第二章起） | `Deja & Imani missed the 5:15. again.` | Deja；Imani | 无 |
 | 16 | 喷泉池底的硬币里有一枚纪念章（`coins`） | `10 YEARS · LOGOOG · Ingrid Halvorsen` | Ingrid Halvorsen | 无 |
-| 17 | 北步道长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
+| 17 | 广场北段长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
 | 18 | 喷泉边植物指示牌的最下面一行小字 | `Campus plant guide · drawn by Soo-ah Han` | Soo-ah Han | 无 |
 | 19 | 老丹旁边一只火烈鸟的肚子底下（`flamingo`） | `adopted by Paloma Ferreira. his name is Kevin.` | Paloma Ferreira | 无 |
 | 20 | B21 大厅访客簿最后一页（`guestbook`） | `08/27/2035  Odalys Perez — came to say bye to my desk` / `08/27/2035  Thabo Nkosi — returning a stapler. finally.` | Odalys Perez；Thabo Nkosi | 无 |
@@ -78,7 +78,7 @@
 | 32 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
 | 33 | 南步道另一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
 
-（24 处，28 个名字。南门一带只留三样有名字的东西：Ian 的便签、班车站牌（1）、门卫亭的值班板（2），不要再往那儿加。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
+（23 处，27 个名字。南门一带只留三样有名字的东西：Ian 的便签、班车站牌（1）、门卫亭的值班板（2），不要再往那儿加。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
 
 ## 彩蛋 · B23 二楼办公室，12 个
 
@@ -118,7 +118,7 @@
 | Bea Lindholm | `the fountain tree` |
 | Rosa Delgado | `the front desk` |
 | Hana Kobayashi | `a bicycle bell` |
-| Ravi、Noor | `the sky bridge` |
+| Ravi、Noor | `a kick plate off the sky bridge` |
 | Stan Nowicki | `the cornerstone of B24` |
 | Bao Tran | `the ladder under the big screen` |
 | Camille Moreau | `a mug` |
@@ -129,7 +129,7 @@
 | Farid Haidari | `a key box at B25` |
 | Deja、Imani | `a bench by B22` |
 | Ingrid Halvorsen | `the bottom of the fountain` |
-| Abebe Girma | `a bench on the north walk` |
+| Abebe Girma | `a bench in Geek Square` |
 | Soo-ah Han | `the plant guide` |
 | Paloma Ferreira | `under a flamingo` |
 | Odalys Perez、Thabo Nkosi | `the guest book` |

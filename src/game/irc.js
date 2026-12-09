@@ -88,6 +88,12 @@ async function playLine(l, opts) {
       return
     }
     if (/^charging/.test(t)) return
+    if (/^wifi:/.test(t)) {
+      // same rule as the battery line: the boot screen shows the bars the status bar shows
+      const n = Math.max(0, Math.min(4, G().signal | 0))
+      sys(`wifi: Logoog-Campus-Guest  ${'▂▄▆█'.slice(0, n)}${'_'.repeat(4 - n)}`, { status: true })
+      return
+    }
     sys(t)
     return
   }

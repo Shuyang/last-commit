@@ -16,13 +16,13 @@ export const CATALOG = [
   ['Tomas Rivera', 'a pine on the south walk', 2019],
   // eggs, first batch
   ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
-  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge', 2027], ['Noor', 'the sky bridge', 2027],
+  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'a kick plate off the sky bridge', 2027], ['Noor', 'a kick plate off the sky bridge', 2027],
   ['Stan Nowicki', 'the cornerstone of B24'], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],
   ['Kwame Mensah', 'the ranger log', 2044], ['Leilani Kahale', 'the ranger log', 2044], ['Astrid Nilsen', 'the ranger log', 2045],
   ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
-  ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench on the north walk', 2014], ['Soo-ah Han', 'the plant guide'],
+  ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench in Geek Square', 2014], ['Soo-ah Han', 'the plant guide'],
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
   ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a binder on the bookshelf'],
@@ -86,7 +86,7 @@ export const EGGS = {
   bikebell: { lines: ['车铃上贴着一张贴纸：', "this one is Hana Kobayashi's.", 'yes, I can tell them apart.'], names: ['Hana Kobayashi'] },
   bridgeglass: { lines: ['从天桥上掉下来的一块红色踢脚板，上面刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },
   b24stone: { lines: ['废墟里露出一块奠基石：', 'B24 · 1996', 'site foreman: Stan Nowicki'], names: ['Stan Nowicki'] },
-  screenladder: { lines: ['检修梯上贴着一张贴纸：', 'THE COMMONS AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
+  screenladder: { lines: ['检修梯上贴着一张贴纸：', 'GEEK SQUARE AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
   officemug: { lines: ['咖啡台上一只马克杯：', '#coffee-incident SURVIVOR', '(it was me) —Camille Moreau'], names: ['Camille Moreau'] },
   rack7: { lines: ['机柜上的标签：', 'rack 7 · if lost, return to Sven Lindqvist'], names: ['Sven Lindqvist'] },
   // second batch (spots come from the visuals thread as they're built)

@@ -37,7 +37,7 @@
 
 【可交互物件】（每个都触发一条笔记，部分触发名字收集）
 
-1. **白板**：一张架构图，方块和箭头。中间一个方块写着 `credits`，旁边画了一只恐龙。白板角落：`3 DAYS TO SHUTDOWN`，`3` 是改过的，下面能看出原来写的是 `12`、`7`、`5`。另一角，一行字被反复擦掉重写：`team: humans 40 → 22 → 11 → 6 · agents 4,000+`。
+1. **白板**：一张架构图，方块和箭头。中间一个方块写着 `credits`，旁边画了一只恐龙。白板角落：`3 DAYS TO SHUTDOWN`，`3` 是改过的，下面能看出原来写的是 `12`、`7`、`5`。另一角，一行字被反复擦掉重写：`team: humans 40 → 22 → 11 → 5 → 6 ☺ · agents 4,000+`（前四个数字都划掉了；最后的 `6 ☺` 是 Yiming 来的那天加上去的）。
 2. **生日卡**（压在一台显示器底下）：
 
 （例外：生日卡拿起来读的时候按游戏语言显示。下面是中文版，英文版写在注释里；桌上那张卡的贴图仍是英文。）
@@ -62,7 +62,7 @@ Happy 57th, Dimitri!
 — Happy birthday, you dinosaur. —A
 -->
 
-【名字收集】`获得 4 个名字`（Lan、Kenji、Olu、Yiming，第二章已经从恐龙台座和值班表上见过；重复的只记一次，`Lan` 和台座上的"沈岚"此时还没对上。`—A` 不算名字。）
+【名字收集】这里不出"得到名字"的提示：Lan、Kenji、Olu、Yiming 第二章已经从恐龙台座和值班表上记过，重复的只记一次（`Lan` 和台座上的"沈岚"此时还没对上；`—A` 不算名字）。
 
 3. **合影**（贴在隔板上）：六个人站在恐龙老丹前面，老丹戴着派对帽。照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。
 4. **五张桌子**：每张桌子上有一样"这个人"的东西（见 3-2a）。
@@ -79,24 +79,25 @@ Happy 57th, Dimitri!
 
 （**提示**：玩家看过桌子（第 4、5 项任意一样）之后，笔记本提示 `旁边的打印机里好像卡着一张纸`，罗盘标出打印机。看过 5 样还没去看打印机，提示再出现一次。打印机是这个场景最后一样东西，必须有提示。）
 
-6. **打印机**（就在工位区旁边）：出纸口卡着一张纸，只打出了一半：
+6. **打印机**（就在工位区旁边）：出纸托盘里压着厚厚一叠打好的纸，出纸口还卡着一张，只打出了一半（名单很长，这是其中一页；这一页上的名字和那台机器上 humans.txt 里 2015–2016 年那一段是同样的顺序）：
 
 ```
-Credits — draft v3
+Credits — draft v3 · page 17
 in order of start date
 
-...
-Lan Shen                 lans       2011
-Olu Adeyemi              olu        2014
+Mateo Lopez              mateol     2015
+Linh Nguyen              orca       2015
+Kristine Aquino          kaquino    2015
+Chia-hao Kuo             chaokuo    2015
 Kenji Watanabe           kwatanabe  2016
 Asha Raman               asha       2016
-Yiming Chen              yimingc    2035
+Camila Silva             csilva     2016
 （打印中断）
 ```
 
 > "Credits"。电影最后滚的那种？
 
-（玩家此时第一次读到全名 **Asha Raman**，生日卡上的 `—A` 可以对上。）
+（玩家此时第一次读到全名 **Asha Raman**，生日卡上的 `—A` 可以对上。这一页上她和 Kenji 挨着，前后都是不认识的人。）
 
 【转场】看完打印机，不用走回 RV：淡出，标题卡 `那天晚上`，直接切到 RV 里（约 20:10）。
 
@@ -117,7 +118,8 @@ Yiming Chen              yimingc    2035
 ```
 <yaox> 你们组那几张桌子，我今天都看了
 <dimitri> 都还在啊
-<dimitri> 最后那年就剩六个人。桌子倒是一张没撤
+<dimitri> 最后那年就剩五个人。最后三天是六个
+<dimitri> 桌子倒是一张没撤
 <dimitri> 想问哪张
 ```
 
@@ -158,7 +160,7 @@ Yiming Chen              yimingc    2035
 <yaox> 最里面那只键盘，键帽掉了一半
 <dimitri> 我的。别碰，键帽会掉
 <yaox> 怎么坏的
-<dimitri> 摔的。2031 年，on-call 最后一次半夜叫我
+<dimitri> 摔的。2033 年，on-call 最后一次半夜叫我
 <dimitri> 我跳起来，键盘掉地上了
 <dimitri> 结果是 agent 来问我，以后还要不要叫我
 ```
@@ -171,7 +173,9 @@ Yiming Chen              yimingc    2035
 <yaox> 三天
 <dimitri> 公司已经宣布要关了。他还是来了
 <dimitri> 他说，想看看上班是什么样子
-<dimitri> 我们带他去老丹背后签名，请他吃冰淇淋
+<dimitri> 我们带他去老丹背后签名
+<dimitri> 上班第一天，工资还没发
+<dimitri> 我们请他吃冰淇淋
 <dimitri> 他是最后一个签名的人。在最上面
 <yaox> 我看到了。台座背面最清楚的那个
 <dimitri> 雨冲了十一年，还是最清楚
@@ -185,8 +189,8 @@ Yiming Chen              yimingc    2035
 
 **[F]**
 ```
-<yaox> 窗边还有一张桌子，东西都没收
-<yaox> 便签上写着 TODO: learn to cook
+<yaox> 窗边还有一张桌子，收得很干净
+<yaox> 就留了一张便签，写着 TODO: learn to cook
 <dimitri> 嗯
 <yaox> 谁的
 <dimitri> 你今天电还多少
@@ -313,7 +317,7 @@ Yiming Chen              yimingc    2035
 <dimitri> 帽子还在吗
 <yaox> 在
 <dimitri> 那就好
-<dimitri> 那是最后一次上线戴的。我们组的最后一个
+<dimitri> 那顶帽子是我们组戴上去的。最后一个
 <yaox> 上线了什么
 <dimitri> 一个没人用的东西
 ```

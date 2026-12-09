@@ -130,7 +130,7 @@ export function scatter(count, seed, { pathKeep = 0.12, radius = WORLD_HALF } = 
     const x = (rnd() * 2 - 1) * radius
     const z = (rnd() * 2 - 1) * radius
     if (insideAnyBuilding(x, z, 0.15)) continue
-    if (Math.abs(Math.abs(x) - 4.75) < 0.8 && z > PLAZA_SCREEN_BOX.minZ - 0.1 && z < PLAZA_SCREEN_BOX.maxZ + 0.1) continue // the Commons screen
+    if (Math.abs(Math.abs(x) - 4.75) < 0.8 && z > PLAZA_SCREEN_BOX.minZ - 0.1 && z < PLAZA_SCREEN_BOX.maxZ + 0.1) continue // the Geek Square screen
     if (x > PIT.x0 - 0.6 && x < PIT.x1 + 0.3 && z > PIT.z0 - 0.3 && z < PIT.z1 + 0.1) continue // the B23 stairwell
     const path = onPath(x, z)
     if (path && rnd() > pathKeep) continue

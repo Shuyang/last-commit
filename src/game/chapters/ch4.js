@@ -32,7 +32,7 @@ export default async function chapter4() {
     const b = ROOMS.basement
     G().set({ frozen: true, zoom: 40, face: { at: [b.x + 2.95, 1.08, b.z - 4.66], stand: [b.x + 3.3, b.z - 3.6], glide: true, dur: 1.4, n: Math.random() } })
     await sleep(1600)
-    await popup(['桌上的键盘缺了一半键帽，按下去没反应。', '晃一下鼠标。'])
+    await popup(['桌上键盘的线被剪断了，按下去没反应。', '晃一下鼠标。'])
     G().flag('screenWoke')
     await sleep(900)
     await caption('屏保 still here. 消失，露出登录界面。显示器边上贴着一张便签：ssh dimitri@10.0.3.1', 4500)
