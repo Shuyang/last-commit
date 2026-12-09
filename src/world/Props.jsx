@@ -24,7 +24,9 @@ const stone = new THREE.MeshStandardMaterial({ color: '#a7a397', roughness: 0.95
 const card = new THREE.MeshStandardMaterial({ color: '#9c7f58', roughness: 1 })
 const rubber = new THREE.MeshStandardMaterial({ color: '#222', roughness: 0.9 })
 const bikeFrame = new THREE.MeshStandardMaterial({ color: '#8a4b34', roughness: 0.7, metalness: 0.4 })
-const binMat = new THREE.MeshStandardMaterial({ color: '#4f5a4c', roughness: 0.8, metalness: 0.3 })
+const binMat = new THREE.MeshStandardMaterial({ color: '#6f7d64', roughness: 0.85, metalness: 0.1 })
+const binBand = new THREE.MeshStandardMaterial({ color: '#a7a69c', roughness: 0.6, metalness: 0.4 })
+const binMouth = new THREE.MeshStandardMaterial({ color: '#1d1f1c', roughness: 1, side: THREE.DoubleSide })
 const chainMat = new THREE.MeshStandardMaterial({
   map: chainTexture(), alphaTest: 0.5, side: THREE.DoubleSide, color: '#8c8a84', metalness: 0.5, roughness: 0.6,
 })
@@ -169,13 +171,9 @@ function Debris() {
       const s = 0.4 + rnd() * 0.3
       out.push({ mat: card, p: [11.5 + rnd() * 2.5, s / 2 + (i > 6 ? s : 0), -9 + rnd() * 4], r: [0, rnd() * 3, 0], s: [s * 1.3, s, s] })
     }
-    // knocked over office chairs (seat + back) near B1
-    for (let i = 0; i < 4; i++) {
-      const x = -10.5 + rnd() * 2
-      const z = -2 + rnd() * 5
-      out.push({ mat: plastic, p: [x, 0.25, z], r: [rnd() * 1.5, rnd() * 3, 1.4], s: [0.5, 0.08, 0.5] })
-      out.push({ mat: plastic, p: [x + 0.2, 0.3, z + 0.1], r: [rnd(), rnd() * 3, 0.2], s: [0.5, 0.6, 0.06] })
-    }
+    // (12-09: the four knocked-over office chairs by B21 were bare prototype boxes, read as black
+    // blocks on the paving; removed. The draws stay so the rest of the debris doesn't move.)
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) rnd()
     // monitors face-down in the grass
     for (let i = 0; i < 5; i++) {
       out.push({ mat: plastic, p: [-18 + rnd() * 6, 0.05, 6 + rnd() * 6], r: [0, rnd() * 3, 0], s: [0.6, 0.06, 0.4] })
@@ -253,11 +251,31 @@ function PicnicTable({ x, z, r }) {
   )
 }
 
+// A campus litter bin: slatted green body, steel rim, domed lid with a dark mouth (12-09: the
+// bare cylinder read as a black post).
 function Bin({ x, z, tipped }) {
   return (
-    <mesh position={[x, tipped ? 0.3 : 0.45, z]} rotation={tipped ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]} castShadow receiveShadow material={binMat}>
-      <cylinderGeometry args={[0.3, 0.27, 0.9, 10]} />
-    </mesh>
+    <group position={[x, tipped ? 0.3 : 0, z]} rotation={tipped ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]}>
+      <group position={[0, tipped ? -0.45 : 0, 0]}>
+        <mesh position={[0, 0.42, 0]} castShadow receiveShadow material={binMat}>
+          <cylinderGeometry args={[0.29, 0.26, 0.84, 14]} />
+        </mesh>
+        {[0.12, 0.72].map((y) => (
+          <mesh key={y} position={[0, y, 0]} material={binBand}>
+            <cylinderGeometry args={[0.295 - y * 0.03, 0.295 - y * 0.03, 0.05, 14]} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.86, 0]} castShadow material={binBand}>
+          <cylinderGeometry args={[0.31, 0.3, 0.05, 14]} />
+        </mesh>
+        <mesh position={[0, 0.88, 0]} scale={[1, 0.45, 1]} castShadow material={binMat}>
+          <sphereGeometry args={[0.3, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        </mesh>
+        <mesh position={[0, 0.93, 0.2]} rotation={[-0.5, 0, 0]} material={binMouth}>
+          <planeGeometry args={[0.3, 0.12]} />
+        </mesh>
+      </group>
+    </group>
   )
 }
 
