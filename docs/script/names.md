@@ -46,7 +46,7 @@
 | 9 | B23 二楼茶水间的马克杯（第三章起） | `#coffee-incident SURVIVOR` / `(it was me) —Camille Moreau` | Camille Moreau | 目录里已有 | 咖啡机是她弄坏的。结尾老季会说 |
 | 10 | B23 地下室机柜上的标签（第三章起） | `rack 7 · if lost, return to Sven Lindqvist` | Sven Lindqvist | 目录里已有 | 和老季同一辆班车来的 |
 
-| 43 | B22 门口的指示牌，食堂名字底下一行小字（第一章起） | `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 1999` | Felicidad Santos | 1999 | B22 食堂的第一任主厨，大家叫她 Mama Fe。餐饮外包，不在目录里：名字写在楼牌上，名单里没有用户名 |
+| 43 | B22 门口的指示牌，食堂名字底下一行小字（第一章起） | `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 2008` | Felicidad Santos | 2008 | B22 食堂的第一任主厨，大家叫她 Mama Fe；2008 年来，在那之前食堂只叫 Café B22。结尾老季会说。餐饮外包，不在目录里：名字写在楼牌上，名单里没有用户名 |
 
 （11 处，12 个名字。位置以现有模型能放得下为准，放不下的可以挪到相近的地方，字不变。）
 
@@ -102,7 +102,7 @@
 
 ## 结尾
 
-抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中六个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Mehmet Yilmaz、Stan Nowicki、Dmitry Sokolov、Marguerite Dubois、Jiayi Tang。
+抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中七个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Felicidad Santos、Mehmet Yilmaz、Stan Nowicki、Dmitry Sokolov、Marguerite Dubois、Jiayi Tang。
 
 ## 「名字」页上每个名字后面的小字（英文）
 

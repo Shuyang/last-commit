@@ -82,7 +82,7 @@
 | --- | --- |
 | Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `山羊在等我`；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
 | Kenji Watanabe | 鼓槌；AP 盒盖里的条子 `if this is blinking, call Kenji. if Kenji is blinking, call Lan`；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
-| Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，1999 年开园起掌勺。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 1999`（可以抄到的名字，年份 1999）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
+| Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，2008 年来掌勺，之前只叫 Café B22。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 2008`（可以抄到的名字，年份 2008；结尾老季："她来以前食堂只有个编号"）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
 | The 502s | Kenji 和食堂厨师 Tomas Rivera 的乐队（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + TOMAS` / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |
 | Asha Raman | 见上面"Asha 的条子"；README；手写体是她挑了一个晚上的；`agent.autocommit = false` |

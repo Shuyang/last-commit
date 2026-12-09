@@ -797,6 +797,7 @@ Gordon Hartley           gordon     1999
 | `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<yaox> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
 | `Julian Morales` | `<dimitri> Julian。每天早上六点，隔着两层楼都听得到他笑` / `<dimitri> 他记得所有人的名字。我只记得他半个` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
+| `Felicidad Santos` | `<dimitri> Felicidad Santos。Mama Fe` / `<dimitri> 她来以前食堂只有个编号。她来了才有人排队` / `<dimitri> on-call 的晚上她给我留一份。盒盖上写：eat first` |
 | `Lan Shen` | `<dimitri> Lan。屏上是英文，老丹背后是汉字` / `<dimitri> 山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |

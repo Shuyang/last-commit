@@ -632,6 +632,7 @@ Gordon Hartley           gordon     1999
 | `Dimitri Volkov` | `<dimitri> ...Dimitri Volkov` / `<dimitri> spelled right?` / `<yaox> V-o-l-k-o-v` / `<dimitri> yep. Ruth would say I cut in line` |
 | `Julian Morales` | `<dimitri> Julian. six every morning, you could hear him laughing two floors away` / `<dimitri> he knew everybody's name. I only knew half of his` |
 | `Camille Moreau` | `<dimitri> Camille. she's the one who broke the coffee machine` / `<dimitri> the first time` |
+| `Felicidad Santos` | `<dimitri> Felicidad Santos. Mama Fe` / `<dimitri> before her the cafeteria just had a number. after her it had a line` / `<dimitri> on-call nights she'd leave me a plate. on the lid: eat first` |
 | `Lan Shen` | `<dimitri> Lan. english on the screen, characters on Old Dan` / `<dimitri> goats` / `<dimitri> this year's goat on the card was named Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin. don't remember this one` / `<dimitri> grabbed a good username early though` |
 | `Olu Adeyemi` | `<dimitri> Olu said he'd teach me to swim. I said next year` |

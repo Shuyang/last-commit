@@ -121,7 +121,7 @@ const TENANTS = {
   B25: ['Facilities', 'Shuttle Dispatch'],
 }
 // a small line under the first tenant: who the cafeteria is named for (names.md egg, thing b22sign)
-const TENANT_NOTE = { B22: 'for Felicidad "Fe" Santos, head chef since 1999' }
+const TENANT_NOTE = { B22: 'for Felicidad "Fe" Santos, head chef since 2008' }
 function monumentTexture(label) {
   return canvasTex(768, 1024, (g, w, h) => {
     g.fillStyle = '#f4efe2'
