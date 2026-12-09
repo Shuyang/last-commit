@@ -13,6 +13,8 @@ import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
+import { SUPPLY_BOX } from '../world/SupplyDrone.jsx'
+import { heightAt } from '../world/terrain.js'
 
 // which kind of door sits between outside and each interior
 const DOOR_KIND = { rv: 'rv', lobby: 'glass', office: 'glass', basement: 'metal' }
@@ -98,6 +100,13 @@ export function registerThings() {
 
   // ---- the RV ----
   thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, size: [0.6, 2.2, 1.3], door: true, face: false, /* the whole door (EN blind run: needed ~1 m and an angle) */ prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
+  // ch1 1-9a: the day's supply box the drone left by the RV door (always chicken)
+  {
+    const p = [SUPPLY_BOX[0], heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1]) + 0.25, SUPPLY_BOX[1]]
+    const box = { pos: p, range: 2.2, size: [0.7, 0.5, 0.7] }
+    thing({ id: 'supplybox', ...box, prompt: '打开补给箱', when: (s) => s.chapter === 1 && !!s.flags.supplyDrop && !s.flags.supplyOpen, onUse: async () => { sfx('pickup'); G().flag('supplyOpen'); await popup(examine('1-9a', '打开补给箱')) } })
+    thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => s.chapter === 1 && !!s.flags.supplyOpen, text: () => examine('1-9a', '打开补给箱') })
+  }
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, size: [0.4, 2.0, 1.0], /* door height: no looking down to leave */ prompt: '出去', onUse: () => exitRoom('rv') })
   thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张窄床，叠着一条条纹毯子。'] })
   // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them

@@ -179,6 +179,23 @@ export function Player() {
         camera.rotation.set(f.e0.x + (f.e1.x - f.e0.x) * k, f.e0.y + f.dy * k, 0)
       }
     }
+    // story look-at on something that moves (ch1 supply drone): the view eases onto it every frame
+    // (Shuyang 12-09: make sure the player actually sees it); mouse look is overridden while it lasts
+    if (s.track && !s.shot && !(faceRef.current && faceRef.current.t < 1)) {
+      const [tx, ty, tz] = s.track.at()
+      const dx = tx - camera.position.x
+      const dy = ty - camera.position.y
+      const dz = tz - camera.position.z
+      const wantYaw = Math.atan2(-dx, -dz)
+      const wantPitch = Math.max(-1.2, Math.min(1.2, Math.atan2(dy, Math.hypot(dx, dz))))
+      camera.rotation.order = 'YXZ'
+      const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ')
+      let dYaw = wantYaw - e.y
+      while (dYaw > Math.PI) dYaw -= 2 * Math.PI
+      while (dYaw < -Math.PI) dYaw += 2 * Math.PI
+      const k = 1 - Math.exp(-dt * (s.track.speed || 2.5))
+      camera.rotation.set(e.x + (wantPitch - e.x) * k, e.y + dYaw * k, 0)
+    }
     // montage camera: jump to the shot, then drift slowly
     if (s.shot) {
       const { pos, look, drift = [0, 0, 0], path } = s.shot

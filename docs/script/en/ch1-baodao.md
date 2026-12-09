@@ -290,6 +290,17 @@ users: ranger-bot, dimitri (away)
 <dimitri> * message from dimitri not delivered (network unavailable)
 ```
 
+## 1-9a The supply drone
+
+```
+<ranger-bot> Your supplies have been delivered: RV door.
+<ranger-bot> Once a day. No signature required.
+```
+
+【可交互：打开补给箱】
+> Chicken, still warm. A bottle of water. An apple.
+> Printed inside the lid: `Meal 1 of 1 · Chicken`
+
 ## 1-10 Night
 
 ```

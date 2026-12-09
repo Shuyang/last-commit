@@ -11,6 +11,7 @@ import { Props } from './world/Props.jsx'
 import { Rooms } from './world/Rooms.jsx'
 import { StoryProps } from './world/StoryProps.jsx'
 import { OutsideWorld } from './world/OutsideWorldFable.jsx'
+import { SupplyDrop } from './world/SupplyDrone.jsx'
 import { Effects } from './Effects.jsx'
 import { Systems } from './game/Systems.jsx'
 import { GameUI } from './ui/GameUI.jsx'
@@ -112,6 +113,7 @@ export default function App() {
           <Props noteHighlighted={focusNote} />
           <StoryProps />
           {!TEST && <OutsideWorld />}
+          <SupplyDrop />
           <Rooms />
           {!LITE && <Effects />}
           <Player />
