@@ -110,7 +110,9 @@ Yiming Chen              yimingc    2035
 <yaox> three days
 <dimitri> the company had already announced it. he came anyway
 <dimitri> said he wanted to see what going to work was like
-<dimitri> we took him out to sign Old Dan and bought him ice cream
+<dimitri> we took him out to sign Old Dan
+<dimitri> first day on the job. no paycheck yet
+<dimitri> so the ice cream was on us
 <dimitri> he was the last one to sign. the top layer
 <yaox> I saw it. clearest one on the back
 <dimitri> eleven years of rain and it's still the clearest

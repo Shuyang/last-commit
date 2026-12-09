@@ -171,7 +171,9 @@ Yiming Chen              yimingc    2035
 <yaox> 三天
 <dimitri> 公司已经宣布要关了。他还是来了
 <dimitri> 他说，想看看上班是什么样子
-<dimitri> 我们带他去老丹背后签名，请他吃冰淇淋
+<dimitri> 我们带他去老丹背后签名
+<dimitri> 上班第一天，工资还没发
+<dimitri> 我们请他吃冰淇淋
 <dimitri> 他是最后一个签名的人。在最上面
 <yaox> 我看到了。台座背面最清楚的那个
 <dimitri> 雨冲了十一年，还是最清楚
