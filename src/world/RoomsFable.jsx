@@ -66,7 +66,7 @@ const SPINES = [P.rust, P.teal, P.ochre, P.blue, P.tealDeep, P.purple, P.sage, P
 // An office bookcase against the south wall (front faces -z): timber carcass, back panel,
 // five bays of real-looking books (mixed sizes, title bands, leaners, flat stacks), binders and a few boxes.
 // 1.8 wide, 1.9 high, 0.36 deep: the trophy and other finds stand on its top at y 1.9.
-function bookcase(s, x, z, seed) {
+function bookcase(s, x, z, seed, spines) {
   const r = rng(seed)
   const W = 1.8
   const D = 0.36
@@ -124,7 +124,7 @@ function bookcase(s, x, z, seed) {
         // a run of upright books, the last one leaning on the rest
         const n = 4 + Math.floor(r() * 7)
         for (let i = 0; i < n && cx < x1 - 0.05; i++) {
-          const th = 0.022 + r() * 0.04
+          const th = 0.03 + r() * 0.04
           const h = Math.min(room, 0.19 + r() * 0.11)
           const d = 0.16 + r() * 0.07
           const c = SPINES[Math.floor(r() * SPINES.length)]
@@ -134,12 +134,8 @@ function bookcase(s, x, z, seed) {
             cx += th + h * 0.27
           } else {
             s.push(bx(th, h, d, c, cx + th / 2, y + h / 2, front + 0.03 + d / 2))
-            // title band and a publisher's mark on the wider spines
-            if (th > 0.034) {
-              const band = c === P.cream ? P.rust : P.cream
-              s.push(bx(th * 0.72, 0.035, 0.004, band, cx + th / 2, y + h * 0.72, front + 0.029))
-              s.push(bx(th * 0.4, 0.012, 0.004, band, cx + th / 2, y + 0.03, front + 0.029))
-            }
+            // the title on the spine is drawn by BookcaseTitles (OfficePropsFable.jsx): u from the left as you face the case
+            if (th > 0.03 && spines) spines.push({ u: x + W / 2 - (cx + th), v: y, w: th, h, color: c })
             cx += th + 0.002
           }
         }
@@ -153,6 +149,16 @@ function bookcase(s, x, z, seed) {
   s.push(bx(0.435, 0.04, 0.315, P.sand, x - side * 0.5, H + 0.245, z))
   s.push(bx(0.14, 0.07, 0.004, P.paper, x - side * 0.5, H + 0.11, z - 0.152))
   s.push(cy(0.035, 0.7, P.paper, x - side * 0.05, H + 0.036, z + 0.06, 8, 0.035, [0, 0.2, Math.PI / 2]))
+}
+
+// The two office bookcases and where their spines are (for the titles).
+export const OFFICE_BOOKCASES = [{ x: -6, seed: 11 }, { x: -3.2, seed: 29 }]
+export function bookcaseSpines(x, z, seed) {
+  const s = []
+  const spines = []
+  bookcase(s, x, z, seed, spines)
+  for (const g of s) g.dispose()
+  return spines
 }
 
 // The snack rack beside the coffee counter, against the west wall (front faces +x):
@@ -226,7 +232,8 @@ function Decor({ build, seed = 1 }) {
 const ceil = (w, d, c, x, y, z) => xform(paint(new THREE.PlaneGeometry(w, d), c), { rot: [Math.PI / 2, 0, 0], pos: [x, y, z] })
 
 // A pot with something growing (or dried out) in it.
-function plant(s, x, z, { h = 1.2, dry = false, pot = P.rust, r = 0.22 } = {}) {
+function plant(s, x, z, { h = 1.2, dry = false, pot = P.rust, r = 0.22, y: y0 = 0 } = {}) {
+  const n0 = s.length
   s.push(cy(r * 0.8, r * 1.5, pot, x, r * 0.75, z, 8, r))
   s.push(cy(r * 0.9, 0.04, P.woodDark, x, r * 1.5, z, 8))
   const c = dry ? P.leafDry : P.leaf
@@ -235,6 +242,35 @@ function plant(s, x, z, { h = 1.2, dry = false, pot = P.rust, r = 0.22 } = {}) {
     const t = 0.35 + (i % 3) * 0.22
     s.push(rod(V(x, r * 1.5, z), V(x + Math.cos(a) * 0.25 * t * 2, r * 1.5 + h * t, z + Math.sin(a) * 0.25 * t * 2), 0.012, 0.008, P.woodDark, 4))
     s.push(bl(0.16 + (i % 2) * 0.06, i % 2 ? c : dry ? P.tan : P.sage, x + Math.cos(a) * 0.5 * t, r * 1.5 + h * t, z + Math.sin(a) * 0.5 * t, [1, 0.7, 1]))
+  }
+  if (y0) for (let i = n0; i < s.length; i++) s[i].translate(0, y0, 0)
+}
+
+// A small pot on a desk (12-09: the big-pot recipe scaled down stood on the floor under the desk and
+// read as nothing). Terracotta pot in a saucer, cracked dry soil; `dead` = bare brown stems that
+// have flopped over the rim and a few curled leaves on the desk around it.
+function deskPlant(s, x, z, dead, y = 0.766) {
+  const r = 0.062
+  s.push(cy(r * 1.15, 0.012, P.rust, x, y + 0.006, z, 10, r * 1.25))
+  s.push(cy(r * 0.72, 0.1, P.orange, x, y + 0.06, z, 10, r))
+  s.push(cy(r * 1.06, 0.022, P.rust, x, y + 0.115, z, 10, r * 1.06))
+  s.push(cy(r * 0.9, 0.006, dead ? P.tan : P.woodDark, x, y + 0.122, z, 8))
+  const top = y + 0.124
+  for (let i = 0; i < 7; i++) {
+    const a = i * 0.9 + x * 3
+    const reach = 0.07 + (i % 3) * 0.035
+    const mid = V(x + Math.cos(a) * reach * 0.6, top + (dead ? 0.09 - (i % 2) * 0.03 : 0.12), z + Math.sin(a) * reach * 0.6)
+    const tip = V(x + Math.cos(a) * reach * 1.5, top + (dead ? -0.03 + (i % 3) * 0.03 : 0.2), z + Math.sin(a) * reach * 1.5)
+    s.push(rod(V(x, top, z), mid, 0.005, 0.004, dead ? P.woodDark : P.leaf, 4))
+    s.push(rod(mid, tip, 0.004, 0.002, dead ? P.woodDark : P.leaf, 4))
+    const lc = dead ? [P.leafDry, P.tan, P.wood][i % 3] : [P.leaf, P.sage][i % 2]
+    s.push(xform(paint(new THREE.PlaneGeometry(0.055, 0.03), lc), { rot: [-0.9 + (i % 3) * 0.5, a, 0.4], pos: [tip.x, tip.y, tip.z] }))
+    s.push(xform(paint(new THREE.PlaneGeometry(0.045, 0.026), lc), { rot: [0.7 - (i % 2) * 0.6, a + 1, -0.3], pos: [mid.x, mid.y, mid.z] }))
+  }
+  // what it dropped
+  if (dead) for (let i = 0; i < 6; i++) {
+    const a = i * 1.7 + z
+    s.push(quad(0.045, 0.024, [P.leafDry, P.tan][i % 2], x + Math.cos(a) * (0.11 + (i % 3) * 0.03), y + 0.002 + i * 0.0004, z + Math.sin(a) * (0.1 + (i % 2) * 0.04), a))
   }
 }
 
@@ -624,8 +660,13 @@ function buildLobby(s, g, sun) {
 // ------------------------------------------------------------------ B23 2F office
 function deskParts(item) {
   const p = []
-  p.push(bx(2.2, 0.05, 1, P.paper, 0, 0.74, 0))
-  p.push(bx(2.2, 0.03, 0.03, P.greyPale, 0, 0.7, 0.49))
+  p.push(bx(2.2, 0.05, 1, '#e3d2ac', 0, 0.74, 0)) // maple laminate, gone a little yellow
+  p.push(bx(2.21, 0.052, 0.02, P.wood, 0, 0.74, 0.5)) // edge band, front and both ends
+  for (const x of [-1.1, 1.1]) p.push(bx(0.02, 0.052, 1, P.wood, x, 0.74, 0))
+  p.push(bx(2.2, 0.03, 0.03, P.greyPale, 0, 0.7, 0.47))
+  // cable grommet, and the pale patch where a second monitor stood for years
+  p.push(cy(0.035, 0.004, P.charcoal, -0.7, 0.767, -0.3, 8))
+  p.push(xform(paint(new THREE.PlaneGeometry(0.3, 0.2), '#efe2c4'), { rot: [-Math.PI / 2, 0, 0.1], pos: [-0.55, 0.7665, -0.18] }))
   for (const x of [-1.04, 1.04]) {
     p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, -0.42))
     p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, 0.42))
@@ -642,6 +683,10 @@ function deskParts(item) {
   // low screen at the back of the desk, in the team colour
   p.push(bx(2.3, 0.55, 0.06, item, 0, 1.05, -0.47))
   p.push(bx(2.3, 0.72, 0.04, P.greyPale, 0, 0.42, -0.47))
+  // the screen's frame: cap rail, end posts, the seams between its three fabric panels
+  p.push(bx(2.34, 0.03, 0.075, P.greyPale, 0, 1.335, -0.47))
+  for (const x of [-1.16, 1.16]) p.push(bx(0.03, 0.6, 0.075, P.greyPale, x, 1.05, -0.47))
+  for (const x of [-0.385, 0.385]) p.push(bx(0.012, 0.54, 0.066, P.greyDark, x, 1.05, -0.47))
   return p
 }
 
@@ -698,8 +743,8 @@ function buildOffice(s, g, sun) {
     s.push(bx(0.26, 0.06, 0.34, P.greyDark, x, 0.795, z))
     s.push(bx(0.22, 0.02, 0.3, P.paper, x, 0.83, z, [0, 0.1, 0]))
   }
-  plant(s, 5.85, -2.2, { h: 0.35, r: 0.07, dry: true })
-  plant(s, -0.75, 1.95, { h: 0.3, r: 0.07 })
+  deskPlant(s, 5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag)
+  deskPlant(s, -0.78, 1.93, true)
   // sticky notes on the screens
   for (const [x, z, c] of [[-5.5, -2.435, P.ochre], [-5.2, -2.435, P.orange], [0.6, -2.435, P.ochre], [4.5, 1.765, P.tealPale], [0.5, 1.765, P.orange], [-0.2, 1.765, P.ochre]]) s.push(bx(0.09, 0.09, 0.005, c, x, 1.12 + ((x * 10) % 3) * 0.04, z))
 

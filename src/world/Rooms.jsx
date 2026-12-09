@@ -8,6 +8,8 @@ import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
 import { BasementDecor, DESKTOP, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, onMonitor, RVDecor } from './RoomsFable.jsx'
 import { OfficeLight } from './OfficeLightFable.jsx'
+import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from './OfficePropsFable.jsx'
+import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -34,6 +36,7 @@ export const ROOM_COLLIDERS = {
     box('office', 8.3, 1.45, 1.4, 4.0), // stair opening and its rail (RoomsFable OFFICE_STAIR)
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
+    box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
   ],
 }
 
@@ -145,6 +148,7 @@ function RVInterior() {
       {OLD ? <B p={[1.02, 1.45, 1.0]} s={[0.06, 0.6, 0.45]} c="#d8f03a" e="#556010" ei={0.3} /> : <RVHooks />}
       {/* things taped up by the rangers (new look only) */}
       {!OLD && <RVNames />}
+      {!OLD && <ShelfTitles p={[-0.889, 2.1, -3.145]} w={0.412} h={0.3} spines={RV_SPINES} />}
       <Decal art="gagLoop" p={[1.062, 1.42, -0.02]} s={[0.27, 0.378]} rot={[0, -Math.PI / 2, 0.02]} glow={0.12} />
       <Decal art="gagPark" p={[-1.092, 1.52, 0.75]} s={[0.4, 0.56]} rot={[0, Math.PI / 2, -0.015]} glow={0.12} />
       {/* corkboard drawing, calendar, star chart, bird list, postcards, pennant, house rules (12-07: bare walls) */}
@@ -422,6 +426,14 @@ function Cabinet() {
   )
 }
 
+function OfficeBookTitles() {
+  const cases = useMemo(() => OFFICE_BOOKCASES.map((b) => ({ ...b, z: ROOMS.office.d / 2 - 0.2, spines: bookcaseSpines(b.x, ROOMS.office.d / 2 - 0.2, b.seed) })), [])
+  return cases.map((b, i) => <BookcaseTitles key={b.x} x={b.x} z={b.z} spines={b.spines} offset={i * 36} />)
+}
+
+// the six upright books on the shelf over the RV bed (RoomsFable buildRV): spines face the aisle
+const RV_SPINES = [0, 1, 2, 3, 4, 5].map((i) => ({ u: 0.336 - i * 0.062, v: 0.02, w: 0.05, h: 0.2 + (i % 3) * 0.03, color: ['#b5533c', '#3f6f73', '#d2a03c', '#efe6d0', '#3d6f9e', '#b5533c'][i] }))
+
 function Office() {
   const room = ROOMS.office
   const light = useRef()
@@ -439,9 +451,12 @@ function Office() {
       <Desk p={[5, 0, 2.2]} item={OLD && <B p={[0.4, 0.8, 0.1]} s={[0.25, 0.05, 0.32]} c="#3672a8" />} />
       {/* photo pinned on the partition, birthday card under a monitor */}
       <Panel p={[-5, 1.35, 1.83]} s={[0.4, 0.28]} art="photo" lines={['']} opts={{ w: 128, h: 90, bg: '#d8cfc0' }} glow={0.15} />
-      <B p={[-0.25, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />
+      {OLD && <B p={[-0.25, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />}
+      {!OLD && <BirthdayCard />}
+      {!OLD && <CakeBox />}
+      {!OLD && <OfficeBookTitles />}
+      {!OLD && <OfficeAging room={room} />}
       {/* poster-style details on the things people left (new look only) */}
-      <Decal art="birthdayCard" p={[-0.25, 0.782, 2.0]} s={[0.2, 0.14]} rot={[-Math.PI / 2, 0, 0]} />
       <Decal art="badge" p={[-4.6, 0.785, 2.3]} s={[0.09, 0.135]} rot={[-Math.PI / 2, 0, 0.3]} />
       <Decal art="keyboard" p={[0, 0.807, 2.35]} s={[0.45, 0.15]} rot={[-Math.PI / 2, 0, 0]} />
       <Decal art="swimBook" p={[5.4, 0.827, 2.3]} s={[0.25, 0.32]} rot={[-Math.PI / 2, 0, 0]} />
@@ -465,17 +480,12 @@ function Office() {
       <Decal art="sloganHarness" p={[1.35, 1.5, room.d / 2 - 0.02]} s={[0.95, 1.35]} rot={[0, Math.PI, 0.012]} glow={0.22} />
       {!OLD && (
         <>
-          <mesh position={[4.45, 0.83, 2.55]} rotation={[0, 0.25, 0]} castShadow>
-            <boxGeometry args={[0.36, 0.1, 0.36]} />
-            <meshStandardMaterial color="#efe9da" roughness={0.9} />
-          </mesh>
           <mesh position={[0.72, 0.795, 1.98]} rotation={[0, -0.2, 0]}>
             <boxGeometry args={[0.3, 0.03, 0.36]} />
             <meshStandardMaterial color="#27405e" roughness={1} />
           </mesh>
         </>
       )}
-      <Decal art="hvCake" p={[4.45, 0.882, 2.55]} s={[0.36, 0.36]} rot={[-Math.PI / 2, 0, 0.25]} />
       <Decal art="hvTee" p={[0.72, 0.812, 1.98]} s={[0.3, 0.36]} rot={[-Math.PI / 2, 0, -0.2]} />
       <Decal art="hvSticker" p={[4.5, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.07]} glow={0.2} />
       {/* stairwell partition and the fallen file cabinet */}

@@ -283,7 +283,7 @@ export function registerThings() {
   thing({ id: 'officeexit', where: 'office', pos: o(8.5, 0.8, 3.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
   thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', text: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写：', 'team: humans 40 → 22 → 11 → 5 → 6 ☺ · agents 4,000+'] })
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', text: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
-  thing({ id: 'bdaycard', where: 'office', pos: o(-0.6, 0.8, 2.0), range: 2.3, prompt: '看压在显示器底下的卡片',
+  thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
     onUse: async () => {
       await popup(block('3-1', 0).split('\n'), '生日卡', 'note')
       if (!G().flags.cardNames) {
@@ -296,6 +296,8 @@ export function registerThings() {
   desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
   desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
   desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。《成人零基础游泳》。'])
+  // the launch cake box on Olu's desk: its own E (12-09: aiming at it offered the swimming book)
+  thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', text: ['一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', 'CONGRATS ON LAUNCH! Human Voices 1.0', '透过盒盖的小窗看进去，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
   desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。', 'Yiming Chen · INTERN · 2035-08-25'])
   desk('keyboard', [0.2, 0.8, 2.35], '看键盘', ['一只坏掉的机械键盘。少了几个键帽。'])
   desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', [...examine('3-1', '第六张桌子'), '', '// TODO: learn to cook'])

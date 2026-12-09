@@ -715,6 +715,66 @@ const ART = {
     return tex(c)
   },
 
+  // 3-1: the front of the folded birthday card (the inside spread is `birthdayCard`)
+  birthdayCover() {
+    const [c, g] = make(300, 420)
+    const rnd = mulberry32(58)
+    fill(g, '#f3c64e', 0, 0, 300, 420)
+    // sunburst behind the dinosaur
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2
+      poly(g, [[150, 235], [150 + Math.cos(a) * 330, 235 + Math.sin(a) * 330], [150 + Math.cos(a + 0.22) * 330, 235 + Math.sin(a + 0.22) * 330]], i % 2 ? '#f0b63a' : '#f7d570')
+    }
+    fill(g, TEAL, 0, 0, 300, 86)
+    fill(g, DEEP, 0, 86, 300, 6)
+    text(g, 'HAPPY', 150, 40, { size: 34, color: CREAM, align: 'center', weight: '800' })
+    text(g, 'BIRTHDAY', 150, 76, { size: 34, color: '#f7d570', align: 'center', weight: '800' })
+    // confetti
+    for (let i = 0; i < 46; i++) {
+      g.save()
+      g.translate(rnd() * 300, 96 + rnd() * 250)
+      g.rotate(rnd() * 3)
+      g.fillStyle = [RED, TEAL, PINK, CREAM, G4[0]][i % 5]
+      g.fillRect(-5, -2, 10, 4)
+      g.restore()
+    }
+    disc(g, 150, 250, 92, CREAM)
+    dino(g, 148, 296, 0.56, DEEP, { hat: true })
+    fill(g, RED, 0, 352, 300, 68)
+    text(g, 'you dinosaur.', 150, 396, { font: MARKER, size: 34, color: CREAM, align: 'center' })
+    g.strokeStyle = CREAM
+    g.lineWidth = 5
+    g.strokeRect(9, 9, 282, 402)
+    age(g, 300, 420, rnd, { specks: 70, edge: 0.14, bleach: 0.16 })
+    return tex(c)
+  },
+
+  // the mover's mark on the white cartons nobody came back for
+  moveBox() {
+    const [c, g] = make(512, 384)
+    const rnd = mulberry32(31)
+    fill(g, '#efe9da', 0, 0, 512, 384)
+    fill(g, G4[0], 0, 40, 512, 96)
+    poly(g, [[36, 88], [66, 58], [96, 88], [66, 118]], '#efe9da')
+    text(g, 'carryovan', 112, 108, { size: 62, color: '#efe9da', weight: '800' })
+    text(g, 'moving humans out since 2031', 256, 172, { size: 22, color: G4[0], align: 'center', weight: '600' })
+    g.strokeStyle = INK
+    g.lineWidth = 3
+    g.strokeRect(40, 204, 432, 132)
+    text(g, 'NAME', 52, 228, { size: 15, color: INK, weight: '700' })
+    text(g, 'DESK', 52, 272, { size: 15, color: INK, weight: '700' })
+    text(g, 'MOVE TO', 52, 316, { size: 15, color: INK, weight: '700' })
+    fill(g, INK, 40, 246, 432, 2)
+    fill(g, INK, 40, 290, 432, 2)
+    text(g, 'B23-2F', 140, 276, { font: MARKER, size: 26, color: '#2a4a8a', rot: -0.02 })
+    text(g, 'TBD', 150, 320, { font: MARKER, size: 26, color: '#2a4a8a', rot: 0.02 })
+    // an orange move sticker
+    fill(g, ORANGE, 380, 300, 100, 60)
+    text(g, '0831', 430, 340, { size: 30, color: INK, align: 'center', weight: '800' })
+    age(g, 512, 384, rnd, { specks: 160, edge: 0.2, bleach: 0.1 })
+    return tex(c)
+  },
+
   // 3-2: the intern's badge, still in its plastic
   badge() {
     const [c, g] = make(256, 384)
@@ -969,6 +1029,35 @@ function sticky(lines, { seed = 1, color = '#f3e27a', bleach = 0, size = 60, fon
 
 // office wallpaper with jokes lives in its own file
 Object.assign(ART, GAGS)
+
+// The spare badge on the hook by the office door (name egg 43): the same card as Yiming's
+// (`badge`), but a loaner has no photo, it has the dinosaur (user 12-09).
+ART.eggBadge = () => {
+  const [c, g] = make(300, 400)
+  const rnd = mulberry32(543)
+  fill(g, '#f4f1e8', 0, 0, 300, 400)
+  fill(g, G4[1], 0, 0, 300, 74)
+  googolDots(g, 34, 38, 10, 24)
+  text(g, 'Logoog', 280, 49, { size: 30, weight: '700', color: '#fff', align: 'right' })
+  g.fillStyle = '#b9b3a4'
+  rrect(g, 122, 84, 56, 13, 6)
+  g.fill()
+  // where the photo would be: Old Dan on a pale field
+  fill(g, '#e6dcc0', 78, 110, 144, 132)
+  g.strokeStyle = '#b9b3a4'
+  g.lineWidth = 3
+  g.strokeRect(78, 110, 144, 132)
+  dino(g, 149, 232, 0.44, DEEP, { hat: false })
+  text(g, 'Minseo Kwon', 150, 280, { size: 30, weight: '700', align: 'center' })
+  fill(g, G4[2], 60, 294, 180, 34)
+  text(g, 'SPARE BADGE', 150, 319, { size: 22, weight: '800', align: 'center', color: INK })
+  text(g, '(lost: 4 times)', 150, 366, { font: MARKER, size: 26, align: 'center', color: RED, rot: -0.03 })
+  g.strokeStyle = 'rgba(90,80,60,0.5)'
+  g.lineWidth = 4
+  g.strokeRect(3, 3, 294, 394)
+  age(g, 300, 400, rnd, { specks: 70, edge: 0.12, bleach: 0.1 })
+  return tex(c)
+}
 
 const cache = new Map()
 export function posterTexture(name) {
