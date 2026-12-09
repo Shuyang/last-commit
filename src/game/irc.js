@@ -74,6 +74,22 @@ function delayFor(text) {
   return Math.min(2600, Math.max(650, 450 + text.length * 55))
 }
 
+// battery / wifi status lines in the script show what the HUD shows (boot screen and IRC alike);
+// null for any other line, '' for a script 'charging' line (the battery line says it when true)
+export function liveStatus(t) {
+  if (/^battery:\s*\d+%/.test(t)) {
+    const n = Math.round(G().battery)
+    const k = Math.round(n / 10)
+    return `battery: ${n}%  ${'▮'.repeat(k)}${'▯'.repeat(10 - k)}${plugged(G()) ? '  charging' : ''}`
+  }
+  if (/^charging/.test(t)) return ''
+  if (/^wifi:/.test(t)) {
+    const n = Math.max(0, Math.min(4, G().signal | 0))
+    return `wifi: Logoog-Campus-Guest  ${'▂▄▆█'.slice(0, n)}${'_'.repeat(4 - n)}`
+  }
+  return null
+}
+
 async function playLine(l, opts) {
   if (l.kind === 'raw') {
     const t = l.text.trim()
