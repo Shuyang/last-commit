@@ -79,24 +79,25 @@ Happy 57th, Dimitri!
 
 （**提示**：玩家看过桌子（第 4、5 项任意一样）之后，笔记本提示 `旁边的打印机里好像卡着一张纸`，罗盘标出打印机。看过 5 样还没去看打印机，提示再出现一次。打印机是这个场景最后一样东西，必须有提示。）
 
-6. **打印机**（就在工位区旁边）：出纸口卡着一张纸，只打出了一半：
+6. **打印机**（就在工位区旁边）：出纸托盘里压着厚厚一叠打好的纸，出纸口还卡着一张，只打出了一半（名单很长，这是其中一页；这一页上的名字和那台机器上 humans.txt 里 2015–2016 年那一段是同样的顺序）：
 
 ```
-Credits — draft v3
+Credits — draft v3 · page 17
 in order of start date
 
-...
-Lan Shen                 lans       2011
-Olu Adeyemi              olu        2014
+Mateo Lopez              mateol     2015
+Linh Nguyen              orca       2015
+Kristine Aquino          kaquino    2015
+Chia-hao Kuo             chaokuo    2015
 Kenji Watanabe           kwatanabe  2016
 Asha Raman               asha       2016
-Yiming Chen              yimingc    2035
+Camila Silva             csilva     2016
 （打印中断）
 ```
 
 > "Credits"。电影最后滚的那种？
 
-（玩家此时第一次读到全名 **Asha Raman**，生日卡上的 `—A` 可以对上。）
+（玩家此时第一次读到全名 **Asha Raman**，生日卡上的 `—A` 可以对上。这一页上她和 Kenji 挨着，前后都是不认识的人。）
 
 【转场】看完打印机，不用走回 RV：淡出，标题卡 `那天晚上`，直接切到 RV 里（约 20:10）。
 

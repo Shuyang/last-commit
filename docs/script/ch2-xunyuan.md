@@ -441,7 +441,7 @@ primary: oncall-agent · humans paged only if it gives up
 * [dimitri] #campus-watch
 * [dimitri] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 * [dimitri] is away: 明天见
-* [dimitri] idle 0h 12m, signon: Wed Mar 18 2043
+* [dimitri] idle 5h 40m, signon: Wed Mar 18 2043
 ```
 
 【可选：玩家再试 `/whois yaox`】

@@ -163,7 +163,7 @@ a77e01b add Yiming. three days counts
 91cc4d0 scroll: slower. even slower
 5b20e8a import badge wall, B22 1F (copied by hand, sorry for typos)
 c0ffee1 fix: coffee machine broke again. unrelated, just want it on record
-e4d1f9a switch to handwritten font
+e4d1f9a import directory export (script still running)
 2a6b3c7 init: credits (by hand. no agents. on purpose)
 ```
 

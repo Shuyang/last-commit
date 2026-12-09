@@ -37,15 +37,16 @@ Happy 57th, Dimitri!
 > Very clean. Like whoever sat here tidied up before they left. Just the one sticky note.
 
 ```
-Credits — draft v3
+Credits — draft v3 · page 17
 in order of start date
 
-...
-Lan Shen                 lans       2011
-Olu Adeyemi              olu        2014
+Mateo Lopez              mateol     2015
+Linh Nguyen              orca       2015
+Kristine Aquino          kaquino    2015
+Chia-hao Kuo             chaokuo    2015
 Kenji Watanabe           kwatanabe  2016
 Asha Raman               asha       2016
-Yiming Chen              yimingc    2035
+Camila Silva             csilva     2016
 [printing interrupted]
 ```
 
