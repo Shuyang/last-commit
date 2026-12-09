@@ -50,6 +50,15 @@ const P = {
   black: '#17191a',
 }
 
+// A lived-in camper: sun-aged timber, cream enamel and faded woven fabrics.
+const RV_PALETTE = {
+  ...P, cream: '#e2d0ad', paper: '#eaddc5', sand: '#c9ae7e', tan: '#ae8a5e',
+  wood: '#946c44', woodDark: '#63462f', rust: '#a56750', orange: '#bf895a',
+  ochre: '#bd9a58', teal: '#6b7964', tealDeep: '#4b5e50', tealPale: '#a8ac8c',
+  blue: '#73818a', purple: '#85716b', sage: '#929570', grey: '#a19580',
+  greyPale: '#c8bca5', greyDark: '#726758', steel: '#d9ceba',
+}
+
 const bx = (w, h, d, c, x, y, z, rot) => xform(box(w, h, d, c), { rot, pos: [x, y, z] })
 const cy = (r, h, c, x, y, z, seg = 10, r2 = r, rot) => xform(paint(new THREE.CylinderGeometry(r2, r, h, seg), c), { rot, pos: [x, y, z] })
 const bl = (r, c, x, y, z, s) => xform(ball(r, c, 0), { scale: s, pos: [x, y, z] })
@@ -213,7 +222,7 @@ function Decor({ build, seed = 1 }) {
     const n = []
     build(s, g, n)
     return {
-      solid: fuse(s, { jitter: 0.025, seed }),
+      solid: fuse(s, { jitter: build === buildRV ? 0.055 : 0.025, seed, stain: build === buildRV ? { color: '#927552', mask: (x, y, z, r) => y < 0.15 ? 0.08 + r * 0.12 : r < 0.15 ? 0.07 : 0 } : null }),
       glow: g.length ? fuse(g, { jitter: 0 }) : null,
       sun: n.length ? fuse(n, { jitter: 0 }) : null,
     }
@@ -339,6 +348,7 @@ function valance(s, x, y, z, width, rs) {
 }
 
 function buildRV(s, g, sun) {
+  const P = RV_PALETTE
   const { w, d, h } = ROOMS.rv
   const X = w / 2
   const Z = d / 2
@@ -554,6 +564,30 @@ function buildRV(s, g, sun) {
     g.push(bl(0.028, i % 2 ? '#ffd27a' : '#ff9a55', x, y, Z - 0.06))
     if (i < 6) s.push(rod(V(x, y + 0.02, Z - 0.06), V(x + 0.3, 2.12 - Math.sin(((i + 1) / 6) * Math.PI) * 0.12, Z - 0.06), 0.003, 0.003, P.charcoal, 3))
   }
+  // Modest wear follows use: grain and scratches on horizontal timber, scuffs in the aisle.
+  const wear = rng(1946)
+  for (const [cx, y, cz, width, depth] of [[-0.55, 0.746, 0.1, 0.83, 0.64], [0.8, 0.902, -2.6, 0.56, 1.32]]) {
+    for (let i = 0; i < 30; i++) {
+      const z = cz + (wear() - 0.5) * depth
+      s.push(quad(0.06 + wear() * width * 0.4, 0.002 + wear() * 0.003,
+        i % 4 ? '#a58054' : '#745136', cx + (wear() - 0.5) * width * 0.5, y, z, (wear() - 0.5) * 0.04))
+    }
+  }
+  // A faded mug ring on the table, broken rather than a clean decorative circle.
+  for (let i = 0; i < 20; i++) if (i % 7 !== 0) {
+    const a = i / 20 * Math.PI * 2
+    s.push(quad(0.013, 0.003, '#876643', -0.77 + Math.cos(a) * 0.046, 0.747, 0.29 + Math.sin(a) * 0.046, -a))
+  }
+  for (let i = 0; i < 22; i++) s.push(quad(0.015 + wear() * 0.04, 0.045 + wear() * 0.11,
+    i % 3 ? '#aa9270' : '#756248', 0.07 + (wear() - 0.5) * 0.54, 0.009, -3.1 + wear() * 6.3, (wear() - 0.5) * 0.4))
+  // Worn cabinet edges, small brass-coloured handles polished by hands.
+  for (const z of [-2.95, -2.25]) {
+    s.push(bx(0.003, 0.008, 0.47, '#d0af7b', 0.483, 0.716, z))
+    s.push(bx(0.032, 0.07, 0.032, '#a58a59', 0.478, 0.6, z + 0.22))
+  }
+  // Fine seams on the old blanket; the colour is faded, the bedding still cared for.
+  for (const x of [-1.075, -0.525]) for (let i = 0; i < 28; i++) s.push(quad(0.003, 0.025, '#cbb994', x, 0.57, -2.9 + i * 0.062))
+
 }
 
 // ------------------------------------------------------------------ B21 lobby
@@ -1008,7 +1042,7 @@ function buildBasement(s, g) {
 // its flag is set (things.js toggles the flags).
 function tray(w, h, d, parts) {
   const out = [
-    bx(0.02, h + 0.02, w, P.tan, 0, 0, 0),
+    bx(0.02, h + 0.02, w, RV_PALETTE.tan, 0, 0, 0),
     bx(0.03, 0.03, 0.14, P.greyDark, 0.022, 0.02, 0),
     bx(d, 0.012, w - 0.05, P.sand, -d / 2, -h / 2 + 0.012, 0),
     bx(0.012, h - 0.03, w - 0.05, P.wood, -d, -0.005, 0),
@@ -1016,7 +1050,7 @@ function tray(w, h, d, parts) {
   for (const sz of [-1, 1]) out.push(bx(d, h - 0.03, 0.012, P.wood, -d / 2, -0.005, sz * (w / 2 - 0.03)))
   const y0 = -h / 2 + 0.018 // inside floor
   parts(out, y0)
-  return fuse(out, { jitter: 0.03, seed: Math.round(w * 100 + d * 10) })
+  return fuse(out, { jitter: 0.05, seed: Math.round(w * 100 + d * 10), stain: { color: '#a18054', mask: (x, y, z, r) => x > 0 && (Math.abs(z) > w * 0.4 || y < -h * 0.35) ? 0.12 + r * 0.12 : 0 } })
 }
 const tapeRoll = (c, x, y, z, r = 0.036) => [
   xform(paint(new THREE.TorusGeometry(r, 0.014, 5, 12), c), { rot: [Math.PI / 2, 0, 0], pos: [x, y + 0.014, z] }),

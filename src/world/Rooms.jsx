@@ -106,7 +106,7 @@ function RVInterior() {
   const charging = useGame((s) => s.charging)
   const time = useGame((s) => s.time)
   return (
-    <Shell room={room} wall="#e4dccb" floor="#8a7a62" ceil="#efe8da" li={time === 'night' ? 2.5 : 5}>
+    <Shell room={room} wall="#ddc9a7" floor="#877052" ceil="#eadbc0" light="#ffcf91" li={time === 'night' ? 2.3 : 4.4}>
       {/* windows with check curtains */}
       <Window p={[-1.04, 1.5, -1.6]} s={[1.2, 0.6]} rot={[0, Math.PI / 2, 0]} />
       <Window p={[1.04, 1.5, 1.6]} s={[1.0, 0.6]} rot={[0, -Math.PI / 2, 0]} />
