@@ -291,7 +291,7 @@ export const EGG_SPOTS = {
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
   snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
   planttag: [5.7, 0.96, -2.13, 'office'], // Jiho Seo
-  tabsspaces: [-8.87, 1.07, -1.13, 'office'], // Sneha / Yu-ting, whiteboard corner
+  tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
   hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
   hotpotnote: [-4.72, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor

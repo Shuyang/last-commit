@@ -57,49 +57,40 @@ function Sign() {
   )
 }
 
-// The 'o' that fell off the sign. A flat cut-out letter in the sign's own typeface and colour (same
-// height as the 'o's still up there), lying where it slid to: tipped back against a stone at the
-// edge of the walk, face to the path, its two mounting studs and a ring of moss still on it.
+// The 'o' that fell off the sign. Cut to the sign's own letter: the texture sets "Logoog" in
+// 600 150px Helvetica on a 1024 px wide canvas shown 4.6 m wide, so an 'o' is 0.37 m across
+// and 0.36 m tall with a 6 cm stroke (12-09: the old one was a third bigger and propped on a
+// rock under lumps of moss). It lies face up where it slid to at the edge of the walk, one
+// side resting on a pebble, in the sign's near-black with a paler cut edge.
 const O_GEO = (() => {
   const sh = new THREE.Shape()
-  sh.absellipse(0, 0, 0.2, 0.215, 0, Math.PI * 2, false, 0)
+  sh.absellipse(0, 0, 0.186, 0.182, 0, Math.PI * 2, false, 0)
   const hole = new THREE.Path()
-  hole.absellipse(0, 0, 0.108, 0.128, 0, Math.PI * 2, true, 0)
+  hole.absellipse(0, 0, 0.122, 0.132, 0, Math.PI * 2, true, 0)
   sh.holes.push(hole)
-  return new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false, curveSegments: 28 })
+  return new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false, curveSegments: 32 })
 })()
 const O_MATS = [
-  new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.7, metalness: 0.2 }),
-  new THREE.MeshStandardMaterial({ color: '#8d8a82', roughness: 0.5, metalness: 0.6 }),
+  new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.75, metalness: 0.15 }),
+  new THREE.MeshStandardMaterial({ color: '#77746c', roughness: 0.6, metalness: 0.4 }),
 ]
 function FallenO() {
   const y = heightAt(2.4, 16.2)
   return (
-    <group position={[2.4, y + 0.1, 16.2]} rotation={[0, -0.35, 0]} scale={1.25}>
-      {/* the stone it leans on */}
-      <mesh position={[0.02, 0.06, -0.2]} rotation={[0.2, 0.6, 0.1]} scale={[0.26, 0.2, 0.17]} castShadow receiveShadow material={stone}>
+    <group position={[2.4, y + 0.122, 16.2]} rotation={[0, -0.5, 0]}>
+      {/* the pebble under its far edge */}
+      <mesh position={[0.02, 0.012, -0.15]} rotation={[0.2, 0.6, 0.1]} scale={[0.06, 0.03, 0.045]} castShadow receiveShadow material={stone}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
-      <group position={[0, 0.2, -0.02]} rotation={[-0.5, 0, 0.14]}>
+      <group rotation={[-Math.PI / 2 + 0.16, 0, 0.05]} position={[0, 0.028, 0]}>
         <mesh geometry={O_GEO} material={O_MATS} castShadow receiveShadow />
-        {/* studs on the back */}
-        {[0.165, -0.165].map((sy) => (
-          <mesh key={sy} position={[0, sy, -0.03]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.008, 0.008, 0.07, 6]} />
-            <meshStandardMaterial color="#7a5a3a" roughness={0.8} metalness={0.4} />
+        {/* dust and two dry leaves caught in the ring */}
+        {[[-0.03, -0.02, 0.5, '#b0762e'], [0.05, 0.04, 2.1, '#8a6a2a']].map(([lx, ly, r, c], i) => (
+          <mesh key={i} position={[lx, ly, 0.006 + i * 0.002]} rotation={[0, 0, r]}>
+            <planeGeometry args={[0.09, 0.045]} />
+            <meshStandardMaterial color={c} roughness={1} side={THREE.DoubleSide} />
           </mesh>
         ))}
-        {/* moss on the lower curve, a rust run under the top stud */}
-        {[[-0.13, -0.12, 0.05], [-0.04, -0.175, 0.045], [0.07, -0.165, 0.05], [0.15, -0.09, 0.04]].map(([mx, my, r], i) => (
-          <mesh key={i} position={[mx, my, 0.05]} scale={[r, r * 0.8, 0.018]}>
-            <icosahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial color={i % 2 ? '#6c7a3a' : '#586a30'} roughness={1} flatShading />
-          </mesh>
-        ))}
-        <mesh position={[0.012, 0.15, 0.0515]}>
-          <planeGeometry args={[0.022, 0.07]} />
-          <meshStandardMaterial color="#7a4a26" roughness={1} />
-        </mesh>
       </group>
     </group>
   )

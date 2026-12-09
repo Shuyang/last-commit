@@ -5,7 +5,8 @@ import { ParkBench } from './GardenFable.jsx'
 import { heightAt } from './terrain.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { Decal, useArt } from './PosterArt.jsx'
-import { EGG_ARTS } from './gagTextures.js'
+import { EGG_ARTS, EGG_BARE } from './gagTextures.js'
+import { PineRibbon } from './TreeRibbonFable.jsx'
 
 // Name-finding spots (docs/script/names.md): small things around the campus that still
 // carry somebody's name. Positions for the interactables are in layout.js EGG_SPOTS.
@@ -200,7 +201,8 @@ export function BasementRackLabel() {
 // ---------------------------------------------------------------------------
 const SIZE = Object.fromEntries(EGG_ARTS.map(([name, , , w, h]) => [name, [w, h]]))
 const HALF = Math.PI / 2
-const Egg = ({ art, p, rot, glow = 0.22 }) => <Decal art={art} p={p} s={SIZE[art]} rot={rot} glow={glow} />
+const STYLE = Object.fromEntries(EGG_ARTS.map(([name, style]) => [name, style]))
+const Egg = ({ art, p, rot, glow = 0.22 }) => <Decal art={art} p={p} s={SIZE[art]} rot={rot} glow={glow} soft={EGG_BARE.has(STYLE[art])} />
 
 const BENCH = { x: 15.4, z: -3.35 } // south side of the walk to B22, back to the lawn, facing the path (north) (moved from the gate: too many finds there)
 const KEYBOX = { x: -32.43, y: 1.4, z: 19.4 } // on the west face of B25's red stair tower, facing the old lot (moved from the guard booth)
@@ -223,13 +225,7 @@ function outdoorGeo2() {
     p.push(at(box(0.008, 0.03, 0.04, '#c9a64a'), x + o * 0.05, y + 0.14, z - 0.12))
   }
   // 15: the bench on the walk to B22 is a ParkBench, mounted in NameSpots2
-  // 34: the band of the ribbon round the pine
-  {
-    const y = heightAt(RIBBON_PINE.x, RIBBON_PINE.z)
-    const band = paint(new THREE.CylinderGeometry(RIBBON_PINE.r, RIBBON_PINE.r + 0.01, 0.07, 14, 1, true), '#e9d24a')
-    p.push(at(band, RIBBON_PINE.x, y + 1.42, RIBBON_PINE.z))
-    p.push(at(box(0.012, 0.1, 0.09, '#d9c23e'), RIBBON_PINE.x + RIBBON_PINE.r + 0.02, y + 1.42, RIBBON_PINE.z + 0.05, [0.3, 0, 0]))
-  }
+  // 34: the ribbon round the pine is TreeRibbonFable.jsx (wrapped on the real trunk)
   return fuse(p, { jitter: 0.05, seed: 78 })
 }
 const bandMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true, side: THREE.DoubleSide })
@@ -261,7 +257,7 @@ export function NameSpots2() {
         </mesh>
       )}
       {/* 34: the tail of the ribbon, facing the south walk */}
-      <Egg art="eggRibbon" p={[RIBBON_PINE.x + RIBBON_PINE.r + 0.03, yr + 1.3, RIBBON_PINE.z]} rot={[0, HALF, -0.12]} glow={0.2} />
+      <PineRibbon x={RIBBON_PINE.x} z={RIBBON_PINE.z} y={yr + 1.38} />
     </group>
   )
 }
@@ -316,7 +312,7 @@ export function OfficeNames() {
       <mesh geometry={geo} material={mat} castShadow />
       <Egg art="eggTechJar" p={[-8.93, 1.27, 1.83]} rot={[0, HALF, -0.03]} />
       <Egg art="eggSnacks" p={[-8.93, 1.78, 1.83]} rot={[0, HALF, 0.01]} />
-      <Egg art="eggTabs" p={[-8.868, 1.07, -1.13]} rot={[0, HALF, 0]} glow={0.3} />
+      <Egg art="eggTabs" p={[-8.868, 2.03, 0.8]} rot={[0, HALF, 0]} glow={0.3} />
       <Egg art="eggFridge" p={[-8.405, 0.56, 5.23]} rot={[0, HALF, 0.04]} />
       <Egg art="eggSwim" p={[5.4, 0.776, 2.55]} rot={[-HALF, 0, 0.05]} />
       <Egg art="eggPrinter" p={[6.8, 1.004, -5.1]} rot={[-HALF, 0, 0]} />

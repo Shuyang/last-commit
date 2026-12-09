@@ -1314,18 +1314,22 @@ const EGG_STYLE = {
   brass: { bg: '#b08a3e', ink: '#3d2c12', font: SERIF },
   label: { bg: '#f2f0e6', ink: '#16181a', font: '"Courier New", monospace' },
   cloth: { bg: '#e6dfcf', ink: '#8a2a22', font: SANS },
-  wood: { bg: '#7a6a55', ink: '#3a2c1c', font: HAND },
+  wood: { bg: '#7a6a55', ink: '#ecdcb4', font: HAND }, // knife cuts: pale fresh wood, a dark lower edge (bare, no backing)
   board: { bg: '#f4f4ee', ink: '#1f3f8a', font: HAND },
   plate: { bg: '#2a2d2f', ink: '#f1ead8', font: SANS },
   sign: { bg: '#c9503c', ink: '#fff6e0', font: SANS },
   ribbon: { bg: '#e9d24a', ink: '#3a2c1c', font: HAND },
   wall: { bg: '#e0dbd0', ink: '#6a6a66', font: HAND },
 }
+export const EGG_BARE = new Set(['wall', 'board', 'wood'])
 function eggArt(style, lines, w, h, seed, opt = {}) {
   const st = EGG_STYLE[style]
   const W = 900
   const H = Math.round((W * h) / w)
   const [c, g] = sheet(W, H, st.bg)
+  // written or cut straight into a surface: no sheet behind it, the wall / board / plank shows through (user 12-09)
+  const bare = EGG_BARE.has(style)
+  if (bare) g.clearRect(0, 0, W, H)
   if (style === 'brass') {
     const gr = g.createLinearGradient(0, 0, W, H)
     gr.addColorStop(0, '#c9a352'); gr.addColorStop(0.5, '#a57f36'); gr.addColorStop(1, '#8c6a2c')
@@ -1354,9 +1358,15 @@ function eggArt(style, lines, w, h, seed, opt = {}) {
     const col = inks[i] || st.ink
     const o = { font: opt.fonts ? opt.fonts[i] || st.font : st.font, weight: opt.weights ? opt.weights[i] || '700' : '700', maxW: W - pad * 2, align: opt.align || 'center', rot: style === 'note' || style === 'hand' ? (i % 2 ? 0.012 : -0.014) : 0 }
     const x = o.align === 'left' ? pad : W / 2
-    if (style === 'wood') T(g, l, x + 3, y + 3, size, 'rgba(225,205,170,0.5)', o)
+    if (style === 'wood') T(g, l, x + 3, y + 4, size, 'rgba(30,20,10,0.75)', o)
     T(g, l, x, y, size, col, o)
   })
+  if (bare) {
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
+  }
   return done(c, g, { seed, specks: opt.specks ?? 120, edge: opt.edge ?? 0.18, bleach: 0.12, weather: opt.weather || 0, kind: opt.kind || 'paper' })
 }
 // [art name, style, lines, width m, height m, options]; sizes are reused by NameSpotsFable.jsx
