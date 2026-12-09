@@ -147,7 +147,7 @@ function LunchShot() {
     if (!drone.current) return
     const t = globalThis.__lcDropT ?? (performance.now() - t0) / 1000 // pinned for headless shots
     drone.current.position.set(-40 + 1.0 * t, 18 + 1.1 * t, -44) // ~60 m out, climbing away through the open sky over B21 (stays in frame)
-    for (const r of rotors.current) if (r) r.rotation.y += dt * 38
+    for (const r of rotors.current) if (r) r.rotation.y += dt * 22
   })
   return (
     <group>
@@ -242,7 +242,7 @@ export function SupplyDrop() {
     }
     last.current = s.pos
     drone.current.rotation.set(0, yaw.current, 0)
-    for (const r of rotors.current) if (r) r.rotation.y += dt * 38
+    for (const r of rotors.current) if (r) r.rotation.y += dt * 22
     // the box: on the hook, on the cable, then on the ground
     const hookY = s.pos[1] - HANG - s.cable
     if (crate.current) {

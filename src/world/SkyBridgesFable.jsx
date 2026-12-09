@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import { BRIDGES, FLOOR_H } from './layout.js'
+import { BRIDGES, BRIDGE_BENT, BRIDGE_STAIR, FLOOR_H } from './layout.js'
 import { box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { ivyLeaf } from './PlantSignFable.jsx'
 import { Decal } from './PosterArt.jsx'
@@ -8,16 +8,19 @@ import { Decal } from './PosterArt.jsx'
 // The two second-floor footbridges (B21–B23, B22–B23), restyled 12-06 after the
 // open steel bridges of an old Valley campus square: exposed box trusses painted
 // one loud red-orange, a plank deck between them, mesh guard rails, no glass.
-// Nothing touches the ground, so the walks and lawns underneath stay clear.
+// 12-09 (Shuyang, Hacker Square photos): pure signal red, not orange; the side trusses are only
+// rail-high, so the bridge reads as an open walkway; each bridge stands on a pair of round red
+// columns, and the east one has a red steel stair down to the edge of Geek Square (chained off;
+// colliders for the columns and the stair are in layout.js propColliders).
 
 const C = {
-  red: '#e5532c', redDark: '#c44424', redPale: '#ee7048', deck: '#8a7a62', deckDark: '#6f614d',
+  red: '#d23a2c', redDark: '#ab2c22', redPale: '#de4a3a', deck: '#8a7a62', deckDark: '#6f614d',
   mesh: '#3a3d3f', steel: '#4a4d4f', rust: '#8a4a26', door: '#1c2226', frame: '#d9d2bf', bulb: '#e8e0c4',
 }
 const LEAF = ['#4b6a36', '#5f7a3c', '#3f5c30', '#6f8a40']
 const at = (g, x, y, z, rot) => xform(g, { rot, pos: [x, y, z] })
 const W = 3.0 // out to out of the trusses
-const H = 2.7 // truss depth
+const H = 1.2 // truss depth: rail height
 const Y = FLOOR_H // deck level
 
 function rng(seed) {
@@ -25,7 +28,7 @@ function rng(seed) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647)
 }
 
-function bridgeGeo(len, seed, vines) {
+function bridgeGeo(len, seed, vines, { bent = 0, stair = null } = {}) {
   const p = []
   const rnd = rng(seed)
   const add = (g) => p.push(g)
@@ -54,7 +57,6 @@ function bridgeGeo(len, seed, vines) {
     }
     // guard rail inside the truss: top rail and a mesh of thin bars
     const xr = s * (W / 2 - 0.3)
-    add(rod(V(xr, Y + 1.1, z0), V(xr, Y + 1.1, -z0), 0.03, 0.03, C.steel, 5))
     for (const y of [0.18, 0.4, 0.62, 0.84]) add(rod(V(xr, Y + y, z0), V(xr, Y + y, -z0), 0.008, 0.008, C.mesh, 3))
     for (let z = z0; z <= -z0 + 0.01; z += bay / 6) add(rod(V(xr, Y, z), V(xr, Y + 1.1, z), 0.008, 0.008, C.mesh, 3))
     // rust runs under the bottom chord
@@ -68,12 +70,38 @@ function bridgeGeo(len, seed, vines) {
   for (let i = 0; i <= bays; i++) {
     const z = z0 + i * bay
     span(-W / 2, W / 2, Y - 0.3, Y - 0.08, z - 0.07, z + 0.07, C.redDark)
-    span(-W / 2, W / 2, Y + H - 0.2, Y + H - 0.04, z - 0.06, z + 0.06, C.redDark)
     if (i < bays) {
       const a = i % 2 ? 1 : -1
       add(rod(V(a * (W / 2 - 0.15), Y - 0.2, z), V(-a * (W / 2 - 0.15), Y - 0.2, z + bay), 0.03, 0.03, C.red, 4))
-      add(rod(V(-a * (W / 2 - 0.15), Y + H - 0.12, z), V(a * (W / 2 - 0.15), Y + H - 0.12, z + bay), 0.025, 0.025, C.red, 4))
     }
+  }
+  // a pair of round columns under the deck, on low concrete footings
+  for (const sx of [-1, 1]) {
+    const x = sx * (W / 2 - 0.11)
+    add(rod(V(x, -0.8, bent), V(x, Y - 0.34, bent), 0.17, 0.17, C.red, 10))
+    add(rod(V(x, -0.8, bent), V(x, 0.3, bent), 0.3, 0.3, '#a39e92', 10))
+  }
+  span(-W / 2, W / 2, Y - 0.6, Y - 0.34, bent - 0.12, bent + 0.12, C.redDark)
+  // the stair: one straight flight off the west side down to the square, grating treads on two
+  // stringers, rails either side, a chain across the foot
+  if (stair) {
+    const { z, run } = stair
+    const n = 18, x0 = -W / 2, rise = (Y - 0.12) / n, go = run / n
+    const top = V(x0, Y - 0.12, 0), foot = V(x0 - run, 0.0, 0)
+    for (const dz of [-0.55, 0.55]) {
+      add(rod(V(top.x, top.y, z + dz), V(foot.x, foot.y, z + dz), 0.07, 0.07, C.red, 4)) // stringer
+      add(rod(V(top.x, Y + 1.05, z + dz), V(foot.x, 1.17, z + dz), 0.035, 0.035, C.red, 5)) // handrail
+      add(rod(V(top.x, Y + 0.55, z + dz), V(foot.x, 0.67, z + dz), 0.02, 0.02, C.redDark, 4))
+      for (let i = 0; i <= n; i += 3) {
+        const x = x0 - i * go, y = Y - i * rise
+        add(rod(V(x, y - 0.1, z + dz), V(x, y + 1.05, z + dz), 0.03, 0.03, C.red, 4))
+      }
+    }
+    for (let i = 1; i <= n; i++) span(x0 - i * go - 0.02, x0 - (i - 1) * go + 0.02, Y - i * rise - 0.03, Y - i * rise + 0.01, z - 0.5, z + 0.5, i % 2 ? C.steel : C.mesh)
+    // legs under the middle of the flight
+    for (const dz of [-0.55, 0.55]) add(rod(V(x0 - run / 2, -0.6, z + dz), V(x0 - run / 2, Y / 2 - 0.1, z + dz), 0.08, 0.08, C.red, 6))
+    add(pipe([V(foot.x, 1.0, z - 0.55), V(foot.x, 0.82, z), V(foot.x, 1.0, z + 0.55)], 0.015, C.steel, 8, 3))
+    span(foot.x - 0.01, foot.x + 0.01, 0.62, 0.8, z - 0.16, z + 0.16, C.frame) // a small CLOSED tag, blank at this size
   }
   // each end: a pale frame on the wall and a dark doorway
   for (const e of [-1, 1]) {
@@ -88,8 +116,8 @@ function bridgeGeo(len, seed, vines) {
   const lights = []
   for (let i = 0; i <= bays; i++) {
     const z = z0 + i * bay
-    lights.push(V(i % 2 ? -1.1 : 1.1, Y + H - 0.3, z))
-    if (i < bays) lights.push(V(0, Y + H - 0.75 - rnd() * 0.15, z + bay / 2))
+    lights.push(V(-1.28, Y + H + 0.04, z))
+    if (i < bays) lights.push(V(-1.3, Y + H - 0.3 - rnd() * 0.12, z + bay / 2))
   }
   add(pipe(lights, 0.008, '#22201c', bays * 14, 3))
   const curve = new THREE.CatmullRomCurve3(lights)
@@ -121,7 +149,7 @@ function bridgeGeo(len, seed, vines) {
 const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, flatShading: true, side: THREE.DoubleSide })
 
 export function SkyBridges() {
-  const geos = useMemo(() => BRIDGES.map((br, i) => bridgeGeo(Math.abs(br.z1 - br.z0), 40 + i * 7, i === 1)), [])
+  const geos = useMemo(() => BRIDGES.map((br, i) => bridgeGeo(Math.abs(br.z1 - br.z0), 40 + i * 7, i === 1, i === 1 ? { bent: BRIDGE_BENT[1], stair: BRIDGE_STAIR } : { bent: BRIDGE_BENT[0] })), [])
   return BRIDGES.map((br, i) => (
     <group key={i} position={[br.x, 0, (br.z0 + br.z1) / 2]}>
       <mesh geometry={geos[i]} material={mat} castShadow receiveShadow />

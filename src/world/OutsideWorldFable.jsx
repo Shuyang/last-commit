@@ -161,17 +161,21 @@ function DataCenter() {
 
 // ---------------------------------------------------------------------------------------
 // Lanes are straight and level. They run to and from the compute campus and pass either side
-// of the site: the reserve keeps its sky. [point the lane passes, heading (radians, 0 = +z),
-// altitude, speed m/s, drones, loaded]
+// of the site: the reserve keeps its sky. Each lane has one job, so each has its own craft:
+// point the lane passes, heading (radians, 0 = +z), altitude, speed m/s, how many, loaded.
 const TO_DC = Math.atan2(DATACENTER.x, DATACENTER.z)
 const LANES = [
-  { px: 38, pz: -104, yaw: TO_DC + Math.PI, alt: 64, v: 13, n: 5, loaded: true }, // north of B23, outbound
-  { px: 44, pz: -120, yaw: TO_DC, alt: 78, v: 12, n: 4, loaded: false }, // back to the hub, a level higher
-  { px: -40, pz: 112, yaw: TO_DC + Math.PI, alt: 58, v: 14, n: 5, loaded: true }, // south of the road
-  { px: -46, pz: 130, yaw: TO_DC, alt: 72, v: 12.5, n: 4, loaded: false },
-  { px: 138, pz: 0, yaw: Math.PI * 0.04, alt: 92, v: 15, n: 4, loaded: true }, // a cross-town lane to the east
-  { px: 20, pz: 215, yaw: Math.PI * 0.5, alt: 120, v: 16, n: 5, loaded: false }, // far and high in the south
+  { kind: 'halo', px: 38, pz: -104, yaw: TO_DC + Math.PI, alt: 64, v: 11, n: 5, loaded: true }, // couriers out, north of B23
+  { kind: 'halo', px: 44, pz: -120, yaw: TO_DC, alt: 78, v: 11, n: 4, loaded: false }, // and back to the hub, a level higher
+  { kind: 'manta', px: -40, pz: 112, yaw: TO_DC + Math.PI, alt: 70, v: 24, n: 4, loaded: true }, // express, south of the road
+  { kind: 'dart', px: -46, pz: 132, yaw: TO_DC, alt: 56, v: 17, n: 3, loaded: true }, // flocks of small things
+  { kind: 'barge', px: 138, pz: 0, yaw: Math.PI * 0.04, alt: 88, v: 7, n: 3, loaded: true }, // heavy lift, cross-town to the east
+  { kind: 'manta', px: 150, pz: 30, yaw: Math.PI * 1.04, alt: 112, v: 22, n: 3, loaded: false },
+  { kind: 'airship', px: 20, pz: 215, yaw: Math.PI * 0.5, alt: 125, v: 4.5, n: 2, loaded: true }, // bulk, far and slow in the south
+  { kind: 'airship', px: -60, pz: -230, yaw: Math.PI * 1.45, alt: 140, v: 4, n: 1, loaded: false },
 ]
+// how big each is drawn (a little larger than life, so they read in the sky) and where its lamp hangs
+const DRAW = { halo: [1.7, 0.4], manta: [1.5, 0.4], dart: [1.5, 0.3], barge: [1.25, 3.5], airship: [1.5, 7] }
 const SPAN = 660 // a lane is flown from -SPAN/2 to +SPAN/2 around its point, then again
 
 const DRONES = (() => {
@@ -197,12 +201,18 @@ const Y = new THREE.Vector3(0, 1, 0)
 const WHITE = new THREE.Color('#ffffff')
 
 function Drones() {
-  const geoL = useMemo(() => droneGeometry({ loaded: true, baked: true }), [])
-  const geoE = useMemo(() => droneGeometry({ baked: true }), [])
-  const nL = DRONES.filter((d) => d.l.loaded).length
-  const nE = DRONES.length - nL
-  const full = useRef()
-  const empty = useRef()
+  // one instanced mesh per craft and load state
+  const sets = useMemo(() => {
+    const by = new Map()
+    for (const d of DRONES) {
+      const key = d.l.kind + (d.l.loaded ? '+' : '')
+      if (!by.has(key)) by.set(key, { key, geo: droneGeometry({ kind: d.l.kind, loaded: d.l.loaded, baked: true }), n: 0 })
+      d.set = by.get(key)
+      d.k = d.set.n++
+    }
+    return [...by.values()]
+  }, [])
+  const meshes = useRef({})
   const group = useRef()
   const dotTex = useMemo(() => softDisc([[0, 'rgba(255,255,255,1)'], [0.3, 'rgba(255,255,255,0.9)'], [0.6, 'rgba(255,255,255,0.25)'], [1, 'rgba(255,255,255,0)']]), [])
   const lampGeo = useMemo(() => {
@@ -215,7 +225,7 @@ function Drones() {
     const st = useGame.getState()
     const out = st.where === 'outside' || st.where === 'roof'
     if (group.current) group.current.visible = out
-    if (!out || !full.current || !empty.current) return
+    if (!out || sets.some((x) => !meshes.current[x.key])) return
     const t = clock.elapsedTime
     const smoke = Math.min(1, st.smoke / 4)
     const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.12, 0.6)
@@ -225,7 +235,6 @@ function Drones() {
     _tint.lerp(SKY_NOW.fog, smoke * 0.8)
     _far.copy(SKY_NOW.fog).lerp(SKY_NOW.veil, SKY_NOW.veilA * 0.92)
     const lamp = lampGeo.attributes.position
-    let iL = 0, iE = 0
     for (let i = 0; i < DRONES.length; i++) {
       const d = DRONES[i], l = d.l
       const s = ((d.s0 + t * l.v) % SPAN) - SPAN / 2
@@ -236,16 +245,16 @@ function Drones() {
       const end = THREE.MathUtils.smoothstep(SPAN / 2 - Math.abs(s), 0, 50)
       const haze = THREE.MathUtils.smoothstep(dist, 110, 330) * 0.85 + smoke * THREE.MathUtils.smoothstep(dist, 30, 140) * 0.15
       _q.setFromAxisAngle(Y, l.yaw)
-      _s.setScalar(end * 1.7)
+      _s.setScalar(end * DRAW[l.kind][0])
       _m.compose(_p, _q, _s)
       _c.copy(_tint).lerp(_far, Math.min(1, haze))
-      const mesh = l.loaded ? full.current : empty.current
-      const k = l.loaded ? iL++ : iE++
-      mesh.setMatrixAt(k, _m)
-      mesh.setColorAt(k, _c)
-      lamp.setXYZ(i, _p.x, end > 0.5 ? _p.y - 0.3 : -999, _p.z)
+      const mesh = meshes.current[d.set.key]
+      mesh.setMatrixAt(d.k, _m)
+      mesh.setColorAt(d.k, _c)
+      lamp.setXYZ(i, _p.x, end > 0.5 ? _p.y - DRAW[l.kind][1] * DRAW[l.kind][0] : -999, _p.z)
     }
-    for (const m of [full.current, empty.current]) {
+    for (const x of sets) {
+      const m = meshes.current[x.key]
       m.instanceMatrix.needsUpdate = true
       if (m.instanceColor) m.instanceColor.needsUpdate = true
     }
@@ -257,12 +266,11 @@ function Drones() {
   })
   return (
     <group ref={group}>
-      <instancedMesh ref={full} args={[geoL, null, nL]} frustumCulled={false}>
-        <meshBasicMaterial vertexColors fog={false} />
-      </instancedMesh>
-      <instancedMesh ref={empty} args={[geoE, null, nE]} frustumCulled={false}>
-        <meshBasicMaterial vertexColors fog={false} />
-      </instancedMesh>
+      {sets.map((x) => (
+        <instancedMesh key={x.key} ref={(m) => (meshes.current[x.key] = m)} args={[x.geo, null, x.n]} frustumCulled={false}>
+          <meshBasicMaterial vertexColors fog={false} />
+        </instancedMesh>
+      ))}
       {/* one steady cool lamp under each, on after dark and drawn over the night veil */}
       <points geometry={lampGeo} renderOrder={7} frustumCulled={false}>
         <pointsMaterial ref={lampMat} map={dotTex} color={COOL} size={7} sizeAttenuation={false} transparent opacity={0} depthWrite={false} fog={false} blending={THREE.AdditiveBlending} />
@@ -279,3 +287,4 @@ export function OutsideWorld() {
     </>
   )
 }
+
