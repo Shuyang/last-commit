@@ -174,6 +174,12 @@ function buildBroad(sp, variant, detail) {
     // the leader carries on up into the top of the crown
     wood.push(limb([fork, V(fork.x + (rnd() - 0.5) * 0.6, (F + cy) / 2, fork.z + (rnd() - 0.5) * 0.6), centres[0].p], r * 0.6, r * 0.15, sp.bark, 4, 5))
   }
+  else {
+    // far trees (user 12-09: the forest edge read as rows of sawn-off stumps): the trunk stopped at the
+    // fork with nothing between it and the crown. A leader and three cheap limbs carry it up into the leaves.
+    wood.push(limb([fork, centres[0].p], r * 0.6, r * 0.2, sp.bark, 1, 4))
+    for (let j = 0; j < 3; j++) wood.push(limb([fork, centres[Math.min(n - 1, 1 + j)].p], r * 0.45, r * 0.12, sp.bark, 1, 4))
+  }
   for (const c of centres) leaves.push(clump(c.p, c.s, { squash: sp.squash, detail, rnd, top, bottom, y0, y1 }))
   return finish(wood, leaves, 5 + variant, detail ? sp.stain : null)
 }
