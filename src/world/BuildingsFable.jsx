@@ -120,6 +120,8 @@ const TENANTS = {
   B23: ['Engineering', 'Human Voices · Server Room'],
   B25: ['Facilities', 'Shuttle Dispatch'],
 }
+// a small line under the first tenant: who the cafeteria is named for (names.md egg, thing b22sign)
+const TENANT_NOTE = { B22: 'for Felicidad "Fe" Santos, head chef since 1999' }
 function monumentTexture(label) {
   return canvasTex(768, 1024, (g, w, h) => {
     g.fillStyle = '#f4efe2'
@@ -144,7 +146,13 @@ function monumentTexture(label) {
     const lines = TENANTS[label] || []
     g.fillStyle = '#4a463e'
     g.font = `600 46px ${SIGN_FONT}`
-    lines.forEach((t, i) => g.fillText(t, w / 2, 590 + i * 62))
+    const note = TENANT_NOTE[label]
+    lines.forEach((t, i) => g.fillText(t, w / 2, (note ? 574 : 590) + i * (note ? 104 : 62)))
+    if (note) {
+      g.fillStyle = '#6a665c'
+      g.font = `italic 500 30px ${SIGN_FONT}`
+      g.fillText(note, w / 2, 624)
+    }
     g.fillStyle = '#8a857a'
     g.fillRect(80, 716, w - 160, 6)
     g.fillStyle = '#2f2c27'

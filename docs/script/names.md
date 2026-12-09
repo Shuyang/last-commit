@@ -10,15 +10,15 @@
 - **没拿到 Prismbook 之前不能记名字：** 第一章在 RV 里拿到 Prismbook 之前，路上的东西照样可以看，但不记名字，也不出上面那一行；拿到以后再回来看一次才记。唯一的例外是 Ian 的便签：许遥把它带在身上，第一次开机时自动记下 `Ian C.`（提示：`得到 1 个名字，记在 Prismbook 里了。`）。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Yiming、Asha、Camille、Sven）不重复加行，只计数。值班表上的 `Dimitri V.` 也只计数：他那一行加不加回去是第五章的选择。
-- **计数：** 一共 **63 个名字**（主线 13 + 彩蛋 50）。
+- **计数：** 一共 **64 个名字**（主线 13 + 彩蛋 51）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 63`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 64`。
 - **成就 = 标题画面的「名字」页**：标题画面（封面）有一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 63`。找全时：`names found: 63 / 63 · everyone you could find`。
+  - 页眉：`names found: N / 64`。找全时：`names found: 64 / 64 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the fountain tree`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 63` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 64` 和一行 `nobody yet.`
 
 ## 主线上的 13 个
 
@@ -31,7 +31,7 @@
 | 老丹台座最底下（第五章） | Marisol Vega、T. Hughes |
 | 加那利松（第五章） | Tomas Rivera |
 
-## 彩蛋 · 园区各处，11 个
+## 彩蛋 · 园区各处，12 个
 
 | # | 在哪 | 实物上的字（英文原样） | 名字 | 年份 | 备注 |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,9 @@
 | 9 | B23 二楼茶水间的马克杯（第三章起） | `#coffee-incident SURVIVOR` / `(it was me) —Camille Moreau` | Camille Moreau | 目录里已有 | 咖啡机是她弄坏的。结尾老季会说 |
 | 10 | B23 地下室机柜上的标签（第三章起） | `rack 7 · if lost, return to Sven Lindqvist` | Sven Lindqvist | 目录里已有 | 和老季同一辆班车来的 |
 
-（10 处，11 个名字。位置以现有模型能放得下为准，放不下的可以挪到相近的地方，字不变。）
+| 43 | B22 门口的指示牌，食堂名字底下一行小字（第一章起） | `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 1999` | Felicidad Santos | 1999 | B22 食堂的第一任主厨，大家叫她 Mama Fe。餐饮外包，不在目录里：名字写在楼牌上，名单里没有用户名 |
+
+（11 处，12 个名字。位置以现有模型能放得下为准，放不下的可以挪到相近的地方，字不变。）
 
 ## 彩蛋 · RV、各栋楼和路上，27 个
 
@@ -110,6 +112,7 @@
 | Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt | `the back of the dinosaur` |
 | Asha R.、Dimitri V. | `the on-call sheet` |
 | Ian C. | `a note at the south gate` |
+| Felicidad Santos | `the sign at B22` |
 | Julian Morales | `the custodial sheet` |
 | Marisol Vega、T. Hughes | `under the dinosaur` |
 | Tomas Rivera | `a pine on the south walk` |

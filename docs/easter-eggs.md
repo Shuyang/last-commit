@@ -82,7 +82,7 @@
 | --- | --- |
 | Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `山羊在等我`；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
 | Kenji Watanabe | 鼓槌；AP 盒盖里的条子 `if this is blinking, call Kenji. if Kenji is blinking, call Lan`；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
-| Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，1999 年开园起掌勺。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen`；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
+| Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，1999 年开园起掌勺。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 1999`（可以抄到的名字，年份 1999）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
 | The 502s | Kenji 和食堂厨师 Tomas Rivera 的乐队（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + TOMAS` / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |
 | Asha Raman | 见上面"Asha 的条子"；README；手写体是她挑了一个晚上的；`agent.autocommit = false` |
@@ -109,7 +109,7 @@
 | `Sven，Chidi，Ruth` | 和老季同一辆班车来的，2004 年那一段四个人挨着；老季的名字加回去时就插在他们中间（"Ruth 要说我插队了"） |
 | 老季的错字 | "她条了一个晚上的字体" / "*挑" |
 | RV 的巡护员登记本 | 最后一行 `2046 ____________` 是留给许遥的，不能填 |
-| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `63 / 63 · everyone you could find` |
+| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `64 / 64 · everyone you could find` |
 | 其余的名字彩蛋 | 班车司机 Mehmet Yilmaz（`he waits for you. don't make him.`）、最后一晚还在巡逻的保安 Desmond Clarke（`last round 08/28/2035 23:40 — all quiet`）、认得出自己那辆公共单车的 Hana Kobayashi、来和桌子告别的 Odalys Perez、终于来还订书机的 Thabo Nkosi、`MOST LGTMs 2031` 的 Haoran Sun、欠全组一顿火锅的 Quang Huynh、星期五麻将的 Jiayi Tang……全部 50 个见 `names.md` |
 | 树木导览牌（美术线程 12-06） | Campus Tree Walk 七块小牌。Stop 1 紫薇（落叶盖着，第四章拨开）；其余：Coast Live Oak `Please do not park under it.`、Coast Redwood `Still growing. It is in no hurry.`、London Plane `A sycamore, more or less. Sheds its bark in plates. This is normal.`、Chinese Pistache `Turns red every November, whether or not anyone is looking.`、Olive `Facilities has stopped fighting it.`、Canary Island Pine `Drops its cones without warning.` |
 | 班车站牌、B24 奠基石等名字物件的位置 | `src/world/layout.js` 的 `EGG_SPOTS`；天桥上的 Ravi + Noor 改成掉在庭院步道上的一块红色踢脚板 |

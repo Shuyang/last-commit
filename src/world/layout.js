@@ -270,6 +270,7 @@ export const EGG_SPOTS = {
   screenladder: [-4.52, 1.45, -29.56, 'outside'], // Bao Tran, faces east; stand between the gantry legs
   mug: [-8.56, 1.0, 5.15, 'office'], // Camille Moreau, on the coffee counter by the west wall
   rack7: [-4, 1.7, 2.13, 'basement'], // Sven Lindqvist, faces +z
+  b22sign: [3.4, 1.15, -9.3, 'outside'], // Felicidad Santos, small line on B22's monument sign (west face, towards the square)
   // batch 2
   rvposter: [-1.08, 1.28, 0.66, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall)
   rangerlog: [0.0, 0.6, 0.1, 'rv'], // Kwame / Leilani / Astrid: in the table drawer, visible once flags.rvDrawer is set
