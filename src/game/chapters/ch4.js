@@ -3,6 +3,7 @@ import { G } from '../store.js'
 import { carryBattery, cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
 import { freeText } from '../irc.js'
+import { emit } from '../events.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
 import { inList, SSH_NOTE } from '../shell.js'
@@ -55,7 +56,18 @@ export default async function chapter4() {
       await Promise.race([waitFor('tick', () => G().tab === 'irc' || inNow()), sleep(12000)])
       if (!inNow()) {
         if (G().lid) G().set({ tab: 'irc' })
-        await irc('4-1', { auto: true })
+        // user 12-09: Yao's lines wait for Enter again (auto:true made the whole exchange play by
+        // itself). The hang the EN blind run hit (already logged in, a reply still waiting) is
+        // handled here instead: a login mid-chat lets the rest of it run out on its own.
+        const o = {}
+        const chat = irc('4-1', o)
+        await Promise.race([chat, loggedIn()])
+        if (inNow()) {
+          o.auto = true
+          G().set({ suggest: null })
+          emit('sent')
+        }
+        await chat
         G().set({ away: { dimitri: true } })
         await sleep(1500)
       }
