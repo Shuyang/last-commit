@@ -16,6 +16,7 @@ import { heightAt } from './terrain.js'
 import { TreePlaques } from './TreePlaquesFable.jsx'
 import { mulberry32 } from './random.js'
 import { chainTexture, signTexture } from './textures.js'
+import { Debris as DebrisFable, LampPosts } from './StreetPropsFable.jsx'
 
 const metal = new THREE.MeshStandardMaterial({ color: '#4d4a45', roughness: 0.6, metalness: 0.7 })
 const rust = new THREE.MeshStandardMaterial({ color: '#6e4a33', roughness: 0.9, metalness: 0.3 })
@@ -340,10 +341,8 @@ export function Props({ noteHighlighted }) {
       {BENCHES.map((b, i) => (
         OLD_MODELS ? <Bench key={i} {...b} /> : <ParkBench key={i} {...b} y={heightAt(b.x, b.z)} w={1.9} tilt={0.15} seed={i + 1} />
       ))}
-      {LAMPS.map((l, i) => (
-        <Lamp key={i} {...l} />
-      ))}
-      <Debris />
+      {OLD_MODELS ? LAMPS.map((l, i) => <Lamp key={i} {...l} />) : <LampPosts />}
+      {OLD_MODELS ? <Debris /> : <DebrisFable />}
       <FallenO />
       <RVTrailer />
       <Dino />

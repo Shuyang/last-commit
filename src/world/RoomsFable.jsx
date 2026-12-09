@@ -607,9 +607,11 @@ function buildLobby(s, g, sun) {
   s.push(bx(1.4, 0.06, 4.2, P.woodDark, -1, 1.1, 0))
   ;[P.blue, P.rust, P.ochre, P.leaf].forEach((c, i) => s.push(bx(0.03, 0.8, 0.9, c, -0.385, 0.55, -1.5 + i * 1.0)))
   s.push(bx(0.3, 0.04, 4.0, P.wood, -0.25, 0.86, 0))
-  s.push(bx(0.05, 0.3, 0.5, P.charcoal, -1.25, 1.3, -1.0, [0, 0.2, 0])) // dead monitor
-  s.push(bx(0.2, 0.02, 0.3, P.greyDark, -1.25, 1.14, -1.0))
-  s.push(bx(0.3, 0.1, 0.22, P.charcoal, -1.0, 1.18, 0.2)) // desk phone
+  // dead monitor facing the receptionist's side: bezel, dark glass, neck and foot (12-09: was a bare slab)
+  for (const g of [bx(0.035, 0.34, 0.54, P.greyDark, 0, 0.26, 0), bx(0.006, 0.29, 0.49, P.tealDeep, -0.019, 0.265, 0), bx(0.03, 0.16, 0.07, P.greyDark, 0.03, 0.1, 0), bx(0.2, 0.016, 0.28, P.greyDark, 0.02, 0.008, 0), bx(0.004, 0.02, 0.05, P.greyPale, 0.019, 0.12, 0)]) s.push(xform(g, { rot: [0, 0.2, 0], pos: [-1.25, 1.13, -1.0] }))
+  // desk phone: wedge base, handset in its cradle, keypad, a curl of cord
+  for (const g of [bx(0.22, 0.05, 0.24, P.greyPale, 0, 0.025, 0, [0, 0, 0.12]), bx(0.05, 0.035, 0.22, P.greyDark, -0.075, 0.07, 0, [0, 0, 0.12]), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, -0.09), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, 0.09), bx(0.1, 0.006, 0.12, P.charcoal, 0.04, 0.062, 0.02, [0, 0, 0.12]), bx(0.1, 0.02, 0.05, P.tealPale, 0.04, 0.066, -0.08, [0, 0, 0.12])]) s.push(xform(g, { rot: [0, -0.3, 0], pos: [-1.0, 1.13, 0.2] }))
+  for (let i = 0; i < 6; i++) s.push(cy(0.012, 0.012, P.greyDark, -1.12 - i * 0.012, 1.14, 0.32 + i * 0.018, 6))
   s.push(cy(0.07, 0.16, P.tealPale, -0.9, 1.21, -0.5, 8)) // pen pot
   s.push(bx(0.5, 0.05, 0.12, P.cream, -0.8, 1.155, 1.75)) // "sign in" tent card
   chair(s, -2.0, -0.8, 1.2, P.greyDark)
