@@ -113,13 +113,18 @@ async function solarRepair() {
   G().set({ charging: true })
 }
 
+let edgeTalking = false // 1-9 under way: the drone waits for it to end
 async function edgeOfWifi() {
-  // 1-9: optional, at the edge of the Wi-Fi on the south walk
-  while (G().time === 'blue') {
+  // 1-9: optional, at the edge of the Wi-Fi on the walk home. Only on the way: once the supply
+  // drone has come (1-9a) Yao is home, and the RV itself sits on the edge of the signal (Shuyang
+  // 12-09: it played at the RV door after the drop)
+  while (G().time === 'blue' && !G().drop && !G().flags.supplyDrop) {
     await waitFor('tick')
     const s = G()
-    if (s.lid && s.signal === 1 && s.where === 'outside' && G().screen === 'main') {
-      await irc('1-9', { auto: false })
+    const home = Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) < 28
+    if (s.lid && s.signal === 1 && s.where === 'outside' && !home && G().screen === 'main') {
+      edgeTalking = true
+      try { await irc('1-9', { auto: false }) } finally { edgeTalking = false }
       return
     }
   }
@@ -149,7 +154,7 @@ async function supplyDrop() {
     objective('外面有动静，出去看看')
     while (G().where !== 'outside') await waitFor('tick')
   }
-  while (Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) > 20 || G().where !== 'outside') await waitFor('tick')
+  while (Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) > 20 || G().where !== 'outside' || edgeTalking) await waitFor('tick')
   objective('')
   if (G().lid) G().set({ lid: false })
   // right by the door (came out of the van): the awning would hide the drone overhead, so step
