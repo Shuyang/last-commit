@@ -284,7 +284,7 @@ export const EGG_SPOTS = {
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
   heightmarks: [8.98, 1.12, 4.75, 'office'], // Zoe, pencil marks on the east wall of the landing
   cabletag: [-2, 1.15, -1.47, 'basement'], // Giulia Romano
-  parkingspot: [-40.5, 0.17, 21.5, 'outside'], // Lorenzo Ricci, stencil on the asphalt
+  parkingspot: [-38.0, 0.17, 22.0, 'outside'], // Lorenzo Ricci, stencil on the asphalt
   pineribbon: [-5.58, 1.3, 28.47, 'outside'], // Nomvula Dlamini, ribbon faces the south walk (+x)
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door

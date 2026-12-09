@@ -205,7 +205,8 @@ const Egg = ({ art, p, rot, glow = 0.22 }) => <Decal art={art} p={p} s={SIZE[art
 const BENCH = { x: 15.4, z: -3.35 } // south side of the walk to B22, back to the lawn, facing the path (north) (moved from the gate: too many finds there)
 const KEYBOX = { x: -32.43, y: 1.4, z: 19.4 } // on the west face of B25's red stair tower, facing the old lot (moved from the guard booth)
 const RIBBON_PINE = { x: -5.91, z: 28.47, r: 0.3 }
-const LOT_STALL = { x: -40.5, z: 21.5 }
+// third stall of the east row, at its entry end: cars pulled in heading east (+x) towards the wheel stop
+const LOT_STALL = { x: -38.0, z: 22.0 }
 
 function outdoorGeo2() {
   const p = []
@@ -252,8 +253,10 @@ export function NameSpots2() {
       <Egg art="eggNorthBench" p={[9.9, 0.8, -51.792]} rot={[0, Math.PI, 0]} glow={0.14} />
       {/* 33: the vanpool captain's stall in the old lot */}
       {stencil && (
-        <mesh position={[LOT_STALL.x, 0.172, LOT_STALL.z]} rotation={[-HALF, 0, 0]}>
-          <planeGeometry args={[2.6, 0.82]} />
+        // like a real stall stencil (user 12-09): across the stall, upright for a driver pulling in,
+        // letters stretched along the stall
+        <mesh position={[LOT_STALL.x, 0.172, LOT_STALL.z]} rotation={[-HALF, -HALF, 0, 'YXZ']}>
+          <planeGeometry args={[2.3, 1.15]} />
           <meshStandardMaterial map={stencil} transparent alphaTest={0.08} roughness={1} depthWrite={false} />
         </mesh>
       )}
