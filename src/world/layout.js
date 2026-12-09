@@ -15,7 +15,7 @@ export const BUILDINGS = [
 export const PATHS = [
   { x: 0, z: 0, w: 22, d: 22 }, // central plaza
   { x: 0, z: 31, w: 5, d: 42 }, // south walk from the gate (z 52) to the plaza
-  { x: 0, z: -21.5, w: 16, d: 21 }, // the north half of Geek Square, up to B23 and the big screen (was a 5 m walk; Shuyang 12-09: one open square)
+  { x: 0, z: -21.5, w: 16.5, d: 21 }, // the north half of Geek Square, up to B23 and the big screen (was a 5 m walk; Shuyang 12-09: one open square)
   { x: -14, z: -2, w: 8, d: 4 }, // to B21
   { x: 14, z: -6, w: 8, d: 4 }, // to B22
   { x: 16, z: 12, w: 4, d: 10 }, // to B24
@@ -167,6 +167,15 @@ function propColliders() {
   for (const sx of [-1, 1]) c.push(hop(seg(GATE.x + sx * 2.5, GATE.z, GATE.x + sx * 15.5, GATE.z, 0.06)))
   for (const tx of [-1.6, 0, 1.6]) c.push(hop(seg(GATE.x + tx, GATE.z - 0.35, GATE.x + tx, GATE.z + 0.35, 0.1))) // slim, so the lanes between stay easy to walk
   c.push({ minX: GATE.x + 3.3, maxX: GATE.x + 5.5, minZ: GATE.z - 0.5, maxZ: GATE.z + 1.7 })
+  // footbridge columns, and the stair off the east bridge (chained off: nobody walks through or up it)
+  BRIDGES.forEach((br, i) => {
+    const zc = (br.z0 + br.z1) / 2 + BRIDGE_BENT[i]
+    for (const sx of [-1, 1]) c.push(seg(br.x + sx * 1.39, zc, br.x + sx * 1.39, zc, 0.3))
+  })
+  {
+    const br = BRIDGES[1], z = (br.z0 + br.z1) / 2 + BRIDGE_STAIR.z
+    c.push({ minX: br.x - 1.5 - BRIDGE_STAIR.run, maxX: br.x - 1.5, minZ: z - 0.65, maxZ: z + 0.65 })
+  }
   // white monument signs beside each entrance (BuildingsFable Entrance: local (side * 4.7, 3.4) from the atrium front)
   for (const b of BUILDINGS) {
     const a = atriumOf(b)
@@ -211,6 +220,11 @@ export const BRIDGES = [
   { x: -17.5, z0: -22, z1: -35 }, // B21 to B23
   { x: 15, z0: -22, z1: -35 }, // B22 to B23, framing the dinosaur courtyard
 ]
+
+// Each footbridge stands on a pair of columns (z local to the bridge's middle), and the east one has
+// a stair down to the edge of Geek Square: z local, run = its length west of the bridge (SkyBridgesFable).
+export const BRIDGE_BENT = [0.5, 3.4]
+export const BRIDGE_STAIR = { z: 4.6, run: 5.4 }
 
 function footprints() {
   const out = []
