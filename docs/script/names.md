@@ -58,7 +58,7 @@
 | --- | --- | --- | --- | --- |
 | 11 | RV 墙上的园区海报，右下角记号笔签名（第一章起） | `first one here. it's quiet. you'll like it.` / `— Marguerite Dubois, ranger no. 1, 2043` | Marguerite Dubois | 2043 |
 | 12 | RV 抽屉里的巡护员登记本（第一章起） | `RANGER LOG — sign when you leave` / `2043 Marguerite D.` / `2044 Kwame Mensah` / `2044 Leilani Kahale` / `2045 Astrid Nilsen` / `2046 Ian C.` / `2046 ____________` | Kwame Mensah；Leilani Kahale；Astrid Nilsen | 2044；2044；2045 |
-| 13 | RV 门后那件反光背心的领标（`rvvest`） | `GROUNDS CREW · property of Hector Salazar` | Hector Salazar | 无 |
+| 13 | RV 门边那件卡其色巡护员背心的领标（`rvvest`） | `GROUNDS CREW · property of Hector Salazar` | Hector Salazar | 无 |
 | 14 | B25 红色楼梯塔西墙上的钥匙盒（朝着 RV 那片旧停车场，第一章起） | `B25 roof key — sign out with Farid Haidari` | Farid Haidari | 无 |
 | 15 | B22 路口的长椅，刻痕（第二章起） | `Deja & Imani missed the 5:15. again.` | Deja；Imani | 无 |
 | 16 | 喷泉池底的硬币里有一枚纪念章（`coins`） | `10 YEARS · LOGOOG · Ingrid Halvorsen` | Ingrid Halvorsen | 无 |
@@ -128,7 +128,7 @@
 | Sven Lindqvist | `rack 7` |
 | Marguerite Dubois | `a poster in the RV` |
 | Kwame Mensah、Leilani Kahale、Astrid Nilsen | `the ranger log` |
-| Hector Salazar | `a hi-vis vest` |
+| Hector Salazar | `a ranger vest` |
 | Farid Haidari | `a key box at B25` |
 | Deja、Imani | `a bench by B22` |
 | Ingrid Halvorsen | `the bottom of the fountain` |

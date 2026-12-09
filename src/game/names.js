@@ -21,7 +21,7 @@ export const CATALOG = [
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],
   ['Kwame Mensah', 'the ranger log', 2044], ['Leilani Kahale', 'the ranger log', 2044], ['Astrid Nilsen', 'the ranger log', 2045],
-  ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
+  ['Hector Salazar', 'a ranger vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
   ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench in Geek Square', 2014], ['Soo-ah Han', 'the plant guide'],
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],

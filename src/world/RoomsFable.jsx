@@ -354,9 +354,9 @@ function buildRV(s, g, sun) {
   const Z = d / 2
   // lino floor: two-tone checks down the aisle, a rug by the bed
   for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) s.push(quad(0.55, 0.6, P.tan, -X + 0.275 + j * 0.55, 0.006, -Z + 0.31 + i * 0.6))
-  s.push(quad(0.9, 1.5, P.rust, 0.1, 0.012, -1.6))
-  s.push(quad(0.7, 1.3, P.ochre, 0.1, 0.014, -1.6))
-  s.push(quad(0.5, 1.1, P.rust, 0.1, 0.016, -1.6))
+  s.push(quad(0.62, 1.5, P.rust, 0.15, 0.012, -1.6))
+  s.push(quad(0.48, 1.3, P.ochre, 0.15, 0.014, -1.6))
+  s.push(quad(0.34, 1.1, P.rust, 0.15, 0.016, -1.6))
   // wood wainscot and a trim line on both long walls
   for (const sx of [-1, 1]) {
     s.push(bx(0.02, 0.85, d, P.wood, sx * (X - 0.012), 0.425, 0))
@@ -389,34 +389,35 @@ function buildRV(s, g, sun) {
   sun.push(quad(0.5, 0.9, '#ffd9a0', 0.35, 0.02, -1.5, 0.3))
 
   // the bed (user 12-07: a real bed, not a fold-down bench): base with drawer fronts, mattress,
-  // sheet turned down, striped blanket, pillow at the back-window end. Same footprint and height as before.
-  s.push(bx(0.6, 0.4, 2.6, P.wood, -0.8, 0.2, -2.3))
+  // sheet turned down, striped blanket, pillow at the back-window end.
+  // user 12-09: widened to a 0.9 m single (x -1.1 .. -0.2) so it clearly sleeps an adult.
+  s.push(bx(0.9, 0.4, 2.6, P.wood, -0.65, 0.2, -2.3))
   // (the three drawer fronts and the table drawer are RVDrawers: they slide)
-  s.push(bx(0.6, 0.13, 2.58, P.cream, -0.8, 0.465, -2.3)) // mattress
-  s.push(bx(0.61, 0.02, 2.59, P.tealPale, -0.8, 0.41, -2.3)) // piping
-  s.push(bx(0.59, 0.02, 0.62, P.paper, -0.8, 0.54, -3.25)) // sheet at the head
+  s.push(bx(0.9, 0.13, 2.58, P.cream, -0.65, 0.465, -2.3)) // mattress
+  s.push(bx(0.91, 0.02, 2.59, P.tealPale, -0.65, 0.41, -2.3)) // piping
+  s.push(bx(0.89, 0.02, 0.62, P.paper, -0.65, 0.54, -3.25)) // sheet at the head
   // blanket: broad stripes across the bed from the foot up to the turned-down sheet, hanging over the aisle side
   const stripes = [P.rust, P.cream, P.teal, P.ochre, P.cream, P.rust, P.tealDeep, P.cream, P.ochre, P.rust, P.cream, P.teal]
   stripes.forEach((c, i) => {
     const z = -1.03 - i * 0.158 - 0.079
-    s.push(bx(0.6, 0.035, 0.158, c, -0.8, 0.55, z))
-    s.push(bx(0.02, 0.16, 0.158, c, -0.492, 0.475, z))
+    s.push(bx(0.9, 0.035, 0.158, c, -0.65, 0.55, z))
+    s.push(bx(0.02, 0.16, 0.158, c, -0.192, 0.475, z))
   })
-  s.push(bx(0.6, 0.05, 0.14, P.paper, -0.8, 0.565, -2.99)) // the sheet folded back over the blanket
-  s.push(bx(0.02, 0.1, 0.14, P.paper, -0.492, 0.52, -2.99))
+  s.push(bx(0.9, 0.05, 0.14, P.paper, -0.65, 0.565, -2.99)) // the sheet folded back over the blanket
+  s.push(bx(0.02, 0.1, 0.14, P.paper, -0.192, 0.52, -2.99))
   // pillow in its case, dented; a cushion against the wall; a book face down; a wool hat
-  s.push(bx(0.46, 0.1, 0.34, P.paper, -0.82, 0.6, -3.32, [0.06, 0.08, 0]))
-  s.push(bx(0.4, 0.04, 0.28, P.cream, -0.82, 0.655, -3.32, [0.06, 0.08, 0]))
+  s.push(bx(0.62, 0.1, 0.36, P.paper, -0.66, 0.6, -3.32, [0.06, 0.08, 0]))
+  s.push(bx(0.54, 0.04, 0.3, P.cream, -0.66, 0.655, -3.32, [0.06, 0.08, 0]))
   s.push(bx(0.1, 0.3, 0.34, P.orange, -1.0, 0.72, -2.55, [0, 0, 0.25]))
   s.push(bx(0.02, 0.2, 0.24, P.ochre, -0.945, 0.73, -2.55, [0, 0, 0.25]))
-  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.7, 0.578, -1.9, [0, 0.4, 0.5]))
-  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.72, 0.578, -1.82, [0, 0.4, -0.5]))
-  s.push(bl(0.085, P.rust, -0.85, 0.6, -1.3, [1, 0.6, 1]))
-  s.push(bl(0.03, P.cream, -0.85, 0.66, -1.3))
+  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.5, 0.578, -1.9, [0, 0.4, 0.5]))
+  s.push(bx(0.2, 0.012, 0.14, P.tealDeep, -0.52, 0.578, -1.82, [0, 0.4, -0.5]))
+  s.push(bl(0.085, P.rust, -0.7, 0.6, -1.3, [1, 0.6, 1]))
+  s.push(bl(0.03, P.cream, -0.7, 0.66, -1.3))
   // slippers on the rug, fairy lights under the shelf
   for (const [dx, r] of [[0, 0.2], [0.13, -0.1]]) {
-    s.push(bx(0.09, 0.03, 0.22, P.sage, -0.25 + dx, 0.03, -1.9, [0, r, 0]))
-    s.push(bx(0.095, 0.05, 0.11, P.leaf, -0.25 + dx - Math.sin(r) * 0.05, 0.055, -1.95, [0, r, 0]))
+    s.push(bx(0.09, 0.03, 0.22, P.sage, 0.05 + dx, 0.03, -1.9, [0, r, 0]))
+    s.push(bx(0.095, 0.05, 0.11, P.leaf, 0.05 + dx - Math.sin(r) * 0.05, 0.055, -1.95, [0, r, 0]))
   }
   for (let i = 0; i < 9; i++) {
     const z = -3.4 + i * 0.27
@@ -484,9 +485,9 @@ function buildRV(s, g, sun) {
     s.push(bx(0.24, 0.09, 0.1, P.woodDark, X - 0.2, 0.045, dz, [0, 0.15, 0]))
     s.push(bx(0.1, 0.22, 0.1, P.woodDark, X - 0.13, 0.15, dz, [0, 0.15, 0]))
   }
-  // hooks by the door: the vest hangs on one (Rooms.jsx), a coat and a lamp on the others
+  // hooks by the door: only the vest hangs here (Rooms.jsx); the jacket that covered the door is gone (user 12-09)
   s.push(bx(0.03, 0.06, 1.0, P.woodDark, X - 0.02, 1.8, 1.05))
-  for (const z of [0.42, 0.95, 1.45]) s.push(bx(0.05, 0.04, 0.02, P.greyDark, X - 0.045, 1.8, z))
+  for (const z of [0.95, 1.45]) s.push(bx(0.05, 0.04, 0.02, P.greyDark, X - 0.045, 1.8, z))
 
   // front end: a work shelf across the nose with maps, radio, tools and a plant
   s.push(bx(w, 0.05, 0.7, P.wood, 0, 0.8, Z - 0.35))
@@ -1075,7 +1076,7 @@ const DRAWERS = [
     extra: { flagGone: 'tapeTaken', geo: () => fuse(tapeRoll(P.blue, -0.08, -0.042, -0.04), { jitter: 0.03, seed: 5 }) },
   },
   {
-    flag: 'rvBenchA', pos: [-0.49, 0.2, -3.15], travel: 0.42,
+    flag: 'rvBenchA', pos: [-0.19, 0.2, -3.15], travel: 0.42,
     geo: () => tray(0.74, 0.26, 0.5, (o, y) => {
       // bedding: a folded blanket in stripes, a spare pillowcase
       for (let i = 0; i < 4; i++) o.push(bx(0.4, 0.035, 0.3, i % 2 ? P.cream : P.rust, -0.26, y + 0.018 + i * 0.035, -0.17))
@@ -1084,7 +1085,7 @@ const DRAWERS = [
     }),
   },
   {
-    flag: 'rvBenchB', pos: [-0.49, 0.2, -2.3], travel: 0.42,
+    flag: 'rvBenchB', pos: [-0.19, 0.2, -2.3], travel: 0.42,
     geo: () => tray(0.74, 0.26, 0.5, (o, y) => {
       // the pantry: tins, cup noodles, a camping pot
       ;[[P.rust, -0.1, -0.27], [P.teal, -0.2, -0.27], [P.ochre, -0.3, -0.27], [P.rust, -0.15, -0.18], [P.sage, -0.25, -0.18]].forEach(([c, x, z]) => {
@@ -1096,7 +1097,7 @@ const DRAWERS = [
     }),
   },
   {
-    flag: 'rvBenchC', pos: [-0.49, 0.2, -1.45], travel: 0.42,
+    flag: 'rvBenchC', pos: [-0.19, 0.2, -1.45], travel: 0.42,
     geo: () => tray(0.74, 0.26, 0.5, (o, y) => {
       // what the last ranger left: a flashlight, cards, a paperback, a coil of cord
       o.push(lying(0.022, 0.15, P.charcoal, -0.14, y, -0.24, 0.3), lying(0.03, 0.04, P.ochre, -0.115, y - 0.006, -0.16, 0.3))

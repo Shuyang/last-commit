@@ -10,6 +10,7 @@ import { BasementDecor, DESKTOP, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOM
 import { OfficeLight } from './OfficeLightFable.jsx'
 import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from './OfficePropsFable.jsx'
 import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
+import { RVWindows } from './RVWindowsFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -26,7 +27,7 @@ const box = (where, x, z, w, d) => {
 }
 
 export const ROOM_COLLIDERS = {
-  rv: [box('rv', -0.8, -2.3, 0.6, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
+  rv: [box('rv', -0.65, -2.3, 0.9, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
   lobby: [box('lobby', -1, 0, 1.4, 4.2), box('lobby', 3, -3.5, 3.5, 1.2)],
   basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62)],
   office: [
@@ -61,6 +62,9 @@ function Panel({ p, s, lines, opts, rot = [0, 0, 0], glow = 1, art }) {
     </mesh>
   )
 }
+
+const QS = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams()
+const PAINTED_WIN = OLD || QS.has('paintedwin') || QS.has('test')
 
 // Four walls, a floor and a ceiling. Walls cast shadows so the sun can't get in.
 function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, lightRef, children }) {
@@ -108,9 +112,15 @@ function RVInterior() {
   return (
     <Shell room={room} wall="#ddc9a7" floor="#877052" ceil="#eadbc0" light="#ffcf91" li={time === 'night' ? 2.3 : 4.4}>
       {/* windows with check curtains */}
-      <Window p={[-1.04, 1.5, -1.6]} s={[1.2, 0.6]} rot={[0, Math.PI / 2, 0]} />
-      <Window p={[1.04, 1.5, 1.6]} s={[1.0, 0.6]} rot={[0, -Math.PI / 2, 0]} />
-      <Window p={[0, 1.4, -3.64]} s={[1.0, 0.5]} />
+      {/* the panes show the real campus outside, with leaf shadows on the glass (RVWindowsFable);
+          ?oldmodels and ?paintedwin keep the flat painted panes */}
+      {PAINTED_WIN ? (
+        <>
+          <Window p={[-1.04, 1.5, -1.6]} s={[1.2, 0.6]} rot={[0, Math.PI / 2, 0]} />
+          <Window p={[1.04, 1.5, 1.6]} s={[1.0, 0.6]} rot={[0, -Math.PI / 2, 0]} />
+          <Window p={[0, 1.4, -3.64]} s={[1.0, 0.5]} />
+        </>
+      ) : <RVWindows />}
       {!OLD && <RVDecor />}
       {OLD && (
         <>
@@ -144,7 +154,7 @@ function RVInterior() {
           </mesh>
         </>
       )}
-      {/* hi-vis vest on a hook */}
+      {/* the ranger vest on its hook */}
       {OLD ? <B p={[1.02, 1.45, 1.0]} s={[0.06, 0.6, 0.45]} c="#d8f03a" e="#556010" ei={0.3} /> : <RVHooks />}
       {/* things taped up by the rangers (new look only) */}
       {!OLD && <RVNames />}

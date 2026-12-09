@@ -61,7 +61,7 @@ function canvas(cw, ch, draw) {
 }
 
 // leaf shadow: white = light, dark blobs = leaf clusters (soft; the shader cuts them to flat shapes)
-const leafTex = () =>
+export const leafTex = () =>
   canvas(256, 256, (g, cw, ch) => {
     const r = mulberry32(23)
     g.fillStyle = '#fff'

@@ -117,7 +117,7 @@ export function registerThings() {
     thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => s.chapter === 1 && !!s.flags.supplyOpen, text: () => examine('1-9a', '打开补给箱') })
   }
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, size: [0.4, 2.0, 1.0], /* door height: no looking down to leave */ prompt: '出去', onUse: () => exitRoom('rv') })
-  thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.8, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张窄床，叠着一条条纹毯子。'] })
+  thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.65, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张单人床，叠着一条条纹毯子。'] })
   // drawers slide open (RVDrawers in RoomsFable.jsx reads the flags); a second use shuts them
   // `open` = where the pulled-out drawer's front panel is, so 关上 is aimed at the front and what lies
   // inside (the ranger log) stays reachable (user 12-07: the log hid the open table drawer)
@@ -134,10 +134,10 @@ export function registerThings() {
     G().flag('tapeTaken')
     await popup(['几卷电工胶带，一把螺丝刀，一包没开封的电池（型号不对）。', '拿了一卷电工胶带。'])
   }
-  drawer('rvbench1', 'rvBenchA', -0.4, 0.3, -3.15, ['一条叠好的条纹毯子，一个备用枕套。有樟脑丸的味道。'])
-  drawer('rvbench2', 'rvBenchB', -0.4, 0.3, -2.3, ['几个罐头，两桶泡面，一口露营锅。罐头的保质期还有很多年。'])
-  drawer('rvbench3', 'rvBenchC', -0.4, 0.3, -1.45, ['一支手电筒，一副扑克牌，一本翻旧了的平装书，一卷橙色的绳子。', '上一任看护人留下的。'])
-  thing({ id: 'rvvest', where: 'rv', pos: rp('rv', 1.0, 1.45, 1.0), range: 1.6, prompt: '看背心', text: ['一件荧光背心。背后印着：HISTORIC SITE RANGER · VOLUNTEER'] })
+  drawer('rvbench1', 'rvBenchA', -0.1, 0.3, -3.15, ['一条叠好的条纹毯子，一个备用枕套。有樟脑丸的味道。'])
+  drawer('rvbench2', 'rvBenchB', -0.1, 0.3, -2.3, ['几个罐头，两桶泡面，一口露营锅。罐头的保质期还有很多年。'])
+  drawer('rvbench3', 'rvBenchC', -0.1, 0.3, -1.45, ['一支手电筒，一副扑克牌，一本翻旧了的平装书，一卷橙色的绳子。', '上一任看护人留下的。'])
+  thing({ id: 'rvvest', where: 'rv', pos: rp('rv', 1.0, 1.45, 1.0), range: 1.6, prompt: '看背心', text: ['一件卡其色的巡护员背心。胸口的布章上绣着：HISTORIC SITE RANGER · VOLUNTEER'] })
   thing({ id: 'rvprism', where: 'rv', pos: rp('rv', -0.6, 0.8, 0.1), range: 1.6, prompt: '拿起 Prismbook', when: (s) => !s.hasPrism })
   thing({
     id: 'ladder', pos: DOORS.rvLadder, range: 2.4, prompt: '爬上车顶',

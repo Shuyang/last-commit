@@ -49,7 +49,7 @@ function SkyDome() {
   const ref = useRef()
   useFrame(({ camera }) => ref.current && ref.current.position.copy(camera.position))
   return (
-    <mesh ref={ref} material={mat} renderOrder={-1} frustumCulled={false}>
+    <mesh ref={ref} name="lc-follow-sky" material={mat} renderOrder={-1} frustumCulled={false}>
       <sphereGeometry args={[300, 32, 16]} />
     </mesh>
   )
@@ -240,13 +240,17 @@ function target(time, smoke, where) {
   }
 }
 
+// the fog density outdoors right now, whatever room the player is in (RVWindowsFable renders the
+// campus into the RV's windows while the scene itself is on the thin indoor fog)
+export const outdoorFogDensity = (time, smoke) => target(time, smoke, 'outside').density
+
 // A transparent sphere around the camera that tints everything far away (sky, hills,
 // distant campus): night darkness and smoke haze in one cheap layer.
 function Veil({ mat }) {
   const ref = useRef()
   useFrame(({ camera }) => ref.current && ref.current.position.copy(camera.position))
   return (
-    <mesh ref={ref} material={mat} renderOrder={5} frustumCulled={false}>
+    <mesh ref={ref} name="lc-follow-veil" material={mat} renderOrder={5} frustumCulled={false}>
       <sphereGeometry args={[120, 24, 12]} />
     </mesh>
   )
