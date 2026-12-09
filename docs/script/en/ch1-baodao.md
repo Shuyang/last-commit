@@ -35,6 +35,12 @@ I just like fixing old things.
 【可交互：看立牌】
 > The sign says Logog.
 
+【可交互：看立牌背面】
+> There's another sign on the back. The paint is nearly gone.
+> Moon Macrosystems
+> THE NETWORK IS THE COMMUTE
+> Mountain Park, CA · Est. 1994
+
 【可交互：看地上的 o】
 > A letter. Heavy. It won't budge.
 

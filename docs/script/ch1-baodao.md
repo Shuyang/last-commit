@@ -63,6 +63,12 @@ I just like fixing old things.
 【可交互：看立牌】
 > 标牌上写着 Logog。
 
+【可交互：看立牌背面】
+> 背面还有一块招牌，漆快掉光了。
+> Moon Macrosystems
+> THE NETWORK IS THE COMMUTE
+> Mountain Park, CA · Est. 1994
+
 【可交互：看地上的 o】
 > 一个字母。很重，搬不动。
 
