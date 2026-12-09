@@ -426,7 +426,7 @@ function Office() {
   const room = ROOMS.office
   const light = useRef()
   return (
-    <Shell room={room} wall="#e0dbd0" floor="#7f8b8f" li={6} hole={OLD ? null : OFFICE_STAIR} lightRef={light}>
+    <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} hole={OLD ? null : OFFICE_STAIR} lightRef={light}>
       {OLD ? <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} /> : <OfficeLight pointLight={light} />}
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}

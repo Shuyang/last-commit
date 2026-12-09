@@ -649,8 +649,8 @@ function buildOffice(s, g, sun) {
   const { w, d, h } = ROOMS.office
   const X = w / 2
   const Z = d / 2
-  // carpet tiles in two blues with a walkway band down the middle
-  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i * 3 + j * 5) % 4 === 0) s.push(quad(2, 2, P.tealDeep, -X + 1 + i * 2, 0.005, -Z + 1 + j * 2))
+  // carpet tiles in two warm greys (like the reference photo) with a walkway band down the middle
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i * 3 + j * 5) % 4 === 0) s.push(quad(2, 2, '#5e5a4e', -X + 1 + i * 2, 0.005, -Z + 1 + j * 2))
   s.push(quad(w - 2.4, 1.3, P.sand, -1.2, 0.007, 0.1))
   // ceiling grid with lit and dead panels; a couple of tiles have dropped
   for (let x = -8; x <= 8; x += 2) s.push(bx(0.05, 0.03, d, P.greyPale, x, h - 0.015, 0))
