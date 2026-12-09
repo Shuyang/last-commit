@@ -116,7 +116,7 @@ function lettersTexture(label, color) {
 // who is inside, the way in. Sun-bleached and rain-streaked like every outdoor sign.
 const TENANTS = {
   B21: ['Visitor Lobby', 'Badging · Mail Room'],
-  B22: ['Café B22', 'Fitness · Micro-kitchens'],
+  B22: ["Fe's Kitchen", 'Fitness · Micro-kitchens'],
   B23: ['Engineering', 'Human Voices · Server Room'],
   B25: ['Facilities', 'Shuttle Dispatch'],
 }

@@ -508,8 +508,8 @@ export const GAGS = {
     g.strokeStyle = '#8a6a44'
     g.lineWidth = 14
     g.strokeRect(7, 7, 426, 586)
-    T(g, 'CAFÉ B22', 220, 78, 46, '#f1e6cf', { font: HAND, weight: '700' })
-    T(g, 'this week', 220, 112, 22, '#b9c9a8', { font: HAND })
+    T(g, "FE'S KITCHEN", 220, 78, 46, '#f1e6cf', { font: HAND, weight: '700', maxW: 380 })
+    T(g, 'B22 · this week', 220, 112, 22, '#b9c9a8', { font: HAND })
     const days = [['MON', 'Chicken'], ['TUE', 'Chicken (tikka)'], ['WED', 'Wellness chicken'], ['THU', 'Chicken, deconstructed'], ['FRI', "Chef's surprise*"]]
     days.forEach(([d, m], i) => {
       const y = 180 + i * 68
