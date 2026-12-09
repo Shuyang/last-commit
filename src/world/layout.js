@@ -27,7 +27,7 @@ export const PATHS = [
 
 // The dinosaur skeleton "老丹" stands in the courtyard between B22 and B23.
 export const DINO = { x: 22, z: -29.5 }
-// Lin Yao's home for the summer: an old RV trailer parked at the edge of the lot.
+// Yao Xu's home for the summer: an old RV trailer parked at the edge of the lot.
 export const RV = { x: -45, z: 26, rot: 0.08 }
 
 export const PLAZA_RADIUS = 11
@@ -69,7 +69,7 @@ export const LAMPS = [
   { x: 3, z: 46, tilt: 0 },
 ]
 
-// The south gate where the shuttle drops Lin Yao off (and where chapter 6 can end).
+// The south gate where the shuttle drops Yao Xu off (and where chapter 6 can end).
 export const GATE = { x: 0, z: 50 }
 
 // Wi-Fi access points live on lamp posts. state comes from the store (aps[id]).

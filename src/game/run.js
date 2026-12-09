@@ -20,6 +20,12 @@ const KEY = 'lastcommit.save'
 export function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY))
+    // saves from before the old names left the code (12-08): repo.todo 'priya' → 'asha', repo.linyao → repo.self
+    const r = s?.snap?.repo
+    if (r) {
+      if (r.todo === 'priya') r.todo = 'asha'
+      if ('linyao' in r) { r.self = r.linyao; delete r.linyao }
+    }
     // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
     // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
     if (s && (s.v || 2) < 3 && s.chapter === 5 && s.section > 0) {

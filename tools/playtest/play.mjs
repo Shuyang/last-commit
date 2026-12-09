@@ -21,7 +21,7 @@ const hooks = (clear) => p.evaluate(([ch, clear]) => {
     window.__mc = s.messages.length
     if (s.objective !== lastObj) { lastObj = s.objective; window.__log.push('OBJ ' + s.objective) }
     if (s.popup) { window.__log.push('POPUP ' + s.popup.lines.join(' / ').slice(0, 120)); s.set({ popup: null }); emit('popupClosed') }
-    if (s.screen === 'ldap' && !window.__ldapBusy) { window.__ldapBusy = true; setTimeout(() => { emit('ldap', window.__ldapN = (window.__ldapN ? 'tester' : 'linyao')); window.__ldapBusy = false }, 300) }
+    if (s.screen === 'ldap' && !window.__ldapBusy) { window.__ldapBusy = true; setTimeout(() => { emit('ldap', window.__ldapN = (window.__ldapN ? 'tester' : 'yao')); window.__ldapBusy = false }, 300) }
     if (window.__auto && s.suggest) emit('sent')
     if (window.__auto && s.choice) { const o = s.choice.options[window.__pick || 0] || s.choice.options[0]; window.__log.push('CHOSE ' + o.text); s.choice.resolve(o.key) }
   }, 150)

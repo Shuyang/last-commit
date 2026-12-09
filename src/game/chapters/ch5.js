@@ -73,7 +73,7 @@ export default async function chapter5() {
         out('')
         out(block('5-14b', 0))
         const k1 = await termChoose('这一行怎么办？', opt(c1))
-        G().set({ repo: { ...G().repo, todo: ['priya', 'keep', 'delete'][k1] } })
+        G().set({ repo: { ...G().repo, todo: ['asha', 'keep', 'delete'][k1] } })
         if (k1 === 0) out("+# Asha's already up there. she always was")
         if (k1 === 2) out('-# TODO: me  —A')
         let asked = false
@@ -96,7 +96,7 @@ export default async function chapter5() {
         G().set({ repo: { ...G().repo, dimitri: k2 === 0 } })
         if (k2 === 0) out('+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
         const k3 = await termChoose('要不要加上许遥自己？', opt(c3))
-        G().set({ repo: { ...G().repo, linyao: k3 === 0 } })
+        G().set({ repo: { ...G().repo, self: k3 === 0 } })
         if (k3 === 0) out('+' + humanRow('Yao Xu', G().nick, 2046))
         out(':wq')
         out(`"humans.txt" written`)
@@ -430,8 +430,8 @@ export function commitLine(done, given = null) {
         G().termPrint('".git/COMMIT_EDITMSG" 1L written')
       }
       const r = G().repo || {}
-      const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.linyao ? 1 : 0) + (r.todo === 'priya' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
-      const del = (r.todo === 'priya' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
+      const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.self ? 1 : 0) + (r.todo === 'asha' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
+      const del = (r.todo === 'asha' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
       const hash = (block('5-15', 2).match(/\[main (\w+)\]/) || [])[1] || 'a7c04d6'
       G().termPrint(`[main ${hash}] ${msg}`)
       G().termPrint(` 2 files changed, ${ins} insertions(+), ${del} deletions(-)`)
