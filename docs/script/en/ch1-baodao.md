@@ -307,6 +307,15 @@ users: ranger-bot, dimitri (away)
 > Chicken, still warm. A bottle of water. An apple.
 > Printed inside the lid: `Meal 1 of 1 · Chicken`
 
+【可交互：打开补给箱（之后每天）】
+> Chicken. A bottle of water. An apple.
+
+【可交互：打开补给箱（有烟的日子）】
+> Chicken. A bottle of water. And a box of N95 masks.
+
+【可交互：看补给箱（无人机停飞的日子）】
+> Empty. The smoke's too thick; the supply drones aren't flying.
+
 ## 1-10 Night
 
 ```

@@ -15,6 +15,8 @@ import { droneHum } from '../game/audio.js'
 // The drone is the same courier as the ones in the outside lanes (DroneFable.jsx, the one drone
 // look); the box is its orange parcel, at the same scale, so the far ones read as the same service.
 
+import { boxHere, boxOpen } from '../game/supply.js'
+
 export const SUPPLY_BOX = [-40.9, 26.3] // on the doorstep of the RV (DOORS.rv), just past the awning's edge so the cable clears it
 const g0 = () => heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1])
 const HOVER = 4.3 // body height over the ground while the box goes down
@@ -196,8 +198,8 @@ export function SupplyDrop() {
   const clouds = useGame((s) => !!s.cloudShot)
   const lunch = useGame((s) => s.lunchShot)
   const drop = useGame((s) => s.drop)
-  const landed = useGame((s) => s.chapter === 1 && !!s.flags.supplyDrop)
-  const opened = useGame((s) => !!s.flags.supplyOpen)
+  const landed = useGame(boxHere)
+  const opened = useGame(boxOpen)
   const drone = useRef()
   const crate = useRef()
   const cable = useRef()
