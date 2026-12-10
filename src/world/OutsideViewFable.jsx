@@ -15,8 +15,8 @@ import { leafTex } from './OfficeLightFable.jsx'
 // version used a still cube map per pane: fine for far views, flat for anything close by).
 // Cost: one extra draw of the outdoors at reduced size per frame (every other frame on touch),
 // and only while a pane is on screen. Whatever of the real building would stand in the way is
-// cut for that draw: `cut` is a uniform its materials test (RVFable), `hide` a set of materials
-// switched off (the glass of the office block, BuildingsFable).
+// cut for that draw: `cut` is a uniform its materials test (the trailer body in RVFable, B23's own
+// window glass in BuildingsFable); `hide` can name materials to switch off altogether.
 // On top of the view the panes can carry soft leaf shadows and a film of dust.
 
 const QS = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams()
@@ -24,8 +24,9 @@ const QS_NOLEAF = QS.has('noleaf')
 const SCALE = IS_TOUCH ? 0.5 : 0.75
 const EVERY = IS_TOUCH ? 2 : 1
 
-// materials that must not be drawn into an office view (registered by whoever owns them)
-export const OFFICE_VIEW_HIDE = new Set()
+// set to 1 while the B23 office's view is drawn: B23's own glass (painted sky, seen from both sides)
+// is cut away so the eye inside can see out; every other building keeps its windows
+export const OFFICE_CUT = { value: 0 }
 
 const paneMat = (U) =>
   new THREE.ShaderMaterial({

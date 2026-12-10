@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { SkyBridges } from './SkyBridgesFable.jsx'
 import { atriumOf, BRIDGES, BUILDINGS, FLOOR_H } from './layout.js'
-import { OFFICE_VIEW_HIDE } from './OutsideViewFable.jsx'
+import { OFFICE_CUT } from './OutsideViewFable.jsx'
 import { mulberry32 } from './random.js'
 import { seamTexture, vineTexture } from './textures.js'
 import { BuildingVines } from './VinesFable.jsx'
@@ -269,6 +269,26 @@ function usePanes() {
   }, [])
 }
 
+const B23_BOX = (() => {
+  const b = BUILDINGS.find((x) => x.id === 'B23')
+  return [b.x - b.w / 2 - 0.3, b.x + b.w / 2 + 0.3, b.z - b.d / 2 - 0.3, b.z + b.d / 2 + 0.3].map((v) => v.toFixed(2))
+})()
+function cutB23Glass(sh) {
+  sh.uniforms.uLcCut = OFFICE_CUT
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+    .replace('#include <project_vertex>', `#include <project_vertex>
+      vec4 lcW = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        lcW = instanceMatrix * lcW;
+      #endif
+      vLcW = (modelMatrix * lcW).xyz;`)
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;\nuniform float uLcCut;')
+    .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      if (uLcCut > 0.5 && vLcW.x > ${B23_BOX[0]} && vLcW.x < ${B23_BOX[1]} && vLcW.z > ${B23_BOX[2]} && vLcW.z < ${B23_BOX[3]}) discard;`)
+}
+
 function Panes() {
   const { panes, frames } = usePanes()
   const ref = useRef()
@@ -310,8 +330,8 @@ function Panes() {
     </instancedMesh>
     <instancedMesh ref={ref} args={[undefined, undefined, panes.length]} castShadow={false} receiveShadow>
       <planeGeometry args={[PANE_W, PANE_H]} />
-      {/* from inside the B23 office this glass would be a wall of painted sky: OutsideViewFable switches it off for that draw */}
-      <meshStandardMaterial ref={(m) => { if (m) OFFICE_VIEW_HIDE.add(m) }} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
+      {/* from inside the B23 office this glass would be a wall of painted sky: B23's panes are cut away while OutsideViewFable draws that view */}
+      <meshStandardMaterial onBeforeCompile={cutB23Glass} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
     </instancedMesh>
     </>
   )
