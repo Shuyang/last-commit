@@ -236,7 +236,7 @@ export default async function chapter6() {
     G().set({ face: { at: [SC.x + 3, 1.9, SC.z], stand: null, n: 1 } }) // up at the gantry, not straight overhead (playtest)
     hint('抬头。')
     objective('门口头顶上的大屏')
-    await waitUse('screenback', '看大屏背面', { replace: true })
+    await waitUse('screenback', '看大屏', { replace: true })
     await popup(examine('5-16', '大屏背面 / 那格空位'))
     // then down to the cabinet leaning on the east leg (playtest: never saw it)
     const pp = things.get('screenpanel').pos
