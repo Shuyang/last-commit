@@ -155,8 +155,10 @@ function propColliders() {
   c.push(hop(bar(-15, 9, 0.2, 3.2, 0.35)), hop(bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35)))
   // benches that aren't in BENCHES: north of B23 (StoryProps NorthBench) and on the walk to B22 (NameSpots2)
   c.push(hop(bar(9.5, -52, Math.PI, 1.9, 0.3)), hop(bar(15.4, -3.35, Math.PI, 1.9, 0.3)))
-  // the server rack lying by the north walk (Props.jsx Debris)
-  c.push(hop(bar(4.2, -19, -0.4, 2.0, 0.5)))
+  // the patio set by the B22 entrance (StreetPropsFable PatioSet at (5.0, -20.3), yaw 1.0): the table,
+  // the chair still standing and the one on its back can be hopped; the fallen parasol cannot
+  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.86, -19.53, 0.3)), hop(post(4.1, -21.15, 0.35)))
+  c.push(seg(5.2, -20.5, 5.9, -21.3, 0.15), seg(5.05, -21.5, 6.5, -20.6, 0.35))
   // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)
   for (const [x0, z0, x1, z1, up] of [[-40, 40, -10, 46, 5], [38, -30, 44, 10, 9]]) {
     const len = Math.hypot(x1 - x0, z1 - z0)
