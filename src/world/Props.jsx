@@ -16,7 +16,7 @@ import { heightAt } from './terrain.js'
 import { TreePlaques } from './TreePlaquesFable.jsx'
 import { mulberry32 } from './random.js'
 import { chainTexture, signTexture } from './textures.js'
-import { Debris as DebrisFable, LampPosts } from './StreetPropsFable.jsx'
+import { Debris as DebrisFable, LampPosts, PatioSet } from './StreetPropsFable.jsx'
 
 const metal = new THREE.MeshStandardMaterial({ color: '#4d4a45', roughness: 0.6, metalness: 0.7 })
 const rust = new THREE.MeshStandardMaterial({ color: '#6e4a33', roughness: 0.9, metalness: 0.3 })
@@ -170,8 +170,7 @@ function Debris() {
     for (let i = 0; i < 5; i++) {
       out.push({ mat: plastic, p: [-18 + rnd() * 6, 0.05, 6 + rnd() * 6], r: [0, rnd() * 3, 0], s: [0.6, 0.06, 0.4] })
     }
-    // a server rack lying on its side by the north walk
-    out.push({ mat: metal, p: [4.2, 0.35, -19], r: [0, 0.4, Math.PI / 2], s: [0.7, 2.0, 1.0] })
+    // (12-09: the server rack by the B22 entrance is gone; StreetPropsFable PatioSet stands there now)
     return out
   }, [])
   return items.map((it, i) => (
@@ -334,6 +333,7 @@ export function Props({ noteHighlighted }) {
       ))}
       {OLD_MODELS ? LAMPS.map((l, i) => <Lamp key={i} {...l} />) : <LampPosts />}
       {OLD_MODELS ? <Debris /> : <DebrisFable />}
+      {!OLD_MODELS && <PatioSet />}
       <FallenO />
       <RVTrailer />
       <Dino />

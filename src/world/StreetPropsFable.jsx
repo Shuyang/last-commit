@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import { box, fuse, paint, pipe, rod, V, xform } from './fableGeo.js'
+import { box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { LAMPS } from './layout.js'
 import { heightAt } from './terrain.js'
 import { mulberry32 } from './random.js'
 
 // Remakes of the last first-prototype props outdoors (12-09): the lamp posts, the south gate
-// (turnstiles, fence, guard booth), the server rack by the north walk, the monitors in the grass
+// (turnstiles, fence, guard booth), the monitors in the grass
 // and the moving boxes by B22. Same places and sizes as before, so colliders, terrain flats and
 // everything stuck on them (AP boxes, the note ledge, the RV graffiti, name plates) still fit.
 // One merged vertex-colour mesh each, flat poster colours, never pure black.
@@ -234,34 +234,157 @@ function deadMonitor(face) {
   p.push(xform(paint(new THREE.IcosahedronGeometry(0.06, 0), '#6c7a3a'), { scale: [1, 0.6, 0.3], pos: [face ? 0.22 : -0.22, -0.13, face ? 0.02 : -0.02] }))
   return p
 }
-// The server rack on its side by the north walk (built standing, 0.7 x 2.0 x 1.0, then laid down).
-function rackParts() {
+// A flat patch seen from both sides (canvas, leaves): three or four corners, one colour.
+function sheet(pts, color) {
+  const idx = pts.length === 3 ? [0, 1, 2, 2, 1, 0] : [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(idx.flatMap((i) => [pts[i].x, pts[i].y, pts[i].z]), 3))
+  g.computeVertexNormals()
+  return paint(g, color)
+}
+
+// ---- the patio set outside Fe's Kitchen ----------------------------------------------------
+// One of the cafeteria's terrace tables, left where it stood beside the B22 entrance: a round
+// steel bistro table on a cast foot, its parasol snapped off above the table top and lying on
+// its side with half the canvas gone, one chair still pulled out, one on its back.
+// Local space: table centre at the origin on the ground, the parasol fell towards +x.
+export const PATIO = { x: 5.0, z: -20.3, yaw: 1.0 }
+const P = {
+  paint: '#4d7f80', // terrace teal, chalky now
+  paintPale: '#7fa3a0',
+  top: '#d9d2bd',
+  canvasA: '#cf8656', // faded terracotta stripe
+  canvasADark: '#a9683f',
+  canvasB: '#e9dfc4',
+  canvasBDark: '#c9bd9c',
+  leaf: '#b98a3a',
+  moss: '#6c7a3a',
+  cup: '#ede6d2',
+}
+function bistroChair() {
   const p = []
-  const W = 0.7
-  const H = 2.0
-  const D = 1.0
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) p.push(bx(0.05, H, 0.05, C.caseDark, sx * (W / 2 - 0.025), H / 2, sz * (D / 2 - 0.025)))
-  p.push(bx(W, 0.05, D, C.caseDark, 0, 0.025, 0))
-  p.push(bx(W, 0.05, D, C.caseDark, 0, H - 0.025, 0))
-  p.push(bx(0.02, H - 0.1, D - 0.1, C.case, -W / 2 + 0.01, H / 2, 0)) // one side panel still on
-  p.push(bx(W - 0.1, H - 0.1, 0.02, C.case, 0, H / 2, -D / 2 + 0.01)) // the back door
-  // what is still racked: servers with vent grilles and handles, a few empty bays
-  const rnd = mulberry32(4)
-  for (let i = 0; i < 12; i++) {
-    const y = 0.14 + i * 0.148
-    if (i === 3 || i === 8) continue
-    const pulled = i === 6 ? 0.28 : 0
-    const c = i % 3 === 0 ? C.unitPale : C.unit
-    p.push(bx(W - 0.12, 0.125, D - 0.2, c, 0, y, 0.04 + pulled))
-    p.push(bx(W - 0.2, 0.07, 0.008, C.screen, -0.03, y, D / 2 - 0.055 + pulled))
-    for (const sx of [-1, 1]) p.push(bx(0.02, 0.08, 0.03, C.steelDark, sx * (W / 2 - 0.09), y, D / 2 - 0.045 + pulled))
-    p.push(bx(0.02, 0.02, 0.01, C.g4[Math.floor(rnd() * 4)], W / 2 - 0.13, y + 0.03, D / 2 - 0.05 + pulled))
+  const leg = (x, z, top) => rod(V(x * 1.15, 0, z * 1.15), V(x, top, z), 0.013, 0.013, C.steelDark, 5)
+  p.push(leg(-0.17, 0.17, 0.45), leg(0.17, 0.17, 0.45))
+  // back legs run on up into the back frame, leaning a little
+  for (const sx of [-1, 1]) {
+    p.push(leg(sx * 0.17, -0.17, 0.45))
+    p.push(rod(V(sx * 0.17, 0.45, -0.17), V(sx * 0.165, 0.88, -0.23), 0.013, 0.013, C.steelDark, 5))
   }
-  // cables hanging out of the back
-  for (let i = 0; i < 4; i++) {
-    const x = -0.2 + i * 0.13
-    p.push(pipe([V(x, 0.5 + i * 0.3, -D / 2 + 0.05), V(x + 0.05, 0.3 + i * 0.25, -D / 2 - 0.2), V(x - 0.1 + i * 0.08, 0.1 + i * 0.3, -D / 2 - 0.45 - i * 0.05)], 0.012, [C.g4[0], C.rust, C.g4[2], C.caseDark][i], 8, 4))
+  p.push(rod(V(-0.165, 0.88, -0.23), V(0.165, 0.88, -0.23), 0.014, 0.014, C.steelDark, 5))
+  // seat and back: painted steel slats, two gone from the seat, rust where the paint lifted
+  for (let i = 0; i < 6; i++) {
+    if (i === 4) continue
+    p.push(bx(0.05, 0.012, 0.38, i === 1 ? C.rust : i % 2 ? P.paintPale : P.paint, -0.1625 + i * 0.065, 0.456, 0))
   }
+  p.push(bx(0.38, 0.02, 0.02, C.steelDark, 0, 0.445, 0.18), bx(0.38, 0.02, 0.02, C.steelDark, 0, 0.445, -0.18))
+  for (let i = 0; i < 3; i++) p.push(bx(0.31, 0.055, 0.01, i === 2 ? P.paintPale : P.paint, 0, 0.6 + i * 0.095, -0.192 - i * 0.013, [-0.14, 0, 0]))
+  p.push(bx(0.1, 0.05, 0.004, C.rust, 0.06, 0.6, -0.185, [-0.14, 0, 0]))
+  return p
+}
+function patioParts() {
+  const p = []
+  const rnd = mulberry32(22)
+  // the table: cast foot, column, round top with a rolled rim and the parasol hole
+  p.push(cy(0.27, 0.03, C.poleDark, 0, 0.015, 0, 12, 0.25))
+  p.push(cy(0.1, 0.07, C.poleDark, 0, 0.06, 0, 10, 0.045))
+  p.push(cy(0.032, 0.64, P.paint, 0, 0.4, 0, 8))
+  p.push(cy(0.09, 0.03, C.poleDark, 0, 0.7, 0, 8, 0.16))
+  p.push(cy(0.45, 0.022, P.top, 0, 0.731, 0, 18))
+  p.push(cy(0.46, 0.03, P.paint, 0, 0.722, 0, 18, 0.455))
+  p.push(cy(0.05, 0.006, C.poleDark, 0, 0.744, 0, 8))
+  // rust blooms and a ring where a cup stood for years; dead leaves, a pad of moss, the cup itself on its side
+  for (let i = 0; i < 6; i++) {
+    const a = rnd() * 6.28
+    const r = 0.12 + rnd() * 0.26
+    p.push(xform(paint(new THREE.CircleGeometry(0.03 + rnd() * 0.05, 6), i % 2 ? C.rust : C.rustDark), { rot: [-Math.PI / 2, 0, rnd() * 3], pos: [Math.cos(a) * r, 0.7435 + i * 0.0003, Math.sin(a) * r] }))
+  }
+  p.push(xform(paint(new THREE.RingGeometry(0.035, 0.045, 10), C.rustDark), { rot: [-Math.PI / 2, 0, 0], pos: [-0.2, 0.7445, 0.18] }))
+  p.push(xform(paint(new THREE.IcosahedronGeometry(0.07, 0), P.moss), { scale: [1.3, 0.25, 1], pos: [0.2, 0.745, -0.3] }))
+  p.push(cy(0.036, 0.085, P.cup, -0.05, 0.78, -0.27, 8, 0.03, [Math.PI / 2, 0.5, 0]))
+  for (let i = 0; i < 5; i++) {
+    const a = rnd() * 6.28
+    const r = 0.1 + rnd() * 0.3
+    p.push(quad(0.07, 0.035, i % 2 ? P.leaf : C.rust, Math.cos(a) * r, 0.747, Math.sin(a) * r, rnd() * 3))
+  }
+  // the stub of the parasol pole still in its hole, splintered where it snapped
+  p.push(cy(0.021, 0.42, C.steel, 0, 0.95, 0, 7))
+  p.push(xform(paint(new THREE.ConeGeometry(0.022, 0.09, 4), C.steelDark), { rot: [0, 0, 0.5], pos: [-0.012, 1.19, 0] }))
+
+  // the parasol on its side: axis u from the broken end up to the crown; eight ribs open behind it
+  const u = V(0.93, 0.33, 0.16).normalize()
+  const e1 = V(0, 1, 0).addScaledVector(u, -u.y).normalize() // "up" across the canopy
+  const e2 = new THREE.Vector3().crossVectors(u, e1)
+  const R = 1.12
+  const DROP = 0.4
+  const N = 8
+  const dir = (i) => e1.clone().multiplyScalar(Math.cos((i / N) * 6.2832 + 0.25)).addScaledVector(e2, Math.sin((i / N) * 6.2832 + 0.25))
+  // bent ribs: the two it landed on folded under, one sprung outwards
+  const bend = { 3: [0.78, 0.22], 4: [0.7, 0.3], 5: [0.85, 0.12], 7: [1.05, -0.2] }
+  let tips = Array.from({ length: N }, (_, i) => {
+    const [k, back] = bend[i] || [1, 0]
+    return dir(i).multiplyScalar(R * k).addScaledVector(u, -DROP - back)
+  })
+  const low = Math.min(...tips.map((t) => t.y))
+  const hub = V(0, 0, 0).addScaledVector(u, 0) // set below
+  hub.set(1.42, -low + 0.015, 0.25)
+  tips = tips.map((t) => t.add(hub))
+  const end = hub.clone().addScaledVector(u, -1.12) // the snapped end, resting on the rim of the table
+  p.push(rod(end, hub, 0.021, 0.021, C.steel, 7))
+  p.push(rod(hub.clone().addScaledVector(u, -0.03), hub.clone().addScaledVector(u, 0.09), 0.045, 0.018, P.canvasADark, 8)) // crown cap
+  const runner = hub.clone().addScaledVector(u, -0.52)
+  p.push(rod(runner.clone().addScaledVector(u, -0.05), runner.clone().addScaledVector(u, 0.05), 0.034, 0.034, C.steelDark, 7))
+  tips.forEach((t, i) => {
+    p.push(rod(hub, t, 0.009, 0.007, i % 3 ? C.steelDark : C.rust, 4))
+    const mid = hub.clone().lerp(t, 0.5)
+    p.push(rod(runner, mid, 0.006, 0.006, C.steelDark, 4))
+  })
+  // canvas: wide stripes, sun-faded. Panels 0-2 and 7 still stretched, 3 a hanging rag, 6 torn to
+  // a strip along its rib; 4 and 5 are gone and leave the bare ribs
+  const panel = (i, k0 = 0, k1 = 1, sag = 0.05) => {
+    const a = tips[i]
+    const b = tips[(i + 1) % N]
+    const c = i % 2 ? P.canvasB : P.canvasA
+    const cd = i % 2 ? P.canvasBDark : P.canvasADark
+    const A0 = hub.clone().lerp(a, k0)
+    const B0 = hub.clone().lerp(b, k0)
+    const A1 = hub.clone().lerp(a, k1 * 0.86)
+    const B1 = hub.clone().lerp(b, k1 * 0.86)
+    const A2 = hub.clone().lerp(a, k1)
+    const B2 = hub.clone().lerp(b, k1)
+    // the cloth bellies in a little between its ribs
+    const belly = (m) => m.addScaledVector(u, -sag)
+    const M1 = belly(A1.clone().lerp(B1, 0.5))
+    const M2 = belly(A2.clone().lerp(B2, 0.5))
+    if (k0 === 0) p.push(sheet([hub, A1, M1], c), sheet([hub, M1, B1], c))
+    else p.push(sheet([A0, A1, M1, B0], c), sheet([B0, M1, B1], c))
+    p.push(sheet([A1, A2, M2, M1], cd), sheet([M1, M2, B2, B1], cd)) // the darker band at the hem
+    // scalloped valance
+    const down = u.clone().multiplyScalar(-0.09)
+    p.push(sheet([A2, A2.clone().lerp(M2, 0.5).add(down), M2], c), sheet([M2, M2.clone().lerp(B2, 0.5).add(down), B2], c))
+  }
+  panel(0); panel(1); panel(2, 0, 1, 0.08); panel(7, 0, 1, 0.02)
+  // 6: a strip still laced to rib 7
+  {
+    const a = tips[7]
+    const b = tips[6]
+    const q = (k, t) => hub.clone().lerp(a, k).lerp(hub.clone().lerp(b, k), t)
+    p.push(sheet([hub, q(0.55, 0), q(0.5, 0.45)], P.canvasA), sheet([q(0.55, 0), q(1, 0), q(0.9, 0.22), q(0.5, 0.45)], P.canvasA))
+  }
+  // 3: torn off its ribs, hanging from the crown onto the paving
+  {
+    const g1 = V(hub.x - 0.25, 0.45, hub.z + 0.42)
+    const g2 = V(hub.x - 0.5, 0.02, hub.z + 0.75)
+    const g3 = V(hub.x + 0.1, 0.02, hub.z + 0.95)
+    const g4 = V(hub.x + 0.12, 0.5, hub.z + 0.5)
+    p.push(sheet([hub, g1, g4], P.canvasB), sheet([g1, g2, g3, g4], P.canvasBDark))
+  }
+  // a scrap of the missing canvas on the ground, and leaves blown in under the canopy
+  p.push(sheet([V(0.5, 0.02, 0.95), V(0.95, 0.02, 1.1), V(0.85, 0.07, 1.4), V(0.45, 0.02, 1.25)], P.canvasA))
+  for (let i = 0; i < 7; i++) p.push(quad(0.08, 0.04, i % 2 ? P.leaf : C.rust, 0.9 + rnd() * 0.9, 0.02, -0.3 + rnd() * 0.9, rnd() * 3))
+
+  // chairs: one still pulled out from the table, one on its back
+  put(p, bistroChair(), [-0.72, 0, 0.3], [0, 1.9, 0])
+  put(p, bistroChair(), [0.25, 0.2, -1.05], [-Math.PI / 2 - 0.08, 0.5, 0])
   return p
 }
 export function Debris() {
@@ -286,11 +409,12 @@ export function Debris() {
       if (i === 2) put(out, deadMonitor(true), [x, y + 0.3, z], [-0.25, rnd() * 3, 0.06])
       else put(out, deadMonitor(i % 2 === 0), [x, y + 0.05 + (i % 2) * 0.03, z], [i % 2 ? -Math.PI / 2 + 0.12 : Math.PI / 2 - 0.1, rnd() * 3, 0])
     }
-    // the rack by the north walk, on its side (collider: layout.js)
-    put(out, rackParts().map((g) => xform(g, { pos: [0, -1.0, 0] })), [4.2, heightAt(4.2, -19) + 0.35, -19], [0, 0.4, Math.PI / 2])
-    // its other side panel, flat in the grass next to it
-    out.push(bx(0.9, 0.02, 1.9, C.case, 5.3, heightAt(5.3, -18.1) + 0.03, -18.2, [0, 0.4 + Math.PI / 2 + 0.2, 0.04]))
     return fuse(out, { jitter: 0.05, seed: 77 })
   }, [])
   return <mesh geometry={geo} material={mat} castShadow receiveShadow />
+}
+
+export function PatioSet() {
+  const geo = useMemo(() => fuse(patioParts(), { jitter: 0.03, seed: 22 }), [])
+  return <mesh geometry={geo} material={mat} position={[PATIO.x, heightAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]} castShadow receiveShadow />
 }
