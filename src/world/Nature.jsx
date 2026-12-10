@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { PALETTE } from '../palette.js'
-import { PATHS, ROAD, WORLD_HALF } from './layout.js'
+import { atriumOf, BUILDINGS, PATHS, ROAD, WORLD_HALF } from './layout.js'
 import { mulberry32 } from './random.js'
 import { concreteTexture, groundTexture } from './textures.js'
 import { FAR_TREES, scatter, TREES } from './vegetation.js'
@@ -648,6 +648,10 @@ function litterLeafGeometry() {
   return new THREE.ShapeGeometry(s, 3)
 }
 
+// the centre of each building's front doors (the outer face of its glass atrium)
+const DOORS = BUILDINGS.map(atriumOf).filter(Boolean).map((a) => ({ x: a.x + (a.nx * a.w) / 2, z: a.z + (a.nz * a.d) / 2 }))
+const nearDoor = (x, z, r) => DOORS.some((d) => Math.hypot(x - d.x, z - d.z) < r)
+
 const GRASS_COLORS = ['#c9a24c', '#bb8f3f', '#a9a24e', '#d8b35e', '#9a9a45', '#cf9142', '#b7ad5a']
 
 export function Grass() {
@@ -655,7 +659,8 @@ export function Grass() {
   const flowers = useMemo(() => scatter(1500, 123, { pathKeep: 0.02, radius: 50 }), [])
   if (typeof window !== 'undefined') window.__flowers = flowers
   const leaves = useMemo(() => scatter(3000, 321, { pathKeep: 1, radius: 40 }).filter((l) => l.path || l.k < 0.3), [])
-  const rocks = useMemo(() => scatter(140, 55, { pathKeep: 0.05 }), [])
+  // no boulders in front of a building's doors (one used to sit right in B21's doorway; Shuyang 12-10: remove)
+  const rocks = useMemo(() => scatter(140, 55, { pathKeep: 0.05 }).filter((r) => !nearDoor(r.x, r.z, 4)), [])
   const bladeRef = useRef()
   const flowerRef = useRef()
   const stemRef = useRef()
