@@ -347,6 +347,35 @@ function valance(s, x, y, z, width, rs) {
   }
 }
 
+// A trailer window as trailers have them (user 12-09: "mind the RV window-frame style"): one
+// radius-cornered aluminium frame clamped through the wall, a black rubber gasket inside it, and a
+// sliding half behind a centre bar with a little latch. Built facing +z, then turned to its wall;
+// the pane itself (RVWindowsFable) sits just behind, its square corners hidden by the round ones.
+const roundRect = (o, w, h, r) => {
+  const x = w / 2, y = h / 2
+  o.moveTo(-x + r, -y)
+  o.lineTo(x - r, -y); o.absarc(x - r, -y + r, r, -Math.PI / 2, 0, false)
+  o.lineTo(x, y - r); o.absarc(x - r, y - r, r, 0, Math.PI / 2, false)
+  o.lineTo(-x + r, y); o.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false)
+  o.lineTo(-x, -y + r); o.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false)
+  return o
+}
+const ring = (w, h, r, t, depth, c) => {
+  const sh = roundRect(new THREE.Shape(), w, h, r)
+  sh.holes.push(roundRect(new THREE.Path(), w - 2 * t, h - 2 * t, Math.max(0.01, r - t)))
+  return paint(new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: 5 }), c)
+}
+function rvWindowFrame(s, ww, hh, pos, ry) {
+  const put = (geo, x = 0, y = 0, z = 0) => s.push(xform(xform(geo, { pos: [x, y, z] }), { rot: [0, ry, 0], pos }))
+  put(ring(ww + 0.1, hh + 0.1, 0.12, 0.05, 0.03, P.greyPale)) // the clamp ring on the wall
+  put(ring(ww + 0.012, hh + 0.012, 0.076, 0.022, 0.022, P.charcoal)) // rubber gasket
+  put(box(0.026, hh - 0.02, 0.024, P.greyPale), 0, 0, 0.014) // centre bar of the slider
+  put(box(0.008, hh - 0.02, 0.006, P.charcoal), 0.017, 0, 0.012)
+  put(box(ww / 2 - 0.02, 0.014, 0.012, P.greyDark), ww / 4, -hh / 2 + 0.03, 0.012) // the sliding half's bottom rail
+  put(box(0.02, 0.06, 0.02, P.charcoal), 0.035, -0.04, 0.024) // latch
+  for (const dx of [-ww * 0.3, ww * 0.3]) put(box(0.03, 0.006, 0.004, P.greyDark), dx, -hh / 2 - 0.022, 0.03) // weep slots
+}
+
 function buildRV(s, g, sun) {
   const P = RV_PALETTE
   const { w, d, h } = ROOMS.rv
@@ -373,9 +402,7 @@ function buildRV(s, g, sun) {
   // window frames, sills and curtains (the glass itself is in Rooms.jsx)
   const win = (sx, z, ww, y, hh, sides = [-1, 1]) => {
     const x = sx * (X - 0.03)
-    s.push(bx(0.04, 0.05, ww + 0.12, P.greyPale, x, y + hh / 2 + 0.025, z))
-    s.push(bx(0.08, 0.04, ww + 0.16, P.woodDark, x, y - hh / 2 - 0.02, z))
-    for (const dz of [-ww / 2 - 0.03, ww / 2 + 0.03]) s.push(bx(0.04, hh, 0.05, P.greyPale, x, y, z + dz))
+    rvWindowFrame(s, ww, hh, [sx * (X - 0.002), y, z], -sx * Math.PI / 2)
     s.push(rod(V(x - sx * 0.03, y + hh / 2 + 0.08, z - ww / 2 - 0.15), V(x - sx * 0.03, y + hh / 2 + 0.08, z + ww / 2 + 0.15), 0.008, 0.008, P.greyDark, 4))
     // curtains: thin pleated cloth gathered at each side and tied back, a short valance on the rail
     for (const e of sides) curtain(s, x - sx * 0.04, y + hh / 2 + 0.07, z + e * (ww / 2 + 0.06), -e, sx, hh + 0.2)
@@ -383,9 +410,8 @@ function buildRV(s, g, sun) {
   }
   win(-1, -1.6, 1.2, 1.5, 0.6)
   win(1, 1.6, 1.0, 1.5, 0.6, [1]) // the vest hangs where the other curtain would be
-  // rear window frame
-  s.push(bx(1.12, 0.05, 0.04, P.greyPale, 0, 1.68, -Z + 0.03))
-  s.push(bx(1.12, 0.05, 0.06, P.woodDark, 0, 1.13, -Z + 0.04))
+  // rear window: the same frame, facing down the aisle
+  rvWindowFrame(s, 1.0, 0.5, [0, 1.4, -Z + 0.002], 0)
   sun.push(quad(0.5, 0.9, '#ffd9a0', 0.35, 0.02, -1.5, 0.3))
 
   // the bed (user 12-07: a real bed, not a fold-down bench): base with drawer fronts, mattress,
