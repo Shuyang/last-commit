@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { SkyBridges } from './SkyBridgesFable.jsx'
 import { atriumOf, BRIDGES, BUILDINGS, FLOOR_H } from './layout.js'
+import { OFFICE_VIEW_HIDE } from './OutsideViewFable.jsx'
 import { mulberry32 } from './random.js'
 import { seamTexture, vineTexture } from './textures.js'
 import { BuildingVines } from './VinesFable.jsx'
@@ -309,7 +310,8 @@ function Panes() {
     </instancedMesh>
     <instancedMesh ref={ref} args={[undefined, undefined, panes.length]} castShadow={false} receiveShadow>
       <planeGeometry args={[PANE_W, PANE_H]} />
-      <meshStandardMaterial map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
+      {/* from inside the B23 office this glass would be a wall of painted sky: OutsideViewFable switches it off for that draw */}
+      <meshStandardMaterial ref={(m) => { if (m) OFFICE_VIEW_HIDE.add(m) }} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
     </instancedMesh>
     </>
   )

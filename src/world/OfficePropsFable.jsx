@@ -267,7 +267,7 @@ function cartonGeo() {
   p.push(cy(0.008, 0.13, '#22424a', 0.03, 0.62, 5.6, 6, 0.008, [Math.PI / 2, 0, 1.1]))
   // loose paper that slid off the desks, a dropped lanyard, a dead ceiling tile's crumbs
   const rnd = mulberry32(19)
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 8; i++) {
     const [x, z] = [[-5, -2], [0, -2], [-5, 2.2], [0, 2.2], [5, 2.2]][i % 5]
     p.push(quad(0.21, 0.297, i % 4 === 0 ? '#e9dfc4' : '#f3ecda', x + (rnd() - 0.5) * 2.6, 0.012 + i * 0.0006, z + 0.75 + rnd() * 0.5, rnd() * 3))
   }
@@ -275,9 +275,13 @@ function cartonGeo() {
   return fuse(p, { jitter: 0.035, seed: 77 })
 }
 
-// the see-through layer: dust on every flat top, bleached carpet by the windows, a tide mark under the
-// dropped ceiling tiles, pale ghosts on the wall where frames hung, cobwebs in the corners
-const dustMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false, toneMapped: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })
+// the see-through layer: dust on every flat top, a tide mark under the dropped ceiling tiles, faint
+// ghosts on the wall where frames hung. User 12-09 found the first pass full of unnatural white shapes:
+// gone are the bleached slabs on the carpet (north windows, no sun to bleach it), the pale drifts along
+// the skirting and the cobwebs (flat white triangles in the corners).
+// (lit like everything else: as an unlit layer it stayed pale at dusk and night and its shapes read as
+// white cut-outs lying about the room, user 12-09)
+const dustMat = new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: 0.34, depthWrite: false, roughness: 1, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })
 const blot = (r, c, x, y, z, sx = 1, sz = 1, ry = 0, seg = 9, up = true) => xform(paint(new THREE.CircleGeometry(r, seg), c), { scale: [sx, sz, 1], rot: [up ? -Math.PI / 2 : Math.PI / 2, 0, ry], pos: [x, y, z] })
 function dustGeo(room) {
   const p = []
@@ -288,23 +292,17 @@ function dustGeo(room) {
   // desks: a film over the whole top, thicker drifts at the back, clean prints where things were lifted
   for (const [x, z] of [[-5, -2], [0, -2], [5, -2], [-5, 2.2], [0, 2.2], [5, 2.2]]) {
     p.push(quad(2.16, 0.96, DUST, x, DESK_TOP + 0.0015, z))
-    for (let i = 0; i < 5; i++) p.push(blot(0.16 + rnd() * 0.14, DUST, x - 0.95 + rnd() * 1.9, DESK_TOP + 0.002 + i * 0.0003, z - 0.38 + rnd() * 0.3, 1.6, 0.7, rnd() * 3))
+    for (let i = 0; i < 2; i++) p.push(blot(0.14 + rnd() * 0.1, DUST, x - 0.95 + rnd() * 1.9, DESK_TOP + 0.002 + i * 0.0003, z - 0.38 + rnd() * 0.2, 1.8, 0.5, 0, 14))
     p.push(quad(2.3, 0.07, DUST, x, 1.352, z - 0.47)) // top of the screen
   }
   // window sill, bookcase tops, the printer, the whiteboard tray
   p.push(quad(room.w - 1.8, 0.3, DUST, 0, 1.012, -Z + 0.16))
   for (const x of [-6, -3.2]) p.push(quad(1.84, 0.38, DUST, x, 1.902, Z - 0.2))
   p.push(quad(0.8, 0.6, DUST, 6.95, 1.002, -5.3))
-  // carpet: bleached where eleven summers of window light fell, darker where the roof let water in
-  for (let i = 0; i < 8; i++) p.push(xform(paint(new THREE.PlaneGeometry(1.5, 1.7 + (i % 3) * 0.5), '#e6dcc0'), { rot: [-Math.PI / 2, 0, 0.32], pos: [-7 + i * 2, 0.009, -Z + 1.6 + (i % 3) * 0.2] }))
+  // carpet: darker where the roof let water in
   for (const [x, z, r] of [[3, 4.9, 1.3], [2.3, 4.3, 0.7], [-7.6, -4.6, 0.9], [6.3, 0.3, 0.6]]) {
     p.push(blot(r, '#3a3226', x, 0.0095, z, 1.2, 0.9, r * 2, 11))
     p.push(blot(r * 0.6, '#2a241c', x + 0.1, 0.0098, z, 1.1, 0.8, r, 9))
-  }
-  // dust drifted along the skirting and into the corners
-  for (let i = 0; i < 22; i++) {
-    const south = i % 2
-    p.push(blot(0.25 + rnd() * 0.3, DUST, -X + 0.6 + rnd() * (room.w - 3), 0.0102, south ? Z - 0.25 : -Z + 0.5, 2.2, 0.5, 0))
   }
   // ceiling: rust-brown tide marks spreading from the two dropped tiles and one more that will go next
   const H = room.h
@@ -314,22 +312,8 @@ function dustGeo(room) {
     p.push(blot(r * 0.4, '#6e5238', x - 0.1, H - 0.038, z + 0.05, 1.3, 0.7, r * 2, 8, false))
   }
   // back wall: pale ghosts where frames and a clock hung, streaks under the stripe
-  for (const [x, y, w, h] of [[-8, 1.5, 0.7, 0.9], [-1.1, 1.75, 0.5, 0.5], [6.9, 1.6, 0.6, 0.8]]) p.push(xform(paint(new THREE.PlaneGeometry(w, h), '#fff8e6'), { rot: [0, Math.PI, 0], pos: [x, y, Z - 0.012] }))
+  for (const [x, y, w, h] of [[-8, 1.5, 0.7, 0.9], [-1.1, 1.75, 0.5, 0.5], [6.9, 1.6, 0.6, 0.8]]) p.push(xform(paint(new THREE.PlaneGeometry(w, h), '#f3ead8'), { rot: [0, Math.PI, 0], pos: [x, y, Z - 0.012] }))
   for (let i = 0; i < 9; i++) p.push(xform(paint(new THREE.PlaneGeometry(0.03 + rnd() * 0.04, 0.5 + rnd() * 0.9), '#6e5238'), { rot: [0, Math.PI, 0], pos: [-8 + rnd() * 14, 2.45 - 0.5, Z - 0.011] }))
-  // cobwebs: a fan of threads in each top corner and between two monitors and their screens
-  const web = (cx, cy0, cz, dx, dz) => {
-    for (let i = 0; i < 5; i++) {
-      const t = i / 4
-      const g = new THREE.BufferGeometry()
-      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([cx, cy0, cz, cx + dx * (1 - t) * 0.9, cy0 - t * 0.9, cz, cx, cy0 - t * 0.5, cz + dz * (1 - t * 0.6) * 0.9]), 3))
-      g.computeVertexNormals()
-      p.push(paint(g, '#f3eee0'))
-    }
-  }
-  web(-X + 0.02, H - 0.02, Z - 0.02, 1, -1)
-  web(X - 0.02, H - 0.02, -Z + 0.02, -1, 1)
-  web(-X + 0.02, H - 0.02, -Z + 0.02, 1, 1)
-  web(7.38, H - 0.02, Z - 0.02, -1, -1)
   return fuse(p, { jitter: 0.02, seed: 5 })
 }
 
