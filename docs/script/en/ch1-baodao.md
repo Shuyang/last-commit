@@ -59,8 +59,7 @@ To the next ranger:
 
 — Ian C., 5/29/46
 
-P.S. There's an old guy in the channel. Some volunteer
-     someone-to-talk-to the program set up. He's alright. Talks a lot.
+P.S. There's an old guy in the channel. He's alright. Talks a lot.
 ```
 
 【可交互：再看一遍】
