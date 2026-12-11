@@ -776,8 +776,14 @@ function buildOffice(s, g, sun) {
   // window wall (north): mullions, sill, radiator shelf (blinds: OfficeLightFable.jsx)
   for (let x = -8; x <= 8; x += 2) s.push(bx(0.1, 1.7, 0.1, P.steel, x, 1.8, -Z + 0.06))
   s.push(bx(w - 2, 0.08, 0.1, P.steel, 0, 2.62, -Z + 0.06))
-  s.push(bx(w - 1.8, 0.06, 0.3, P.paper, 0, 0.98, -Z + 0.16))
-  s.push(bx(w - 1.8, 0.95, 0.2, P.greyPale, 0, 0.48, -Z + 0.12))
+  // the sill and the cladding under it stop either side of the bay at x -5: that bay is the door to
+  // the B22 footbridge (BridgeDoorFable.jsx), its mullions run to the floor as the door's jambs
+  for (const [xa, xb] of [[-X + 0.9, -6.05], [-3.95, X - 0.9]]) {
+    s.push(bx(xb - xa, 0.06, 0.3, P.paper, (xa + xb) / 2, 0.98, -Z + 0.16))
+    s.push(bx(xb - xa, 0.95, 0.2, P.greyPale, (xa + xb) / 2, 0.48, -Z + 0.12))
+  }
+  for (const x of [-6, -4]) s.push(bx(0.1, 0.95, 0.1, P.steel, x, 0.475, -Z + 0.06))
+  for (const x of [-6.05, -3.95]) s.push(bx(0.02, 0.98, 0.3, P.paper, x, 0.5, -Z + 0.16)) // end caps of the cladding
   // base boards and an accent stripe on the long back wall
   s.push(bx(w, 0.12, 0.05, P.greyDark, 0, 0.06, Z - 0.03))
   s.push(bx(w - 3, 0.5, 0.03, P.ochre, -1.5, 2.2, Z - 0.02))

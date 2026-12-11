@@ -298,7 +298,7 @@ function dustGeo(room) {
     p.push(quad(2.3, 0.07, DUST, x, 1.352, z - 0.47)) // top of the screen
   }
   // window sill, bookcase tops, the printer, the whiteboard tray
-  p.push(quad(room.w - 1.8, 0.3, DUST, 0, 1.012, -Z + 0.16))
+  for (const [xa, xb] of [[-room.w / 2 + 0.9, -6.05], [-3.95, room.w / 2 - 0.9]]) p.push(quad(xb - xa, 0.3, DUST, (xa + xb) / 2, 1.012, -Z + 0.16)) // the sill stops at the bridge door (x -6..-4)
   for (const x of [-6, -3.2]) p.push(quad(1.84, 0.38, DUST, x, 1.902, Z - 0.2))
   p.push(quad(0.8, 0.6, DUST, 6.95, 1.002, -5.3))
   // carpet: darker where the roof let water in

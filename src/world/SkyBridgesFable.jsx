@@ -4,6 +4,7 @@ import { BRIDGES, BRIDGE_BENT, BRIDGE_STAIR, FLOOR_H } from './layout.js'
 import { box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { ivyLeaf } from './PlantSignFable.jsx'
 import { Decal } from './PosterArt.jsx'
+import { OFFICE_CUT } from './OutsideViewFable.jsx'
 
 // The two second-floor footbridges (B21–B23, B22–B23), restyled 12-06 after the
 // open steel bridges of an old Valley campus square: exposed box trusses painted
@@ -15,7 +16,7 @@ import { Decal } from './PosterArt.jsx'
 
 const C = {
   red: '#d23a2c', redDark: '#ab2c22', redPale: '#de4a3a', deck: '#8a7a62', deckDark: '#6f614d',
-  mesh: '#3a3d3f', steel: '#4a4d4f', rust: '#8a4a26', door: '#1c2226', frame: '#d9d2bf', bulb: '#e8e0c4',
+  mesh: '#3a3d3f', steel: '#4a4d4f', rust: '#8a4a26', door: '#2f3436', glass: '#5d8a84', glassHi: '#8fb5aa', frame: '#d9d2bf', bulb: '#e8e0c4',
 }
 const LEAF = ['#4b6a36', '#5f7a3c', '#3f5c30', '#6f8a40']
 const at = (g, x, y, z, rot) => xform(g, { rot, pos: [x, y, z] })
@@ -26,6 +27,34 @@ const Y = FLOOR_H // deck level
 function rng(seed) {
   let s = seed
   return () => ((s = (s * 16807) % 2147483647) / 2147483647)
+}
+
+// The door at the end of a bridge, seen from the deck: pale frame on the wall, a transom light,
+// two glass leaves in dark stiles with a pull bar each and a kick rail (12-11: it was a black slab;
+// the same door is modelled from inside the B23 office in BridgeDoorFable.jsx).
+// z = the wall, e = which way the wall is from the deck (+1 / -1).
+function endDoor(z, e) {
+  const p = []
+  const span = (xa, xb, ya, yb, za, zb, c) => p.push(at(box(xb - xa, yb - ya, Math.abs(zb - za), c), (xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2))
+  const f = z - e * 0.07 // the face towards the deck
+  span(-1.0, -0.89, Y, Y + 2.6, z - 0.06, z + 0.06, C.frame)
+  span(0.89, 1.0, Y, Y + 2.6, z - 0.06, z + 0.06, C.frame)
+  span(-1.0, 1.0, Y + 2.6, Y + 2.72, z - 0.06, z + 0.06, C.frame)
+  span(-0.89, 0.89, Y + 2.15, Y + 2.23, z - 0.06, z + 0.06, C.frame) // header under the transom
+  span(-0.89, 0.89, Y + 2.23, Y + 2.6, z - 0.02, z + 0.02, C.glassHi)
+  span(-0.95, 0.95, Y, Y + 0.02, z - e * 0.16, z + 0.06, C.steel) // threshold
+  for (const s of [-1, 1]) {
+    const x0 = s < 0 ? -0.89 : 0.005, x1 = s < 0 ? -0.005 : 0.89
+    span(x0, x1, Y + 0.02, Y + 2.15, z - 0.03, z + 0.03, C.door) // the leaf: stiles and rails
+    span(x0 + 0.07, x1 - 0.07, Y + 0.26, Y + 2.07, z - 0.035, z + 0.035, C.glass) // its glass, proud of the frame both sides
+    span(x0 + 0.07, x1 - 0.07, Y + 1.5, Y + 2.07, z - 0.037, z + 0.037, C.glassHi) // sky in the top of it
+    span(x0, x1, Y + 0.02, Y + 0.24, f - 0.004, f + 0.004, C.steel) // kick rail
+    // pull bar by the meeting stile
+    const hx = s * 0.12
+    p.push(rod(V(hx, Y + 0.85, f - e * 0.05), V(hx, Y + 1.35, f - e * 0.05), 0.018, 0.018, '#b9b3a4', 5))
+    for (const y of [0.9, 1.3]) p.push(rod(V(hx, Y + y, f), V(hx, Y + y, f - e * 0.05), 0.012, 0.012, '#b9b3a4', 4))
+  }
+  return p
 }
 
 function bridgeGeo(len, seed, vines, { bent = 0, stair = null } = {}) {
@@ -103,13 +132,11 @@ function bridgeGeo(len, seed, vines, { bent = 0, stair = null } = {}) {
     add(pipe([V(foot.x, 1.0, z - 0.55), V(foot.x, 0.82, z), V(foot.x, 1.0, z + 0.55)], 0.015, C.steel, 8, 3))
     span(foot.x - 0.01, foot.x + 0.01, 0.62, 0.8, z - 0.16, z + 0.16, C.frame) // a small CLOSED tag, blank at this size
   }
-  // each end: a pale frame on the wall and a dark doorway
+  // each end: a glazed double door in a pale frame (endDoor). The B22 end is part of this mesh; the
+  // B23 end is a mesh of its own, because it is cut away while the office behind it draws its view
   for (const e of [-1, 1]) {
     const z = e * (len / 2)
-    span(-0.85, 0.85, Y, Y + 2.25, z - 0.03, z + 0.03, C.door)
-    span(-1.0, -0.85, Y, Y + 2.4, z - 0.06, z + 0.06, C.frame)
-    span(0.85, 1.0, Y, Y + 2.4, z - 0.06, z + 0.06, C.frame)
-    span(-1.0, 1.0, Y + 2.25, Y + 2.4, z - 0.06, z + 0.06, C.frame)
+    if (e === 1) for (const g of endDoor(z, e)) add(g)
     span(-W / 2, W / 2, Y - 0.5, Y - 0.3, z - e * 0.5, z, C.steel) // bearing shelf on the wall
   }
   // a string of party lights left up since the last Friday, sagging between the top chords
@@ -147,12 +174,23 @@ function bridgeGeo(len, seed, vines, { bent = 0, stair = null } = {}) {
 }
 
 const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, flatShading: true, side: THREE.DoubleSide })
+// the doors on B23's wall: gone while the office's own view is drawn (OutsideViewFable sets OFFICE_CUT),
+// or the eye inside would look at the back of a door instead of along the deck
+const doorMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, flatShading: true, side: THREE.DoubleSide })
+doorMat.onBeforeCompile = (sh) => {
+  sh.uniforms.uLcCut = OFFICE_CUT
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nuniform float uLcCut;')
+    .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (uLcCut > 0.5) discard;')
+}
 
 export function SkyBridges() {
   const geos = useMemo(() => BRIDGES.map((br, i) => bridgeGeo(Math.abs(br.z1 - br.z0), 40 + i * 7, i === 1, i === 1 ? { bent: BRIDGE_BENT[1], stair: BRIDGE_STAIR } : { bent: BRIDGE_BENT[0] })), [])
+  const doors = useMemo(() => BRIDGES.map((br, i) => fuse(endDoor(-Math.abs(br.z1 - br.z0) / 2, -1), { jitter: 0.04, seed: 60 + i })), [])
   return BRIDGES.map((br, i) => (
     <group key={i} position={[br.x, 0, (br.z0 + br.z1) / 2]}>
       <mesh geometry={geos[i]} material={mat} castShadow receiveShadow />
+      <mesh geometry={doors[i]} material={doorMat} receiveShadow />
       {/* a vinyl banner still tied to the plaza side of the west bridge */}
       {i === 0 && <Decal art="sloganSlop" p={[W / 2 + 0.02, Y + 0.62, 0.4]} s={[5.6, 1.12]} rot={[0, Math.PI / 2, -0.012]} glow={0.2} />}
     </group>
