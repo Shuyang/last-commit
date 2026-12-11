@@ -471,7 +471,12 @@ $ cat campus-watch.log
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
+[2043-04-01 16:20] * mdubois has joined #campus-watch
+[2043-04-01 22:30] <dimitri> 明天见
+[2043-04-01 22:31] <mdubois> 明天见
+...
 [2046-05-15 10:12] * ianc has joined #campus-watch
+[2046-05-15 22:30] <dimitri> 明天见
 ```
 
 （注意几件事，剧本不让许遥说出来：

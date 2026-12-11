@@ -221,6 +221,7 @@ function campusLog() {
     if (n.type !== 'irc') continue
     for (const l of n.lines) {
       const st = l.stamp ? `[${l.stamp}] ` : ''
+      if (l.kind === 'raw') { lines.push(l.text); continue }
       lines.push(l.kind === 'act' ? `${st}* ${l.nick.replace(/:$/, '')} ${l.text}` : `${st}<${l.nick}> ${l.text}`)
     }
     lines.push('')
