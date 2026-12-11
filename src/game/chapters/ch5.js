@@ -153,11 +153,14 @@ export default async function chapter5() {
     // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
     G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')
+    G().flag('skyCue', true)
     await waitUse('lookup', '抬头', { replace: true })
+    G().flag('skyCue', false)
     // Shuyang 12-06: the camera has to actually go up (stars), then come down to the fox
     // 12-07: step to a fixed spot on the landing first, so the fox is always in the same place in frame
     const [fx, , fz] = [STAIR_FOX.pos[0], 0, STAIR_FOX.pos[1]]
-    G().set({ frozen: true, face: { at: [fx - 0.6, 30, fz + 14], stand: STAIR_SPOT, glide: true, dur: 2.6, n: Math.random() } })
+    // 12-11: look up to the east, over the rail: the old target (north, steep) was half B23's overhang and a tree
+    G().set({ frozen: true, face: { at: [fx + 13.5, 25, fz + 3], stand: STAIR_SPOT, glide: true, dur: 2.6, n: Math.random() } })
     await sleep(3000)
     await popup(['星星。很多。', '烟散了以后，这是第一次看见。'])
     // down to the fox, and close in a little (narrower fov)

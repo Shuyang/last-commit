@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Sparkles, Stars } from '@react-three/drei'
+import { Sparkles } from '@react-three/drei'
+import { StarSky } from './world/StarSky.jsx'
 import { useGame } from './game/store.js'
 import * as THREE from 'three'
 import { PALETTE, SUN_DIR } from './palette.js'
@@ -260,7 +261,6 @@ let lastMix = null
 export function Atmosphere() {
   const sun = useRef()
   const hemi = useRef()
-  const stars = useRef()
   const veilMat = useMemo(
     () => new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, fog: false }),
     [],
@@ -312,7 +312,6 @@ export function Atmosphere() {
     veilMat.color.copy(cur.veil)
     veilMat.opacity = cur.veilA
     veilMat.visible = cur.veilA > 0.01
-    if (stars.current) stars.current.visible = cur.veilA > 0.6 && st.smoke < 2
     if (hemi.current) {
       hemi.current.intensity = cur.hemi
       hemi.current.color.copy(cur.sky)
@@ -334,9 +333,8 @@ export function Atmosphere() {
       <Hills />
       <DistantCampus />
       <Veil mat={veilMat} />
-      <group ref={stars} renderOrder={6}>
-        <Stars radius={200} depth={20} count={1500} factor={3} fade speed={0.2} />
-      </group>
+      {/* poster-style starfield + faint Milky Way, drawn over the Veil (world/StarSky.jsx) */}
+      <StarSky />
       <hemisphereLight ref={hemi} args={[PALETTE.hemiSky, PALETTE.hemiGround, 1.45]} />
       <directionalLight
         ref={sun}
