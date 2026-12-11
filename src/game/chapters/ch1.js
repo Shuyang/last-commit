@@ -434,7 +434,7 @@ export default async function chapter1() {
     objective('')
     await caption('窗外的天慢慢黑下来。', 2500)
     G().set({ time: 'night', clock: '21:30' })
-    objective('把长椅翻下来，躺下')
+    objective('到床上躺下')
     await waitUse('rvbed', '躺下', { replace: true })
     lieDown()
     objective('')
