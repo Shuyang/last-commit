@@ -26,8 +26,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> you'll see
 <dimitri> oh, and if you want another bar of signal
 <dimitri> east from the square, the path to B22, second lamp post
-<dimitri> I watched that one go in. guy who installed it was Kenji, on my team
-<dimitri> great drummer. less great at APs. the fuse box isn't locked
+<dimitri> I watched that one go in. guy who installed it was Rustam, the campus electrician
+<dimitri> neat work. never locked a fuse box in his life
 ```
 
 > [A] you remember all that?
@@ -197,8 +197,8 @@ Tom "Tommy" Brandt
 <dimitri> you didn't throw it out
 <yaox> moved it to the next pole over. nest and all
 <dimitri> ...you're the first one who ever did that
-<yaox> there's a note taped inside the lid. "if this is blinking, call Kenji. if Kenji is blinking, call Lan"
-<dimitri> ha. Kenji put that up himself
+<yaox> there's a note taped inside the lid. "if this is blinking, call Rustam. if Rustam is blinking, call Facilities"
+<dimitri> ha. Rustam put that up himself
 <dimitri> he did kind of blink when you woke him up at night
 <dimitri> come down slow. nobody's ever gotten hurt on this campus. don't break the streak
 ```

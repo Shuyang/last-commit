@@ -32,7 +32,6 @@
 - **故事集中在老季的组**：园区里玩家捡到的痕迹尽量指向这六个人（白板上的 `humans … → 5 → 6`：最后那年是五个人，最后三天加上 Yiming）：Lan Shen / 沈岚（组长）、Kenji Watanabe、Olu Adeyemi、Asha Raman、Dimitri、实习生 Yiming Chen。
   - 老丹台座背面：唯一的汉字签名是"沈岚"；能读清的还有 Kenji、Olu、Yiming。
   - 楼梯间 on-call 值班表：四周全是这个组的人（Kenji / Lan，Olu / Asha，Lan / Kenji，Dimitri / Asha + shadow: Yiming）。
-  - AP 盒盖里 Kenji 贴的条子（第二章蒙太奇第一拍）：`if this is blinking, call Kenji. if Kenji is blinking, call Lan`。
   - `#foxwatch` 是 Olu 建的，狐狸都起了数据库的名字。
   - 加那利松上的刻字：`KENJI + TOMAS` / `THE 502s · 2019`（Kenji 和他的朋友、食堂厨师 Tomas Rivera 的乐队，每周五在大屏底下演；被老季抓到罚请冰淇淋。Tomas 是手抄的名字，没有用户名）。
   - **B22 的食堂叫 Fe's Kitchen**：以第一任主厨 Felicidad "Fe" Santos 命名（菲律宾裔，大家叫她 Mama Fe），2008 年来掌勺（在那之前食堂只叫 Café B22，园区开了九年才有这个名字）。餐饮是外包的，外包员工不在目录里：她的名字写在楼的指示牌上，在 humans.txt 里却只能手抄，没有用户名。指示牌上那行小字是可以抄到的名字（`Felicidad Santos`，2008），结尾名单走到她时老季会说两句。Tomas Rivera 是很晚才来的厨师，不是她。

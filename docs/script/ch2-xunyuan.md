@@ -39,8 +39,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> 你去了就知道
 <dimitri> 对了，想多一格信号的话
 <dimitri> 广场往东，通 B22 的那条路，第二根路灯
-<dimitri> 那根是我当年亲眼看着装的。装的人叫 Kenji，我们组的
-<dimitri> 他会打鼓，不太会装 AP。保险丝盒没上锁
+<dimitri> 那根是我当年亲眼看着装的。装的人叫 Rustam，园区的电工
+<dimitri> 活儿很细。就是保险丝盒从来不锁
 ```
 
 > [A] 你记得这么清楚
@@ -248,8 +248,8 @@ Tom "Tommy" Brandt
 <dimitri> 你没扔吧
 <yaox> 连窝一起挪到旁边那根杆子上了
 <dimitri> ……你是第一个这么干的
-<yaox> 盒盖里面贴着张条子。"if this is blinking, call Kenji. if Kenji is blinking, call Lan"
-<dimitri> 哈。Kenji 自己贴的
+<yaox> 盒盖里面贴着张条子。"if this is blinking, call Rustam. if Rustam is blinking, call Facilities"
+<dimitri> 哈。Rustam 自己贴的
 <dimitri> 他半夜被叫醒的时候确实会闪
 <dimitri> 下来慢点。这个园区至今没伤过人，别破纪录
 ```
