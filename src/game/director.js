@@ -214,7 +214,7 @@ export async function fade(to, ms = 1200) {
 export async function card(title, sub, ms = 2800) {
   // chapter title cards stay a little longer, they were easy to miss
   if (/^第.章 ·/.test(title)) ms = Math.max(ms, 3800)
-  G().set({ card: { title, sub }, loading: false })
+  G().set({ card: { title, sub, end: /^第.章 完$/.test(title) }, loading: false })
   await sleep(ms)
   G().set({ card: null })
 }

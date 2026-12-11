@@ -455,7 +455,7 @@ primary: oncall-agent · humans paged only if it gives up
 
 【章末】看过 `/whois dimitri` 之后，玩家合上盖子（或 60 秒后自动提示 `睡吧`）。RV 的灯灭。画面停在窗外：远处 B23 的方向，什么都看不见。
 
-**—— 第二章 完 ——**
+**第二章 完**
 
 ---
 

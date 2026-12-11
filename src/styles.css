@@ -108,6 +108,9 @@ kbd {
 .card { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 32; pointer-events: none; animation: fadein 1.2s; }
 .card h2 { font-weight: 300; font-size: 34px; letter-spacing: 0.12em; margin: 0 0 10px; }
 .card p { opacity: 0.7; margin: 0; }
+/* chapter end: small spaced letters over one short warm rule, like a poster's footer line (no dashes) */
+.card.end h2 { font-size: 20px; letter-spacing: 0.24em; margin: 0; padding-left: 0.24em; color: #efe3c8; }
+.card.end h2::after { content: ''; display: block; width: 36px; height: 1px; margin: 18px auto 0; background: #d9a05b; opacity: 0.8; }
 .card.intro { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: left; padding: 0 8vw 9vh; animation: none; background: linear-gradient(to top, rgba(10, 12, 18, 0.62), rgba(10, 12, 18, 0.35) 30%, rgba(10, 12, 18, 0) 55%); }
 .card.intro > div { width: min(760px, 84vw); }
 .card.intro p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 14px rgba(0, 0, 0, 0.5); }

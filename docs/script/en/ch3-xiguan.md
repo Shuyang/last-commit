@@ -291,7 +291,7 @@ still here.
 * dimitri is away
 ```
 
-**— End of Chapter 3 —**
+**End of Chapter 3**
 
 ## 3-b21
 

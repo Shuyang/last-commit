@@ -360,4 +360,4 @@ $ cat campus-watch.log
 <dimitri> you still there?
 ```
 
-**— End of Chapter 4 —**
+**End of Chapter 4**

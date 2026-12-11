@@ -447,7 +447,7 @@ export default async function chapter1() {
     await sleep(3000)
     G().set({ insectsInDark: false })
     await sleep(1500)
-    await card('—— 第一章 完 ——', null, 3200)
+    await card('第一章 完', null, 3200)
     G().set({ sitting: false, lying: false })
   }
 }

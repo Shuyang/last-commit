@@ -221,6 +221,6 @@ export default async function chapter2() {
       hint('睡吧。合上 Prismbook（Esc）')
       await closeLid()
     }
-    await endChapter('—— 第二章 完 ——')
+    await endChapter('第二章 完')
   }
 }

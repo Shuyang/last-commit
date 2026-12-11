@@ -193,7 +193,7 @@ export default async function chapter4() {
     hint('合上 Prismbook')
     await Promise.race([closeLid(), sleep(30000)])
     G().set({ inputLocked: null, lidCue: null })
-    await endChapter('—— 第四章 完 ——')
+    await endChapter('第四章 完')
     G().set({ lid: false })
   }
 }

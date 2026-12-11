@@ -193,7 +193,7 @@ export default async function chapter3() {
     hint('风扇的声音。合上 Prismbook，睡一会儿')
     await Promise.race([closeLid(), sleep(25000)])
     G().set({ lidCue: null })
-    await endChapter('—— 第三章 完 ——')
+    await endChapter('第三章 完')
     G().set({ sitting: false, lying: false })
   }
 }

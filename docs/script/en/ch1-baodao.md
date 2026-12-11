@@ -361,4 +361,4 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 <dimitri> see you tomorrow
 ```
 
-**— End of Chapter 1 —**
+**End of Chapter 1**

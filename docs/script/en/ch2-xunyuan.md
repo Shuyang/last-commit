@@ -353,4 +353,4 @@ primary: oncall-agent · humans paged only if it gives up
 * [yaox] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 ```
 
-**— End of Chapter 2 —**
+**End of Chapter 2**

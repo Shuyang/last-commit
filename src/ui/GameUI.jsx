@@ -504,7 +504,7 @@ export function GameUI() {
         </div>
       )}
       {s.card && !s.card.type && (
-        <div className="card">
+        <div className={s.card.end ? 'card end' : 'card'}>
           <h2>{L(s.card.title)}</h2>
           {s.card.sub && <p>{L(s.card.sub)}</p>}
         </div>
