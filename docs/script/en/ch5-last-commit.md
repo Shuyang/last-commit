@@ -22,10 +22,17 @@
 > [B] always
 > [C] ...
 
-**[A] / [C]**
+**[A]**
 ```
 <yaox> here
 <dimitri> ok
+```
+
+**[C]**
+```
+<yaox> ...
+<dimitri> ok
+<dimitri> I'll take that as a yes
 ```
 
 **[B]**
