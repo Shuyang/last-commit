@@ -6,7 +6,7 @@ import { buildColliders, hitsCollider, ROOMS, WORLD_HALF } from './world/layout.
 import { TREES } from './world/vegetation.js'
 import { heightAt } from './world/terrain.js'
 import { G, useGame } from './game/store.js'
-import { player } from './game/events.js'
+import { movers, player } from './game/events.js'
 import { isActive, isWanted, things } from './game/director.js'
 import { sightBlocked } from './game/nav.js'
 import { ROOM_COLLIDERS } from './world/Rooms.jsx'
@@ -107,7 +107,9 @@ export function Player() {
       Math.abs(x) > WORLD_HALF ||
       Math.abs(z) > WORLD_HALF + 6 ||
       colliders.some((c) => !(air && c.hop) && hitsCollider(c, x, z, RADIUS)) ||
-      extra.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS)
+      extra.some((c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS) ||
+      // moving things: only a step towards one is refused, so nobody is ever held inside it
+      movers.some((m) => m.on && Math.hypot(x - m.x, z - m.z) < m.r + RADIUS && Math.hypot(x - m.x, z - m.z) < Math.hypot(player.x - m.x, player.z - m.z))
     )
   }
 

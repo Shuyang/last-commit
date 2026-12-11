@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { PALETTE } from '../palette.js'
-import { atriumOf, BUILDINGS, PATHS, ROAD, WORLD_HALF } from './layout.js'
+import { atriumOf, BUILDINGS, kept, LAWN, PATHS, ROAD, WORLD_HALF } from './layout.js'
 import { mulberry32 } from './random.js'
 import { concreteTexture, groundTexture } from './textures.js'
 import { FAR_TREES, scatter, TREES } from './vegetation.js'
@@ -66,29 +66,21 @@ function addHeadWind(mat, amount) {
   return mat
 }
 
-// Old asphalt with faded lines: the public road outside the south gate.
+// The public road outside the south gate. It is not part of the site, so it is kept up like
+// everything else out there (user 12-11): even asphalt, no cracks, no weeds, clean lines.
 function Road() {
   const tex = useMemo(() => {
     const c = document.createElement('canvas')
     c.width = 256
     c.height = 256
     const g = c.getContext('2d')
-    g.fillStyle = '#4a4744'
+    g.fillStyle = '#4b4a49'
     g.fillRect(0, 0, 256, 256)
-    for (let i = 0; i < 2600; i++) {
-      const v = 60 + Math.random() * 40
-      g.fillStyle = `rgba(${v},${v - 3},${v - 6},${0.35 + Math.random() * 0.4})`
-      g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1 + Math.random() * 2)
-    }
-    // a few long cracks
-    g.strokeStyle = 'rgba(30,28,26,0.6)'
-    for (let i = 0; i < 5; i++) {
-      g.beginPath()
-      let x = Math.random() * 256
-      let y = Math.random() * 256
-      g.moveTo(x, y)
-      for (let k = 0; k < 8; k++) g.lineTo((x += (Math.random() - 0.5) * 40), (y += (Math.random() - 0.5) * 40))
-      g.stroke()
+    const rnd = mulberry32(5)
+    for (let i = 0; i < 1800; i++) {
+      const v = 68 + rnd() * 22
+      g.fillStyle = `rgba(${v},${v},${v + 2},${0.25 + rnd() * 0.3})`
+      g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 1 + rnd() * 2)
     }
     const t = new THREE.CanvasTexture(c)
     t.colorSpace = THREE.SRGBColorSpace
@@ -107,7 +99,7 @@ function Road() {
       {[-1, 1].map((s) => (
         <mesh key={s} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, s * (ROAD.w / 2 - 0.35)]}>
           <planeGeometry args={[ROAD.len, 0.12]} />
-          <meshStandardMaterial color="#cfc9b8" roughness={1} transparent opacity={0.55} />
+          <meshStandardMaterial color="#e4dfd0" roughness={1} transparent opacity={0.9} />
         </mesh>
       ))}
       <instancedMesh
@@ -127,8 +119,13 @@ function Road() {
         }}
       >
         <planeGeometry args={[2.6, 0.12]} />
-        <meshStandardMaterial color="#d8b24a" roughness={1} transparent opacity={0.5} />
+        <meshStandardMaterial color="#e2b84a" roughness={1} transparent opacity={0.85} />
       </instancedMesh>
+      {/* pale edging along the far side: where the kept lawn starts, to the centimetre */}
+      <mesh position={[0, 0.045, ROAD.w / 2 + 0.07]} receiveShadow>
+        <boxGeometry args={[ROAD.len, 0.09, 0.14]} />
+        <meshStandardMaterial color="#d9d6cb" roughness={1} />
+      </mesh>
     </group>
   )
 }
@@ -162,6 +159,21 @@ function cutPit(shader) {
     .replace('#include <common>', '#include <common>\nvarying vec2 vPitXZ;')
     .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
   if (vPitXZ.x > ${(PIT.x0 - 0.5).toFixed(3)} && vPitXZ.x < ${(PIT.x1 + 0.2).toFixed(3)} && vPitXZ.y > ${(PIT.z0 - 0.2).toFixed(3)} && vPitXZ.y < ${PIT.z1.toFixed(3)}) discard;`)
+    // across the road the ground is a mown lawn: two flat greens in stripes one pass wide, a hard
+    // line at the road's edge, and a slow fade back to the woods' floor far behind
+    .replace('#include <color_fragment>', `#include <color_fragment>
+  {
+    float lawn = step(${LAWN.z0.toFixed(3)}, vPitXZ.y) * (1.0 - smoothstep(${(LAWN.z1 - 12).toFixed(1)}, ${LAWN.z1.toFixed(1)}, vPitXZ.y));
+    float band = step(0.5, fract((vPitXZ.y - ${LAWN.z0.toFixed(3)}) / ${(LAWN.band * 2).toFixed(3)}));
+    vec3 green = mix(${glsl(LAWN_GREEN[0])}, ${glsl(LAWN_GREEN[1])}, band);
+    float grain = dot(diffuseColor.rgb, vec3(0.3333));
+    diffuseColor.rgb = mix(diffuseColor.rgb, green * (0.9 + grain * 0.45), lawn);
+  }`)
+}
+const LAWN_GREEN = ['#7b9a58', '#98b46a']
+const glsl = (hex) => {
+  const c = new THREE.Color(hex)
+  return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`
 }
 
 export function Ground() {
@@ -172,7 +184,7 @@ export function Ground() {
     <group>
       <Road />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow geometry={terrain}>
-        <meshStandardMaterial map={grass} roughness={1} vertexColors onBeforeCompile={cutPit} customProgramCacheKey={() => 'lawn-pit'} />
+        <meshStandardMaterial map={grass} roughness={1} vertexColors onBeforeCompile={cutPit} customProgramCacheKey={() => 'lawn-pit-mown'} />
       </mesh>
       {PATHS.map((p, i) => {
         const tex = concrete.clone()
@@ -655,12 +667,15 @@ const nearDoor = (x, z, r) => DOORS.some((d) => Math.hypot(x - d.x, z - d.z) < r
 const GRASS_COLORS = ['#c9a24c', '#bb8f3f', '#a9a24e', '#d8b35e', '#9a9a45', '#cf9142', '#b7ad5a']
 
 export function Grass() {
-  const blades = useMemo(() => [...scatter(16000, 99, { pathKeep: 0.06, radius: 40 }), ...scatter(9000, 98, { pathKeep: 0.06 })], [])
-  const flowers = useMemo(() => scatter(1500, 123, { pathKeep: 0.02, radius: 50 }), [])
+  // nothing wild on the road or on the kept lawn across it (user 12-11); filtered after the scatter so
+  // every tuft inside the site stays where it was
+  const wild = (t) => !kept(t.x, t.z)
+  const blades = useMemo(() => [...scatter(16000, 99, { pathKeep: 0.06, radius: 40 }), ...scatter(9000, 98, { pathKeep: 0.06 })].filter(wild), [])
+  const flowers = useMemo(() => scatter(1500, 123, { pathKeep: 0.02, radius: 50 }).filter(wild), [])
   if (typeof window !== 'undefined') window.__flowers = flowers
-  const leaves = useMemo(() => scatter(3000, 321, { pathKeep: 1, radius: 40 }).filter((l) => l.path || l.k < 0.3), [])
+  const leaves = useMemo(() => scatter(3000, 321, { pathKeep: 1, radius: 40 }).filter((l) => (l.path || l.k < 0.3) && wild(l)), [])
   // no boulders in front of a building's doors (one used to sit right in B21's doorway; Shuyang 12-10: remove)
-  const rocks = useMemo(() => scatter(140, 55, { pathKeep: 0.05 }).filter((r) => !nearDoor(r.x, r.z, 4)), [])
+  const rocks = useMemo(() => scatter(140, 55, { pathKeep: 0.05 }).filter((r) => !nearDoor(r.x, r.z, 4) && wild(r)), [])
   const bladeRef = useRef()
   const flowerRef = useRef()
   const stemRef = useRef()

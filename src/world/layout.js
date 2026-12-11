@@ -249,6 +249,12 @@ export function insideAnyBuilding(x, z, pad = 0) {
 export const ROAD = { z: 55, w: 7, len: 420 }
 export const onRoad = (x, z, pad = 0) => Math.abs(z - ROAD.z) < ROAD.w / 2 + pad && Math.abs(x) < ROAD.len / 2
 
+// South of the road is not the site's: the verge there is a short, striped lawn that a groundskeeper
+// keeps (user 12-11). Nothing wild grows on the road or beyond it. LAWN.z1 is where the lawn gives
+// way to the woods' floor again, LAWN.band the width of one mown stripe.
+export const LAWN = { z0: ROAD.z + ROAD.w / 2 + 0.14, z1: 86, band: 1.8 } // z0 = the far face of the edging
+export const kept = (x, z) => z > ROAD.z - ROAD.w / 2 - 0.15 && Math.abs(x) < ROAD.len / 2
+
 export function onPath(x, z) {
   if (onRoad(x, z)) return true
   return PATHS.some((p) => Math.abs(x - p.x) < p.w / 2 && Math.abs(z - p.z) < p.d / 2)

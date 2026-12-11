@@ -19,7 +19,7 @@ import { mulberry32 } from './random.js'
 
 const hazeCol = new THREE.Color(PALETTE.fog)
 const hazed = (c, k) => new THREE.Color(c).lerp(hazeCol, k)
-const COOL = '#dff6ff'
+export const COOL = '#dff6ff'
 
 // ---------------------------------------------------------------------------------------
 // Compute campus on the horizon, west-north-west: down the shuttle road and a little right,
@@ -85,7 +85,7 @@ function dcLights() {
   return mergeGeometries(parts, false)
 }
 
-function softDisc(stops) {
+export function softDisc(stops) {
   const c = document.createElement('canvas')
   c.width = c.height = 128
   const x = c.getContext('2d')

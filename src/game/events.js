@@ -49,3 +49,7 @@ export function sleep(ms) {
 
 // Live player position, written by the Player every frame (not React state).
 export const player = (globalThis.__lcPlayer ||= { x: 0, y: 1.7, z: 0, yaw: 0 })
+
+// Things that move and must not be walked through (the groundskeeper outside the gate): circles
+// { on, x, z, r } that their owners update every frame; the Player treats them as colliders.
+export const movers = (globalThis.__lcMovers ||= [])

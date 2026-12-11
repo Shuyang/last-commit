@@ -16,14 +16,14 @@ export const DRONE_SPAN = 2.8 // halo: across the ring, m, at scale 1
 // where a load hangs under the halo's pod (model units, scale 1); a parcel's top goes here
 export const DRONE_HOOK = [0, -0.2, 0.05]
 
-const HULL = '#efe7d6'
-const BELLY = '#b9c8c4'
-const TEAL = '#2f5d62'
-const PARCEL = '#e8742c'
-const BLUR = '#d9e3dc'
+export const HULL = '#efe7d6'
+export const BELLY = '#b9c8c4'
+export const TEAL = '#2f5d62'
+export const PARCEL = '#e8742c'
+export const BLUR = '#d9e3dc'
 
 // Paint by which way a face looks: tops in one colour, undersides in another.
-function twoTone(geo, top, belly, cut = -0.25) {
+export function twoTone(geo, top, belly, cut = -0.25) {
   const g = geo.index ? geo.toNonIndexed() : geo
   g.deleteAttribute('uv')
   g.computeVertexNormals()
@@ -40,10 +40,10 @@ function twoTone(geo, top, belly, cut = -0.25) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3))
   return g
 }
-const pod = (rx, ry, rz, top = HULL, belly = BELLY, seg = 14) => twoTone(new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)).scale(rx, ry, rz), top, belly)
+export const pod = (rx, ry, rz, top = HULL, belly = BELLY, seg = 14) => twoTone(new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)).scale(rx, ry, rz), top, belly)
 // A lift ring lying flat: a hoop with a tall, thin wall.
-const ring = (R, wall, h, color, seg = 28) => paint(new THREE.TorusGeometry(R, wall, 6, seg).rotateX(Math.PI / 2).scale(1, h / (wall * 2), 1), color)
-const annulus = (r0, r1, color, seg = 28) => paint(new THREE.RingGeometry(r0, r1, seg).rotateX(-Math.PI / 2), color)
+export const ring = (R, wall, h, color, seg = 28) => paint(new THREE.TorusGeometry(R, wall, 6, seg).rotateX(Math.PI / 2).scale(1, h / (wall * 2), 1), color)
+export const annulus = (r0, r1, color, seg = 28) => paint(new THREE.RingGeometry(r0, r1, seg).rotateX(-Math.PI / 2), color)
 
 // The fan inside a halo ring: many thin vanes, spins about y. Far away it is a pale blur.
 function fanGeometry(r0 = 0.82, r1 = 1.2, n = 16) {
