@@ -306,7 +306,7 @@ export const EGG_SPOTS = {
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
   snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
-  planttag: [5.7, 0.96, -2.13, 'office'], // Jiho Seo
+  planttag: [-5.7, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on the desk by the west end (moved off Asha's desk 12-11)
   tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
   hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)

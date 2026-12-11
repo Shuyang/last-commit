@@ -800,13 +800,14 @@ function buildOffice(s, g, sun) {
   s.push(bx(0.46, 0.03, 0.16, P.charcoal, 0, 0.785, 2.35))
   s.push(bx(0.25, 0.05, 0.32, P.blue, 5.4, 0.795, 2.3))
   s.push(bx(0.23, 0.04, 0.3, P.paper, 5.405, 0.795, 2.3))
-  // ordinary desk life: mugs, paper trays, a desk plant, a headset
-  for (const [x, z, c] of [[-5.7, -1.8, P.rust], [-0.6, -1.7, P.teal], [4.4, -2.1, P.paper], [-5.6, 2.5, P.ochre], [0.7, 2.6, P.sage]]) s.push(cy(0.04, 0.09, c, x, 0.81, z, 8))
+  // ordinary desk life: mugs, paper trays, a desk plant, a headset. None of it on Asha's desk by the
+  // window (5, -2): the script (3-1 item 5) has it cleared, only a glass and the TODO note (Rooms.jsx)
+  for (const [x, z, c] of [[-5.7, -1.8, P.rust], [-0.6, -1.7, P.teal], [-5.6, 2.5, P.ochre], [0.7, 2.6, P.sage]]) s.push(cy(0.04, 0.09, c, x, 0.81, z, 8))
   for (const [x, z] of [[-0.7, -2.2], [4.3, 2.0], [-5.8, 2.0]]) {
     s.push(bx(0.26, 0.06, 0.34, P.greyDark, x, 0.795, z))
     s.push(bx(0.22, 0.02, 0.3, P.paper, x, 0.83, z, [0, 0.1, 0]))
   }
-  deskPlant(s, 5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag)
+  deskPlant(s, -5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag); was on Asha's desk until 12-11
   deskPlant(s, -0.78, 1.93, true)
   // sticky notes on the screens
   for (const [x, z, c] of [[-5.5, -2.435, P.ochre], [-5.2, -2.435, P.orange], [0.6, -2.435, P.ochre], [4.5, 1.765, P.tealPale], [0.5, 1.765, P.orange], [-0.2, 1.765, P.ochre]]) s.push(bx(0.09, 0.09, 0.005, c, x, 1.12 + ((x * 10) % 3) * 0.04, z))
