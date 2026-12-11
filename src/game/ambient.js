@@ -36,7 +36,7 @@ const b22Front = (x, z) => x > 9 && x < 35 && z > -7 && z < 1.5
 const rvDist = () => Math.hypot(player.x - RV.x, player.z - RV.z)
 
 const WHEN = {
-  'a-south': (s, ap) => (s.chapter === 1 || s.chapter === 2) && ap === 'south',
+  'a-south': (s, ap) => s.chapter === 2 && ap === 'south',
   'a-plaza': (s, ap) => s.chapter === 2 && s.date === '2046-06-15' && plaza(ap),
   'a-cafe': (s, ap) => s.chapter === 2 && s.aps.b22 === 'on' && ap === 'b22' && b22Front(player.x, player.z),
   // walking out from the RV: further from it than when the 3 s began

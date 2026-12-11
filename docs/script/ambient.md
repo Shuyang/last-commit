@@ -17,7 +17,7 @@
 
 | id | 章 | 触发 | 台词 |
 | --- | --- | --- | --- |
-| `a-south` | 1、2 | 连上 `south`（南步道那根） | `<dimitri> 你连上南边那根杆子了` / `<dimitri> 别紧张。我只看得到你连的是哪根` / `<dimitri> 我们组长 Lan 管这个叫关心。HR 管这个叫别的` |
+| `a-south` | 2 | 连上 `south`（南步道那根） | `<dimitri> 南步道那个 AP 上冒出来一台 Prismbook` / `<dimitri> 别紧张。我只看得到你连的是哪个 AP` / `<dimitri> 我们组长 Lan 管这个叫关心。HR 管这个叫别的` |
 | `a-plaza` | 2 | 6/15，连上 `plaza1` 或 `plaza2`（广场） | `<dimitri> 到 Geek Square 了` / `<dimitri> 喷泉沿上那一圈以前是 Olu 的。他中午在那儿晾游泳裤` / `<dimitri> 被投诉过。两次` |
 | `a-cafe` | 2 | 修好 `b22` 以后，在 `b22` 范围里走到 B22 楼前 | `<dimitri> B22 一楼是食堂` / `<dimitri> 有个同事说那里的咖喱不算咖喱` / `<dimitri> 她每个星期都去吃。每个星期都说一遍` |
 | `a-roof` | 2 | 6/15 或 6/29，连上 `lot`，从 RV 往外走的时候 | `<dimitri> B25 的楼顶以前能上去` / `<dimitri> Kenji 在上面练鼓。他说那儿没人投诉` / `<dimitri> 有人投诉。我` |

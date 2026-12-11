@@ -6,7 +6,7 @@
 
 | id | ch | trigger | lines |
 | --- | --- | --- | --- |
-| `a-south` | 1, 2 | on `south` | `<dimitri> you're on the south pole` / `<dimitri> the lamp pole. relax. all I can see is which one you're connected to` / `<dimitri> Lan, our team lead, called that caring. HR called it something else` |
+| `a-south` | 2 | on `south` | `<dimitri> a Prismbook just showed up on the south path AP` / `<dimitri> relax. all I can see is which AP you're on` / `<dimitri> Lan, our team lead, called that caring. HR called it something else` |
 | `a-plaza` | 2 | 6/15, on `plaza1` or `plaza2` | `<dimitri> made it to Geek Square` / `<dimitri> that stretch of fountain ledge used to be Olu's. he hung his swim trunks there to dry at lunch` / `<dimitri> got reported. twice` |
 | `a-cafe` | 2 | after `b22` is fixed, in front of B22 | `<dimitri> B22 ground floor was the cafeteria` / `<dimitri> one of my coworkers said the curry there wasn't curry` / `<dimitri> she ate it every week anyway. said so every week too` |
 | `a-roof` | 2 | 6/15 or 6/29, on `lot`, walking out from the RV | `<dimitri> you used to be able to get up on the B25 roof` / `<dimitri> Kenji practiced drums up there. said nobody could complain` / `<dimitri> somebody complained. me` |
