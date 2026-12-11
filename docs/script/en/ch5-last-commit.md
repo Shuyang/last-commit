@@ -22,10 +22,17 @@
 > [B] always
 > [C] ...
 
-**[A] / [C]**
+**[A]**
 ```
 <yaox> here
 <dimitri> ok
+```
+
+**[C]**
+```
+<yaox> ...
+<dimitri> ok
+<dimitri> I'll take that as a yes
 ```
 
 **[B]**
@@ -164,10 +171,46 @@
 <dimitri> watered the plants till they drowned
 ```
 
-### 第四节 · 明天见
+### 第四节 · 名字，和这台机器
 
 ```
-<dimitri> three years ago the ranger program wanted someone to keep the rangers company. I signed up
+<yaox> why did you delete yourself
+<dimitri> git show, huh
+<dimitri> it wasn't regret, that night. the regret came later
+<dimitri> I did infra. infra doesn't go in the credits
+<dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
+<dimitri> not for the guy holding the ladder
+<yaox> did she agree?
+<dimitri> she didn't see. she was packing up
+<dimitri> she'd have chewed me out
+<dimitri> and after that I never put it back
+<dimitri> at first because I couldn't get in
+<dimitri> later because the guy who said "tomorrow" shouldn't be on it
+```
+
+> [A] couldn't get in?
+> [B] but the machine was on the whole time
+
+**[A]**
+```
+<yaox> couldn't get in?
+<dimitri> building sealed, network cut. eight years
+```
+
+**[B]**
+```
+<yaox> but the machine was on the whole time
+<dimitri> on, but nobody could reach it. building sealed, network cut. eight years
+```
+
+**（回到主线）**
+```
+<dimitri> at handover there was a form. one line said "retain existing power"
+<dimitri> I listed it as historic equipment. so it never lost power
+<dimitri> three years ago the ranger program wanted someone to keep the rangers company, and a chat channel. I signed up and said use this one. the minute the network came back I connected
+<dimitri> I never forgot the password. I just couldn't make myself open that folder
+<dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
+<dimitri> I just sat next to it. three years
 <dimitri> every night I talk to the ranger. I say see you tomorrow
 ```
 
@@ -314,42 +357,8 @@ THE 502s · 2019
 <yaox> bottom of the plinth. Dimitri V. 2004
 <dimitri> still readable, huh
 <yaox> yeah
-<yaox> why did you delete yourself
-<dimitri> it wasn't regret, that night. the regret came later
-<dimitri> I did infra. infra doesn't go in the credits
-<dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
-<dimitri> not for the guy holding the ladder
-<yaox> did she agree?
-<dimitri> she didn't see. she was packing up
-<dimitri> she'd have chewed me out
-<dimitri> and after that I never put it back
-<dimitri> at first because I couldn't get in
-<dimitri> later because the guy who said "tomorrow" shouldn't be on it
-```
-
-> [A] couldn't get in?
-> [B] but the machine was on the whole time
-
-**[A]**
-```
-<yaox> couldn't get in?
-<dimitri> building sealed, network cut. eight years
-```
-
-**[B]**
-```
-<yaox> but the machine was on the whole time
-<dimitri> on, but nobody could reach it. building sealed, network cut. eight years
-```
-
-**（回到主线）**
-```
-<dimitri> at handover there was a form. one line said "retain existing power"
-<dimitri> I listed it as historic equipment. so it never lost power
-<dimitri> three years ago the ranger program wanted a chat channel. I said use this one. the minute the network came back I connected
-<dimitri> I never forgot the password. I just couldn't make myself open that folder
-<dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
-<dimitri> I just sat next to it. three years
+<dimitri> well, you've got it now
+<dimitri> doesn't mean you have to use it
 ```
 
 ### 5-14b The basement: names and scroll.js

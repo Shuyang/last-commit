@@ -56,7 +56,7 @@ export const EN = {
   "信号只覆盖广场附近。走出范围，聊天就离线。": "Signal only reaches around the square. Step out of range and chat goes offline.",
   "地上的太阳能小灯会一路亮到 RV。": "The little solar lights along the ground lead all the way to the RV.",
   "窗外的天慢慢黑下来。": "Outside, the sky slowly goes dark.",
-  "把长椅翻下来，躺下": "Lie down",
+  "到床上躺下": "Get into bed",
   "躺下": "Lie down",
   "第一章 完": "End of Chapter 1",
   "终端里输入 ssh dimitri@10.0.3.1 连回去": "In the terminal, type ssh dimitri@10.0.3.1 to reconnect",

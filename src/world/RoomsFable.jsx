@@ -721,7 +721,7 @@ function buildLobby(s, g, sun) {
 }
 
 // ------------------------------------------------------------------ B23 2F office
-function deskParts(item) {
+function deskParts(item, cleared = false) {
   const p = []
   p.push(bx(2.2, 0.05, 1, '#e3d2ac', 0, 0.74, 0)) // maple laminate, gone a little yellow
   p.push(bx(2.21, 0.052, 0.02, P.wood, 0, 0.74, 0.5)) // edge band, front and both ends
@@ -729,7 +729,7 @@ function deskParts(item) {
   p.push(bx(2.2, 0.03, 0.03, P.greyPale, 0, 0.7, 0.47))
   // cable grommet, and the pale patch where a second monitor stood for years
   p.push(cy(0.035, 0.004, P.charcoal, -0.7, 0.767, -0.3, 8))
-  p.push(xform(paint(new THREE.PlaneGeometry(0.3, 0.2), '#efe2c4'), { rot: [-Math.PI / 2, 0, 0.1], pos: [-0.55, 0.7665, -0.18] }))
+  if (!cleared) p.push(xform(paint(new THREE.PlaneGeometry(0.3, 0.2), '#efe2c4'), { rot: [-Math.PI / 2, 0, 0.1], pos: [-0.55, 0.7665, -0.18] }))
   for (const x of [-1.04, 1.04]) {
     p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, -0.42))
     p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, 0.42))
@@ -785,14 +785,14 @@ function buildOffice(s, g, sun) {
 
   // six desks: one colour per person
   const team = [[-5, -2, P.ochre], [0, -2, P.rust], [5, -2, P.teal], [-5, 2.2, P.blue], [0, 2.2, P.purple], [5, 2.2, P.sage]]
-  for (const [x, z, c] of team) for (const p of deskParts(c)) s.push(xform(p, { pos: [x, 0, z] }))
+  for (const [x, z, c] of team) for (const p of deskParts(c, x === 5 && z === -2)) s.push(xform(p, { pos: [x, 0, z] }))
   chair(s, -5.2, -1.1, 0.3, P.ochre)
   chair(s, 0.3, -1.05, -0.5, P.rust)
   chair(s, 4.6, -0.6, 2.6, P.teal, true)
   chair(s, -4.7, 3.1, 0.1, P.blue)
   chair(s, 0.1, 3.15, 3.0, P.purple)
   chair(s, 5.3, 3.3, -0.8, P.sage)
-  // what each of them left: a straw hat, drumsticks, a glass, a phone, a keyboard, a book
+  // what each of them left: a straw hat, drumsticks, a phone, a keyboard, a book (Asha's desk: nothing)
   s.push(...strawHat(-4.5, 0.772, -1.9))
   s.push(rod(V(0.3, 0.785, -2.05), V(0.7, 0.785, -1.8), 0.012, 0.007, P.wood, 5))
   s.push(rod(V(0.32, 0.785, -1.78), V(0.72, 0.8, -1.95), 0.012, 0.007, P.wood, 5))
@@ -800,13 +800,15 @@ function buildOffice(s, g, sun) {
   s.push(bx(0.46, 0.03, 0.16, P.charcoal, 0, 0.785, 2.35))
   s.push(bx(0.25, 0.05, 0.32, P.blue, 5.4, 0.795, 2.3))
   s.push(bx(0.23, 0.04, 0.3, P.paper, 5.405, 0.795, 2.3))
-  // ordinary desk life: mugs, paper trays, a desk plant, a headset
-  for (const [x, z, c] of [[-5.7, -1.8, P.rust], [-0.6, -1.7, P.teal], [4.4, -2.1, P.paper], [-5.6, 2.5, P.ochre], [0.7, 2.6, P.sage]]) s.push(cy(0.04, 0.09, c, x, 0.81, z, 8))
+  // ordinary desk life: mugs, paper trays, a desk plant, a headset. None of it on Asha's desk by the
+  // window (5, -2): the script (3-1 item 5) has it cleared, only the TODO note on the monitor (Rooms.jsx);
+  // user 12-11: no glass and no pale second-monitor mark either
+  for (const [x, z, c] of [[-5.7, -1.8, P.rust], [-0.6, -1.7, P.teal], [-5.6, 2.5, P.ochre], [0.7, 2.6, P.sage]]) s.push(cy(0.04, 0.09, c, x, 0.81, z, 8))
   for (const [x, z] of [[-0.7, -2.2], [4.3, 2.0], [-5.8, 2.0]]) {
     s.push(bx(0.26, 0.06, 0.34, P.greyDark, x, 0.795, z))
     s.push(bx(0.22, 0.02, 0.3, P.paper, x, 0.83, z, [0, 0.1, 0]))
   }
-  deskPlant(s, 5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag)
+  deskPlant(s, -5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag); was on Asha's desk until 12-11
   deskPlant(s, -0.78, 1.93, true)
   // sticky notes on the screens
   for (const [x, z, c] of [[-5.5, -2.435, P.ochre], [-5.2, -2.435, P.orange], [0.6, -2.435, P.ochre], [4.5, 1.765, P.tealPale], [0.5, 1.765, P.orange], [-0.2, 1.765, P.ochre]]) s.push(bx(0.09, 0.09, 0.005, c, x, 1.12 + ((x * 10) % 3) * 0.04, z))

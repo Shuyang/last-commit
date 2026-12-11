@@ -175,7 +175,7 @@ export default async function chapter5() {
     await listen('5-12', { auto: true })
     await listen('5-12/第三节', { auto: true })
     const four = ircNodes('5-12/第四节')
-    await play(four.slice(0, 3))
+    await play(four.slice(0, -1))
     // the md's long pause: input stays open; a soft placeholder says so (testers read 15 s of nothing as a hang)
     G().set({ dimitriLive: true, inputHint: '（他没再打字。你可以说点什么，也可以就这么等着。）' })
     const typed = await freeText(15000)
@@ -184,7 +184,7 @@ export default async function chapter5() {
       await sleep(1200)
       say('dimitri', '嗯')
     }
-    await play(four.slice(3))
+    await play(four.slice(-1))
     // 5-13 the decision, still on the stairs; then dawn
     await sleep(1500)
     await listen('5-13', { auto: true })
@@ -243,7 +243,7 @@ export default async function chapter5() {
       await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', ...(got ? ['', gotLine(got)] : [])])
       look.done(L[1])
     })().then(() => talk(async () => {
-      // 5-14d (script 12-06): his own name on the plinth. Right there if there's signal, else at the
+      // 5-14d: his own name on the plinth (the why-did-you-delete-yourself talk is the night before, 5-12). Right there if there's signal, else at the
       // first place with signal (play waits); always before the noon chat and 5-14b
       if (G().flags.chat514d) return
       await openLid('', 'msg')

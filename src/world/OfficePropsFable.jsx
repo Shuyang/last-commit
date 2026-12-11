@@ -292,7 +292,9 @@ function dustGeo(room) {
   // desks: a film over the whole top, thicker drifts at the back, clean prints where things were lifted
   for (const [x, z] of [[-5, -2], [0, -2], [5, -2], [-5, 2.2], [0, 2.2], [5, 2.2]]) {
     p.push(quad(2.16, 0.96, DUST, x, DESK_TOP + 0.0015, z))
-    for (let i = 0; i < 2; i++) p.push(blot(0.14 + rnd() * 0.1, DUST, x - 0.95 + rnd() * 1.9, DESK_TOP + 0.002 + i * 0.0003, z - 0.38 + rnd() * 0.2, 1.8, 0.5, 0, 14))
+    // Asha's desk (5, -2) was cleared and wiped before she left (script 3-1 item 5): an even film, no prints
+    if (x === 5 && z === -2) { rnd(); rnd(); rnd(); rnd(); rnd(); rnd() }
+    else for (let i = 0; i < 2; i++) p.push(blot(0.14 + rnd() * 0.1, DUST, x - 0.95 + rnd() * 1.9, DESK_TOP + 0.002 + i * 0.0003, z - 0.38 + rnd() * 0.2, 1.8, 0.5, 0, 14))
     p.push(quad(2.3, 0.07, DUST, x, 1.352, z - 0.47)) // top of the screen
   }
   // window sill, bookcase tops, the printer, the whiteboard tray

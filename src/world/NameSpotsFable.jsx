@@ -288,7 +288,7 @@ function officeGeo2() {
   p.push(rod(V(-8.84, 0.875, 1.3), V(-8.84, 1.0, 1.3), 0.045, 0.045, '#9fc0c4', 8))
   p.push(at(box(0.07, 0.012, 0.07, '#c9503c'), -8.84, 1.006, 1.3))
   // 37: the stake of the plant tag
-  p.push(rod(V(5.7, 0.8, -2.14), V(5.7, 0.98, -2.14), 0.006, 0.006, '#6b5236', 4))
+  p.push(rod(V(-5.7, 0.8, -2.14), V(-5.7, 0.98, -2.14), 0.006, 0.006, '#6b5236', 4))
   // 39: the trophy: base, stem, cup
   p.push(at(box(0.18, 0.09, 0.1, '#2a2d2f'), -2.6, 1.945, 5.7))
   p.push(rod(V(-2.6, 1.99, 5.7), V(-2.6, 2.07, 5.7), 0.012, 0.012, '#b8923f', 6))
@@ -318,7 +318,7 @@ export function OfficeNames() {
       <Egg art="eggPrinter" p={[6.8, 1.004, -5.1]} rot={[-HALF, 0, 0]} />
       <Egg art="eggWarden" p={[8.5, 1.95, -0.155]} />
       <Egg art="eggHeight" p={[8.985, 1.12, 4.75]} rot={[0, -HALF, 0]} glow={0.1} />
-      <Egg art="eggPlant" p={[5.7, 0.96, -2.132]} rot={[0, 0, 0.06]} />
+      <Egg art="eggPlant" p={[-5.7, 0.96, -2.132]} rot={[0, 0, 0.06]} />
       <Egg art="eggTrophy" p={[-2.6, 1.945, 5.648]} rot={[0, Math.PI, 0]} glow={0.15} />
       <Egg art="eggHotpot" p={[-4.72, 1.05, 1.826]} rot={[0, 0, -0.04]} />
       <Egg art="eggBooked" p={[7.39, 1.33, 2.25]} rot={[0, -HALF, 0]} />

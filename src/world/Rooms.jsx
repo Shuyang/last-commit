@@ -457,7 +457,7 @@ function Office() {
       {!OLD && <OfficeNames />}
       <Desk p={[-5, 0, -2]} item={OLD && <B p={[0.5, 0.85, 0.1]} s={[0.5, 0.12, 0.5]} c="#d6b86a" />} />
       <Desk p={[0, 0, -2]} item={OLD && <B p={[0.5, 0.8, 0.1]} s={[0.4, 0.03, 0.03]} c="#5a3b22" rot={[0, 0.4, 0]} />} />
-      <Desk p={[5, 0, -2]} item={<><mesh position={[0.3, 0.84, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.12, 10]} /><meshStandardMaterial color="#cde" transparent opacity={0.5} /></mesh><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
+      <Desk p={[5, 0, -2]} item={<><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
       <Desk p={[-5, 0, 2.2]} item={OLD && <B p={[0.4, 0.78, 0.1]} s={[0.08, 0.005, 0.12]} c="#eee" />} />
       <Desk p={[0, 0, 2.2]} item={OLD && <B p={[0, 0.79, 0.15]} s={[0.45, 0.03, 0.15]} c="#333" />} />
       <Desk p={[5, 0, 2.2]} item={OLD && <B p={[0.4, 0.8, 0.1]} s={[0.25, 0.05, 0.32]} c="#3672a8" />} />
