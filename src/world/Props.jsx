@@ -16,6 +16,7 @@ import { heightAt } from './terrain.js'
 import { TreePlaques } from './TreePlaquesFable.jsx'
 import { mulberry32 } from './random.js'
 import { chainTexture, signTexture } from './textures.js'
+import { Debris as DebrisFable, LampPosts, PatioSet } from './StreetPropsFable.jsx'
 
 const metal = new THREE.MeshStandardMaterial({ color: '#4d4a45', roughness: 0.6, metalness: 0.7 })
 const rust = new THREE.MeshStandardMaterial({ color: '#6e4a33', roughness: 0.9, metalness: 0.3 })
@@ -24,7 +25,9 @@ const stone = new THREE.MeshStandardMaterial({ color: '#a7a397', roughness: 0.95
 const card = new THREE.MeshStandardMaterial({ color: '#9c7f58', roughness: 1 })
 const rubber = new THREE.MeshStandardMaterial({ color: '#222', roughness: 0.9 })
 const bikeFrame = new THREE.MeshStandardMaterial({ color: '#8a4b34', roughness: 0.7, metalness: 0.4 })
-const binMat = new THREE.MeshStandardMaterial({ color: '#4f5a4c', roughness: 0.8, metalness: 0.3 })
+const binMat = new THREE.MeshStandardMaterial({ color: '#6f7d64', roughness: 0.85, metalness: 0.1 })
+const binBand = new THREE.MeshStandardMaterial({ color: '#a7a69c', roughness: 0.6, metalness: 0.4 })
+const binMouth = new THREE.MeshStandardMaterial({ color: '#1d1f1c', roughness: 1, side: THREE.DoubleSide })
 const chainMat = new THREE.MeshStandardMaterial({
   map: chainTexture(), alphaTest: 0.5, side: THREE.DoubleSide, color: '#8c8a84', metalness: 0.5, roughness: 0.6,
 })
@@ -54,49 +57,40 @@ function Sign() {
   )
 }
 
-// The 'o' that fell off the sign. A flat cut-out letter in the sign's own typeface and colour (same
-// height as the 'o's still up there), lying where it slid to: tipped back against a stone at the
-// edge of the walk, face to the path, its two mounting studs and a ring of moss still on it.
+// The 'o' that fell off the sign. Cut to the sign's own letter: the texture sets "Logoog" in
+// 600 150px Helvetica on a 1024 px wide canvas shown 4.6 m wide, so an 'o' is 0.37 m across
+// and 0.36 m tall with a 6 cm stroke (12-09: the old one was a third bigger and propped on a
+// rock under lumps of moss). It lies face up where it slid to at the edge of the walk, one
+// side resting on a pebble, in the sign's near-black with a paler cut edge.
 const O_GEO = (() => {
   const sh = new THREE.Shape()
-  sh.absellipse(0, 0, 0.2, 0.215, 0, Math.PI * 2, false, 0)
+  sh.absellipse(0, 0, 0.186, 0.182, 0, Math.PI * 2, false, 0)
   const hole = new THREE.Path()
-  hole.absellipse(0, 0, 0.108, 0.128, 0, Math.PI * 2, true, 0)
+  hole.absellipse(0, 0, 0.122, 0.132, 0, Math.PI * 2, true, 0)
   sh.holes.push(hole)
-  return new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false, curveSegments: 28 })
+  return new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false, curveSegments: 32 })
 })()
 const O_MATS = [
-  new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.7, metalness: 0.2 }),
-  new THREE.MeshStandardMaterial({ color: '#8d8a82', roughness: 0.5, metalness: 0.6 }),
+  new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.75, metalness: 0.15 }),
+  new THREE.MeshStandardMaterial({ color: '#77746c', roughness: 0.6, metalness: 0.4 }),
 ]
 function FallenO() {
   const y = heightAt(2.4, 16.2)
   return (
-    <group position={[2.4, y + 0.1, 16.2]} rotation={[0, -0.35, 0]} scale={1.25}>
-      {/* the stone it leans on */}
-      <mesh position={[0.02, 0.06, -0.2]} rotation={[0.2, 0.6, 0.1]} scale={[0.26, 0.2, 0.17]} castShadow receiveShadow material={stone}>
+    <group position={[2.4, y + 0.122, 16.2]} rotation={[0, -0.5, 0]}>
+      {/* the pebble under its far edge */}
+      <mesh position={[0.02, 0.012, -0.15]} rotation={[0.2, 0.6, 0.1]} scale={[0.06, 0.03, 0.045]} castShadow receiveShadow material={stone}>
         <icosahedronGeometry args={[1, 0]} />
       </mesh>
-      <group position={[0, 0.2, -0.02]} rotation={[-0.5, 0, 0.14]}>
+      <group rotation={[-Math.PI / 2 + 0.16, 0, 0.05]} position={[0, 0.028, 0]}>
         <mesh geometry={O_GEO} material={O_MATS} castShadow receiveShadow />
-        {/* studs on the back */}
-        {[0.165, -0.165].map((sy) => (
-          <mesh key={sy} position={[0, sy, -0.03]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.008, 0.008, 0.07, 6]} />
-            <meshStandardMaterial color="#7a5a3a" roughness={0.8} metalness={0.4} />
+        {/* dust and two dry leaves caught in the ring */}
+        {[[-0.03, -0.02, 0.5, '#b0762e'], [0.05, 0.04, 2.1, '#8a6a2a']].map(([lx, ly, r, c], i) => (
+          <mesh key={i} position={[lx, ly, 0.006 + i * 0.002]} rotation={[0, 0, r]}>
+            <planeGeometry args={[0.09, 0.045]} />
+            <meshStandardMaterial color={c} roughness={1} side={THREE.DoubleSide} />
           </mesh>
         ))}
-        {/* moss on the lower curve, a rust run under the top stud */}
-        {[[-0.13, -0.12, 0.05], [-0.04, -0.175, 0.045], [0.07, -0.165, 0.05], [0.15, -0.09, 0.04]].map(([mx, my, r], i) => (
-          <mesh key={i} position={[mx, my, 0.05]} scale={[r, r * 0.8, 0.018]}>
-            <icosahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial color={i % 2 ? '#6c7a3a' : '#586a30'} roughness={1} flatShading />
-          </mesh>
-        ))}
-        <mesh position={[0.012, 0.15, 0.0515]}>
-          <planeGeometry args={[0.022, 0.07]} />
-          <meshStandardMaterial color="#7a4a26" roughness={1} />
-        </mesh>
       </group>
     </group>
   )
@@ -169,19 +163,14 @@ function Debris() {
       const s = 0.4 + rnd() * 0.3
       out.push({ mat: card, p: [11.5 + rnd() * 2.5, s / 2 + (i > 6 ? s : 0), -9 + rnd() * 4], r: [0, rnd() * 3, 0], s: [s * 1.3, s, s] })
     }
-    // knocked over office chairs (seat + back) near B1
-    for (let i = 0; i < 4; i++) {
-      const x = -10.5 + rnd() * 2
-      const z = -2 + rnd() * 5
-      out.push({ mat: plastic, p: [x, 0.25, z], r: [rnd() * 1.5, rnd() * 3, 1.4], s: [0.5, 0.08, 0.5] })
-      out.push({ mat: plastic, p: [x + 0.2, 0.3, z + 0.1], r: [rnd(), rnd() * 3, 0.2], s: [0.5, 0.6, 0.06] })
-    }
+    // (12-09: the four knocked-over office chairs by B21 were bare prototype boxes, read as black
+    // blocks on the paving; removed. The draws stay so the rest of the debris doesn't move.)
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) rnd()
     // monitors face-down in the grass
     for (let i = 0; i < 5; i++) {
       out.push({ mat: plastic, p: [-18 + rnd() * 6, 0.05, 6 + rnd() * 6], r: [0, rnd() * 3, 0], s: [0.6, 0.06, 0.4] })
     }
-    // a server rack lying on its side by the north walk
-    out.push({ mat: metal, p: [4.2, 0.35, -19], r: [0, 0.4, Math.PI / 2], s: [0.7, 2.0, 1.0] })
+    // (12-09: the server rack by the B22 entrance is gone; StreetPropsFable PatioSet stands there now)
     return out
   }, [])
   return items.map((it, i) => (
@@ -253,11 +242,31 @@ function PicnicTable({ x, z, r }) {
   )
 }
 
+// A campus litter bin: slatted green body, steel rim, domed lid with a dark mouth (12-09: the
+// bare cylinder read as a black post).
 function Bin({ x, z, tipped }) {
   return (
-    <mesh position={[x, tipped ? 0.3 : 0.45, z]} rotation={tipped ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]} castShadow receiveShadow material={binMat}>
-      <cylinderGeometry args={[0.3, 0.27, 0.9, 10]} />
-    </mesh>
+    <group position={[x, tipped ? 0.3 : 0, z]} rotation={tipped ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]}>
+      <group position={[0, tipped ? -0.45 : 0, 0]}>
+        <mesh position={[0, 0.42, 0]} castShadow receiveShadow material={binMat}>
+          <cylinderGeometry args={[0.29, 0.26, 0.84, 14]} />
+        </mesh>
+        {[0.12, 0.72].map((y) => (
+          <mesh key={y} position={[0, y, 0]} material={binBand}>
+            <cylinderGeometry args={[0.295 - y * 0.03, 0.295 - y * 0.03, 0.05, 14]} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.86, 0]} castShadow material={binBand}>
+          <cylinderGeometry args={[0.31, 0.3, 0.05, 14]} />
+        </mesh>
+        <mesh position={[0, 0.88, 0]} scale={[1, 0.45, 1]} castShadow material={binMat}>
+          <sphereGeometry args={[0.3, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        </mesh>
+        <mesh position={[0, 0.93, 0.2]} rotation={[-0.5, 0, 0]} material={binMouth}>
+          <planeGeometry args={[0.3, 0.12]} />
+        </mesh>
+      </group>
+    </group>
   )
 }
 
@@ -322,10 +331,9 @@ export function Props({ noteHighlighted }) {
       {BENCHES.map((b, i) => (
         OLD_MODELS ? <Bench key={i} {...b} /> : <ParkBench key={i} {...b} y={heightAt(b.x, b.z)} w={1.9} tilt={0.15} seed={i + 1} />
       ))}
-      {LAMPS.map((l, i) => (
-        <Lamp key={i} {...l} />
-      ))}
-      <Debris />
+      {OLD_MODELS ? LAMPS.map((l, i) => <Lamp key={i} {...l} />) : <LampPosts />}
+      {OLD_MODELS ? <Debris /> : <DebrisFable />}
+      {!OLD_MODELS && <PatioSet />}
       <FallenO />
       <RVTrailer />
       <Dino />

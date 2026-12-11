@@ -96,7 +96,7 @@ function buildGreen() {
   for (let i = 0; i < 6; i++) {
     const a = i * 1.05 + rnd() * 0.5
     const len = 1.0 + rnd() * 0.9
-    parts.push(taperPipe([V(Math.cos(a) * 0.12, 0.62, Math.sin(a) * 0.12), V(Math.cos(a) * 0.5, 0.56 + rnd() * 0.1, Math.sin(a) * 0.5), V(Math.cos(a + 0.3) * len * 0.8, 0.36, Math.sin(a + 0.3) * len * 0.8), V(Math.cos(a + 0.5) * len, 0.24, Math.sin(a + 0.5) * len)], 0.075, 0.02, '#a08d7c', 6, 5))
+    parts.push(taperPipe([V(Math.cos(a) * 0.12, 0.62, Math.sin(a) * 0.12), V(Math.cos(a) * 0.5, 0.56 + rnd() * 0.1, Math.sin(a) * 0.5), V(Math.cos(a + 0.3) * len * 0.8, 0.36, Math.sin(a + 0.3) * len * 0.8), V(Math.cos(a + 0.5) * len, 0.24, Math.sin(a + 0.5) * len)], 0.075, 0.02, '#bfa88e', 6, 5))
   }
   // moss cushions along the coping
   for (let i = 0; i < 12; i++) {
@@ -146,15 +146,32 @@ function buildGreen() {
       parts.push(rod(p, tip, 0.016, 0.002, ['#8f9a48', '#b79a48', '#7a8a40'][Math.floor(rnd() * 3)], 3))
     }
   }
-  // crape myrtle petals: on the water, on the coping, on the paving downwind
-  for (let i = 0; i < 90; i++) {
+  // crape myrtle petals: thick under the crown (on the water, the coping, the soil round the stems),
+  // thinning out across the paving, with a drift blown up against the foot of the wall downwind
+  const PETAL = ['#ffc2dc', '#f285b4', '#f7a8cc', '#e56aa2']
+  const petal = (x, y, z, big) => {
+    const pt = new THREE.CircleGeometry((0.028 + rnd() * 0.022) * (big ? 1.25 : 1), 3 + Math.floor(rnd() * 3))
+    pt.rotateX(-Math.PI / 2)
+    parts.push(xform(paint(pt, PETAL[Math.floor(rnd() * 4)]), { scale: [1, 1, 0.6 + rnd() * 0.5], rot: [(rnd() - 0.5) * 0.25, rnd() * 6.28, (rnd() - 0.5) * 0.25], pos: [x, y + 0.004 + rnd() * 0.004, z] }))
+  }
+  for (let i = 0; i < 230; i++) {
     const a = rnd() * 6.28
-    const r = Math.sqrt(rnd()) * 3.6
+    const r = 0.75 + Math.pow(rnd(), 0.8) * 4.6
+    if (r > 2.84 && rnd() < (r - 2.84) / 2.6) continue // fewer the further from the tree
     const y = r < 2.36 ? 0.322 : r < 2.84 ? 0.735 : 0.13
     if (r > 2.3 && r < 2.9 && Math.abs(a - BITE) < BITE_W / 2) continue
-    const pt = new THREE.CircleGeometry(0.03 + rnd() * 0.02, 4)
-    pt.rotateX(-Math.PI / 2)
-    parts.push(xform(paint(pt, ['#f08ab8', '#e0609a', '#f7c1d8', '#ea7fa9'][Math.floor(rnd() * 4)]), { rot: [0, rnd() * 3, 0], pos: [Math.sin(a) * r, y + rnd() * 0.004, Math.cos(a) * r] }))
+    petal(Math.sin(a) * r, y, Math.cos(a) * r, r < 2.84)
+  }
+  for (let i = 0; i < 46; i++) {
+    const a = 0.75 + (rnd() - 0.5) * 1.5 // the lee side: south-east of the basin
+    const r = 2.93 + Math.pow(rnd(), 2.2) * 0.75
+    petal(Math.sin(a) * r, 0.13, Math.cos(a) * r, true)
+  }
+  // a few caught on the heap of soil between the stems
+  for (let i = 0; i < 16; i++) {
+    const a = rnd() * 6.28
+    const r = 0.3 + rnd() * 0.5
+    petal(Math.cos(a) * r, 0.34 + 0.42 * Math.sqrt(Math.max(0, 1 - (r * Math.cos(a) / 0.95) ** 2 - (r * Math.sin(a) / 0.85) ** 2)), Math.sin(a) * r, true)
   }
   // the old bronze jet, bent over, green with verdigris
   parts.push(taperPipe([V(0.5, 0.75, 0.25), V(0.58, 1.15, 0.3), V(0.8, 1.38, 0.42), V(1.05, 1.3, 0.55)], 0.035, 0.03, '#5f8f7c', 6, 5))

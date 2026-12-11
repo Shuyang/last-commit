@@ -1,6 +1,6 @@
-// The name hunt (docs/script/names.md, Shuyang 12-06): 63 names to copy around the campus.
+// The name hunt (docs/script/names.md, Shuyang 12-06): 64 names to copy around the campus.
 // 13 on the main path, the rest are eggs with no hints. Each name found counts in the notebook
-// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 63), and on the title
+// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 64), and on the title
 // screen's Names page, which keeps every name ever found across playthroughs (localStorage,
 // never cleared by New Game).
 import { G, samePerson, useGame } from './store.js'
@@ -16,17 +16,17 @@ export const CATALOG = [
   ['Tomas Rivera', 'a pine on the south walk', 2019],
   // eggs, first batch
   ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
-  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge', 2027], ['Noor', 'the sky bridge', 2027],
-  ['Stan Nowicki', 'the cornerstone of B24'], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
+  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'a kick plate off the sky bridge', 2027], ['Noor', 'a kick plate off the sky bridge', 2027],
+  ['Stan Nowicki', 'the cornerstone of B24'], ['Felicidad Santos', 'the sign at B22', 2008], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],
   ['Kwame Mensah', 'the ranger log', 2044], ['Leilani Kahale', 'the ranger log', 2044], ['Astrid Nilsen', 'the ranger log', 2045],
-  ['Hector Salazar', 'a hi-vis vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
-  ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench on the north walk', 2014], ['Soo-ah Han', 'the plant guide'],
+  ['Hector Salazar', 'a ranger vest'], ['Farid Haidari', 'a key box at B25'], ['Deja', 'a bench by B22'], ['Imani', 'a bench by B22'],
+  ['Ingrid Halvorsen', 'the bottom of the fountain'], ['Abebe Girma', 'a bench in Geek Square', 2014], ['Soo-ah Han', 'the plant guide'],
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
   ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a binder on the bookshelf'],
-  ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Zoe', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
+  ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Anzhi', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
   ['Giulia Romano', 'a cable tag'], ['Lorenzo Ricci', 'a parking space'],
   ['Nomvula Dlamini', 'a ribbon on a pine'],
   // third batch: the B23 2F office (Shuyang 12-06: more Asian engineers)
@@ -34,7 +34,7 @@ export const CATALOG = [
   ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
   ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
 ]
-export const TOTAL = CATALOG.length // 63
+export const TOTAL = CATALOG.length // 64
 export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
 
 // years for hand-found names (blank: they go after Yiming)
@@ -86,8 +86,9 @@ export const EGGS = {
   bikebell: { lines: ['车铃上贴着一张贴纸：', "this one is Hana Kobayashi's.", 'yes, I can tell them apart.'], names: ['Hana Kobayashi'] },
   bridgeglass: { lines: ['从天桥上掉下来的一块红色踢脚板，上面刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },
   b24stone: { lines: ['废墟里露出一块奠基石：', 'B24 · 1996', 'site foreman: Stan Nowicki'], names: ['Stan Nowicki'] },
-  screenladder: { lines: ['检修梯上贴着一张贴纸：', 'THE COMMONS AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
+  screenladder: { lines: ['检修梯上贴着一张贴纸：', 'GEEK SQUARE AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
   officemug: { lines: ['咖啡台上一只马克杯：', '#coffee-incident SURVIVOR', '(it was me) —Camille Moreau'], names: ['Camille Moreau'] },
+  b22sign: { lines: ['B22 的指示牌上，食堂的名字底下一行小字：', "Fe's Kitchen", 'for Felicidad "Fe" Santos, head chef since 2008'], names: ['Felicidad Santos'] },
   rack7: { lines: ['机柜上的标签：', 'rack 7 · if lost, return to Sven Lindqvist'], names: ['Sven Lindqvist'] },
   // second batch (spots come from the visuals thread as they're built)
   rvposter: { lines: ['海报右下角，记号笔写的：', "first one here. it's quiet. you'll like it.", '— Marguerite Dubois, ranger no. 1, 2043'], names: ['Marguerite Dubois'] },
@@ -97,7 +98,7 @@ export const EGGS = {
   techjar: { lines: ['罐子上贴着一张便签：', 'tech debt jar · IOU $5 — Anjali Deshmukh'], names: ['Anjali Deshmukh'] },
   launchposter: { lines: ['海报右下角一行小字：', 'poster by Kalani Akana'], names: ['Kalani Akana'] },
   firewarden: { lines: ['墙上的消防责任牌：', 'FLOOR WARDEN: Yusuf Aydin'], names: ['Yusuf Aydin'] },
-  heightmarks: { lines: ['墙上几道铅笔画的身高线：', 'Zoe 2019', 'Zoe 2021', 'Zoe 2024 (bring your kid to work day)'], names: ['Zoe'] },
+  heightmarks: { lines: ['墙上几道铅笔画的身高线：', 'Anzhi 2019', 'Anzhi 2021', 'Anzhi 2024 (bring your kid to work day)'], names: ['Anzhi'] },
   cabletag: { lines: ['一根网线上挂着标签：', 'do not unplug. seriously. — Giulia Romano, netops'], names: ['Giulia Romano'] },
   parkingspot: { lines: ['车位上喷着字：', 'RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci'], names: ['Lorenzo Ricci'] },
   pineribbon: { lines: ['树上系着一条布条：', 'for Nomvula Dlamini, who ran this loop every morning'], names: ['Nomvula Dlamini'] },
@@ -116,7 +117,7 @@ export const EGGS = {
 }
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
-  hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签',
+  hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签', b22sign: '看指示牌',
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
   fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',

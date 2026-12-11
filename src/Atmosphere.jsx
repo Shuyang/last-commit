@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Sparkles, Stars } from '@react-three/drei'
+import { Sparkles } from '@react-three/drei'
+import { StarSky } from './world/StarSky.jsx'
 import { useGame } from './game/store.js'
 import * as THREE from 'three'
 import { PALETTE, SUN_DIR } from './palette.js'
@@ -49,7 +50,7 @@ function SkyDome() {
   const ref = useRef()
   useFrame(({ camera }) => ref.current && ref.current.position.copy(camera.position))
   return (
-    <mesh ref={ref} material={mat} renderOrder={-1} frustumCulled={false}>
+    <mesh ref={ref} name="lc-follow-sky" material={mat} renderOrder={-1} frustumCulled={false}>
       <sphereGeometry args={[300, 32, 16]} />
     </mesh>
   )
@@ -209,6 +210,8 @@ const cur = {
   fog: new THREE.Color(PALETTE.fog), density: 0.016, sun: new THREE.Color(PALETTE.sun), sunI: 3.2,
   dir: sunDir.clone(), hemi: 1.45, sky: new THREE.Color(PALETTE.hemiSky), veil: new THREE.Color('#000'), veilA: 0,
 }
+// the sky as it is this frame (eased), for things that tint themselves by hand (OutsideWorldFable)
+export const SKY_NOW = cur
 const tmp = new THREE.Color()
 const tmpV = new THREE.Vector3()
 let first = true
@@ -238,13 +241,17 @@ function target(time, smoke, where) {
   }
 }
 
+// the fog density outdoors right now, whatever room the player is in (RVWindowsFable renders the
+// campus into the RV's windows while the scene itself is on the thin indoor fog)
+export const outdoorFogDensity = (time, smoke) => target(time, smoke, 'outside').density
+
 // A transparent sphere around the camera that tints everything far away (sky, hills,
 // distant campus): night darkness and smoke haze in one cheap layer.
 function Veil({ mat }) {
   const ref = useRef()
   useFrame(({ camera }) => ref.current && ref.current.position.copy(camera.position))
   return (
-    <mesh ref={ref} material={mat} renderOrder={5} frustumCulled={false}>
+    <mesh ref={ref} name="lc-follow-veil" material={mat} renderOrder={5} frustumCulled={false}>
       <sphereGeometry args={[120, 24, 12]} />
     </mesh>
   )
@@ -254,7 +261,6 @@ let lastMix = null
 export function Atmosphere() {
   const sun = useRef()
   const hemi = useRef()
-  const stars = useRef()
   const veilMat = useMemo(
     () => new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, fog: false }),
     [],
@@ -306,7 +312,6 @@ export function Atmosphere() {
     veilMat.color.copy(cur.veil)
     veilMat.opacity = cur.veilA
     veilMat.visible = cur.veilA > 0.01
-    if (stars.current) stars.current.visible = cur.veilA > 0.6 && st.smoke < 2
     if (hemi.current) {
       hemi.current.intensity = cur.hemi
       hemi.current.color.copy(cur.sky)
@@ -328,9 +333,8 @@ export function Atmosphere() {
       <Hills />
       <DistantCampus />
       <Veil mat={veilMat} />
-      <group ref={stars} renderOrder={6}>
-        <Stars radius={200} depth={20} count={1500} factor={3} fade speed={0.2} />
-      </group>
+      {/* poster-style starfield + faint Milky Way, drawn over the Veil (world/StarSky.jsx) */}
+      <StarSky />
       <hemisphereLight ref={hemi} args={[PALETTE.hemiSky, PALETTE.hemiGround, 1.45]} />
       <directionalLight
         ref={sun}

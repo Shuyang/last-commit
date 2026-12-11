@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { G, plugged, useGame } from '../game/store.js'
 import { emit } from '../game/events.js'
 import { IS_MAC, keys, L, t, useT } from '../game/i18n.js'
+import { IS_TOUCH } from '../game/touch.js'
 import { foundIn } from '../game/names.js'
 import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
@@ -36,7 +37,7 @@ function Irc() {
     if (list.current) list.current.scrollTop = list.current.scrollHeight
   }, [s.messages.length, s.choice, s.suggest])
   useEffect(() => {
-    input.current?.focus()
+    if (!IS_TOUCH) input.current?.focus() // phones: the keyboard only when the input is tapped
   })
   const online = s.signal > 0 || s.montage
   // Enter on an empty line fast-forwards; so that a run of those presses doesn't also send the
@@ -109,7 +110,7 @@ function Irc() {
             if (!word) return
             const st = G()
             const pool = word.startsWith('/')
-              ? ['/help', '/whois', '/names', '/me', '/away', '/topic']
+              ? ['/help', '/whois', '/names', '/me', '/away', '/topic', '/quit']
               : ['dimitri', 'ranger-bot', st.nick]
             const hit = pool.find((w) => w.toLowerCase().startsWith(word) && w.toLowerCase() !== word)
             if (!hit) return
@@ -120,7 +121,8 @@ function Irc() {
           placeholder={s.ircGhost || L(s.inputHint) || t('typeHere')}
           className={s.suggest ? 'suggest' : ''}
         />
-        {s.suggest && <span className="send">{t('sendHint')}</span>}
+        {s.suggest && !IS_TOUCH && <span className="send">{t('sendHint')}</span>}
+        {IS_TOUCH && <button type="submit" className={'t-send' + (s.suggest ? ' glow' : '')}>↵</button>}
       </form>
     )
   return (
@@ -145,9 +147,9 @@ function Term() {
     if (list.current) list.current.scrollTop = list.current.scrollHeight
   }, [s.term.lines.length])
   useEffect(() => {
-    input.current?.focus()
+    if (!IS_TOUCH) input.current?.focus() // phones: the keyboard only when the input is tapped
   })
-  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  // the prefilled name is selected, so typing replaces it (playtest: "yao" + "ro" = "yaoro")
   useEffect(() => {
     const t = setTimeout(() => input.current?.select(), 30)
     return () => clearTimeout(t)
@@ -174,6 +176,7 @@ function Term() {
             <input ref={input} type={s.term.secret ? 'password' : 'text'} value={text} onKeyDown={(e) => { if (e.key !== 'Tab') return; e.preventDefault(); if (hint && !text) { setText(hint); emit('typing'); return } const r = termComplete(text); if (r.text != null) { setText(r.text); emit('typing') } else if (r.list) { G().termPrint(`${G().term.prompt} ${text}`); G().termPrint(r.list) } }} onChange={(e) => { setText(e.target.value); emit('typing') }} spellCheck={false} autoComplete="off" />
             {hint && !text && !s.term.busy && <span className="ghost">{hint}</span>}
           </span>
+          {IS_TOUCH && <button type="submit" className="t-send">↵</button>}
         </form>
       </div>
     </div>
@@ -234,9 +237,9 @@ function Ldap() {
   const input = useRef()
   useEffect(() => setV(s.ldap.value), [s.ldap.value, s.ldap.error])
   useEffect(() => {
-    input.current?.focus()
+    if (!IS_TOUCH) input.current?.focus() // phones: the keyboard only when the input is tapped
   })
-  // the prefilled name is selected, so typing replaces it (playtest: "linyao" + "ro" = "linyaoro")
+  // the prefilled name is selected, so typing replaces it (playtest: "yao" + "ro" = "yaoro")
   useEffect(() => {
     const t = setTimeout(() => input.current?.select(), 30)
     return () => clearTimeout(t)

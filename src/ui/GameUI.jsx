@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { G, plugged, useGame } from '../game/store.js'
+import { chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
+import { ROOMS } from '../world/layout.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
 import { Prismbook } from './Prismbook.jsx'
-import { toggleMute } from '../game/audio.js'
+import { isMuted, toggleMute } from '../game/audio.js'
 import { TitleScreen } from './Title.jsx'
 import { quitToTitle } from '../game/run.js'
+import { IS_TOUCH } from '../game/touch.js'
+import { replyPending } from '../game/irc.js'
 
 export function lockPointer() {
+  // phones have no pointer lock: "locked" just means playing (not paused)
+  if (IS_TOUCH) return G().set({ locked: true, afterLid: false, paused: false })
   const c = document.querySelector('canvas')
   try {
     const r = c?.requestPointerLock?.()
@@ -22,6 +27,13 @@ export function setLid(open) {
   if (s.lid === open) return
   if (open) {
     if (!s.hasPrism) return
+    // ran flat (user 12-09): no opening it until it's charged back to 5%
+    if (s.prismOn && s.flat) {
+      const msg = plugged(s) ? '充电中：充到 5% 就能打开 Prismbook' : `Prismbook 没电了：${chargeWhere(s)}`
+      s.set({ toast: msg })
+      setTimeout(() => G().toast === msg && G().set({ toast: null }), 2500)
+      return
+    }
     if (!s.prismOn) {
       s.set({ toast: t('noPower') })
       setTimeout(() => G().toast === t('noPower') && G().set({ toast: null }), 2000)
@@ -176,12 +188,15 @@ export function Battery({ v, charging }) {
 
 // Compass strip at the top: cardinal directions (north = -z, the way you first look
 // into campus), with a marker for where the current objective is.
+// flat Prismbook away from a charger: the mark points home to the RV instead of the story's target
+const CHARGE_AT = { x: ROOMS.rv.x, z: ROOMS.rv.z, where: 'rv', kind: 'go' }
+const aimAt = (s) => (s.prismOn && needsCharge(s) && s.where !== 'rv' ? CHARGE_AT : s.target)
 const DIRS8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 const TICKS = Array.from({ length: 24 }, (_, i) => i * 15)
 const SPAN = 75 // degrees visible either side of centre
 function Compass() {
-  const target = useGame((s) => s.target)
-  const ok = useGame((s) => s.phase === 'play' && !s.lid && !s.shot && !s.popup && (s.where === 'outside' || s.where === 'roof' || !!s.target))
+  const target = useGame(aimAt)
+  const ok = useGame((s) => s.phase === 'play' && !s.lid && !s.shot && !s.popup && (s.where === 'outside' || s.where === 'roof' || !!aimAt(s)))
   const ref = useRef(null)
   useEffect(() => {
     if (!ok) return
@@ -197,7 +212,7 @@ function Compass() {
           n.style.left = `${50 + (rel / SPAN) * 48}%`
           n.style.opacity = Math.abs(rel) > SPAN ? 0 : 1 - Math.max(0, Math.abs(rel) - SPAN * 0.7) / (SPAN * 0.3)
         })
-        const t = G().target
+        const t = aimAt(G())
         const mark = el.querySelector('.mark')
         if (t && mark) {
           // in another place (room / roof)? point at its door / the way out
@@ -298,7 +313,9 @@ function Popup() {
 // - one line for "do this now" (Prismbook cue > short hint > toast), bottom centre, never under a caption;
 // - while the Prismbook is open there is a single bar above it: cue > hint > objective. Never two at once.
 function Guide() {
-  const o = useGame((s) => s.objective)
+  // a flat Prismbook comes first: nothing else can go on without it (user 12-09)
+  const flat = useGame((s) => (s.flat && s.prismOn ? (plugged(s) ? '充电中：充到 5% 就能打开 Prismbook' : `Prismbook 没电了：${chargeWhere(s)}`) : null))
+  const o = useGame((s) => (replyPending(s) ? '老季还在等你回话：打开 Prismbook（B）' : s.objective))
   const hints = useGame((s) => s.hints)
   const lid = useGame((s) => s.lid)
   const need = useGame((s) => s.needTab)
@@ -323,6 +340,14 @@ function Guide() {
     lidAt.current = lid
   }, [lid])
   if (!cue && need) cue = !lid ? 'open' : tab !== need ? (need === 'term' ? 'termtab' : 'tab') : null
+  if (flat && !lid) {
+    return (
+      <>
+        {!busy && <div className="objective">{keys(flat)}</div>}
+        {toast && !busy && !caption && <div className="guide cue">{keys(toast)}</div>}
+      </>
+    )
+  }
   if (cue && lid !== (cue === 'close' || cue === 'signal' || cue === 'tab' || cue === 'termtab')) cue = null
   const cueText = cue && { msg: t('cueMsg'), open: t('cueOpen'), close: t('cueClose'), signal: t('cueSignal'), tab: t('cueTab'), termtab: t('cueTerm') }[cue]
   const same = (a, b) => a && b && a.replace(/[。.\s]/g, '') === b.replace(/[。.\s]/g, '')
@@ -371,6 +396,16 @@ function Pick() {
   )
 }
 
+// phones have no M key: a sound switch in the pause menu
+function SoundToggle() {
+  const [m, setM] = useState(isMuted())
+  return (
+    <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); setM(toggleMute()) }}>
+      {m ? t('soundOff') : t('soundOn')}
+    </button>
+  )
+}
+
 function Pause() {
   const s = useGame()
   useT()
@@ -391,6 +426,7 @@ function Pause() {
         <p className="eyebrow">{t('paused')}</p>
         <button className="btn">{t('clickResume')}</button>
         <Controls />
+        {IS_TOUCH && <SoundToggle />}
         <button className="btn ghost small" onClick={(e) => { e.stopPropagation(); quitToTitle() }}>
           {t('back')}
         </button>
@@ -401,10 +437,22 @@ function Pause() {
 
 export function Controls() {
   useT()
+  if (IS_TOUCH)
+    return (
+      <ul className="controls">
+        <li><kbd>◯</kbd> {t('move')}</li>
+        <li><kbd>↔</kbd> {t('look')}</li>
+        <li><kbd>⤒</kbd> {t('jump')}</li>
+        <li><kbd>E</kbd> {t('use')}</li>
+        <li><kbd>▤</kbd> {t('lidKey').replace(/[（(].*$/, '')}</li>
+        <li><kbd>❚❚</kbd> {t('pause')}</li>
+      </ul>
+    )
   return (
     <ul className="controls">
       <li><kbd>W A S D</kbd> {t('move')}</li>
       <li><kbd>Shift</kbd> {t('run')}</li>
+      <li><kbd>Space</kbd> {t('jump')}</li>
       <li><kbd>🖱</kbd> {t('look')}</li>
       <li><kbd>E</kbd> {t('use')}</li>
       <li><kbd>M</kbd> {t('sound')}</li>
@@ -456,7 +504,7 @@ export function GameUI() {
         </div>
       )}
       {s.card && !s.card.type && (
-        <div className="card">
+        <div className={s.card.end ? 'card end' : 'card'}>
           <h2>{L(s.card.title)}</h2>
           {s.card.sub && <p>{L(s.card.sub)}</p>}
         </div>

@@ -1,7 +1,7 @@
 import { G, INITIAL, useGame } from './store.js'
 import { ABORT, abortRun } from './events.js'
 import { stopCreditsMusic } from './music.js'
-import { DEFAULT_APS } from '../world/layout.js'
+import { DEFAULT_APS, RV_AP } from '../world/layout.js'
 import { registerThings } from './things.js'
 import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
@@ -20,6 +20,14 @@ const KEY = 'lastcommit.save'
 export function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY))
+    // saves from before the old names left the code (12-08): repo.todo 'priya' → 'asha', repo.linyao → repo.self
+    const r = s?.snap?.repo
+    if (r) {
+      if (r.todo === 'priya') r.todo = 'asha'
+      if ('linyao' in r) { r.self = r.linyao; delete r.linyao }
+    }
+    // saves from before 12-11 kept the RV's AP yellow through the ch3 smoke (no signal in the RV on Continue)
+    if (s?.snap?.aps?.[RV_AP] === 'yellow') s.snap.aps[RV_AP] = 'on'
     // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
     // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
     if (s && (s.v || 2) < 3 && s.chapter === 5 && s.section > 0) {
@@ -101,7 +109,7 @@ setInterval(() => {
   save.snap.sitting = false
   // things picked up or fixed out of order (12-06 freedom): keep them, so Continue
   // doesn't ask for them again. Story flags stay at the section start.
-  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || k.startsWith('amb_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
+  for (const [k, v] of Object.entries(s.flags || {})) if (k.startsWith('used_') || k.startsWith('task_') || k.startsWith('amb_') || ITEM_FLAGS.has(k)) save.snap.flags[k] = v
   if (s.flags.cableFixed) save.snap.charging = s.charging
   localStorage.setItem(KEY, JSON.stringify(save))
 }, 3000)
@@ -151,6 +159,11 @@ export function setupChapter(n, patch = {}) {
     shot: null,
     sitting: false,
     frozen: false,
+    drop: null, // ch1 supply drone flight in progress { t0 }
+    track: null, // { at: () => [x,y,z] } camera eases onto a moving thing
+    lunchShot: null, // ch2 2-5a 6/21 beat: open box on the fountain rim + a far courier
+    cloudShot: null, // ch2 2-5a 6/27 beat: sunset cloud bank (SupplyDrone.jsx CloudBank)
+    nestShot: null, // ch2 2-5a 6/17 beat: nest in the open north AP box (StoryProps ApNest)
     noLid: null,
     lidLocked: false,
     ircGhost: null,

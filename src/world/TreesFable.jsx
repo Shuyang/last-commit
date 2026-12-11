@@ -174,6 +174,12 @@ function buildBroad(sp, variant, detail) {
     // the leader carries on up into the top of the crown
     wood.push(limb([fork, V(fork.x + (rnd() - 0.5) * 0.6, (F + cy) / 2, fork.z + (rnd() - 0.5) * 0.6), centres[0].p], r * 0.6, r * 0.15, sp.bark, 4, 5))
   }
+  else {
+    // far trees (user 12-09: the forest edge read as rows of sawn-off stumps): the trunk stopped at the
+    // fork with nothing between it and the crown. A leader and three cheap limbs carry it up into the leaves.
+    wood.push(limb([fork, centres[0].p], r * 0.6, r * 0.2, sp.bark, 1, 4))
+    for (let j = 0; j < 3; j++) wood.push(limb([fork, centres[Math.min(n - 1, 1 + j)].p], r * 0.45, r * 0.12, sp.bark, 1, 4))
+  }
   for (const c of centres) leaves.push(clump(c.p, c.s, { squash: sp.squash, detail, rnd, top, bottom, y0, y1 }))
   return finish(wood, leaves, 5 + variant, detail ? sp.stain : null)
 }
@@ -295,46 +301,178 @@ function buildPine(age, variant) {
 
 // ---------------------------------------------------------------- the crape myrtle in the fountain
 
+// Old crape myrtle bark is smooth and sheds in sheets: tan underneath, with patches of pale new
+// skin, grey old skin and cinnamon where a sheet is about to let go. One flat colour per facet.
+const MYRTLE_BARK = ['#c9b196', '#c9b196', '#ddceb6', '#b3a898', '#bb8f70', '#d0bca2', '#c2a88c']
+const MYRTLE_TWIG = '#8f6f58'
+const MYRTLE_BLOOM = ['#ffa9d0', '#f4689f', '#cf3f82'] // sunlit, body, shade: one tree, one pink
+const cellHash = (i, j, k, n) => fract(Math.sin(i * 127.1 + j * 311.7 + k * 74.7 + n * 19.19) * 43758.5453)
+
+// which bark patch a point on a stem belongs to: nearest of a jittered grid of patch centres,
+// the grid stretched along the stem so patches come out as long flakes
+function barkPatch(x, y, z) {
+  const px = x * 5.5, py = y * 1.7, pz = z * 5.5
+  const ix = Math.floor(px), iy = Math.floor(py), iz = Math.floor(pz)
+  let best = 1e9
+  let id = 0
+  for (let i = ix - 1; i <= ix + 1; i++) for (let j = iy - 1; j <= iy + 1; j++) for (let k = iz - 1; k <= iz + 1; k++) {
+    const dx = i + cellHash(i, j, k, 1) - px, dy = j + cellHash(i, j, k, 2) - py, dz = k + cellHash(i, j, k, 3) - pz
+    const d = dx * dx + dy * dy + dz * dz
+    if (d < best) { best = d; id = cellHash(i, j, k, 4) }
+  }
+  return id
+}
+
+// a smooth stem through pts, its facets painted patch by patch (both triangles of a facet alike)
+function myrtleStem(pts, r0, r1, tubular, radial) {
+  const g = limb(pts, r0, r1, MYRTLE_BARK[0], tubular, radial)
+  const p = g.attributes.position
+  const col = g.attributes.color
+  const c = new THREE.Color()
+  for (let i = 0; i < p.count; i += 6) {
+    let x = 0, y = 0, z = 0
+    for (let j = 0; j < 6; j++) { x += p.getX(i + j); y += p.getY(i + j); z += p.getZ(i + j) }
+    c.set(MYRTLE_BARK[Math.floor(barkPatch(x / 6, y / 6, z / 6) * MYRTLE_BARK.length)])
+    for (let j = 0; j < 6; j++) col.setXYZ(i + j, c.r, c.g, c.b)
+  }
+  return g
+}
+
+// a flat pointed card (leaf, petal, curl of bark) from a to b, `w` wide, facing roughly `n`
+function card(a, b, w, n, color, sway = 1) {
+  const d = b.clone().sub(a)
+  const s = new THREE.Vector3().crossVectors(d, n).normalize().multiplyScalar(w / 2)
+  const m = a.clone().lerp(b, 0.45).addScaledVector(n, d.length() * 0.12)
+  const v = [a, m.clone().add(s), b, a, b, m.clone().sub(s)]
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v.flatMap((q) => [q.x, q.y, q.z])), 3))
+  g.computeVertexNormals()
+  const cc = new THREE.Color(color)
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array(6).fill([cc.r, cc.g, cc.b]).flat()), 3))
+  return tag(g, sway)
+}
+
 function buildMyrtle() {
-  const rnd = mulberry32(77)
+  const rnd = mulberry32(1999)
   const wood = []
+  const twigs = []
   const leaves = []
-  const [leafTop, leafBottom] = ['#8fae52', '#4f7040']
-  const y0 = 2.6
-  const y1 = 5.6
-  const n = 5
-  for (let k = 0; k < n; k++) {
-    const a = (k / n) * Math.PI * 2 + rnd() * 0.7
-    const tilt = 0.2 + rnd() * 0.22
-    const len = 3.3 + rnd() * 1.0
-    const dx = Math.cos(a)
-    const dz = Math.sin(a)
-    const base = V(dx * 0.16, 0.1, dz * 0.16)
-    const knee = V(dx * (0.3 + Math.sin(tilt) * len * 0.3), len * 0.4, dz * (0.3 + Math.sin(tilt) * len * 0.3)).add(V((rnd() - 0.5) * 0.3, 0, (rnd() - 0.5) * 0.3))
-    const head = V(dx * Math.sin(tilt) * len, Math.cos(tilt) * len, dz * Math.sin(tilt) * len)
-    wood.push(limb([base, knee, head], 0.12, 0.05, PALETTE.myrtleBark, 7, 6))
-    // each stem breaks into a spray of twigs, a leaf mass on each
-    const twigs = 3
-    for (let j = 0; j < twigs; j++) {
-      const ta = a + (j - 1) * 0.9 + (rnd() - 0.5) * 0.4
-      const end = head.clone().add(V(Math.cos(ta) * (0.7 + rnd() * 0.5), 0.5 + rnd() * 0.7, Math.sin(ta) * (0.7 + rnd() * 0.5)))
-      wood.push(limb([head, head.clone().lerp(end, 0.5).add(V(0, 0.12, 0)), end], 0.045, 0.015, PALETTE.myrtleBark, 3, 4))
-      const s = 0.85 + rnd() * 0.35
-      leaves.push(clump(end, s, { squash: 0.7, detail: 1, rnd, top: leafTop, bottom: leafBottom, y0, y1 }))
-      // flower panicles: upright pink cones crowding the top and outside of the mass
-      for (let f = 0; f < 6; f++) {
-        const fa = ta + (rnd() - 0.5) * 2.4
-        const fr = (0.25 + rnd() * 0.6) * s
-        const fp = end.clone().add(V(Math.cos(fa) * fr, s * (0.55 - fr * 0.25) + rnd() * 0.15, Math.sin(fa) * fr))
-        const pal = [['#ffb0d4', '#e0609a'], ['#ffc6e0', '#ea7fa9'], ['#ff9cc8', '#d0508c']][Math.floor(rnd() * 3)]
-        leaves.push(clump(fp, 0.24 + rnd() * 0.14, { squash: 1.45, detail: 1, rnd, top: pal[0], bottom: pal[1], y0: fp.y - 0.3, y1: fp.y + 0.4, rough: 0.2 }))
+  const [leafTop, leafBottom] = ['#8fae52', '#4a6a3e']
+  const y0 = 2.5
+  const y1 = 5.3
+  const TOP = 4.85 // no leaf mass above this, so the blossoms stay under the ending camera's path
+  const side = (a) => V(-Math.sin(a), 0, Math.cos(a))
+  const out = (a) => V(Math.cos(a), 0, Math.sin(a))
+  const leafOpts = (extra) => ({ squash: 0.62, detail: 1, rnd, top: leafTop, bottom: leafBottom, y0, y1, rough: 0.3, ...extra })
+
+  // a panicle: a cone of crinkled blossom, three crumpled lumps shrinking toward the tip,
+  // with a few loose petals standing off it
+  const panicle = (at, dir, len) => {
+    const sizes = [0.27, 0.21, 0.13]
+    for (let i = 0; i < 3; i++) {
+      const c = at.clone().addScaledVector(dir, len * [0.12, 0.5, 0.88][i])
+      const tone = rnd() < 0.65 ? [MYRTLE_BLOOM[0], MYRTLE_BLOOM[1]] : [MYRTLE_BLOOM[1], MYRTLE_BLOOM[2]]
+      leaves.push(clump(c, sizes[i] * (0.9 + rnd() * 0.3), { squash: 0.95, detail: 0, rnd, top: i === 2 ? MYRTLE_BLOOM[0] : tone[0], bottom: tone[1], y0: c.y - 0.16, y1: c.y + 0.16, rough: 0.5 }))
+    }
+    for (let i = 0; i < 4; i++) {
+      const a = rnd() * 6.28
+      const from = at.clone().addScaledVector(dir, len * (0.15 + rnd() * 0.55))
+      const to = from.clone().add(V(Math.cos(a) * 0.3, 0.02 + rnd() * 0.12, Math.sin(a) * 0.3))
+      leaves.push(card(from, to, 0.15, V(0, 1, 0), MYRTLE_BLOOM[Math.floor(rnd() * 2)]))
+    }
+  }
+  // a leafy shoot end: a small leaf mass, pointed leaves breaking its outline, blossom on top
+  const spray = (tip, a, bloom) => {
+    const s = 0.4 + rnd() * 0.2
+    const c = tip.clone()
+    c.y = Math.min(c.y, TOP)
+    leaves.push(clump(c, s, leafOpts()))
+    for (let i = 0; i < 4; i++) {
+      const la = a + (rnd() - 0.5) * 3.2
+      const from = c.clone().add(V(Math.cos(la) * s * 0.75, (rnd() - 0.6) * s * 0.4, Math.sin(la) * s * 0.75))
+      const to = from.clone().add(V(Math.cos(la) * 0.26, -0.05 - rnd() * 0.1, Math.sin(la) * 0.26))
+      leaves.push(card(from, to, 0.13, V(0, 1, 0), rnd() < 0.5 ? '#86a44c' : '#6d8f45'))
+    }
+    if (bloom > 0) {
+      // upright on top of the crown, leaning out and nodding at its edge
+      const edge = THREE.MathUtils.clamp(Math.hypot(c.x, c.z) / 2.6, 0, 1)
+      const dir = V(Math.cos(a) * edge * 0.9, 1 - edge * 0.75, Math.sin(a) * edge * 0.9).normalize()
+      const at = c.clone().add(V(Math.cos(a) * s * 0.45 * edge, s * 0.4 * (1 - edge * 0.5), Math.sin(a) * s * 0.45 * edge))
+      panicle(at, dir, 0.5 + rnd() * 0.18)
+      // and one hanging out over the rim, where it is seen from the ground
+      if (edge > 0.6) panicle(c.clone().add(V(Math.cos(a) * s * 0.8, -s * 0.1, Math.sin(a) * s * 0.8)), V(Math.cos(a) * 0.9, -0.25, Math.sin(a) * 0.9).normalize(), 0.5 + rnd() * 0.15)
+      if (bloom > 1) {
+        const a2 = a + (rnd() < 0.5 ? 1.3 : -1.3)
+        panicle(c.clone().add(V(Math.cos(a2) * s * 0.5, s * 0.3, Math.sin(a2) * s * 0.5)), V(Math.cos(a2) * 0.5, 0.85, Math.sin(a2) * 0.5).normalize(), 0.42 + rnd() * 0.14)
       }
     }
   }
+
+  // six stems from one crown of roots: five splaying in a vase, one nearly upright
+  const n = 6
+  for (let k = 0; k < n; k++) {
+    const mid = k === n - 1
+    const a = mid ? 2.2 : (k / (n - 1)) * Math.PI * 2 + (rnd() - 0.5) * 0.5
+    const tilt = mid ? 0.1 : 0.3 + rnd() * 0.16
+    const len = mid ? 3.5 : 2.9 + rnd() * 0.6
+    const r0 = mid ? 0.15 : 0.13 + rnd() * 0.05
+    const o = out(a)
+    const sd = side(a)
+    // sinuous: the stem swings from side to side on its way up, and bellies out before it rises
+    const wob = (0.11 + rnd() * 0.08) * (rnd() < 0.5 ? 1 : -1)
+    const at = (t, w, belly = 0) => V(0, 0, 0)
+      .addScaledVector(o, (mid ? 0.03 : 0.17) + Math.sin(tilt) * len * (t + belly))
+      .addScaledVector(sd, w)
+      .add(V(0, 0.1 + Math.cos(tilt) * len * t, 0))
+    const pts = [at(0, 0), at(0.2, wob, 0.07), at(0.45, -wob * 0.9, 0.06), at(0.72, wob * 0.7, 0.02), at(1, -wob * 0.2)]
+    const head = pts[4]
+    wood.push(myrtleStem(pts, r0, r0 * 0.48, 20, 8))
+    // a sheet of bark curling away from the stem, and one already shed below
+    const curve = new THREE.CatmullRomCurve3(pts)
+    for (let i = 0; i < 2; i++) {
+      const t = 0.22 + rnd() * 0.5
+      const c = curve.getPointAt(t)
+      const ca = rnd() * 6.28
+      const rr = r0 * (1 - 0.52 * t) + 0.004
+      const from = c.clone().add(V(Math.cos(ca) * rr, 0.1, Math.sin(ca) * rr))
+      const to = c.clone().add(V(Math.cos(ca) * (rr + 0.05), -0.12 - rnd() * 0.1, Math.sin(ca) * (rr + 0.05)))
+      wood.push(card(from, to, 0.07, V(Math.cos(ca), 0, Math.sin(ca)), '#a9795a', 0))
+    }
+    // each stem forks into limbs that arch up and out, each limb into shoots
+    const limbs = mid ? 3 : 2 + (k % 2)
+    for (let j = 0; j < limbs; j++) {
+      const la = mid ? a + (j / limbs) * 6.28 : a + (j - (limbs - 1) / 2) * 0.95 + (rnd() - 0.5) * 0.3
+      const reach = mid ? 0.55 + rnd() * 0.3 : 0.75 + rnd() * 0.5
+      const end = head.clone().add(V(Math.cos(la) * reach, 0.85 + rnd() * 0.45, Math.sin(la) * reach))
+      const bend = head.clone().lerp(end, 0.5).add(V(Math.cos(la) * 0.12, -0.08, Math.sin(la) * 0.12)).addScaledVector(side(la), (rnd() - 0.5) * 0.25)
+      wood.push(myrtleStem([head, bend, end], r0 * 0.44, 0.03, 6, 6))
+      const hub = V(end.x, Math.min(end.y, TOP - 0.25), end.z)
+      leaves.push(clump(hub, 0.62 + rnd() * 0.2, leafOpts()))
+      panicle(hub.clone().add(V((rnd() - 0.5) * 0.5, 0.3, (rnd() - 0.5) * 0.5)), V((rnd() - 0.5) * 0.4, 1, (rnd() - 0.5) * 0.4).normalize(), 0.5 + rnd() * 0.15)
+      const shoots = 3
+      for (let s = 0; s < shoots; s++) {
+        const ta = la + (s - 1) * 1.15 + (rnd() - 0.5) * 0.5
+        const tr = 0.5 + rnd() * 0.4
+        const tip = end.clone().add(V(Math.cos(ta) * tr, 0.3 + rnd() * 0.45, Math.sin(ta) * tr))
+        twigs.push(limb([end, end.clone().lerp(tip, 0.5).add(V(0, 0.07, 0)), tip], 0.028, 0.01, MYRTLE_TWIG, 3, 4))
+        spray(tip, ta, rnd() < 0.7 ? 2 : 1)
+      }
+    }
+    // a low side shoot off most stems, drooping, in flower: the crown's ragged skirt
+    if (!mid && k % 2 === 0) {
+      const la = a + (rnd() - 0.5) * 0.8
+      const from = curve.getPointAt(0.8)
+      const tip = from.clone().add(V(Math.cos(la) * 1.05, 0.12, Math.sin(la) * 1.05))
+      twigs.push(limb([from, from.clone().lerp(tip, 0.5).add(V(0, 0.2, 0)), tip], 0.03, 0.01, MYRTLE_TWIG, 4, 4))
+      spray(tip, la, 1)
+    }
+  }
   // fill the heart of the crown
-  leaves.push(clump(V(0, 3.9, 0), 1.5, { squash: 0.7, detail: 1, rnd, top: leafTop, bottom: leafBottom, y0, y1 }))
-  // smooth bark that peels in patches: tan, pinkish and pale
-  return finish(wood, leaves, 77, { color: '#8a6452', mask: (x, y, z, r) => (r > 0.7 ? 0.7 : r < 0.18 ? -0 : 0) })
+  leaves.push(clump(V(0, 4.25, 0), 1.05, leafOpts({ squash: 0.6 })))
+  const parts = [fuse(wood, { jitter: 0.035, seed: 77 }), fuse(twigs, { jitter: 0.08, seed: 78 }), fuse(leaves, { jitter: 0.05, seed: 79 })]
+  const g = mergeGeometries(parts, false)
+  g.computeBoundingSphere()
+  return g
 }
 
 // ---------------------------------------------------------------- instancing
@@ -377,10 +515,13 @@ function inst(t, H, nominalH, spin = true) {
 
 // Match the actual pine instance so surface marks conform to its lean, scale and bark facets.
 export function pineSurfaceMesh(t) {
-  const variant = Math.floor(hash(t, 5) * 2) % 2
-  const height = (15 + t.hue * 5) * t.s // carved pine is an old tree
-  const it = inst(t, height, PINE.old.H)
-  const mesh = new THREE.Mesh(buildPine('old', variant))
+  // same pick and height as plan() below (the carved pine is an old tree; the ribbon pine may not be)
+  const age = t.age || 'old'
+  const variant = age === 'dead' ? 0 : Math.floor(hash(t, 5) * 2) % 2
+  const [h0, h1] = { young: [3.5, 6], mature: [10, 14], old: [15, 20], dead: [9, 13] }[age]
+  const height = (h0 + t.hue * (h1 - h0)) * t.s
+  const it = inst(t, height, PINE[age].H)
+  const mesh = new THREE.Mesh(buildPine(age, variant))
   mesh.position.set(it.x, it.y, it.z)
   mesh.rotation.set(it.tiltX, it.yaw, it.tiltZ)
   mesh.scale.set(it.sw, it.sh, it.sw)

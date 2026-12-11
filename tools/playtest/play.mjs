@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core'
 import fs from 'fs'
 const [url, ch, stepsFile] = process.argv.slice(2)
 const steps = JSON.parse(fs.readFileSync(stepsFile, 'utf8'))
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
 p.on('pageerror', (e) => console.log('PAGEERROR', e.message))
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('console', m.type(), m.text().slice(0, 200)) })
@@ -21,7 +21,7 @@ const hooks = (clear) => p.evaluate(([ch, clear]) => {
     window.__mc = s.messages.length
     if (s.objective !== lastObj) { lastObj = s.objective; window.__log.push('OBJ ' + s.objective) }
     if (s.popup) { window.__log.push('POPUP ' + s.popup.lines.join(' / ').slice(0, 120)); s.set({ popup: null }); emit('popupClosed') }
-    if (s.screen === 'ldap' && !window.__ldapBusy) { window.__ldapBusy = true; setTimeout(() => { emit('ldap', window.__ldapN = (window.__ldapN ? 'tester' : 'linyao')); window.__ldapBusy = false }, 300) }
+    if (s.screen === 'ldap' && !window.__ldapBusy) { window.__ldapBusy = true; setTimeout(() => { emit('ldap', window.__ldapN = (window.__ldapN ? 'tester' : 'yao')); window.__ldapBusy = false }, 300) }
     if (window.__auto && s.suggest) emit('sent')
     if (window.__auto && s.choice) { const o = s.choice.options[window.__pick || 0] || s.choice.options[0]; window.__log.push('CHOSE ' + o.text); s.choice.resolve(o.key) }
   }, 150)

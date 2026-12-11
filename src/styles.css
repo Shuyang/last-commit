@@ -108,6 +108,9 @@ kbd {
 .card { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 32; pointer-events: none; animation: fadein 1.2s; }
 .card h2 { font-weight: 300; font-size: 34px; letter-spacing: 0.12em; margin: 0 0 10px; }
 .card p { opacity: 0.7; margin: 0; }
+/* chapter end: small spaced letters over one short warm rule, like a poster's footer line (no dashes) */
+.card.end h2 { font-size: 20px; letter-spacing: 0.24em; margin: 0; padding-left: 0.24em; color: #efe3c8; }
+.card.end h2::after { content: ''; display: block; width: 36px; height: 1px; margin: 18px auto 0; background: #d9a05b; opacity: 0.8; }
 .card.intro { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: left; padding: 0 8vw 9vh; animation: none; background: linear-gradient(to top, rgba(10, 12, 18, 0.62), rgba(10, 12, 18, 0.35) 30%, rgba(10, 12, 18, 0) 55%); }
 .card.intro > div { width: min(760px, 84vw); }
 .card.intro p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 14px rgba(0, 0, 0, 0.5); }
@@ -287,3 +290,39 @@ kbd {
 .guide.top { bottom: auto; top: 2.2%; z-index: 14; font-size: 14px; background: rgba(20, 16, 10, 0.82); }
 .guide.top.goal::before { content: '◆ '; color: #ffcf7a; }
 .guide.top.cue { animation: fadein 0.4s; }
+
+/* ---- phones (src/ui/Touch.jsx) ---- */
+.touch-ui { position: fixed; inset: 0; pointer-events: none; z-index: 40; touch-action: none; -webkit-user-select: none; user-select: none; }
+.touch-ui > * { pointer-events: auto; }
+.t-look { position: absolute; inset: 0; background: transparent; }
+.t-stick { position: absolute; left: calc(28px + env(safe-area-inset-left)); bottom: 28px; width: 132px; height: 132px; border-radius: 50%;
+  background: rgba(20, 24, 30, 0.22); border: 2px solid rgba(255, 245, 225, 0.35); display: grid; place-items: center; }
+.t-knob { width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 245, 225, 0.55); pointer-events: none; }
+.t-btn { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 245, 225, 0.5);
+  background: rgba(20, 24, 30, 0.4); color: #fff5e1; font: 600 22px/1 system-ui, sans-serif; }
+.t-btn:active { background: rgba(255, 245, 225, 0.35); }
+.t-e { right: calc(36px + env(safe-area-inset-right)); bottom: 44px; width: 78px; height: 78px; font-size: 28px; background: rgba(230, 150, 60, 0.55); }
+.t-jump { right: calc(44px + env(safe-area-inset-right)); bottom: 140px; width: 62px; height: 62px; font-size: 26px; }
+.t-e.hold { box-shadow: 0 0 0 4px rgba(230, 150, 60, 0.4); }
+.t-b { right: calc(130px + env(safe-area-inset-right)); bottom: 30px; }
+.t-pause { top: 10px; right: calc(10px + env(safe-area-inset-right)); width: 44px; height: 44px; font-size: 14px; }
+.t-close { top: 8px; right: calc(8px + env(safe-area-inset-right)); width: 46px; height: 46px; z-index: 60; }
+.t-termkeys { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; display: flex; gap: 8px; z-index: 60; }
+.t-termkeys button { min-width: 54px; height: 40px; border-radius: 8px; border: 1px solid rgba(255,245,225,0.5); background: rgba(20,24,30,0.75); color: #fff5e1; font: 15px/1 ui-monospace, monospace; }
+.t-send { margin-left: 6px; min-width: 44px; height: 34px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 18px; }
+.t-send.glow { background: rgba(230, 150, 60, 0.5); }
+/* the Prismbook fills a phone screen (portrait, user 12-07); dvh shrinks when the keyboard is up */
+html.touch .prism-wrap { place-items: start center; align-content: start; padding-top: env(safe-area-inset-top); }
+html.touch .prism { width: 100vw; height: calc(100dvh - 8px); border-width: 6px 4px; border-radius: 6px; font-size: 13px; }
+html.touch .prism-base { display: none; }
+html.touch .prism-bar { padding-right: 56px; }
+html.touch .tabs small { display: none; }
+/* phone HUD: keep clear of the pause button and the thumb controls */
+html.touch .objective { top: 58px; left: 14px; max-width: calc(100vw - 28px); font-size: 13px; }
+html.touch .status { right: 62px; top: 12px; font-size: 12px; }
+html.touch .compass { width: 56vw; left: 44%; }
+html.touch .guide { bottom: 190px; white-space: normal; max-width: 92vw; text-align: center; }
+html.touch .guide.top { bottom: auto; }
+html.touch .caption { bottom: 200px; max-width: 92vw; }
+html.touch .prism-foot { display: none; }
+html.touch .t-b.cue { border-color: #ffcf7a; box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.45); animation: cuepulse 2.2s ease-in-out infinite; }

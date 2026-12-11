@@ -116,6 +116,19 @@ await page.evaluate(() => { const { G } = window.__lc; G().set({ repo: { ...(G()
 await check('git add .', 'git add .', null, { state: (s) => s.repo.staged })
 await page.evaluate(() => { const { G } = window.__lc; G().set({ repo: { ...G().repo, staged: false } }) })
 await check('git commit opens the COMMIT_EDITMSG editor', 'git commit', /COMMIT_EDITMSG[\s\S]*Changes to be committed[\s\S]*INSERT/, { state: (s) => s.raw && s.prompt === '>' })
+// grey `today` ghost: not before ~5 s idle, there by ~6.5 s (Shuyang 12-10: 20 s was too long)
+{
+  const hint = () => page.evaluate(() => window.__lc.G().term.hint)
+  await page.evaluate(() => window.__lc.G().set({ lid: true, tab: 'term' })) // the timer only runs with the terminal in front
+  await page.waitForTimeout(3000)
+  const early = await hint()
+  await page.waitForTimeout(3500)
+  const late = await hint()
+  const ok = !early && late === 'today'
+  console.log(`${ok ? 'ok  ' : 'FAIL'} grey today after ~5 s idle${ok ? '' : ` (3 s: ${early}, 6.5 s: ${late})`}`)
+  if (ok) pass++
+  else fail++
+}
 await check('a command typed as the message is refused', 'git status', /不是命令/, { state: (s) => s.raw })
 await check('a # line is ignored', '# hello', /# 开头/, { state: (s) => s.raw })
 await check('an empty line is not a message', '', /提交说明/, { state: (s) => s.raw })

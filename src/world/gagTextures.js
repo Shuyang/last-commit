@@ -508,8 +508,8 @@ export const GAGS = {
     g.strokeStyle = '#8a6a44'
     g.lineWidth = 14
     g.strokeRect(7, 7, 426, 586)
-    T(g, 'CAFÉ B22', 220, 78, 46, '#f1e6cf', { font: HAND, weight: '700' })
-    T(g, 'this week', 220, 112, 22, '#b9c9a8', { font: HAND })
+    T(g, "FE'S KITCHEN", 220, 78, 46, '#f1e6cf', { font: HAND, weight: '700', maxW: 380 })
+    T(g, 'B22 · this week', 220, 112, 22, '#b9c9a8', { font: HAND })
     const days = [['MON', 'Chicken'], ['TUE', 'Chicken (tikka)'], ['WED', 'Wellness chicken'], ['THU', 'Chicken, deconstructed'], ['FRI', "Chef's surprise*"]]
     days.forEach(([d, m], i) => {
       const y = 180 + i * 68
@@ -1006,7 +1006,7 @@ export const GAGS = {
     T(g, '"Burn the first ten. After that it is', 150, 762, 25, INK, { align: 'left', weight: '600', maxW: 480 })
     T(g, 'the best part of my day."', 150, 796, 25, INK, { align: 'left', weight: '600' })
     T(g, 'LAUNCH DAY · JUNE 12, 2035', 350, 908, 34, RED, { weight: '800' })
-    T(g, 'built by 6 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
+    T(g, 'built by 5 humans and 4,000 agents (the agents had notes)', 350, 950, 19, '#7a7264', { weight: '600', maxW: 640 })
     T(g, 'poster by Kalani Akana', 672, 984, 17, '#7a7264', { align: 'right', font: SERIF, weight: 'italic 700' })
     return done(c, g, { seed: 66, specks: 200 })
   },
@@ -1052,7 +1052,7 @@ export const GAGS = {
   hvDash() {
     const [c, g] = sheet(660, 900, '#fbfaf5')
     T(g, 'Human Voices · launch week', 40, 70, 34, INK, { align: 'left', weight: '800' })
-    T(g, 'dashboard export · Jun 19, 2035 · printed by dvolkov', 40, 104, 18, '#8a8478', { align: 'left', font: MONO, weight: '500', maxW: 580 })
+    T(g, 'dashboard export · Jun 19, 2035 · printed by dimitri', 40, 104, 18, '#8a8478', { align: 'left', font: MONO, weight: '500', maxW: 580 })
     const tile = (x, y, big, small, col) => {
       g.fillStyle = '#efece2'; g.fillRect(x, y, 280, 130)
       T(g, big, x + 20, y + 72, 54, col, { align: 'left', weight: '800', maxW: 240 })
@@ -1089,7 +1089,6 @@ export const GAGS = {
     g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(382, 322); g.lineTo(262, 410); g.closePath(); g.fill()
     T(g, 'CONGRATS ON LAUNCH!', 300, 110, 46, RED, { weight: '800', maxW: 540 })
     T(g, 'Human Voices 1.0', 300, 176, 44, INK, { weight: '800' })
-    T(g, 'save a slice for Yiming', 300, 510, 34, '#2a4a8a', { font: HAND, weight: '700', rot: -0.04 })
     dots(g, 262, 556, 7)
     return done(c, g, { seed: 69, specks: 120, edge: 0.14 })
   },
@@ -1112,6 +1111,28 @@ export const GAGS = {
     return done(c, g, { seed: 70, specks: 40, edge: 0.2, bleach: 0.05 })
   },
 
+  // ---- the door from the B23 office onto the B22 footbridge (BridgeDoorFable.jsx) -------------
+  // a laminated facilities notice taped inside the glass
+  bridgeClosed() {
+    const [c, g] = sheet(720, 540, '#f1ead6')
+    g.fillStyle = '#c9503c'; g.fillRect(0, 0, 720, 150)
+    T(g, 'BRIDGE CLOSED', 360, 104, 78, '#f6efdc', { weight: '800', maxW: 660 })
+    T(g, 'Deck not inspected since 2035.', 360, 238, 40, INK, { weight: '700', maxW: 640 })
+    T(g, 'Do not use. Take the stairs.', 360, 296, 40, INK, { weight: '700', maxW: 640 })
+    g.fillStyle = INK; g.fillRect(60, 356, 600, 4)
+    T(g, 'This door is alarmed.', 60, 414, 30, INK, { weight: '600', align: 'left' })
+    T(g, 'The alarm is also not inspected.', 60, 456, 30, INK, { weight: '600', align: 'left' })
+    T(g, 'Logoog Facilities · B23', 660, 512, 22, '#7a7260', { weight: '600', align: 'right' })
+    tapeCorners(g, 720)
+    return done(c, g, { seed: 611, specks: 60, edge: 0.14, bleach: 0.1 })
+  },
+  // the exit sign over it, unlit: green letters on a yellowed white face
+  exitSign() {
+    const [c, g] = sheet(400, 200, '#e4dcc6')
+    g.strokeStyle = '#b9b09a'; g.lineWidth = 8; g.strokeRect(6, 6, 388, 188)
+    T(g, 'EXIT', 200, 142, 128, '#3f7a52', { weight: '800' })
+    return done(c, g, { seed: 612, specks: 40, edge: 0.2, bleach: 0.04 })
+  },
   hvSticker: () => sticker('#4f9a5a', '#f4f1e8', ['ASK A', 'HUMAN'], { sub: 'Human Voices · 2035' }),
 
   // ---- stickers ----------------------------------------------------------------
@@ -1235,7 +1256,7 @@ Object.assign(GAGS, {
     const [c, g] = sheet(600, 380, '#16181a')
     g.fillStyle = '#e9b44c'
     g.fillRect(0, 0, 600, 120)
-    T(g, 'THE COMMONS AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
+    T(g, 'GEEK SQUARE AV', 300, 84, 62, '#16181a', { weight: '800', maxW: 540 })
     T(g, "if it's too loud,", 300, 196, 46, '#f1ead8', { weight: '700', maxW: 540 })
     T(g, 'tell Bao Tran.', 300, 256, 54, '#e9b44c', { weight: '800', maxW: 540 })
     T(g, "he won't fix it.", 300, 326, 46, '#f1ead8', { weight: '700', maxW: 540 })
@@ -1315,18 +1336,22 @@ const EGG_STYLE = {
   brass: { bg: '#b08a3e', ink: '#3d2c12', font: SERIF },
   label: { bg: '#f2f0e6', ink: '#16181a', font: '"Courier New", monospace' },
   cloth: { bg: '#e6dfcf', ink: '#8a2a22', font: SANS },
-  wood: { bg: '#7a6a55', ink: '#3a2c1c', font: HAND },
+  wood: { bg: '#7a6a55', ink: '#ecdcb4', font: HAND }, // knife cuts: pale fresh wood, a dark lower edge (bare, no backing)
   board: { bg: '#f4f4ee', ink: '#1f3f8a', font: HAND },
   plate: { bg: '#2a2d2f', ink: '#f1ead8', font: SANS },
   sign: { bg: '#c9503c', ink: '#fff6e0', font: SANS },
   ribbon: { bg: '#e9d24a', ink: '#3a2c1c', font: HAND },
   wall: { bg: '#e0dbd0', ink: '#6a6a66', font: HAND },
 }
+export const EGG_BARE = new Set(['wall', 'board', 'wood'])
 function eggArt(style, lines, w, h, seed, opt = {}) {
   const st = EGG_STYLE[style]
   const W = 900
   const H = Math.round((W * h) / w)
   const [c, g] = sheet(W, H, st.bg)
+  // written or cut straight into a surface: no sheet behind it, the wall / board / plank shows through (user 12-09)
+  const bare = EGG_BARE.has(style)
+  if (bare) g.clearRect(0, 0, W, H)
   if (style === 'brass') {
     const gr = g.createLinearGradient(0, 0, W, H)
     gr.addColorStop(0, '#c9a352'); gr.addColorStop(0.5, '#a57f36'); gr.addColorStop(1, '#8c6a2c')
@@ -1355,9 +1380,15 @@ function eggArt(style, lines, w, h, seed, opt = {}) {
     const col = inks[i] || st.ink
     const o = { font: opt.fonts ? opt.fonts[i] || st.font : st.font, weight: opt.weights ? opt.weights[i] || '700' : '700', maxW: W - pad * 2, align: opt.align || 'center', rot: style === 'note' || style === 'hand' ? (i % 2 ? 0.012 : -0.014) : 0 }
     const x = o.align === 'left' ? pad : W / 2
-    if (style === 'wood') T(g, l, x + 3, y + 3, size, 'rgba(225,205,170,0.5)', o)
+    if (style === 'wood') T(g, l, x + 3, y + 4, size, 'rgba(30,20,10,0.75)', o)
     T(g, l, x, y, size, col, o)
   })
+  if (bare) {
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
+  }
   return done(c, g, { seed, specks: opt.specks ?? 120, edge: opt.edge ?? 0.18, bleach: 0.12, weather: opt.weather || 0, kind: opt.kind || 'paper' })
 }
 // [art name, style, lines, width m, height m, options]; sizes are reused by NameSpotsFable.jsx
@@ -1374,7 +1405,7 @@ export const EGG_ARTS = [
   ['eggSwim', 'hand', ['To Olu — lane 3 misses you. Coach Tatiana Petrova'], 0.3, 0.06],
   ['eggPrinter', 'label', ['PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], 0.32, 0.1],
   ['eggWarden', 'sign', ['FLOOR WARDEN: Yusuf Aydin'], 0.44, 0.11],
-  ['eggHeight', 'wall', ['———  Zoe 2024 (bring your kid to work day)', '', '———  Zoe 2021', '', '', '———  Zoe 2019'], 0.6, 0.5, { align: 'left', size: 46, specks: 20, edge: 0 }],
+  ['eggHeight', 'wall', ['———  Anzhi 2024 (bring your kid to work day)', '', '———  Anzhi 2021', '', '', '———  Anzhi 2019'], 0.6, 0.5, { align: 'left', size: 46, specks: 20, edge: 0 }],
   ['eggCable', 'label', ['do not unplug. seriously. — Giulia Romano, netops'], 0.4, 0.07],
   ['eggRibbon', 'ribbon', ['for Nomvula Dlamini, who ran this loop every morning'], 0.62, 0.075, { weather: 0.6, kind: 'paper' }],
   ['eggFridge', 'note', ['whoever took my bento: I know.', '— Haruka Nishimura'], 0.22, 0.14],

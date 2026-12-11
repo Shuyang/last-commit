@@ -1,7 +1,7 @@
 // 第二章 · 信号 (docs/script/ch2-xunyuan.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
-import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse, assign, usedSince } from '../director.js'
 import { examine, ircNodes } from '../../story/script.js'
 import { DINO } from '../../world/layout.js'
 import { player } from '../events.js'
@@ -21,6 +21,7 @@ export default async function chapter2() {
     // 09:30, full daylight (playtest: 07:40 'morning' read as dusk, and Dimitri sleeps afternoons, not mornings)
     G().set({ clock: '09:30', time: 'day' })
     checklist('恐龙：确认结构稳定')
+    assign('dino') // the bot's list hands out the dinosaur check now: looks from here on count
     objective('早上了。打开 Prismbook（B），看看今天的安排')
     await openLid('早上了')
     objective('')
@@ -65,16 +66,23 @@ export default async function chapter2() {
   }
   if (cp(2)) {
     // 2-3 the dinosaur
-    objective('去 B22 和 B23 中间的院子，看看恐龙')
+    // looked at the dinosaur already today (user 12-07: went there before the lamp, then was sent
+    // back): what's been read counts, and with both read there's no walk back at all
+    const seen = (id) => usedSince(id, 'dino')
+    const before = seen('signatures') || seen('plaque')
+    if (!before) objective('去 B22 和 B23 中间的院子，看看恐龙')
     await closeLid()
-    await reach(DINO.x, DINO.z, 9)
+    if (before) await caption('恐龙上午已经去看过了。', 2600)
+    else await reach(DINO.x, DINO.z, 9)
     // the pedestal's back is where the story is; say so (playtest: looking at the skeleton didn't count)
-    objective('台座背面好像写满了签名，绕过去看看')
-    hint('绕到台座背面')
+    if (!seen('signatures')) {
+      objective('台座背面好像写满了签名，绕过去看看')
+      hint('绕到台座背面')
+    } else if (!seen('plaque')) objective('台座正面还有一块铭牌，看看')
     // the front plaque too: the chat quotes it (r26: "铭牌我看了" though it was never read)
     const need = new Set(['signatures', 'plaque'])
     while (need.size) {
-      need.delete(await waitUse([...need], null, { early: true }))
+      need.delete(await waitUse([...need], null, { early: true, since: 'dino' }))
       if (need.has('plaque')) objective('台座正面还有一块铭牌，看看')
       else if (need.has('signatures')) objective('台座背面好像写满了签名，绕过去看看')
     }
@@ -110,11 +118,17 @@ export default async function chapter2() {
     // 2-5a the two weeks in three beats (12-06 pacing pass): a shot, a short chat typed over it,
     // no day cards, no Enter per line; about 50 s
     const n = ircNodes('2-5a')
-    const lampShot = (x, z) => ({ pos: [x + 2.2, 3.4, z + 2.2], look: [x, 3.2, z], drift: [0.05, 0, -0.05] })
+    // 6/17: close on the north AP box (its pole leans: tilt 0.12), the nest in it reads in a few seconds
+    const NEST_SHOT = { pos: [-2.3, 4.15, -21.1], look: [-3.15, 3.4, -21.84], drift: [0.015, 0, -0.015] }
+    // 6/21: from beside the tree, out over the box on the north rim to the open sky above B23
+    const LUNCH_SHOT = { pos: [0.2, 1.6, -0.75], look: [0.9, 2.3, -10], drift: [0.05, 0, 0] }
+    // 6/27: at the dinosaur's feet, looking up past it into the sunset cloud bank (SupplyDrone.jsx CloudBank)
+    const SKY_SHOT = { pos: [DINO.x - 6, 1.2, DINO.z + 6], look: [DINO.x, 5, DINO.z], drift: [0.08, 0.02, 0] }
     await montage([
-      { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: lampShot(-3, -22), patch: { time: 'day', aps: { ...G().aps, north: 'on' } } },
-      { nodes: [n[1]], date: '2046-06-21', clock: '12:20', shot: { pos: [-4, 1.4, 6], look: [0, 1, 0], drift: [0.1, 0, 0] }, patch: { time: 'day' } },
-      { nodes: [n[2]], date: '2046-06-27', clock: '18:50', shot: { pos: [DINO.x - 6, 1.2, DINO.z + 6], look: [DINO.x, 4, DINO.z], drift: [0.08, 0.02, 0] }, patch: { time: 'dusk', aps: { ...G().aps, north: 'on', b23: 'on' } } },
+      // the nest in the open box, close enough to read in a few seconds; the light goes green as Yao closes it
+      { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: NEST_SHOT, patch: { time: 'day', nestShot: true }, later: [[9500, () => ({ nestShot: false, aps: { ...G().aps, north: 'on' } })]] },
+      { nodes: [n[1]], date: '2046-06-21', clock: '12:20', shot: LUNCH_SHOT, patch: { time: 'day', nestShot: false, lunchShot: true, aps: { ...G().aps, north: 'on' } } }, // box open on the rim, a courier far off in the sky (SupplyDrone.jsx)
+      { nodes: [n[2]], date: '2046-06-27', clock: '18:50', shot: SKY_SHOT, patch: { time: 'dusk', lunchShot: null, nestShot: null, cloudShot: true, aps: { ...G().aps, north: 'on', b23: 'on' } } },
     ], { title: '之后的两个星期' })
   }
   if (cp(5, { dark: true })) {
@@ -170,12 +184,8 @@ export default async function chapter2() {
     if (G().signal <= 0) hint('往楼梯口上面走两步，那里有信号')
     await openLid()
     objective('')
-    // the fox first, if the player saw it (2-6f)
-    if (G().flags.foxSeen) {
-      await irc('2-6f')
-      await sleep(800)
-    }
-    await irc('2-8', { auto: !!G().flags.foxSeen })
+    // (Yao's fox line is no longer here: it plays as a closed-lid line when the fox is seen, ambient.js a-fox)
+    await irc('2-8')
     await closeLid()
     // no walk back: fade to that night in the RV
     await cutToRv({ label: '那天晚上', time: 'night', clock: '22:10' })
@@ -207,6 +217,6 @@ export default async function chapter2() {
       hint('睡吧。合上 Prismbook（Esc）')
       await closeLid()
     }
-    await endChapter('—— 第二章 完 ——')
+    await endChapter('第二章 完')
   }
 }

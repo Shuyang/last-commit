@@ -116,10 +116,10 @@ export function sitOnCot({ lying = false } = {}) {
 // the table and the window. Lie: head on the pillow, looking up at the ceiling and the window.
 export function sitOnRvBed() {
   const r = ROOMS.rv
-  G().set({ sitting: true, lying: false, face: { at: [r.x + 0.35, 1.0, r.z + 2.6], stand: [r.x - 0.45, r.z - 2.3], glide: true, dur: 1.1, n: Math.random() } })
+  G().set({ sitting: true, lying: false, face: { at: [r.x + 0.35, 1.0, r.z + 2.6], stand: [r.x - 0.3, r.z - 2.3], glide: true, dur: 1.1, n: Math.random() } })
 }
 
 export function lieDown() {
   const r = ROOMS.rv
-  G().set({ sitting: true, lying: true, face: { at: [r.x + 0.5, 2.25, r.z - 0.6], stand: [r.x - 0.7, r.z - 2.9], glide: true, dur: 1.6, n: Math.random() } })
+  G().set({ sitting: true, lying: true, face: { at: [r.x + 0.5, 2.25, r.z - 0.6], stand: [r.x - 0.65, r.z - 2.9], glide: true, dur: 1.6, n: Math.random() } })
 }

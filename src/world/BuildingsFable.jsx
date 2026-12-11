@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { SkyBridges } from './SkyBridgesFable.jsx'
 import { atriumOf, BRIDGES, BUILDINGS, FLOOR_H } from './layout.js'
+import { OFFICE_CUT } from './OutsideViewFable.jsx'
 import { mulberry32 } from './random.js'
 import { seamTexture, vineTexture } from './textures.js'
 import { BuildingVines } from './VinesFable.jsx'
@@ -116,10 +117,12 @@ function lettersTexture(label, color) {
 // who is inside, the way in. Sun-bleached and rain-streaked like every outdoor sign.
 const TENANTS = {
   B21: ['Visitor Lobby', 'Badging · Mail Room'],
-  B22: ['Café B22', 'Fitness · Micro-kitchens'],
+  B22: ["Fe's Kitchen", 'Fitness · Micro-kitchens'],
   B23: ['Engineering', 'Human Voices · Server Room'],
   B25: ['Facilities', 'Shuttle Dispatch'],
 }
+// a small line under the first tenant: who the cafeteria is named for (names.md egg, thing b22sign)
+const TENANT_NOTE = { B22: 'for Felicidad "Fe" Santos, head chef since 2008' }
 function monumentTexture(label) {
   return canvasTex(768, 1024, (g, w, h) => {
     g.fillStyle = '#f4efe2'
@@ -144,7 +147,13 @@ function monumentTexture(label) {
     const lines = TENANTS[label] || []
     g.fillStyle = '#4a463e'
     g.font = `600 46px ${SIGN_FONT}`
-    lines.forEach((t, i) => g.fillText(t, w / 2, 590 + i * 62))
+    const note = TENANT_NOTE[label]
+    lines.forEach((t, i) => g.fillText(t, w / 2, (note ? 574 : 590) + i * (note ? 104 : 62)))
+    if (note) {
+      g.fillStyle = '#6a665c'
+      g.font = `italic 500 30px ${SIGN_FONT}`
+      g.fillText(note, w / 2, 624)
+    }
     g.fillStyle = '#8a857a'
     g.fillRect(80, 716, w - 160, 6)
     g.fillStyle = '#2f2c27'
@@ -260,6 +269,47 @@ function usePanes() {
   }, [])
 }
 
+const B23_BOX = (() => {
+  const b = BUILDINGS.find((x) => x.id === 'B23')
+  return [b.x - b.w / 2 - 0.3, b.x + b.w / 2 + 0.3, b.z - b.d / 2 - 0.3, b.z + b.d / 2 + 0.3].map((v) => v.toFixed(2))
+})()
+function cutB23Glass(sh) {
+  sh.uniforms.uLcCut = OFFICE_CUT
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+    .replace('#include <project_vertex>', `#include <project_vertex>
+      vec4 lcW = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        lcW = instanceMatrix * lcW;
+      #endif
+      vLcW = (modelMatrix * lcW).xyz;`)
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;\nuniform float uLcCut;')
+    .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      if (uLcCut > 0.5 && vLcW.x > ${B23_BOX[0]} && vLcW.x < ${B23_BOX[1]} && vLcW.z > ${B23_BOX[2]} && vLcW.z < ${B23_BOX[3]}) discard;`)
+}
+
+// Where a footbridge door stands in a wall (SkyBridgesFable endDoor) the window band stops: its
+// sill, transom, mullions and glass are cut out of the two instanced meshes there, or they would
+// run straight across the door (and across the view out of the office's own bridge door).
+const DOOR_HOLES = BRIDGES.flatMap((br) => [br.z0, br.z1].map((z) =>
+  `(w.x > ${(br.x - 0.92).toFixed(2)} && w.x < ${(br.x + 0.92).toFixed(2)} && w.z > ${(z - 0.45).toFixed(2)} && w.z < ${(z + 0.45).toFixed(2)})`)).join(' || ')
+function cutDoorHoles(sh) {
+  if (!sh.vertexShader.includes('vLcW')) {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 lcW = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          lcW = instanceMatrix * lcW;
+        #endif
+        vLcW = (modelMatrix * lcW).xyz;`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+  }
+  sh.fragmentShader = sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      { vec3 w = vLcW; if (w.y > ${(FLOOR_H - 0.02).toFixed(2)} && w.y < ${(FLOOR_H + 2.7).toFixed(2)} && (${DOOR_HOLES})) discard; }`)
+}
+
 function Panes() {
   const { panes, frames } = usePanes()
   const ref = useRef()
@@ -297,11 +347,12 @@ function Panes() {
     <>
     <instancedMesh ref={fref} args={[undefined, undefined, frames.length]} castShadow receiveShadow>
       <boxGeometry />
-      <meshStandardMaterial color="#cfcabb" roughness={0.55} metalness={0.45} />
+      <meshStandardMaterial onBeforeCompile={cutDoorHoles} color="#cfcabb" roughness={0.55} metalness={0.45} />
     </instancedMesh>
     <instancedMesh ref={ref} args={[undefined, undefined, panes.length]} castShadow={false} receiveShadow>
       <planeGeometry args={[PANE_W, PANE_H]} />
-      <meshStandardMaterial map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
+      {/* from inside the B23 office this glass would be a wall of painted sky: B23's panes are cut away while OutsideViewFable draws that view */}
+      <meshStandardMaterial onBeforeCompile={(sh) => { cutB23Glass(sh); cutDoorHoles(sh) }} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
     </instancedMesh>
     </>
   )

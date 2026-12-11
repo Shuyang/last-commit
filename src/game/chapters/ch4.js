@@ -3,6 +3,7 @@ import { G } from '../store.js'
 import { carryBattery, cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
 import { freeText } from '../irc.js'
+import { emit } from '../events.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
 import { inList, SSH_NOTE } from '../shell.js'
@@ -16,7 +17,7 @@ export default async function chapter4() {
   setupChapter(4, {
     date: '2046-07-24', clock: '23:50', time: 'night', smoke: 4, battery: carryBattery(4, 34), fade: 1, where: 'basement',
     teleport: { pos: BASEMENT_COT, yaw: 160 }, termOpen: true, sshAllowed: true,
-    aps: { plaza1: 'yellow', plaza2: 'on', south: 'yellow', lot: 'yellow', b22: 'yellow', north: 'yellow', b23: 'on' },
+    aps: { plaza1: 'yellow', plaza2: 'on', south: 'yellow', lot: 'on', b22: 'yellow', north: 'yellow', b23: 'on' }, // lot stays on: RV_AP
     term: { lines: [], cwd: '~', prompt: `${G().nick}@prismbook:~$`, handler: null },
   })
   G().set({ flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: false } })
@@ -32,7 +33,7 @@ export default async function chapter4() {
     const b = ROOMS.basement
     G().set({ frozen: true, zoom: 40, face: { at: [b.x + 2.95, 1.08, b.z - 4.66], stand: [b.x + 3.3, b.z - 3.6], glide: true, dur: 1.4, n: Math.random() } })
     await sleep(1600)
-    await popup(['桌上的键盘缺了一半键帽，按下去没反应。', '晃一下鼠标。'])
+    await popup(['桌上键盘的线被剪断了，按下去没反应。', '晃一下鼠标。'])
     G().flag('screenWoke')
     await sleep(900)
     await caption('屏保 still here. 消失，露出登录界面。显示器边上贴着一张便签：ssh dimitri@10.0.3.1', 4500)
@@ -55,7 +56,18 @@ export default async function chapter4() {
       await Promise.race([waitFor('tick', () => G().tab === 'irc' || inNow()), sleep(12000)])
       if (!inNow()) {
         if (G().lid) G().set({ tab: 'irc' })
-        await irc('4-1', { auto: true })
+        // user 12-09: Yao's lines wait for Enter again (auto:true made the whole exchange play by
+        // itself). The hang the EN blind run hit (already logged in, a reply still waiting) is
+        // handled here instead: a login mid-chat lets the rest of it run out on its own.
+        const o = {}
+        const chat = irc('4-1', o)
+        await Promise.race([chat, loggedIn()])
+        if (inNow()) {
+          o.auto = true
+          G().set({ suggest: null })
+          emit('sent')
+        }
+        await chat
         G().set({ away: { dimitri: true } })
         await sleep(1500)
       }
@@ -181,7 +193,7 @@ export default async function chapter4() {
     hint('合上 Prismbook')
     await Promise.race([closeLid(), sleep(30000)])
     G().set({ inputLocked: null, lidCue: null })
-    await endChapter('—— 第四章 完 ——')
+    await endChapter('第四章 完')
     G().set({ lid: false })
   }
 }

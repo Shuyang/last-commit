@@ -4,7 +4,7 @@ import { RV } from './layout.js'
 import { RVTrailer as RVTrailerOld } from './RV.jsx'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 
-// Lin Yao's trailer, rebuilt as one merged vertex-colour model: a cream
+// Yao Xu's trailer, rebuilt as one merged vertex-colour model: a cream
 // travel trailer with a faded orange band, a striped awning over the door,
 // framed windows with curtains, propane on the tongue, cinder blocks under the
 // jacks and the small mess of somebody actually living here.
@@ -326,6 +326,22 @@ function stickerTexture() {
 
 const shellMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.12, flatShading: true })
 const detailMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.15, flatShading: true })
+// While the RV's inside windows are being drawn (RVWindowsFable renders the campus from where the
+// player's eye would be inside this trailer), the body and whatever sits flat on it are cut away
+// so the view isn't blocked by its own walls; the awning, steps and things around it stay.
+export const RV_CUTAWAY = { value: 0 }
+for (const m of [shellMat, detailMat]) {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uLcCut = RV_CUTAWAY
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLcLocal;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLcLocal = position;')
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLcLocal;\nuniform float uLcCut;')
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        if (uLcCut > 0.5 && abs(vLcLocal.x) < ${(SX + 0.14).toFixed(3)} && abs(vLcLocal.z) < ${(L / 2 + 0.14).toFixed(3)} && vLcLocal.y > ${(FLOOR - 0.02).toFixed(3)} && vLcLocal.y < ${(FLOOR + H + 0.25).toFixed(3)}) discard;`)
+  }
+}
 const asphalt = new THREE.MeshStandardMaterial({ color: '#77706a', roughness: 1 })
 const lotMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })
 

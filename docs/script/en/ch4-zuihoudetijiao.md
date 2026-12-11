@@ -96,7 +96,7 @@ Font: not the company font. Something that looks handwritten.
 Background: black.
 Music: none. Once everyone's gone, there's no sound here anyway.
 
-Put it on the big screen in the plaza.
+Put it on the big screen in Geek Square.
 After the last person leaves and the lights go off, it keeps playing.
 Not for anyone. Just playing.
 
@@ -163,7 +163,7 @@ a77e01b add Yiming. three days counts
 91cc4d0 scroll: slower. even slower
 5b20e8a import badge wall, B22 1F (copied by hand, sorry for typos)
 c0ffee1 fix: coffee machine broke again. unrelated, just want it on record
-e4d1f9a switch to handwritten font
+e4d1f9a import directory export (script still running)
 2a6b3c7 init: credits (by hand. no agents. on purpose)
 ```
 
@@ -242,7 +242,7 @@ function scroll(names) {
 ## 4-7 After reading: chat
 
 ```
-<yaox> I'm in
+<yaox> I'm logged in
 <yaox> the password was crape myrtle
 <yaox> I read humans.txt
 <yaox> and your last commit
@@ -281,38 +281,32 @@ $ cat campus-watch.log
 ```
 [2035-08-03 09:00] <review-agent> 312 PRs merged yesterday. 0 required human review.
 [2035-08-03 09:00] <oncall-agent> INC-48211 resolved automatically. No human action needed.
-[2035-08-03 11:40] <kenji> my entire job this week is clicking approve on the agent
-[2035-08-03 11:41] <kenji> last week too
+[2035-08-03 11:40] <kwatanabe> my entire job this week is clicking approve on the agent
+[2035-08-03 11:41] <kwatanabe> last week too
 [2035-08-03 11:41] <olu> at least you still get an approve button
-[2035-08-03 12:02] <kenji> what's for lunch
-[2035-08-03 12:02] <lan> chicken
-[2035-08-03 12:03] <kenji> it was chicken yesterday
-[2035-08-03 12:03] <lan> the cafeteria agent ran the numbers. chicken is optimal
+[2035-08-03 12:02] <kwatanabe> what's for lunch
+[2035-08-03 12:02] <lans> chicken
+[2035-08-03 12:03] <kwatanabe> it was chicken yesterday
+[2035-08-03 12:03] <lans> the cafeteria agent ran the numbers. chicken is optimal
 [2035-08-03 12:03] <olu> can we please stop asking about lunch in this channel
 [2035-08-03 12:04] * olu changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
 [2035-08-03 14:12] <asha> today's meeting is cancelled
 [2035-08-03 14:12] <asha> all future meetings are also cancelled
 [2035-08-03 14:12] <asha> forever
-[2035-08-03 14:13] <kenji> I've waited ten years to read that
-[2035-08-03 14:13] <lan> fifteen
+[2035-08-03 14:13] <kwatanabe> I've waited ten years to read that
+[2035-08-03 14:13] <lans> fifteen
 [2035-08-03 14:14] <dimitri> so what do we do this afternoon
 [2035-08-03 14:14] <asha> D are you serious
 [2035-08-03 14:14] <asha> you are a dinosaur
 ```
 
 ```
-[2035-08-19 10:47] * olu has quit (gone swimming. actually going)
-[2035-08-21 18:30] * lan has quit (the goats are waiting)
-[2035-08-24 09:02] * kenji has quit (see you, space cowboy)
-```
-
-```
-[2035-08-25 11:20] * yiming has joined #campus-watch
-[2035-08-25 11:20] <yiming> hi everyone! I'm the new intern
+[2035-08-25 11:20] * yimingc has joined #campus-watch
+[2035-08-25 11:20] <yimingc> hi everyone! I'm the new intern
 [2035-08-25 11:21] <asha> welcome! you know the company closes next week, right?
-[2035-08-25 11:21] <yiming> yes
+[2035-08-25 11:21] <yimingc> yes
 [2035-08-25 11:21] <asha> so why did you come
-[2035-08-25 11:22] <yiming> I wanted to see what going to work was like
+[2035-08-25 11:22] <yimingc> I wanted to see what going to work was like
 [2035-08-25 11:22] <asha> ...
 [2035-08-25 11:22] <asha> ok. this afternoon we're taking you to sign the dinosaur
 ```
@@ -338,6 +332,12 @@ $ cat campus-watch.log
 ```
 
 ```
+[2035-08-27 10:47] * olu has quit (gone swimming. actually going)
+[2035-08-27 18:30] * lans has quit (the goats are waiting)
+[2035-08-28 09:02] * kwatanabe has quit (see you, space cowboy)
+```
+
+```
 [2035-08-28 22:58] <asha> heading downstairs. bringing coffee
 [2035-08-28 22:58] <asha> coffee machine's broken again
 [2035-08-28 22:58] <asha> bringing water
@@ -347,7 +347,12 @@ $ cat campus-watch.log
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
-[2046-05-15 10:12] * ian has joined #campus-watch
+[2043-04-01 16:20] * mdubois has joined #campus-watch
+[2043-04-01 22:30] <dimitri> see you tomorrow
+[2043-04-01 22:31] <mdubois> see you tomorrow
+...
+[2046-05-15 10:12] * ianc has joined #campus-watch
+[2046-05-15 22:30] <dimitri> see you tomorrow
 ```
 
 ---
@@ -360,4 +365,4 @@ $ cat campus-watch.log
 <dimitri> you still there?
 ```
 
-**— End of Chapter 4 —**
+**End of Chapter 4**

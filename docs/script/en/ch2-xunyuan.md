@@ -17,19 +17,17 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <ranger-bot>   [ ] Dinosaur: confirm it's structurally sound
 <yaox> dinosaur?
 <ranger-bot> Sorry, I can only process the following commands: !checkin !weather !help
-<dimitri> the dinosaur is real
 <dimitri> don't bother. it's just a script
 <dimitri> heritage site. historic character. even the bot has to be an antique
-<dimitri> morning
-<yaox> morning
+<dimitri> the dinosaur's real, though
 <yaox> a real dinosaur?
 <dimitri> real skeleton. fake bones. resin casts
 <dimitri> t. rex. in the courtyard between B22 and B23
 <dimitri> you'll see
 <dimitri> oh, and if you want another bar of signal
-<dimitri> east from the plaza, the path to B22, second lamp post
-<dimitri> I watched that one go in. guy who installed it was Kenji, on my team
-<dimitri> great drummer. less great at APs. the fuse box isn't locked
+<dimitri> east from the square, the path to B22, second lamp post
+<dimitri> I watched that one go in. guy who installed it was Rustam, the campus electrician
+<dimitri> neat work. never locked a fuse box in his life
 ```
 
 > [A] you remember all that?
@@ -48,7 +46,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> bring tape. you seem to like tape
 <yaox> how do you know
 <dimitri> who spliced the solar panel wire?
-<dimitri> that wire was broken the whole time the last ranger was here
+<dimitri> that wire was broken when the last ranger left
 ```
 
 ---
@@ -199,8 +197,8 @@ Tom "Tommy" Brandt
 <dimitri> you didn't throw it out
 <yaox> moved it to the next pole over. nest and all
 <dimitri> ...you're the first one who ever did that
-<yaox> there's a note taped inside the lid. "if this is blinking, call Kenji. if Kenji is blinking, call Lan"
-<dimitri> ha. Kenji put that up himself
+<yaox> there's a note taped inside the lid. "if this is blinking, call Rustam. if Rustam is blinking, call Facilities"
+<dimitri> ha. Rustam put that up himself
 <dimitri> he did kind of blink when you woke him up at night
 <dimitri> come down slow. nobody's ever gotten hurt on this campus. don't break the streak
 ```
@@ -246,12 +244,7 @@ Tom "Tommy" Brandt
 > `FOX CROSSING`
 > `Please don't feed them. They were here first.`
 
-```
-<yaox> there's a fox on the walkway. gray. it looked at me and didn't run
-<dimitri> that's one of the locals. they were here before the company
-<dimitri> there used to be a channel called #foxwatch. four hundred-some people. Olu started it
-<dimitri> he named every one of them after a database. the one with the notch in its ear was Redis
-```
+(Yao's fox line and Dimitri's #foxwatch reply are `a-fox` in `ambient.md`.)
 
 ---
 
@@ -346,7 +339,7 @@ primary: oncall-agent · humans paged only if it gives up
 * [dimitri] #campus-watch
 * [dimitri] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 * [dimitri] is away: see you tomorrow
-* [dimitri] idle 0h 12m, signon: Wed Mar 18 2043
+* [dimitri] idle 5h 40m, signon: Wed Mar 18 2043
 ```
 
 ```
@@ -355,4 +348,4 @@ primary: oncall-agent · humans paged only if it gives up
 * [yaox] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 ```
 
-**— End of Chapter 2 —**
+**End of Chapter 2**

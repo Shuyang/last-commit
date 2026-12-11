@@ -21,7 +21,7 @@ const PASSWORDS = ['紫薇', 'crape myrtle', 'crapemyrtle', 'lagerstroemia', 'cr
 // Asian names are ~47% overall (Chinese and Indian ~15% each), rising from ~40% in 1999 to ~55%
 // by 2035 (GDD §6.2, Shuyang 12-06: Bay Area engineers).
 const POOLS = [
-  [22, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Zoe', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly'],
+  [22, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Jenna', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly'],
     ['Smith', 'Brown', 'Abernathy', 'Hartley', 'Jensen', 'Miller', 'Walsh', 'Baker', 'Turner', 'Reed', 'Foster', 'Murphy', 'Hughes', 'Carter', 'Price', 'Shaw', 'Hayes', 'Bennett', 'Coleman', 'Doyle'], 'en'],
   [16, ['Wei', 'Jun', 'Mei', 'Lan', 'Xin', 'Hao', 'Yan', 'Lei', 'Ting', 'Qiang', 'Jing', 'Yu', 'Fang', 'Bo', 'Rui', 'Lin', 'Yifan', 'Zhiwei', 'Xiaoyu', 'Haoyu', 'Jiaqi', 'Siyu', 'Peng', 'Yue', 'Chen', 'Tao'],
     ['Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Huang', 'Zhao', 'Zhou', 'Wu', 'Xu', 'Sun', 'Hu', 'Guo', 'He', 'Lin', 'Tang', 'Yang', 'Ma', 'Luo', 'Zheng', 'Feng', 'Song'], 'asia mix'],
@@ -221,6 +221,7 @@ function campusLog() {
     if (n.type !== 'irc') continue
     for (const l of n.lines) {
       const st = l.stamp ? `[${l.stamp}] ` : ''
+      if (l.kind === 'raw') { lines.push(l.text); continue }
       lines.push(l.kind === 'act' ? `${st}* ${l.nick.replace(/:$/, '')} ${l.text}` : `${st}<${l.nick}> ${l.text}`)
     }
     lines.push('')
@@ -309,7 +310,7 @@ function gitStatus() {
   const mod = []
   if ((r.added || []).length) mod.push('humans.txt')
   if (r.scroll) mod.push('scroll.js')
-  if (r.todo || r.dimitri || r.linyao) mod.includes('humans.txt') || mod.push('humans.txt')
+  if (r.todo || r.dimitri || r.self) mod.includes('humans.txt') || mod.push('humans.txt')
   out('On branch main')
   if (r.committed) return out('nothing to commit, working tree clean')
   if (!mod.length) return out('nothing to commit, working tree clean')
@@ -320,7 +321,7 @@ function gitStatus() {
 export function diffLines() {
   const r = G().repo || {}
   const o = []
-  const humans = (r.added || []).length || r.todo || r.dimitri || r.linyao
+  const humans = (r.added || []).length || r.todo || r.dimitri || r.self
   if (humans) {
     o.push('diff --git a/humans.txt b/humans.txt')
     if (r.dimitri) {
@@ -328,7 +329,7 @@ export function diffLines() {
       for (const l of humansBody()) if (/^(Chidi Okafor|Ruth Abernathy)/.test(l)) o.push(' ' + l)
       o.splice(o.length - 1, 0, '+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
     }
-    if (r.linyao) {
+    if (r.self) {
       o.push('@@ -2001,3 +2002,4 @@')
       o.push(' ' + humansBody()[humansBody().length - 1])
       o.push('+' + humanRow('Yao Xu', G().nick, 2046))
@@ -336,7 +337,7 @@ export function diffLines() {
     o.push('@@ -2004,6 +2006,' + (6 + (r.added || []).length) + ' @@')
     o.push(' # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
     for (const a of r.added || []) o.push(`+${handRow(a)}`)
-    if (r.todo === 'priya') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
+    if (r.todo === 'asha') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
     else if (r.todo === 'delete') o.push('-# TODO: me  —A')
     else o.push(' # TODO: me  —A')
   }
@@ -463,10 +464,10 @@ async function catHumans() {
   out(`... (${body.length - 70} more lines) ...`)
   const r = G().repo || {}
   for (const l of body.slice(-10)) out(l)
-  if (r.linyao) out(humanRow('Yao Xu', G().nick, 2046))
+  if (r.self) out(humanRow('Yao Xu', G().nick, 2046))
   for (const l of TODO.slice(0, 4)) out(l)
   for (const a of added) out(handRow(a))
-  if (r.todo === 'priya') out("# Asha's already up there. she always was")
+  if (r.todo === 'asha') out("# Asha's already up there. she always was")
   else if (r.todo !== 'delete') out(TODO[4])
   G().termSet({ busy: false, stop: false })
   emit('term', 'cat humans.txt')

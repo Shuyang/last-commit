@@ -30,19 +30,17 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <ranger-bot>   [ ] 恐龙：确认结构稳定
 <yaox> 恐龙？
 <ranger-bot> 抱歉，我只能处理以下指令：!checkin !weather !help
-<dimitri> 恐龙是真的
 <dimitri> 别跟它聊。它就是个脚本
 <dimitri> 遗址嘛，要保护历史风貌。连 bot 都得是老古董
-<dimitri> 早
-<yaox> 早
+<dimitri> 恐龙倒是真的
 <yaox> 真的恐龙？
 <dimitri> 真的骨架。假的骨头。树脂翻模的
 <dimitri> 霸王龙。在 B22 和 B23 中间的院子里
 <dimitri> 你去了就知道
 <dimitri> 对了，想多一格信号的话
 <dimitri> 广场往东，通 B22 的那条路，第二根路灯
-<dimitri> 那根是我当年亲眼看着装的。装的人叫 Kenji，我们组的
-<dimitri> 他会打鼓，不太会装 AP。保险丝盒没上锁
+<dimitri> 那根是我当年亲眼看着装的。装的人叫 Rustam，园区的电工
+<dimitri> 活儿很细。就是保险丝盒从来不锁
 ```
 
 > [A] 你记得这么清楚
@@ -61,7 +59,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> 带上胶带。你好像很喜欢胶带
 <yaox> 你怎么知道
 <dimitri> 太阳能板的线是谁接的？
-<dimitri> 上一个巡护员走之前那根线就是断的
+<dimitri> 上一个巡护员走的时候那根线是断的
 ```
 
 ---
@@ -243,21 +241,21 @@ Tom "Tommy" Brandt
 - 全程 50 秒左右。玩家不操作，只看。
 
 **第一拍 · 6 月 17 日**
-【镜头】白天。许遥在北步道一根路灯杆上，盒子开着，里面是个鸟窝。镜头结束时那根杆子的灯变绿，地图亮一圈。
+【镜头】白天。许遥在广场北段一根路灯杆上，盒子开着，里面是个鸟窝。镜头结束时那根杆子的灯变绿，地图亮一圈。
 
 ```
 <yaox> 盒子里有鸟窝
 <dimitri> 你没扔吧
 <yaox> 连窝一起挪到旁边那根杆子上了
 <dimitri> ……你是第一个这么干的
-<yaox> 盒盖里面贴着张条子。"if this is blinking, call Kenji. if Kenji is blinking, call Lan"
-<dimitri> 哈。Kenji 自己贴的
+<yaox> 盒盖里面贴着张条子。"if this is blinking, call Rustam. if Rustam is blinking, call Facilities"
+<dimitri> 哈。Rustam 自己贴的
 <dimitri> 他半夜被叫醒的时候确实会闪
 <dimitri> 下来慢点。这个园区至今没伤过人，别破纪录
 ```
 
 **第二拍 · 6 月 21 日**
-【镜头】中午，喷泉池沿上放着打开的补给箱。头顶一架无人机飞走。
+【镜头】中午，许遥坐在喷泉池沿上吃午饭，旁边放着打开的补给箱（箱子每天上午落在 RV 门口，见 1-9a；许遥带到广场来吃）。远处天上，一架送货无人机挂着橙色的包裹慢慢飞过，是送别处的。
 
 ```
 <dimitri> 午饭吃什么了
@@ -272,7 +270,7 @@ Tom "Tommy" Brandt
 ```
 
 **第三拍 · 6 月 27 日**
-【镜头】傍晚，老丹脚下，天上是一大片被夕阳照亮的云。远处 B23 门口那根路灯的 AP 灯是绿的（最后一根也修好了）。
+【镜头】傍晚，老丹脚下，仰拍，老丹头顶是一大片被夕阳照亮的云。（最后一根 AP 也在这两周里修好了，B23 门口那根，第 3 天会用到，这一拍不拍它。）
 
 ```
 <dimitri> 今天的云不错
@@ -287,7 +285,7 @@ Tom "Tommy" Brandt
 
 ## 2-6 第 3 天下午：通风窗里的绿灯
 
-【条件】跳跃结束，标题卡 `6 月 29 日 · 下午`（约 15:00）。**这一天不从 RV 开始**：淡入时许遥已经走在北步道上，B23 就在前面（从 RV 走过来的那一段没有戏，不让玩家走）。就地开盖，bot 清单：
+【条件】跳跃结束，标题卡 `6 月 29 日 · 下午`（约 15:00）。**这一天不从 RV 开始**：淡入时许遥已经走在广场北段，B23 就在前面（从 RV 走过来的那一段没有戏，不让玩家走）。就地开盖，bot 清单：
 
 ```
 <ranger-bot> 今日巡查清单：
@@ -312,22 +310,15 @@ Tom "Tommy" Brandt
 
 （园区里有狐狸。原型是真实科技园区里住过的灰狐狸，员工很喜欢它们。全剧三次：这里、第五章凌晨的楼梯口、结尾看名单。每次都很短。）
 
-【场景】6 月 29 日淡入时，北步道正中蹲着一只灰狐狸，背对许遥，在晒太阳。许遥走到十米以内，它回头看一眼，不慌不忙地起身，从大屏的钢架底下穿过去，绕过 B23 的东北角不见了。（它走的方向就是今天要去的北墙。）
+【场景】6 月 29 日淡入时，广场北段正中蹲着一只灰狐狸，背对许遥，在晒太阳。许遥走到十米以内，它回头看一眼，不慌不忙地起身，从大屏的钢架底下穿过去，绕过 B23 的东北角不见了。（它走的方向就是今天要去的北墙。）
 
-步道边的草里立着一块小牌子，漆晒白了：
+广场边的草里立着一块小牌子，漆晒白了：
 
 【可交互：小牌子】
 > `FOX CROSSING`
 > `Please don't feed them. They were here first.`
 
-【对白】下一次和老季说话时（2-8 楼梯口开盖），先说这个，再问门的事：
-
-```
-<yaox> 步道上有只狐狸。灰的，看了我一眼，没跑
-<dimitri> 那是这儿的。它们比公司来得早
-<dimitri> 以前有个 channel 叫 #foxwatch，四百多人。Olu 建的
-<dimitri> 他给每一只都起了数据库的名字。耳朵缺一块的那只叫 Redis
-```
+【对白】许遥那句"广场上有只狐狸"和老季讲 `#foxwatch` 的几行，不在这里，在 `ambient.md` 的 `a-fox`：第二天起，许遥第一次看到狐狸的时候，合着盖子以字幕出现（这里就是它起身走开的时候；之前在南步道看到过的话，这里就不再说）。
 
 ---
 
@@ -341,7 +332,7 @@ Tom "Tommy" Brandt
 【可交互：读卡器】
 > 拆开外壳能看到线路，但这里修不了：它需要一张有权限的卡。
 
-【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`获得 5 个名字`（Kenji W.、Lan S.、Olu A.、Dimitri V.、Asha R.；值班的就是老季那个组，没有别人了。白板上的 `humans … → 6` 就是这五个人加 Yiming）。
+【名字收集】楼梯间墙上贴着一张十一年前的 on-call 值班表，纸已经发黄：`得到 2 个名字，记在 Prismbook 里了`（表上是 Kenji W.、Lan S.、Olu A.、Dimitri V.、Asha R.；前三个在老丹台座上已经记过，新的只有 Dimitri V. 和 Asha R.。值班的就是老季那个组，没有别人了。白板上的 `humans … → 5 → 6` 就是这五个人，最后三天加上 Yiming）。
 
 ```
 HUMAN ESCALATION · 2035
@@ -415,7 +406,7 @@ primary: oncall-agent · humans paged only if it gives up
 * dimitri is away
 ```
 
-（这是老季第一次主动 away。之前他从不先走。下午四点多就说"明天见"，本身就不对劲。）
+（这是老季第一次话没说完就走。下午四点多就说"明天见"，本身就不对劲。）
 
 【转场】合盖后淡出，不让玩家走回去：`那天晚上` → 直接切到 RV 里，夜里。
 
@@ -443,7 +434,7 @@ primary: oncall-agent · humans paged only if it gives up
 * [dimitri] #campus-watch
 * [dimitri] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 * [dimitri] is away: 明天见
-* [dimitri] idle 0h 12m, signon: Wed Mar 18 2043
+* [dimitri] idle 5h 40m, signon: Wed Mar 18 2043
 ```
 
 【可选：玩家再试 `/whois yaox`】
@@ -457,7 +448,7 @@ primary: oncall-agent · humans paged only if it gives up
 
 【章末】看过 `/whois dimitri` 之后，玩家合上盖子（或 60 秒后自动提示 `睡吧`）。RV 的灯灭。画面停在窗外：远处 B23 的方向，什么都看不见。
 
-**—— 第二章 完 ——**
+**第二章 完**
 
 ---
 

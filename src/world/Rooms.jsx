@@ -7,7 +7,11 @@ import { textTexture } from './textures.js'
 import { useGame } from '../game/store.js'
 import { Decal, useArt } from './PosterArt.jsx'
 import { BasementDecor, DESKTOP, LobbyDecor, OfficeDecor, OFFICE_STAIR, OLD_ROOMS as OLD, onMonitor, RVDecor } from './RoomsFable.jsx'
-import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks, ScreenPlug } from './RoomPropsFable.jsx'
+import { OfficeLight } from './OfficeLightFable.jsx'
+import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from './OfficePropsFable.jsx'
+import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
+import { RVWindows } from './RVWindowsFable.jsx'
+import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
 // Interiors: small rooms far outside the campus. Coordinates inside are relative to
@@ -23,7 +27,7 @@ const box = (where, x, z, w, d) => {
 }
 
 export const ROOM_COLLIDERS = {
-  rv: [box('rv', -0.8, -2.3, 0.6, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
+  rv: [box('rv', -0.65, -2.3, 0.9, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
   lobby: [box('lobby', -1, 0, 1.4, 4.2), box('lobby', 3, -3.5, 3.5, 1.2)],
   basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62)],
   office: [
@@ -33,6 +37,7 @@ export const ROOM_COLLIDERS = {
     box('office', 8.3, 1.45, 1.4, 4.0), // stair opening and its rail (RoomsFable OFFICE_STAIR)
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
+    box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
   ],
 }
 
@@ -58,8 +63,11 @@ function Panel({ p, s, lines, opts, rot = [0, 0, 0], glow = 1, art }) {
   )
 }
 
+const QS = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams()
+const PAINTED_WIN = OLD || QS.has('paintedwin') || QS.has('test')
+
 // Four walls, a floor and a ceiling. Walls cast shadows so the sun can't get in.
-function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, children }) {
+function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, lightRef, children }) {
   const { x, z, w, d, h } = room
   // floor as up to four slabs, leaving `hole` ({ x0, x1, z0, z1 }, room-local) open
   const slabs = hole
@@ -78,7 +86,7 @@ function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', li
       <B p={[-w / 2 - 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
       <B p={[0, h / 2, d / 2 + 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
       <B p={[0, h / 2, -d / 2 - 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
-      <pointLight position={[0, h - 0.3, 0]} intensity={li} distance={Math.max(w, d) * 1.6} decay={1.4} color={light} />
+      <pointLight ref={lightRef} position={[0, h - 0.3, 0]} intensity={li} distance={Math.max(w, d) * 1.6} decay={1.4} color={light} />
       {children}
     </group>
   )
@@ -102,11 +110,17 @@ function RVInterior() {
   const charging = useGame((s) => s.charging)
   const time = useGame((s) => s.time)
   return (
-    <Shell room={room} wall="#e4dccb" floor="#8a7a62" ceil="#efe8da" li={time === 'night' ? 2.5 : 5}>
+    <Shell room={room} wall="#ddc9a7" floor="#877052" ceil="#eadbc0" light="#ffcf91" li={time === 'night' ? 2.3 : 4.4}>
       {/* windows with check curtains */}
-      <Window p={[-1.04, 1.5, -1.6]} s={[1.2, 0.6]} rot={[0, Math.PI / 2, 0]} />
-      <Window p={[1.04, 1.5, 1.6]} s={[1.0, 0.6]} rot={[0, -Math.PI / 2, 0]} />
-      <Window p={[0, 1.4, -3.64]} s={[1.0, 0.5]} />
+      {/* the panes show the real campus outside, with leaf shadows on the glass (RVWindowsFable);
+          ?oldmodels and ?paintedwin keep the flat painted panes */}
+      {PAINTED_WIN ? (
+        <>
+          <Window p={[-1.04, 1.5, -1.6]} s={[1.2, 0.6]} rot={[0, Math.PI / 2, 0]} />
+          <Window p={[1.04, 1.5, 1.6]} s={[1.0, 0.6]} rot={[0, -Math.PI / 2, 0]} />
+          <Window p={[0, 1.4, -3.64]} s={[1.0, 0.5]} />
+        </>
+      ) : <RVWindows />}
       {!OLD && <RVDecor />}
       {OLD && (
         <>
@@ -140,19 +154,22 @@ function RVInterior() {
           </mesh>
         </>
       )}
-      {/* hi-vis vest on a hook */}
+      {/* the ranger vest on its hook */}
       {OLD ? <B p={[1.02, 1.45, 1.0]} s={[0.06, 0.6, 0.45]} c="#d8f03a" e="#556010" ei={0.3} /> : <RVHooks />}
       {/* things taped up by the rangers (new look only) */}
       {!OLD && <RVNames />}
+      {!OLD && <ShelfTitles p={[-0.889, 2.1, -3.145]} w={0.412} h={0.3} spines={RV_SPINES} />}
       <Decal art="gagLoop" p={[1.062, 1.42, -0.02]} s={[0.27, 0.378]} rot={[0, -Math.PI / 2, 0.02]} glow={0.12} />
-      <Decal art="gagPark" p={[-1.092, 1.52, 0.75]} s={[0.4, 0.56]} rot={[0, Math.PI / 2, -0.015]} glow={0.12} />
+      {/* the park poster (with Marguerite's tape) sits further down the west wall, off the line of sight
+          from the door: straight ahead it caught E on the way in (user 12-11) */}
+      <Decal art="gagPark" p={[-1.092, 1.52, 2.12]} s={[0.4, 0.56]} rot={[0, Math.PI / 2, -0.015]} glow={0.12} />
       {/* corkboard drawing, calendar, star chart, bird list, postcards, pennant, house rules (12-07: bare walls) */}
       {!OLD && (
         <>
           <Decal art="rvBoard" p={[0, 1.5, room.d / 2 - 0.04]} s={[1.46, 0.75]} rot={[0, Math.PI, 0]} glow={0.14} />
           <Decal art="rvRules" p={[-1.086, 1.5, -0.47]} s={[0.33, 0.458]} rot={[0, Math.PI / 2, 0.02]} glow={0.12} />
-          <Decal art="rvCalendar" p={[-1.086, 1.56, 1.38]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
-          <Decal art="rvStars" p={[-1.086, 1.52, 2.12]} s={[0.5, 0.7]} rot={[0, Math.PI / 2, 0.012]} glow={0.12} />
+          <Decal art="rvCalendar" p={[-1.086, 1.56, 0.75]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
+          <Decal art="rvStars" p={[-1.086, 1.52, 1.38]} s={[0.5, 0.7]} rot={[0, Math.PI / 2, 0.012]} glow={0.12} />
           <Decal art="rvBirds" p={[-1.086, 1.5, 2.86]} s={[0.34, 0.49]} rot={[0, Math.PI / 2, -0.025]} glow={0.12} />
           <Decal art="rvPostcards" p={[1.086, 1.5, 2.72]} s={[0.56, 0.43]} rot={[0, -Math.PI / 2, 0]} glow={0.12} transparent />
           <Decal art="rvPennant" p={[0.1, 1.98, -room.d / 2 + 0.03]} s={[0.66, 0.242]} rot={[0, 0, 0.04]} glow={0.12} transparent />
@@ -165,9 +182,9 @@ function RVInterior() {
   )
 }
 
-function BigScreen({ p, w = 7, h = 3.9 }) {
+function BigScreen({ p, w = 7, h = 3.9, dead = false }) {
   const ref = useRef()
-  const on = useGame((s) => s.flags.screenOn)
+  const on = useGame((s) => s.flags.screenOn) && !dead
   const scroll = useGame((s) => s.credits)
   const tex = useMemo(() => {
     const c = document.createElement('canvas')
@@ -214,12 +231,21 @@ function BigScreen({ p, w = 7, h = 3.9 }) {
 
 function Lobby() {
   const room = ROOMS.lobby
+  const open = useGame((s) => !!s.flags.lobbyOpen)
   return (
     <Shell room={room} wall="#d9d4c8" floor="#a49a8a" li={8}>
+      {/* the pale scrape the racks left when Yao Xu shoved the door open (from chapter 3, user 12-07) */}
+      {open && [0, 0.09].map((d) => (
+        <mesh key={d} rotation={[-Math.PI / 2, 0, 0.42 + d]} position={[5.4 - d * 4, 0.012 + d * 0.01, -1.6 - d * 3]}>
+          <planeGeometry args={[4.4, 0.07]} />
+          <meshBasicMaterial color="#efe9dc" transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
       {/* glass front with the plaza light coming in */}
       <Window p={[room.w / 2 - 0.02, 2.5, 0]} s={[room.d - 1, 4.6]} rot={[0, -Math.PI / 2, 0]} />
       <group rotation={[0, Math.PI / 2, 0]} position={[-room.w / 2 + 0.12, 3.4, 0]}>
-        <BigScreen p={[0, 0, 0]} />
+        {/* dead: the names roll on the outdoor screen now (the ending moved outside) */}
+        <BigScreen p={[0, 0, 0]} dead />
       </group>
       {/* reception desk */}
       {!OLD && <LobbyDecor />}
@@ -236,9 +262,6 @@ function Lobby() {
       {/* breaker box on the north wall */}
       {OLD ? <B p={[3, 1.5, -room.d / 2 + 0.12]} s={[0.6, 0.8, 0.15]} c="#8c8f88" /> : <BreakerBox z={-room.d / 2} />}
       <Panel p={[3, 1.5, -room.d / 2 + (OLD ? 0.21 : 0.072)]} s={[0.5, 0.65]} art="roster" lines={['CLEANING', 'Julian Morales  M W F', '…']} opts={{ w: 256, h: 320, bg: '#e8e2d0', fg: '#333', size: 24 }} glow={0.15} />
-      {/* plug and its note */}
-      {OLD ? <B p={[-room.w / 2 + 0.15, 0.4, 3]} s={[0.1, 0.12, 0.08]} c="#eee" /> : <ScreenPlug x={-room.w / 2} z={3} />}
-      <Panel p={[-room.w / 2 + (OLD ? 0.21 : 0.02), 0.66, 3]} s={[0.3, 0.2]} rot={[0, Math.PI / 2, 0]} art="stickyPlug" lines={["DON'T UNPLUG —A"]} opts={{ w: 256, h: 160, bg: '#f3e27a', fg: '#333', size: 40 }} glow={0.2} />
       <Decal art="guestbook" p={[-0.8, 1.193, 1.2]} s={[0.4, 0.3]} rot={[-Math.PI / 2, 0, -Math.PI / 2]} />
       {/* two faded posters on the south wall (new look only) */}
       <Decal art="posterCampus" p={[-3.2, 2.3, room.d / 2 - 0.02]} s={[1.3, 1.85]} rot={[0, Math.PI, 0]} glow={0.25} />
@@ -415,25 +438,37 @@ function Cabinet() {
   )
 }
 
+function OfficeBookTitles() {
+  const cases = useMemo(() => OFFICE_BOOKCASES.map((b) => ({ ...b, z: ROOMS.office.d / 2 - 0.2, spines: bookcaseSpines(b.x, ROOMS.office.d / 2 - 0.2, b.seed) })), [])
+  return cases.map((b, i) => <BookcaseTitles key={b.x} x={b.x} z={b.z} spines={b.spines} offset={i * 36} />)
+}
+
+// the six upright books on the shelf over the RV bed (RoomsFable buildRV): spines face the aisle
+const RV_SPINES = [0, 1, 2, 3, 4, 5].map((i) => ({ u: 0.336 - i * 0.062, v: 0.02, w: 0.05, h: 0.2 + (i % 3) * 0.03, color: ['#b5533c', '#3f6f73', '#d2a03c', '#efe6d0', '#3d6f9e', '#b5533c'][i] }))
+
 function Office() {
   const room = ROOMS.office
+  const light = useRef()
   return (
-    <Shell room={room} wall="#e0dbd0" floor="#7f8b8f" li={6} hole={OLD ? null : OFFICE_STAIR}>
-      <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} />
+    <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} hole={OLD ? null : OFFICE_STAIR} lightRef={light}>
+      {OLD ? <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} /> : <OfficeLight pointLight={light} />}
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}
       {!OLD && <OfficeNames />}
       <Desk p={[-5, 0, -2]} item={OLD && <B p={[0.5, 0.85, 0.1]} s={[0.5, 0.12, 0.5]} c="#d6b86a" />} />
       <Desk p={[0, 0, -2]} item={OLD && <B p={[0.5, 0.8, 0.1]} s={[0.4, 0.03, 0.03]} c="#5a3b22" rot={[0, 0.4, 0]} />} />
-      <Desk p={[5, 0, -2]} item={<><mesh position={[0.3, 0.84, 0.1]}><cylinderGeometry args={[0.04, 0.035, 0.12, 10]} /><meshStandardMaterial color="#cde" transparent opacity={0.5} /></mesh><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
+      <Desk p={[5, 0, -2]} item={<><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
       <Desk p={[-5, 0, 2.2]} item={OLD && <B p={[0.4, 0.78, 0.1]} s={[0.08, 0.005, 0.12]} c="#eee" />} />
       <Desk p={[0, 0, 2.2]} item={OLD && <B p={[0, 0.79, 0.15]} s={[0.45, 0.03, 0.15]} c="#333" />} />
       <Desk p={[5, 0, 2.2]} item={OLD && <B p={[0.4, 0.8, 0.1]} s={[0.25, 0.05, 0.32]} c="#3672a8" />} />
       {/* photo pinned on the partition, birthday card under a monitor */}
       <Panel p={[-5, 1.35, 1.83]} s={[0.4, 0.28]} art="photo" lines={['']} opts={{ w: 128, h: 90, bg: '#d8cfc0' }} glow={0.15} />
-      <B p={[-0.25, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />
+      {OLD && <B p={[-0.25, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />}
+      {!OLD && <BirthdayCard />}
+      {!OLD && <CakeBox />}
+      {!OLD && <OfficeBookTitles />}
+      {!OLD && <OfficeAging room={room} />}
       {/* poster-style details on the things people left (new look only) */}
-      <Decal art="birthdayCard" p={[-0.25, 0.782, 2.0]} s={[0.2, 0.14]} rot={[-Math.PI / 2, 0, 0]} />
       <Decal art="badge" p={[-4.6, 0.785, 2.3]} s={[0.09, 0.135]} rot={[-Math.PI / 2, 0, 0.3]} />
       <Decal art="keyboard" p={[0, 0.807, 2.35]} s={[0.45, 0.15]} rot={[-Math.PI / 2, 0, 0]} />
       <Decal art="swimBook" p={[5.4, 0.827, 2.3]} s={[0.25, 0.32]} rot={[-Math.PI / 2, 0, 0]} />
@@ -457,17 +492,12 @@ function Office() {
       <Decal art="sloganHarness" p={[1.35, 1.5, room.d / 2 - 0.02]} s={[0.95, 1.35]} rot={[0, Math.PI, 0.012]} glow={0.22} />
       {!OLD && (
         <>
-          <mesh position={[4.45, 0.83, 2.55]} rotation={[0, 0.25, 0]} castShadow>
-            <boxGeometry args={[0.36, 0.1, 0.36]} />
-            <meshStandardMaterial color="#efe9da" roughness={0.9} />
-          </mesh>
           <mesh position={[0.72, 0.795, 1.98]} rotation={[0, -0.2, 0]}>
             <boxGeometry args={[0.3, 0.03, 0.36]} />
             <meshStandardMaterial color="#27405e" roughness={1} />
           </mesh>
         </>
       )}
-      <Decal art="hvCake" p={[4.45, 0.882, 2.55]} s={[0.36, 0.36]} rot={[-Math.PI / 2, 0, 0.25]} />
       <Decal art="hvTee" p={[0.72, 0.812, 1.98]} s={[0.3, 0.36]} rot={[-Math.PI / 2, 0, -0.2]} />
       <Decal art="hvSticker" p={[4.5, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.07]} glow={0.2} />
       {/* stairwell partition and the fallen file cabinet */}

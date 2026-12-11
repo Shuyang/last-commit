@@ -22,10 +22,17 @@
 > [B] always
 > [C] ...
 
-**[A] / [C]**
+**[A]**
 ```
 <yaox> here
 <dimitri> ok
+```
+
+**[C]**
+```
+<yaox> ...
+<dimitri> ok
+<dimitri> I'll take that as a yes
 ```
 
 **[B]**
@@ -164,10 +171,46 @@
 <dimitri> watered the plants till they drowned
 ```
 
-### 第四节 · 明天见
+### 第四节 · 名字，和这台机器
 
 ```
-<dimitri> three years ago the ranger program wanted someone to keep the rangers company. I signed up
+<yaox> why did you delete yourself
+<dimitri> git show, huh
+<dimitri> it wasn't regret, that night. the regret came later
+<dimitri> I did infra. infra doesn't go in the credits
+<dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
+<dimitri> not for the guy holding the ladder
+<yaox> did she agree?
+<dimitri> she didn't see. she was packing up
+<dimitri> she'd have chewed me out
+<dimitri> and after that I never put it back
+<dimitri> at first because I couldn't get in
+<dimitri> later because the guy who said "tomorrow" shouldn't be on it
+```
+
+> [A] couldn't get in?
+> [B] but the machine was on the whole time
+
+**[A]**
+```
+<yaox> couldn't get in?
+<dimitri> building sealed, network cut. eight years
+```
+
+**[B]**
+```
+<yaox> but the machine was on the whole time
+<dimitri> on, but nobody could reach it. building sealed, network cut. eight years
+```
+
+**（回到主线）**
+```
+<dimitri> at handover there was a form. one line said "retain existing power"
+<dimitri> I listed it as historic equipment. so it never lost power
+<dimitri> three years ago the ranger program wanted someone to keep the rangers company, and a chat channel. I signed up and said use this one. the minute the network came back I connected
+<dimitri> I never forgot the password. I just couldn't make myself open that folder
+<dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
+<dimitri> I just sat next to it. three years
 <dimitri> every night I talk to the ranger. I say see you tomorrow
 ```
 
@@ -213,7 +256,7 @@
 <dimitri> ...
 <dimitri> the names will never be complete. the directory's gone. it'll never be complete
 <yaox> then it won't be
-<yaox> her README says three days counts
+<yaox> her commit says three days counts
 <yaox> Yiming was here three days. I've been here seven weeks
 <dimitri> you want to put yourself on it?
 <yaox> thinking about it
@@ -314,42 +357,8 @@ THE 502s · 2019
 <yaox> bottom of the plinth. Dimitri V. 2004
 <dimitri> still readable, huh
 <yaox> yeah
-<yaox> why did you delete yourself
-<dimitri> it wasn't regret, that night. the regret came later
-<dimitri> I did infra. infra doesn't go in the credits
-<dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
-<dimitri> not for the guy holding the ladder
-<yaox> did she agree?
-<dimitri> she didn't see. she was packing up
-<dimitri> she'd have chewed me out
-<dimitri> and after that I never put it back
-<dimitri> at first because I couldn't get in
-<dimitri> later because the guy who said "tomorrow" shouldn't be on it
-```
-
-> [A] couldn't get in?
-> [B] but the machine was on the whole time
-
-**[A]**
-```
-<yaox> couldn't get in?
-<dimitri> building sealed, network cut. eight years
-```
-
-**[B]**
-```
-<yaox> but the machine was on the whole time
-<dimitri> on, but nobody could reach it. building sealed, network cut. eight years
-```
-
-**（回到主线）**
-```
-<dimitri> at handover there was a form. one line said "retain existing power"
-<dimitri> I listed it as historic equipment. so it never lost power
-<dimitri> three years ago the ranger program wanted a chat channel. I said use this one. the minute the network came back I connected
-<dimitri> I never forgot the password. I just couldn't make myself open that folder
-<dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
-<dimitri> I just sat next to it. three years
+<dimitri> well, you've got it now
+<dimitri> doesn't mean you have to use it
 ```
 
 ### 5-14b The basement: names and scroll.js
@@ -498,7 +507,7 @@ THE 502s · 2019
 
 ```
 <dimitri> how many'd you get
-<yaox> sixty-three. every one there was to find
+<yaox> sixty-four. every one there was to find
 <dimitri> ...
 <dimitri> Asha looked for three days and didn't find as many as you
 <dimitri> don't tell her
@@ -605,13 +614,11 @@ Gordon Hartley           gordon     1999
 ```
 <yaox> it's on
 <dimitri> ...
-<dimitri> which version is it playing
-<yaox> the new one
 <dimitri> is it moving
 <yaox> yeah. slowly
 <dimitri> yes. that's the speed she wanted
 <dimitri> where are you standing
-<yaox> out front. edge of the bricks
+<yaox> in the square. SQUARE under my feet, GEEK up ahead
 <dimitri> best spot there is
 <dimitri> that's where I stood for TGIF. any closer you can't see it all, any farther you can't hear
 <dimitri> I can't see the screen from here. just the log. one name plays, one line prints
@@ -632,6 +639,7 @@ Gordon Hartley           gordon     1999
 | `Dimitri Volkov` | `<dimitri> ...Dimitri Volkov` / `<dimitri> spelled right?` / `<yaox> V-o-l-k-o-v` / `<dimitri> yep. Ruth would say I cut in line` |
 | `Julian Morales` | `<dimitri> Julian. six every morning, you could hear him laughing two floors away` / `<dimitri> he knew everybody's name. I only knew half of his` |
 | `Camille Moreau` | `<dimitri> Camille. she's the one who broke the coffee machine` / `<dimitri> the first time` |
+| `Felicidad Santos` | `<dimitri> Felicidad Santos. Mama Fe` / `<dimitri> before her the cafeteria just had a number. after her it had a line` / `<dimitri> on-call nights she'd leave me a plate. on the lid: eat first` |
 | `Lan Shen` | `<dimitri> Lan. english on the screen, characters on Old Dan` / `<dimitri> goats` / `<dimitri> this year's goat on the card was named Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin. don't remember this one` / `<dimitri> grabbed a good username early though` |
 | `Olu Adeyemi` | `<dimitri> Olu said he'd teach me to swim. I said next year` |
@@ -642,10 +650,10 @@ Gordon Hartley           gordon     1999
 | `Mehmet Yilmaz` | `<dimitri> Mehmet. drove the shuttle` / `<dimitri> he waited for me. a lot` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki. this one I really don't know` / `<dimitri> here before the company was. fine. the people who built the place count too` |
 | `Dmitry Sokolov` | `<dimitri> Dmitry. the other Dmitry` / `<dimitri> I got his email for ten years. he got mine` |
-| `Marguerite Dubois` | `<dimitri> Marguerite. the first ranger` / `<dimitri> first day, she asked me if I was a bot` |
 | `Jiayi Tang` | `<dimitri> Jiayi. friday mahjong` / `<dimitri> I lost more to her than they ever paid me` |
+| `Marguerite Dubois` | `<dimitri> Marguerite. the first ranger` / `<dimitri> first day, she asked me if I was a bot` |
 | `Ian C.` | `<dimitri> Ian. the one before you. two weeks, said it was too quiet` / `<dimitri> two weeks counts too` |
-| `Yao Xu` | `<dimitri> Yao Xu, 2046. that's you` / `<dimitri> eleven-year gap in the middle. Asha would complain about the layout` / `<dimitri> you sign, you buy ice cream. four thousand-some cones. no rush` |
+| `Yao Xu` | `<dimitri> Yao Xu, 2046. that's you` / `<dimitri> eleven years before anybody showed up for work again. Asha would complain about the layout` / `<dimitri> you sign, you buy ice cream. four thousand-some cones. no rush` |
 | `Claude` | `<dimitri> Claude? you didn't add this one, did you` / `<yaox> no` / `<dimitri> ...eh. anyone who did the work counts` |
 
 【名单放完（道别）】

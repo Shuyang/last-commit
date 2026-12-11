@@ -6,7 +6,9 @@ import { ball, box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { ivyLeaf } from './PlantSignFable.jsx'
 import { Decal } from './PosterArt.jsx'
 
-// The Commons screen: Logoog's outdoor video wall, hung from a steel gantry over
+// Look (Shuyang 12-09, after the Hacker Square screen): a big black LED box, its casing much wider
+// than the picture, carried on fat red steel columns; the band with the square's name is on the casing.
+// The Geek Square screen: Logoog's outdoor video wall, hung from a steel gantry over
 // the end of the north walk, above and in front of the B23 entrance; the Friday all-hands used
 // to be held under it. A 7.2 m LED wall of 24 cabinets between two braced legs.
 // Eleven summers on: one cabinet has been lifted out and left against a leg, one hangs by
@@ -32,7 +34,7 @@ const HANG = [0, 3] // cabinet hanging by a corner
 const DEAD = [[2, 1]] // dark even when the wall is on
 
 const C = {
-  steel: '#3f6f73', steelDark: '#2f5356', cream: '#d9d2bf', creamDark: '#bdb6a2', black: '#141618', panel: '#1b1e22',
+  steel: '#c4402c', steelDark: '#2a2d30', case: '#1c1f22', caseEdge: '#2b2f33', cream: '#d9d2bf', creamDark: '#bdb6a2', black: '#141618', panel: '#1b1e22',
   conc: '#a39e92', concDark: '#857f74', rust: '#9a5a2c', grey: '#7d8580', yellow: '#e8b030',
 }
 const LEAF = ['#4b6a36', '#5f7a3c', '#3f5c30', '#6f8a40']
@@ -57,13 +59,14 @@ function structureGeo() {
   // two legs: box column, raking back-stay, lattice between them
   for (const s of [-1, 1]) {
     const x = s * LEG
-    span(x - 0.16, x + 0.16, 0.5, Y0 + H + 0.5, -0.62, -0.3, C.steel)
-    add(rod(V(x, 0.5, -2.3), V(x, Y0 + H + 0.2, -0.5), 0.09, 0.09, C.steel, 6))
+    add(rod(V(x, 0.5, -0.46), V(x, Y0 + H + 0.5, -0.46), 0.24, 0.24, C.steel, 12))
+    add(rod(V(x, 0.5, -2.3), V(x, Y0 + H + 0.2, -0.5), 0.13, 0.13, C.steel, 8))
+    add(rod(V(x, 0.5, -0.46), V(x, 0.62, -0.46), 0.34, 0.34, C.steel, 12)) // collar at the foot
     for (let i = 0; i < 6; i++) {
       const y0 = 0.9 + i * 0.95
       const zs = (y) => -2.3 + ((y - 0.5) / (Y0 + H - 0.3)) * 1.8
-      add(rod(V(x, y0, -0.46), V(x, y0 + 0.5, zs(y0 + 0.5)), 0.035, 0.035, C.steelDark, 5))
-      add(rod(V(x, y0 + 0.5, zs(y0 + 0.5)), V(x, y0 + 0.95, -0.46), 0.035, 0.035, C.steelDark, 5))
+      add(rod(V(x, y0, -0.46), V(x, y0 + 0.5, zs(y0 + 0.5)), 0.035, 0.035, '#9e3122', 5))
+      add(rod(V(x, y0 + 0.5, zs(y0 + 0.5)), V(x, y0 + 0.95, -0.46), 0.035, 0.035, '#9e3122', 5))
     }
     span(x - 0.35, x + 0.35, 0.5, 0.58, -0.8, -0.12, C.steelDark) // base plates
     span(x - 0.3, x + 0.3, 0.5, 0.58, -2.6, -2.0, C.steelDark)
@@ -86,18 +89,21 @@ function structureGeo() {
     add(at(box(MW - 0.16, MH - 0.16, 0.02, '#2a2f33'), x, y, -0.27))
     for (let k = 0; k < 3; k++) add(at(box(0.5, 0.02, 0.01, C.black), x, y - 0.2 + k * 0.07, -0.285))
   }
-  // bezel in cream aluminium, sun visor, drip stains under it
-  const b = 0.17
-  span(-W / 2 - b, W / 2 + b, Y0 + H, Y0 + H + b, -0.3, 0.07, C.cream)
-  span(-W / 2 - b, W / 2 + b, Y0 - b, Y0, -0.3, 0.07, C.cream)
-  span(-W / 2 - b, -W / 2, Y0, Y0 + H, -0.3, 0.07, C.creamDark)
-  span(W / 2, W / 2 + b, Y0, Y0 + H, -0.3, 0.07, C.creamDark)
-  add(at(box(W + 0.9, 0.06, 0.95, C.steelDark), 0, Y0 + H + 0.34, 0.2, [0.16, 0, 0]))
-  for (const x of [-3.2, -1.6, 0, 1.6, 3.2]) add(rod(V(x, Y0 + H + 0.17, -0.2), V(x, Y0 + H + 0.38, 0.5), 0.02, 0.02, C.steelDark, 4))
+  // the casing: a black box much bigger than the picture (side cheeks, a deep chin that carries the
+  // name band, a lid), open at the back to the catwalk; drip stains down the chin
+  const b = 0.9 // chin
+  const side = LEG - 0.2 - W / 2 // cheeks reach the columns
+  span(-W / 2 - side, W / 2 + side, Y0 + H, Y0 + H + 0.4, -0.3, 0.07, C.case)
+  span(-W / 2 - side, W / 2 + side, Y0 - b, Y0, -0.3, 0.07, C.case)
+  span(-W / 2 - side, -W / 2, Y0, Y0 + H, -0.3, 0.07, C.case)
+  span(W / 2, W / 2 + side, Y0, Y0 + H, -0.3, 0.07, C.case)
+  for (const sx of [-1, 1]) span(sx * (W / 2 + side) - 0.04, sx * (W / 2 + side) + 0.04, Y0 - b, Y0 + H + 0.4, -1.25, -0.3, C.case) // side walls
+  span(-W / 2 - side, W / 2 + side, Y0 + H + 0.4, Y0 + H + 0.46, -1.25, 0.1, C.caseEdge) // lid
+  span(-W / 2 - side, W / 2 + side, Y0 - b - 0.05, Y0 - b, -0.3, 0.1, C.caseEdge) // lip under the chin
   for (let i = 0; i < 9; i++) {
     const x = -3.5 + rnd() * 7
     const l = 0.15 + rnd() * 0.5
-    span(x, x + 0.03 + rnd() * 0.04, Y0 - b - l, Y0 - b, 0.071, 0.074, C.rust)
+    span(x, x + 0.03 + rnd() * 0.04, Y0 - l, Y0, 0.071, 0.074, '#3a3530')
   }
   // the hole where a cabinet was lifted out: ribs, a connector block, ribbon cables hanging
   {
@@ -201,17 +207,17 @@ function bandTexture() {
   c.width = 2048
   c.height = 128
   const g = c.getContext('2d')
-  g.fillStyle = '#d9d2bf'
+  g.fillStyle = '#1c1f22'
   g.fillRect(0, 0, 2048, 128)
   ;['#4a7fb5', '#c8553d', '#e9b44c', '#5f9a6a'].forEach((col, i) => {
     g.fillStyle = col
     g.beginPath(); g.arc(70 + i * 46, 64, 16, 0, 6.3); g.fill()
   })
-  g.fillStyle = '#2f2c27'
+  g.fillStyle = '#ece4cf'
   g.font = '800 62px "Helvetica Neue", Arial, sans-serif'
-  g.fillText('THE COMMONS', 270, 86)
+  g.fillText('GEEK SQUARE', 270, 86)
   g.font = '600 40px "Helvetica Neue", Arial, sans-serif'
-  g.fillStyle = '#5a564c'
+  g.fillStyle = '#b3ac9b'
   g.textAlign = 'right'
   g.fillText('TGIF · FRIDAYS 4:30 PM · BRING A HUMAN', 1990, 80)
   for (let i = 0; i < 300; i++) {
@@ -305,7 +311,7 @@ function useScroll(on, lines) {
     g.fillStyle = '#efe8d6'
     g.textAlign = 'center'
     const lh = 88
-    g.font = '400 58px Noteworthy, "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive' // Asha's handwritten font (git log e4d1f9a)
+    g.font = '400 58px Noteworthy, "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive' // Asha's handwritten font
     if (lines.length < 3) {
       // a status line ("No Signal") sits still, with the blue of an idle input
       g.fillStyle = '#0b1a3a'
@@ -337,6 +343,102 @@ function useScroll(on, lines) {
   return tex
 }
 
+// The square's name set into the ground, the way Hacker Square has HACK in its paving (Shuyang 12-08;
+// reference photos 12-09: NOT brick, neutral grey, joints on the letter edges). This sheet is the whole
+// north half of the square: pale concrete slabs with the word laid in mid-grey slabs of the same
+// module, GEEK at the screen's foot and SQUARE below it, reading as you walk up from the fountain.
+// Every letter is built on the slab grid (0.5 m across, 1 m along), so each straight edge lies on a
+// joint; only the diagonals of K, Q and R cut through slabs, as the K does in the reference.
+export const APRON = { w: 16.5, d: 21, z: 6.7 } // local to PLAZA_SCREEN: covers layout.js PATHS[2] (z -32 … -11)
+const GLYPH = {
+  G: ['1111', '1000', '1000', '1011', '1001', '1001', '1111'],
+  E: ['1111', '1000', '1000', '1110', '1000', '1000', '1111'],
+  K: ['1000', '1000', '1000', '1000', '1000', '1000', '1000'],
+  S: ['1111', '1000', '1000', '1111', '0001', '0001', '1111'],
+  Q: ['1111', '1001', '1001', '1001', '1001', '1001', '1111'],
+  U: ['1001', '1001', '1001', '1001', '1001', '1001', '1111'],
+  A: ['1111', '1001', '1001', '1111', '1001', '1001', '1001'],
+  R: ['1111', '1001', '1001', '1111', '1000', '1000', '1000'],
+}
+// diagonals, in glyph units (x 0…4, y 0…7)
+const DIAG = {
+  K: [[[1, 2.6], [3, 0], [4, 0], [1.6, 3.5], [4, 7], [3, 7], [1, 4.4]]],
+  Q: [[[2, 4.6], [2.8, 4.6], [4.5, 7.5], [3.7, 7.5]]],
+  R: [[[1, 4], [2, 4], [4, 7], [3, 7]]],
+}
+function apronTexture() {
+  const C = 32 // px per 0.5 m cell
+  const c = document.createElement('canvas')
+  c.width = 33 * C
+  c.height = 42 * C
+  const g = c.getContext('2d')
+  let s = 2035
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+  // which cells are letter: a mask canvas, one glyph at a time
+  const mk = document.createElement('canvas')
+  mk.width = c.width
+  mk.height = c.height
+  const m = mk.getContext('2d')
+  m.fillStyle = '#fff'
+  const word = (text, col0, row0, w, gap) => {
+    ;[...text].forEach((ch, i) => {
+      const x0 = (col0 + i * (w + gap)) * C, y0 = row0 * C
+      GLYPH[ch].forEach((row, r) => {
+        for (let k = 0; k < 4; k++) {
+          if (row[k] !== '1') continue
+          // column 0 and 3 are the one-cell stems; the middle two stretch with the letter's width
+          const xa = k === 0 ? 0 : k === 3 ? w - 1 : k === 1 ? 1 : 1 + (w - 2) / 2
+          const xb = k === 0 ? 1 : k === 3 ? w : k === 1 ? 1 + (w - 2) / 2 : w - 1
+          m.fillRect(x0 + xa * C, y0 + r * 2 * C, (xb - xa) * C, 2 * C)
+        }
+      })
+      for (const poly of DIAG[ch] || []) {
+        m.beginPath()
+        poly.forEach(([px, py], j) => m[j ? 'lineTo' : 'moveTo'](x0 + (px / 4) * w * C, y0 + py * 2 * C))
+        m.closePath()
+        m.fill()
+      }
+    })
+  }
+  word('GEEK', 2, 8, 5, 3) // 29 cells = 14.5 m
+  word('SQUARE', 2, 26, 4, 1)
+  // slabs: pale field, then the letter tone drawn through the mask. Neutral warm greys: under the
+  // teal evening shade a cool grey goes blue
+  const pave = (ctx, tones, joint) => {
+    ctx.fillStyle = joint
+    ctx.fillRect(0, 0, c.width, c.height)
+    for (let r = 0; r < 21; r++) {
+      for (let k = 0; k < 33; k++) {
+        ctx.fillStyle = tones[(rnd() * tones.length) | 0]
+        ctx.fillRect(k * C + 1, r * 2 * C + 1, C - 2, 2 * C - 2)
+      }
+    }
+  }
+  pave(g, ['#b6a993', '#b1a48e', '#bbae98', '#b3a690'], '#8d826f')
+  const d = document.createElement('canvas')
+  d.width = c.width
+  d.height = c.height
+  const dg = d.getContext('2d')
+  pave(dg, ['#77726a', '#736e66', '#7c776f', '#706b63'], '#5c5850')
+  dg.globalCompositeOperation = 'destination-in'
+  dg.drawImage(mk, 0, 0)
+  g.drawImage(d, 0, 0)
+  // eleven summers: stains, a little green in the joints
+  for (let i = 0; i < 320; i++) {
+    g.fillStyle = rnd() < 0.5 ? `rgba(226,218,200,${rnd() * 0.08})` : `rgba(70,62,48,${rnd() * 0.08})`
+    g.fillRect(rnd() * c.width, rnd() * c.height, 20 + rnd() * 140, 10 + rnd() * 90)
+  }
+  for (let i = 0; i < 420; i++) {
+    g.fillStyle = `rgba(${80 + rnd() * 30},${100 + rnd() * 30},${56 + rnd() * 20},${0.3 + rnd() * 0.4})`
+    if (rnd() < 0.5) g.fillRect(rnd() * c.width, ((rnd() * 21) | 0) * 2 * C - 2, 8 + rnd() * 40, 3)
+    else g.fillRect(((rnd() * 33) | 0) * C - 1, rnd() * c.height, 3, 8 + rnd() * 40)
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 16
+  return t
+}
+
 export function PlazaScreen() {
   const on = useGame((s) => !!s.flags.screenOn)
   const plugged = useGame((s) => !!(s.flags.screenPlugged || s.flags.screenOn))
@@ -349,12 +451,18 @@ export function PlazaScreen() {
   const structure = useMemo(structureGeo, [])
   const ivy = useMemo(ivyGeo, [])
   const band = useMemo(bandTexture, [])
+  const apron = useMemo(apronTexture, [])
   const tex = useScroll(on, lines)
   const dark = time !== 'day' && time !== 'morning'
   const [hx, hy] = cell(...HANG)
   return (
     <group position={[PLAZA_SCREEN.x, 0, PLAZA_SCREEN.z]}>
       <mesh geometry={structure} material={steelMat} castShadow receiveShadow />
+      {/* GEEK SQUARE in dark slabs; canvas top is north, so it reads walking up from the fountain */}
+      <mesh position={[0, 0.137, APRON.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[APRON.w, APRON.d]} />
+        <meshStandardMaterial map={apron} roughness={0.95} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+      </mesh>
       <mesh geometry={ivy} material={leafMat} castShadow />
       {/* the picture */}
       <mesh position={[0, YC, 0.005]} material={on ? undefined : darkGlass}>
@@ -404,13 +512,13 @@ export function PlazaScreen() {
         </mesh>
       </group>
       {/* name band under the picture */}
-      <mesh position={[0, Y0 - 0.48, 0.02]}>
+      <mesh position={[0, Y0 - 0.48, 0.076]}>
         <planeGeometry args={[W + 0.34, 0.46]} />
         <meshStandardMaterial map={band} roughness={0.9} emissive="#fff" emissiveMap={band} emissiveIntensity={0.18} />
       </mesh>
       <mesh position={[0, Y0 - 0.48, -0.06]}>
         <boxGeometry args={[W + 0.34, 0.46, 0.14]} />
-        <meshStandardMaterial color="#bdb6a2" roughness={0.9} />
+        <meshStandardMaterial color="#1c1f22" roughness={0.9} />
       </mesh>
       <FeederCable plugged={plugged} />
       {/* standby LED on the switch box; the wall lights the stage and the paving once it is on */}

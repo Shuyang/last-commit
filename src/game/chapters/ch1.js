@@ -1,13 +1,16 @@
 // 第一章 · 下一任巡护员 (docs/script/ch1-baodao.md)
 import { G } from '../store.js'
 import { cp, isNewGame, setupChapter } from '../run.js'
-import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, things, unwant, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, teleport, things, unwant, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
-import { block, blockEn, examine, hasEn } from '../../story/script.js'
+import { block, blockEn, examine, hasEn, ircNodes } from '../../story/script.js'
+import { liveStatus } from '../irc.js'
 import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
-import { closeLid, cutToRv, lieDown, openLid, pick, sitOnRvBed } from './common.js'
+import { closeLid, lieDown, openLid, pick, sitOnRvBed } from './common.js'
+import { DROP, dropLook, dropTime, SUPPLY_BOX } from '../../world/SupplyDrone.jsx'
+import { sfx } from '../audio.js'
 
 // 1-5 (script 12-06): a few seconds after the bot's checklist Dimitri says hello, then naps.
 // Played while the Prismbook is still open on first boot; if it was closed first, at the next
@@ -35,7 +38,10 @@ export async function bootAndLdap() {
   G().set({ screen: 'boot', bootLines: [] })
   const push = (l) => G().set({ bootLines: [...G().bootLines, l] })
   for (const l of block('1-5', 0).split('\n')) {
-    push(l)
+    // the battery / wifi lines show the live HUD values (user 12-09: boot screen 31% vs HUD 5%)
+    const live = liveStatus(l.trim())
+    if (live === '') continue
+    push(live ?? l)
     await sleep(500)
   }
   await sleep(900)
@@ -107,21 +113,83 @@ async function solarRepair() {
   G().set({ charging: true })
 }
 
+let edgeTalking = false // 1-9 under way: the drone waits for it to end
 async function edgeOfWifi() {
-  // 1-9: optional, at the edge of the Wi-Fi on the south walk
-  while (G().time === 'blue') {
+  // 1-9: optional, at the edge of the Wi-Fi on the walk home. Only on the way: once the supply
+  // drone has come (1-9a) Yao is home, and the RV itself sits on the edge of the signal (Shuyang
+  // 12-09: it played at the RV door after the drop)
+  while (G().time === 'blue' && !G().drop && !G().flags.supplyDrop) {
     await waitFor('tick')
     const s = G()
-    if (s.lid && s.signal === 1 && s.where === 'outside' && G().screen === 'main') {
-      await irc('1-9', { auto: false })
+    const home = Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) < 28
+    if (s.lid && s.signal === 1 && s.where === 'outside' && !home && G().screen === 'main') {
+      edgeTalking = true
+      try { await irc('1-9', { auto: false }) } finally { edgeTalking = false }
       return
     }
   }
 }
 
+// 1-9a (Shuyang 12-09): on the way back to the RV the day's supply drone comes in over the van,
+// winches the box down by the door and leaves. It starts when Yao Xu is ~20 m from the RV, and the
+// view is turned onto it and held there (no walking) until the box is down and the drone lifts off.
+const RV_DOOR = [-43.7, 26.0]
+// "go straight back" lands here, outside on the trail at the lot entrance, facing the RV: never
+// inside, or the drop would be missed
+const LOT_VIEW = { pos: [-38.6, 17.6], yaw: 146 }
+const STEP_BACK = [-35.4, 24.2] // out in the lot, ~6 m east of the doorstep, clear of the awning
+
+async function cutToLot() {
+  await fade(1, 1200)
+  G().set({ where: 'outside', floorY: 0, sitting: false, lying: false, lid: false, clock: '20:05' })
+  teleport('outside', LOT_VIEW.pos, LOT_VIEW.yaw)
+  await sleep(500)
+  await fade(0, 1200)
+}
+
+async function supplyDrop() {
+  if (G().flags.supplyDrop) return
+  // inside the van when it comes (checked in from the RV): it's heard first, then go out and see
+  if (G().where !== 'outside') {
+    objective('外面有动静，出去看看')
+    while (G().where !== 'outside') await waitFor('tick')
+  }
+  while (Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) > 20 || G().where !== 'outside' || edgeTalking) await waitFor('tick')
+  objective('')
+  if (G().lid) G().set({ lid: false })
+  // right by the door (came out of the van): the awning would hide the drone overhead, so step
+  // back into the lot first, facing the doorstep
+  if (Math.hypot(player.x - SUPPLY_BOX[0], player.z - SUPPLY_BOX[1]) < 5) {
+    G().set({ frozen: true, face: { at: [SUPPLY_BOX[0], 3, SUPPLY_BOX[1]], stand: STEP_BACK, glide: true, dur: 1.4, n: Math.random() } })
+    await sleep(1500)
+  }
+  const drop = { t0: performance.now() }
+  const now = () => dropTime(drop)
+  G().set({ frozen: true, drop, zoom: 50, track: { at: () => dropLook(now()), speed: 2.2 } })
+  const until = async (t) => { while (now() < t) await sleep(50) }
+  await until(DROP.release)
+  G().flag('supplyDrop')
+  sfx('pickup')
+  // the Prismbook gets the bot's notice even shut (1-9a): first line on screen, both in the channel
+  irc('1-9a', { auto: true, speed: 3 })
+  const first = ircNodes('1-9a').find((n) => n.type === 'irc')?.lines[0]?.text
+  if (first) {
+    const toast = 'ranger-bot' + (G().lang === 'en' ? ': ' : '：') + first
+    G().set({ toast })
+    setTimeout(() => G().toast === toast && G().set({ toast: null }), 4500)
+  }
+  await until(DROP.look)
+  G().set({ frozen: false, track: null, zoom: null })
+  until(DROP.gone + 0.5).then(() => G().set({ drop: null }))
+  objective('打开门口的补给箱')
+  const m = setTarget(SUPPLY_BOX[0], SUPPLY_BOX[1], 'use')
+  await waitUse('supplybox')
+  clearTarget(m)
+}
+
 export default async function chapter1() {
   setupChapter(1, {
-    date: '2046-06-14', clock: '06:50', time: 'morning', battery: 31, hasPrism: false, prismOn: false,
+    date: '2046-06-14', clock: '06:50', time: 'morning', battery: 0, hasPrism: false, prismOn: false, // flat: "按电源键。没有反应"
     charging: false, aps: { ...DEFAULT_APS }, bus: null, teleport: { pos: [0, 53], yaw: 0 }, fade: 1,
     flags: {}, names: [], notes: [], nick: 'yaox', firstNick: 'yao', dimitriHere: true, away: { dimitri: true },
   })
@@ -188,8 +256,8 @@ export default async function chapter1() {
 
     objective('等它充一会儿电')
     // EN blind run: stuck on the roof for minutes looking for the way down
-    if (G().where === 'roof') hint('先下车顶：梯子在车尾那头，走过去按 E。再坐到车里的床上等它充好电')
-    else hint('坐到车里的床上（按 E）可以直接等它充好；出去走走也行，一会儿就好')
+    if (G().where === 'roof') hint('先下车顶：梯子在车尾那头，走过去按 E。充到 5% 就能开机，可以坐到车里的床上等')
+    else hint('充到 5% 就能开机。坐到车里的床上（按 E）可以直接等；出去走走也行，一会儿就好')
     const rvbed = things.get('rvbed')
     let waited = false
     const sitWait = (async () => {
@@ -199,19 +267,19 @@ export default async function chapter1() {
       await sleep(1500)
       await fade(1, 1200)
       // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
-      G().set({ time: 'day', clock: '16:40' })
+      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31) }) // a few hours of sun
       await card('下午', null, 2000)
       G().set({ sitting: false })
       await fade(0, 1200)
     })()
     const walkWait = (async () => {
-      for (let i = 0; i < 200 && !waited; i++) await waitFor('tick')
+      // user 12-09: it boots at 5% (about 15 s on the panel), no fixed wait
+      while (G().battery < 5 && !waited) await waitFor('tick')
       if (!waited) G().set({ time: 'day', clock: '16:40' })
     })()
     await Promise.race([sitWait, walkWait])
     waited = true
     unwant('rvbed')
-    G().set({ battery: 31 })
     objective('拿上 Prismbook')
     if (G().where !== 'rv') hint('回 RV 拿上 Prismbook')
     await waitUse('rvprism', '拿起 Prismbook', { replace: true })
@@ -228,7 +296,7 @@ export default async function chapter1() {
     await irc('1-5', { to: 1 })
     G().set({
       checklist: [
-        { text: '广场：记录喷泉状态', done: false },
+        { text: 'Geek Square：记录喷泉状态', done: false },
         { text: 'B21：确认正门是否关闭', done: false },
         { text: '回到本频道打卡', done: false },
       ],
@@ -315,9 +383,14 @@ export default async function chapter1() {
     G().set({ time: 'blue' })
     objective('天快黑了，回 RV 吧')
     if (G().lid) await closeLid()
-    const how = await pick('回 RV 休息', ['直接回去', '自己走回去（沿着太阳能小灯，约 1 分钟）'])
-    if (how === 0) {
-      await cutToRv({ clock: '20:05' })
+    // already at (or in) the van: nothing to go back for, the drone comes now
+    const atRv = G().where === 'rv' || G().where === 'roof' || Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) < 20
+    const how = atRv ? 2 : await pick('回 RV 休息', ['直接回去', '自己走回去（沿着太阳能小灯，约 1 分钟）'])
+    if (how === 2) {
+      await supplyDrop()
+    } else if (how === 0) {
+      await cutToLot()
+      await supplyDrop()
     } else {
       hint('信号只覆盖广场附近。走出范围，聊天就离线。')
       hint('地上的太阳能小灯会一路亮到 RV。')
@@ -349,9 +422,10 @@ export default async function chapter1() {
         }
         clearTarget(m)
       })()
-      await arrive('rv')
+      await supplyDrop()
       done = true
     }
+    objective('进 RV 休息')
 
   }
   if (cp(6)) {
@@ -360,7 +434,7 @@ export default async function chapter1() {
     objective('')
     await caption('窗外的天慢慢黑下来。', 2500)
     G().set({ time: 'night', clock: '21:30' })
-    objective('把长椅翻下来，躺下')
+    objective('到床上躺下')
     await waitUse('rvbed', '躺下', { replace: true })
     lieDown()
     objective('')
@@ -373,7 +447,7 @@ export default async function chapter1() {
     await sleep(3000)
     G().set({ insectsInDark: false })
     await sleep(1500)
-    await card('—— 第一章 完 ——', null, 3200)
+    await card('第一章 完', null, 3200)
     G().set({ sitting: false, lying: false })
   }
 }

@@ -37,15 +37,16 @@ Happy 57th, Dimitri!
 > Very clean. Like whoever sat here tidied up before they left. Just the one sticky note.
 
 ```
-Credits — draft v3
+Credits — draft v3 · page 17
 in order of start date
 
-...
-Lan Shen                 lans       2011
-Olu Adeyemi              olu        2014
+Mateo Lopez              mateol     2015
+Linh Nguyen              orca       2015
+Kristine Aquino          kaquino    2015
+Chia-hao Kuo             chaokuo    2015
 Kenji Watanabe           kwatanabe  2016
-Asha Raman              asha      2016
-Yiming Chen              yimingc    2035
+Asha Raman               asha       2016
+Camila Silva             csilva     2016
 [printing interrupted]
 ```
 
@@ -58,7 +59,8 @@ Yiming Chen              yimingc    2035
 ```
 <yaox> I looked at all your team's desks today
 <dimitri> they're all still there, huh
-<dimitri> that last year it was down to six of us. they never cleared out a single desk
+<dimitri> that last year it was down to five of us. six, for the last three days
+<dimitri> they never cleared out a single desk
 <dimitri> which one do you want to know about
 ```
 
@@ -97,7 +99,7 @@ Yiming Chen              yimingc    2035
 <yaox> the keyboard in the back is missing half its keycaps
 <dimitri> mine. don't touch it, the keys fall off
 <yaox> how'd it break
-<dimitri> dropped it. 2031, the last time on-call woke me up in the middle of the night
+<dimitri> dropped it. 2033, the last time on-call woke me up in the middle of the night
 <dimitri> I jumped out of my chair and it hit the floor
 <dimitri> turned out the agent was paging me to ask if it should keep paging me
 ```
@@ -110,7 +112,9 @@ Yiming Chen              yimingc    2035
 <yaox> three days
 <dimitri> the company had already announced it. he came anyway
 <dimitri> said he wanted to see what going to work was like
-<dimitri> we took him out to sign Old Dan and bought him ice cream
+<dimitri> we took him out to sign Old Dan
+<dimitri> first day on the job. no paycheck yet
+<dimitri> so the ice cream was on us
 <dimitri> he was the last one to sign. the top layer
 <yaox> I saw it. clearest one on the back
 <dimitri> eleven years of rain and it's still the clearest
@@ -124,8 +128,8 @@ Yiming Chen              yimingc    2035
 
 **[F]**
 ```
-<yaox> there's one more desk by the window. nobody packed it up
-<yaox> the sticky note says TODO: learn to cook
+<yaox> there's one more desk by the window. cleared off
+<yaox> just a sticky note left. TODO: learn to cook
 <dimitri> mm
 <yaox> whose was it
 <dimitri> how's your battery tonight
@@ -220,7 +224,7 @@ Yiming Chen              yimingc    2035
 <dimitri> hat still on?
 <yaox> yeah
 <dimitri> good
-<dimitri> that's from the last launch. our team's last one
+<dimitri> our team put that hat up there. the last one
 <yaox> what did you launch
 <dimitri> something nobody used
 ```
@@ -287,4 +291,11 @@ still here.
 * dimitri is away
 ```
 
-**— End of Chapter 3 —**
+**End of Chapter 3**
+
+## 3-b21
+
+【可交互：B21 正门】
+> The door still only gives a crack. The fallen display racks are wedged behind it.
+> The checklist said "confirm main entrance is closed." It never said stay out.
+> Yao leans a shoulder into the glass and pushes, a little at a time. The racks scrape a pale line across the floor and leave a gap just wide enough for one person.

@@ -63,10 +63,20 @@ export function promptFor(t) {
 // the player do things out of order; usedEarly() flags live in store.flags, so saves keep them).
 export const usedKey = (id) => `used_${G().chapter}_${id}`
 export const usedEarly = (id) => !!G().flags[usedKey(id)]
-export async function waitUse(id, prompt, { replace = false, early = false } = {}) {
+// Task timeline (user 12-07): doing something early only counts once the task was given. assign()
+// stamps when a task is handed out (kept across Continue), usedSince() checks the use came after it.
+// used_* flags hold the time of the use (older saves: true, which never counts as "after").
+export function assign(task) {
+  if (!G().flags['task_' + task]) G().flag('task_' + task, Date.now())
+}
+export const usedSince = (id, task) => {
+  const u = G().flags[usedKey(id)]
+  return typeof u === 'number' && u >= (G().flags['task_' + task] || Infinity)
+}
+export async function waitUse(id, prompt, { replace = false, early = false, since = null } = {}) {
   const ids = Array.isArray(id) ? id : [id]
   if (early) {
-    const done = ids.find(usedEarly)
+    const done = ids.find((i) => (since ? usedSince(i, since) : usedEarly(i)))
     if (done) return done
   }
   for (const i of ids) wanted.set(i, { prompt: prompt || things.get(i)?.prompt || '查看', replace })
@@ -157,7 +167,7 @@ export async function use(id) {
   } finally {
     busy = false
   }
-  if (t) G().flag(usedKey(id))
+  if (t) G().flag(usedKey(id), Date.now())
   if (w) emit('use', id)
 }
 
@@ -204,7 +214,7 @@ export async function fade(to, ms = 1200) {
 export async function card(title, sub, ms = 2800) {
   // chapter title cards stay a little longer, they were easy to miss
   if (/^第.章 ·/.test(title)) ms = Math.max(ms, 3800)
-  G().set({ card: { title, sub }, loading: false })
+  G().set({ card: { title, sub, end: /^第.章 完$/.test(title) }, loading: false })
   await sleep(ms)
   G().set({ card: null })
 }
@@ -353,7 +363,7 @@ export async function timeSkip(groups) {
 // Compact time skip (12-06 pacing pass): one title card at most, then shots with their day's chat
 // typed over the picture (store.ticker, bottom left, IRC style), ~1.5 s a line, Enter hurries.
 // No per-day date cards (the date sits small in a corner, store.montageDate), no "next day" step.
-// groups: [{ date, shot, nodes, patch, caption, hold, clock }]
+// groups: [{ date, shot, nodes, patch, later, caption, hold, clock }]
 export async function montage(groups, { title, sub, pace = 1500 } = {}) {
   const back = { x: player.x, z: player.z, where: G().where, floorY: G().floorY }
   const ff = G().fastForward ? 6 : 1
@@ -380,6 +390,8 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     })
     await sleep(120)
     await fade(0, 700)
+    // things that change while the shot is up: later [[ms, patch], ...] (ch2: the AP light goes green)
+    for (const [ms, p] of g.later || []) setTimeout(() => G().montage && G().set(typeof p === 'function' ? p() : p), ms / ff)
     if (g.caption) caption(g.caption, 3500)
     const lines = (g.nodes || []).flatMap((n) => (n.type === 'irc' ? n.lines : []))
     if (!lines.length) await wait(g.hold || 3500)
@@ -401,5 +413,5 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
     await fade(1, 600)
   }
   window.removeEventListener('keydown', onKey, true)
-  G().set({ ticker: null, montageDate: null, shot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
+  G().set({ ticker: null, montageDate: null, shot: null, cloudShot: null, lunchShot: null, nestShot: null, lidLocked: false, inputLocked: null, frozen: false, montage: false, where: back.where, floorY: back.floorY, teleport: { pos: [back.x, back.z], yaw: 0 } })
 }

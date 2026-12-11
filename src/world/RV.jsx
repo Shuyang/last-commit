@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { RoundedBox } from '@react-three/drei'
 import { RV } from './layout.js'
 
-// Lin Yao's RV trailer: white, a faded orange stripe, flat tyres on jacks,
+// Yao Xu's RV trailer: white, a faded orange stripe, flat tyres on jacks,
 // a dusty solar panel on the roof and a sticker by the door.
 
 function stickerTexture() {

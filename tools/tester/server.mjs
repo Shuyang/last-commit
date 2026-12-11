@@ -181,7 +181,7 @@ async function act(cmd, args) {
       await page.waitForTimeout(200)
       const r = await state()
       recovered = `AUTO-RECOVERY: blocked 3 times in a row; backed up and turned 90° right. Now ${fmtPos(r)}`
-      fs.appendFileSync(NOTES, `- [step ${step} · ${fmtPos(before)}] (auto) stuck here 3 moves in a row — wall/obstacle; backed off\n`)
+      fs.appendFileSync(NOTES, `- [step ${step} · ${fmtPos(before)}${before.clock ? ' · ' + before.clock : ''}] (auto) stuck here 3 moves in a row — wall/obstacle; backed off\n`)
     }
   }
   const s2 = recovered ? await state() : s

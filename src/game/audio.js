@@ -352,6 +352,50 @@ export function sfx(name, kind) {
   }
 }
 
+// The ch1 supply drone (SupplyDrone.jsx): a soft, steady rotor hum the scene steers by distance and side.
+// Two detuned saws under a low-pass, plus a breath of noise. Returns { set(vol, pan, pitch), stop() }.
+export function droneHum() {
+  if (!ctx) return { set() {}, stop() {} }
+  const g = ctx.createGain()
+  g.gain.value = 0
+  const p = ctx.createStereoPanner()
+  const lp = ctx.createBiquadFilter()
+  lp.type = 'lowpass'
+  lp.frequency.value = 820
+  lp.Q.value = 0.7
+  const oscs = [158, 163.5, 316].map((f, i) => {
+    const o = ctx.createOscillator()
+    o.type = i === 2 ? 'triangle' : 'sawtooth'
+    o.frequency.value = f
+    const og = ctx.createGain()
+    og.gain.value = i === 2 ? 0.25 : 0.5
+    o.connect(og).connect(lp)
+    o.start()
+    return o
+  })
+  const n = noise()
+  const nf = ctx.createBiquadFilter()
+  nf.type = 'bandpass'
+  nf.frequency.value = 520
+  nf.Q.value = 0.8
+  const ng = ctx.createGain()
+  ng.gain.value = 0.9
+  n.connect(nf).connect(ng).connect(g)
+  lp.connect(g)
+  g.connect(p).connect(master)
+  return {
+    set(vol, pan = 0, pitch = 1) {
+      set(g.gain, muted ? 0 : vol, 0.25)
+      set(p.pan, Math.max(-1, Math.min(1, pan)), 0.25)
+      oscs.forEach((o, i) => set(o.frequency, [158, 163.5, 316][i] * pitch, 0.4))
+    },
+    stop() {
+      set(g.gain, 0, 0.6)
+      setTimeout(() => { oscs.forEach((o) => o.stop()); n.stop(); g.disconnect() }, 900)
+    },
+  }
+}
+
 export function keyClick() {
   if (!ctx || muted) return
   burst({ freq: 3500, q: 2, dur: 0.018, vol: 0.06 + Math.random() * 0.03, type: 'bandpass', pan: (Math.random() - 0.5) * 0.3 })
@@ -408,6 +452,7 @@ function onState(s) {
 // for music.js (the credits music shares the context and the master volume / mute)
 export const audioOut = () => (ctx ? { ctx, master } : null)
 
+export const isMuted = () => muted
 export function toggleMute() {
   muted = !muted
   localStorage.setItem('lastcommit.mute', muted ? '1' : '0')
@@ -415,6 +460,34 @@ export function toggleMute() {
   return muted
 }
 
-// start on the first gesture
-for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => initAudio(), { once: false, capture: true })
+// start on the first gesture. Phones (user 12-07: no sound on the phone): iOS only lets audio start
+// from touchend/click and suspends it in the background, and Web Audio follows the silent switch
+// unless the page says it plays media (audioSession 'playback', or a silent <audio> element playing)
+let silent = null
+function silentWav() {
+  const n = 800 // 0.1 s at 8 kHz, 8-bit mono, value 128 = silence
+  const b = new DataView(new ArrayBuffer(44 + n))
+  const str = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)))
+  str(0, 'RIFF'); b.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ')
+  b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true)
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true)
+  str(36, 'data'); b.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128)
+  return new Blob([b], { type: 'audio/wav' })
+}
+function unlock() {
+  initAudio()
+  if (!ctx) return
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {}
+  if (ctx.state !== 'running') ctx.resume?.().catch(() => {})
+  if (!silent && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+    // 0.1 s of silence, looped: keeps iOS in "media playback" so the ring/silent switch doesn't mute the game
+    silent = new Audio(URL.createObjectURL(silentWav()))
+    silent.loop = true
+    silent.setAttribute('playsinline', '')
+    silent.play().catch(() => { silent = null })
+  }
+}
+for (const ev of ['pointerdown', 'keydown', 'touchstart', 'touchend', 'click']) window.addEventListener(ev, unlock, { capture: true, passive: true })
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume?.().catch(() => {}) })
 if (typeof window !== 'undefined') window.__audio = { sfx, bird, step, initAudio }

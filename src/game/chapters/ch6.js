@@ -22,7 +22,7 @@ const SCREEN_AT = [SC.x, 7.2, SC.z]
 const VIEW_AT = [SC.x, 4.6, SC.z]
 const VIEW_ZOOM = 60
 const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0]]
-const VIEW = [0, SC.z + 10.8] // south edge of the B23 entrance paving, facing the screen (Shuyang 12-06)
+const VIEW = [0, SC.z + 10.8] // on the SQUARE row of the paving letters, facing the screen (Shuyang 12-06; repaved 12-09)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
 
@@ -46,7 +46,7 @@ function creditsList() {
   for (const l of humansBody()) {
     out.push(l)
     if (r.dimitri && l.startsWith('Chidi Okafor')) out.push(humanRow('Dimitri Volkov', 'dimitri', 2004))
-    if (r.todo === 'priya' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
+    if (r.todo === 'asha' && l.startsWith('Asha Raman')) out.push("# Asha's already up there. she always was")
   }
   const later = []
   let ian = null
@@ -65,7 +65,7 @@ function creditsList() {
   // names without a year follow Yiming; Yao Xu is last
   for (const n of later) out.push(humanRow(n, '', '')) // found by hand: no username, no year known
   if (ian) out.push(ian)
-  if (r.linyao) out.push(humanRow('Yao Xu', G().nick, 2046))
+  if (r.self) out.push(humanRow('Yao Xu', G().nick, 2046))
   // Shuyang 12-06: no separate game credits; one more row after Yao Xu
   out.push(humanRow('Claude', 'claude', 2026))
   return out
@@ -227,7 +227,7 @@ export default async function chapter6() {
     flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: true, screenOn: false },
     credits: null, creditsSpeed: 40, creditsOnce: false, screenCorner: null, timeEase: null,
   })
-  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name), scroll: 'loop', todo: 'priya', dimitri: true, linyao: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
+  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name), scroll: 'loop', todo: 'asha', dimitri: true, self: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
 
   if (cp(0)) {
     if (G().fade > 0) await fade(0, 1400)
@@ -236,7 +236,7 @@ export default async function chapter6() {
     G().set({ face: { at: [SC.x + 3, 1.9, SC.z], stand: null, n: 1 } }) // up at the gantry, not straight overhead (playtest)
     hint('抬头。')
     objective('门口头顶上的大屏')
-    await waitUse('screenback', '看大屏背面', { replace: true })
+    await waitUse('screenback', '看大屏', { replace: true })
     await popup(examine('5-16', '大屏背面 / 那格空位'))
     // then down to the cabinet leaning on the east leg (playtest: never saw it)
     const pp = things.get('screenpanel').pos

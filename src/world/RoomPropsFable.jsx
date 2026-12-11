@@ -4,7 +4,7 @@ import { useGame } from '../game/store.js'
 import { ball, box, fuse, paint, pipe, rod, V, xform } from './fableGeo.js'
 
 // Small things in the rooms that the story points at, rebuilt so they read as
-// what they are: the ranger's hi-vis vest and jacket on their hooks, the closed
+// what they are: the ranger's khaki vest on its hook, the closed
 // Prismbook, the lobby breaker box and the big screen's plug, the fallen file
 // cabinet, a straw hat. Positions match the plain boxes they replace, because
 // things.js aims the "look at" prompts at those spots.
@@ -35,30 +35,48 @@ function cutout(half, depth, color) {
   return paint(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }), color)
 }
 
-// ---- hi-vis vest and jacket by the RV door -----------------------------------
-const LIME = '#d3e24a'
-const LIME_DEEP = '#b4c53a'
-const SILVER = '#dfe2dc'
+// ---- ranger vest by the RV door ----------------------------------------------
+// user 12-09: a khaki park-ranger vest instead of the hi-vis one, and the jacket that hung
+// across the door is gone. It hangs open, front to the room: cargo pockets, a chest pocket,
+// the ranger patch on the other chest; the collar tag (names.md row 13) shows in the neck.
+const KHAKI = '#c4a874'
+const KHAKI_DEEP = '#a98d5c'
+const KHAKI_DARK = '#7d6540'
+const BUTTON = '#5a4630'
 
 function vestGeo() {
   const p = []
-  // back panel (faces the room): straps, armholes, a shallow neck
+  // back panel, seen through the open neck and between the fronts (the lining, a shade darker)
   const back = [[0, 0.265], [0.07, 0.3], [0.185, 0.3], [0.19, 0.24], [0.165, 0.16], [0.185, 0.1], [0.24, 0.075], [0.25, -0.29], [0.12, -0.312], [0, -0.305]]
-  p.push(at(cutout(back, 0.012, LIME), 0, 0, 0.012))
-  // the two front panels hang behind it, a touch lower and open in the middle
+  p.push(at(cutout(back, 0.012, KHAKI_DEEP), 0, 0, -0.012))
+  // the two front panels hang in front of it, a touch lower and open in the middle
   for (const sx of [-1, 1]) {
     const s = new THREE.Shape()
     ;[[0.03, 0.12], [0.075, 0.3], [0.185, 0.3], [0.165, 0.16], [0.255, 0.075], [0.268, -0.33], [0.035, -0.34]].forEach(([x, y], i) => (i ? s.lineTo(sx * x, y) : s.moveTo(sx * x, y)))
     s.closePath()
-    p.push(at(paint(new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }), LIME_DEEP), 0, 0, -0.012))
+    p.push(at(paint(new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }), KHAKI), 0, 0, 0.008))
+    const z = 0.0195
+    // placket down the opening, shoulder yoke, hem band
+    p.push(at(box(0.016, 0.46, 0.004, KHAKI_DEEP), sx * 0.043, -0.11, z))
+    p.push(at(box(0.016, 0.19, 0.004, KHAKI_DEEP), sx * 0.058, 0.208, z, [0, 0, sx * 0.245]))
+    p.push(at(box(0.118, 0.007, 0.004, KHAKI_DARK), sx * 0.128, 0.225, z))
+    p.push(at(box(0.232, 0.022, 0.004, KHAKI_DEEP), sx * 0.152, -0.322, z, [0, 0, sx * 0.04]))
+    // cargo pocket with a pleat and a buttoned flap
+    p.push(at(box(0.165, 0.135, 0.008, KHAKI_DEEP), sx * 0.155, -0.2, z + 0.002))
+    p.push(at(box(0.03, 0.135, 0.004, KHAKI), sx * 0.155, -0.2, z + 0.007))
+    p.push(at(box(0.175, 0.046, 0.007, KHAKI_DARK), sx * 0.155, -0.122, z + 0.006))
+    p.push(at(box(0.016, 0.016, 0.005, BUTTON), sx * 0.155, -0.132, z + 0.011))
+    // a brass D-ring on a tab under the armhole
+    p.push(at(box(0.02, 0.05, 0.004, KHAKI_DARK), sx * 0.225, 0.02, z))
+    p.push(xform(paint(new THREE.TorusGeometry(0.014, 0.0035, 4, 8), '#c99a3e'), { pos: [sx * 0.225, -0.012, z + 0.004] }))
   }
-  // reflective tape: two hoops round the body, two braces over the shoulders
-  for (const y of [-0.105, -0.215]) p.push(at(box(0.49, 0.046, 0.006, SILVER), 0, y, 0.027))
-  for (const sx of [-1, 1]) p.push(at(box(0.046, 0.385, 0.006, SILVER), sx * 0.128, 0.108, 0.027))
-  for (const y of [-0.105, -0.215]) p.push(at(box(0.49, 0.008, 0.007, '#f6f7f2'), 0, y + 0.012, 0.0275))
-  // orange binding along the hem, two creases where it has hung folded
-  p.push(at(box(0.5, 0.012, 0.016, '#e07a2c'), 0, -0.302, 0.018))
-  for (const x of [-0.06, 0.075]) p.push(at(box(0.004, 0.24, 0.003, LIME_DEEP), x, -0.17, 0.0255, [0, 0, x]))
+  // wearer's right chest (our left): a small pocket with a pen in it
+  p.push(at(box(0.1, 0.085, 0.006, KHAKI_DEEP), -0.125, 0.035, 0.0215))
+  p.push(at(box(0.108, 0.032, 0.006, KHAKI_DARK), -0.125, 0.084, 0.0245))
+  p.push(at(box(0.012, 0.012, 0.005, BUTTON), -0.125, 0.076, 0.029))
+  p.push(at(box(0.008, 0.05, 0.006, '#b5533c'), -0.155, 0.098, 0.028))
+  // creases where it has hung folded
+  for (const x of [-0.2, 0.09]) p.push(at(box(0.004, 0.1, 0.003, KHAKI_DEEP), x, -0.05, 0.0195, [0, 0, x * 0.3]))
   // a wooden hanger through the shoulders, hooked over the rail
   p.push(rod(V(-0.2, 0.275, 0.006), V(0, 0.335, 0.006), 0.011, 0.012, '#a8834f', 5))
   p.push(rod(V(0.2, 0.275, 0.006), V(0, 0.335, 0.006), 0.011, 0.012, '#a8834f', 5))
@@ -66,76 +84,59 @@ function vestGeo() {
   return fuse(p, { jitter: 0.035, seed: 41 })
 }
 
-function vestPrint() {
-  return canvasTex(320, 200, (g, w) => {
+// The sewn patch on the chest: a forest-green shield with a cream border, a sun over a ridge.
+function vestPatch() {
+  return canvasTex(360, 400, (g, w, h) => {
+    const shield = (inset) => {
+      g.beginPath()
+      g.moveTo(inset, inset + 26)
+      g.quadraticCurveTo(w / 2, inset - 14, w - inset, inset + 26)
+      g.lineTo(w - inset, h * 0.56)
+      g.quadraticCurveTo(w - inset, h * 0.84, w / 2, h - inset)
+      g.quadraticCurveTo(inset, h * 0.84, inset, h * 0.56)
+      g.closePath()
+    }
+    g.fillStyle = '#efe2c2'
+    shield(4)
+    g.fill()
+    g.fillStyle = '#2f5745'
+    shield(18)
+    g.fill()
     g.textAlign = 'center'
-    g.fillStyle = '#34430e'
-    g.font = `800 62px ${SANS}`
-    g.font = `800 40px ${SANS}`
-    g.fillText('HISTORIC SITE', w / 2, 58)
-    g.font = `800 62px ${SANS}`
-    g.fillText('RANGER', w / 2, 126)
-    g.font = `700 30px ${SANS}`
-    g.fillStyle = '#55661c'
-    g.fillText('VOLUNTEER', w / 2, 172)
+    g.fillStyle = '#efe2c2'
+    g.font = `800 37px ${SANS}`
+    g.fillText('HISTORIC SITE', w / 2, 92)
+    g.font = `800 76px ${SANS}`
+    g.fillText('RANGER', w / 2, 168)
+    // sun over two flat ridges
+    g.fillStyle = '#e9a73c'
+    g.beginPath()
+    g.arc(w / 2, 262, 44, Math.PI, 0)
+    g.fill()
+    g.fillStyle = '#8fae7c'
+    g.beginPath()
+    g.moveTo(52, 262); g.lineTo(130, 214); g.lineTo(196, 250); g.lineTo(250, 222); g.lineTo(308, 262)
+    g.closePath()
+    g.fill()
+    g.fillStyle = '#efe2c2'
+    g.fillRect(52, 262, 256, 6)
+    g.font = `700 31px ${SANS}`
+    g.fillText('VOLUNTEER', w / 2, 310)
   })
 }
 
-function jacketGeo() {
-  const p = []
-  const C = '#6f7a4a' // ranger olive
-  const D = '#5a643c'
-  const K = '#4a5332'
-  // one flat cut: sloping shoulders, sleeves hanging at the sides, straight hem
-  const half = [[0, 0.262], [0.05, 0.3], [0.19, 0.262], [0.262, 0.07], [0.3, -0.2], [0.232, -0.222], [0.196, 0.03], [0.2, -0.33], [0, -0.336]]
-  p.push(at(cutout(half, 0.026, C), 0, 0, 0))
-  // cuffs, hem band, yoke seam
-  for (const sx of [-1, 1]) p.push(at(box(0.078, 0.04, 0.032, K), sx * 0.266, -0.208, 0.013, [0, 0, sx * 0.3]))
-  p.push(at(box(0.4, 0.035, 0.03, D), 0, -0.318, 0.014))
-  p.push(at(box(0.36, 0.006, 0.004, K), 0, 0.17, 0.028))
-  // collar: two points folded down either side of the neck
-  for (const sx of [-1, 1]) {
-    const sh = new THREE.Shape()
-    ;[[0.0, 0.262], [0.062, 0.3], [0.1, 0.24], [0.05, 0.2]].forEach(([x, y], i) => (i ? sh.lineTo(sx * x, y) : sh.moveTo(sx * x, y)))
-    sh.closePath()
-    p.push(at(paint(new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }), D), 0, 0, 0.027))
-  }
-  // placket with five buttons, two chest pockets with flaps, a name tape and a round shoulder patch
-  p.push(at(box(0.034, 0.53, 0.005, D), 0, -0.07, 0.0285))
-  for (let i = 0; i < 5; i++) p.push(at(box(0.012, 0.012, 0.004, '#d9d2bd'), 0, 0.15 - i * 0.105, 0.032))
-  for (const sx of [-1, 1]) {
-    p.push(at(box(0.1, 0.105, 0.005, D), sx * 0.105, 0.045, 0.0285))
-    p.push(at(box(0.106, 0.034, 0.006, K), sx * 0.105, 0.092, 0.03))
-    p.push(at(box(0.01, 0.01, 0.004, '#d9d2bd'), sx * 0.105, 0.082, 0.034))
-  }
-  p.push(at(box(0.09, 0.022, 0.004, '#efe6d0'), 0.105, 0.128, 0.0295))
-  p.push(xform(paint(new THREE.CylinderGeometry(0.03, 0.03, 0.004, 10), '#e9b44c'), { rot: [Math.PI / 2, 0, 0], pos: [-0.215, 0.14, 0.0285] }))
-  p.push(xform(paint(new THREE.CylinderGeometry(0.02, 0.02, 0.005, 10), '#2f5e5a'), { rot: [Math.PI / 2, 0, 0], pos: [-0.215, 0.14, 0.0295] }))
-  // soft folds down the body
-  for (const [x, len] of [[-0.15, 0.2], [0.14, 0.16], [0.06, 0.12]]) p.push(at(box(0.006, len, 0.003, D), x, -0.2, 0.0275, [0, 0, x * 0.4]))
-  // hanging loop at the back of the collar
-  p.push(pipe([V(0, 0.29, 0), V(0.01, 0.35, -0.01), V(0, 0.39, -0.03)], 0.005, K, 6, 4))
-  return fuse(p, { jitter: 0.03, seed: 42 })
-}
-
-// The hook rail by the RV door (room-local): the vest at z = 1.0, the jacket at z = 0.55.
+// The hook rail by the RV door (room-local): the vest at z = 0.95.
 export function RVHooks() {
   const vest = useMemo(vestGeo, [])
-  const jacket = useMemo(jacketGeo, [])
-  const print = useMemo(vestPrint, [])
+  const patch = useMemo(vestPatch, [])
   return (
-    <>
-      <group position={[1.052, 1.345, 0.95]} rotation={[0, -Math.PI / 2, 0.035]}>
-        <mesh geometry={vest} material={clothMat} castShadow />
-        <mesh position={[0, 0.115, 0.0262]}>
-          <planeGeometry args={[0.2, 0.125]} />
-          <meshStandardMaterial map={print} transparent roughness={1} depthWrite={false} />
-        </mesh>
-      </group>
-      <group position={[1.04, 1.39, 0.42]} rotation={[0, -Math.PI / 2, -0.03]}>
-        <mesh geometry={jacket} material={clothMat} castShadow />
-      </group>
-    </>
+    <group position={[1.052, 1.345, 0.95]} rotation={[0, -Math.PI / 2, 0.035]}>
+      <mesh geometry={vest} material={clothMat} castShadow />
+      <mesh position={[0.128, 0.06, 0.0235]}>
+        <planeGeometry args={[0.108, 0.12]} />
+        <meshStandardMaterial map={patch} transparent alphaTest={0.4} roughness={1} />
+      </mesh>
+    </group>
   )
 }
 

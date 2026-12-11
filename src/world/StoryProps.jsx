@@ -18,6 +18,7 @@ import { RoofSolar } from './RVSolarFable.jsx'
 import { PINE_CARVED } from './vegetation.js'
 import { heightAt } from './terrain.js'
 import { DINO } from './layout.js'
+import { FallenLampBody, GateFable } from './StreetPropsFable.jsx'
 
 // World pieces the story needs: the south gate and its shuttle, AP boxes on the lamp
 // posts, the RV roof cable, the B21 plant guide sign, the B23 vent.
@@ -112,6 +113,9 @@ function Gate() {
   const { x, z } = GATE
   return (
     <group position={[x, 0, z]}>
+      {!OLD_ART && <GateFable />}
+      {OLD_ART && (
+        <>
       {/* fence on both sides of the walk */}
       {[-1, 1].map((sx) => (
         <group key={sx}>
@@ -129,16 +133,18 @@ function Gate() {
           <B p={[0.4, 1.3, 0]} s={[0.05, 0.6, 0.05]} m={metal} rot={[0, 0, -0.2]} />
         </group>
       ))}
+        </>
+      )}
       {/* guard booth */}
       <group position={[4.4, 0, 0.6]}>
-        <B p={[0, 1.25, 0]} s={[2.2, 2.5, 2.2]} c="#d9d3c4" />
-        <B p={[0, 2.6, 0]} s={[2.6, 0.18, 2.6]} c="#8d8a80" />
-        <B p={[-1.11, 1.55, 0]} s={[0.02, 0.9, 1.6]} c="#3a4a52" />
+        {OLD_ART && <B p={[0, 1.25, 0]} s={[2.2, 2.5, 2.2]} c="#d9d3c4" />}
+        {OLD_ART && <B p={[0, 2.6, 0]} s={[2.6, 0.18, 2.6]} c="#8d8a80" />}
+        {OLD_ART && <B p={[-1.11, 1.55, 0]} s={[0.02, 0.9, 1.6]} c="#3a4a52" />}
         <Paper p={[-1.125, 1.75, 0.45]} rot={[0, -Math.PI / 2, 0]} s={[0.3, 0.42]} art="boothNotice" lines={['VISITORS MUST BE ESCORTED', 'BY A BADGED EMPLOYEE']} opts={{ w: 256, h: 360, bg: '#efe6c6', fg: '#555', size: 30, align: 'center', pad: 120 }} />
         {/* service-window ledge: Ian left the note here */}
-        <B p={[-1.25, 1.06, 0]} s={[0.32, 0.05, 1.7]} c="#9a958a" />
-        <B p={[-1.25, 0.95, -0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
-        <B p={[-1.25, 0.95, 0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />
+        {OLD_ART && <B p={[-1.25, 1.06, 0]} s={[0.32, 0.05, 1.7]} c="#9a958a" />}
+        {OLD_ART && <B p={[-1.25, 0.95, -0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />}
+        {OLD_ART && <B p={[-1.25, 0.95, 0.6]} s={[0.06, 0.18, 0.06]} c="#7d786e" />}
         {/* spray-painted on the side facing the shuttle stop: the way to the RV */}
         <Graffiti p={[0, 1.25, 1.112]} />
       </group>
@@ -169,8 +175,32 @@ function Shuttle() {
   )
 }
 
+// Ch2 2-5a, 6/17 beat (user 12-09: the nest wasn't in the shot): the north AP's box hangs open and
+// a nest spills out of it, three pale eggs in the cup. Only while store.nestShot is set.
+const twig = new THREE.MeshStandardMaterial({ color: '#7a5a36', roughness: 1, flatShading: true })
+const twig2 = new THREE.MeshStandardMaterial({ color: '#a07a48', roughness: 1, flatShading: true })
+const egg = new THREE.MeshStandardMaterial({ color: '#cfe0dc', roughness: 0.6 })
+function ApNest() {
+  return (
+    <group position={[0.14, 3.36, 0]} scale={1.4}>
+      {/* the box's front cover, swung open on its hinge */}
+      <B p={[0.11, -0.16, 0.1]} rot={[0, 1.2, 0]} s={[0.012, 0.28, 0.16]} c="#e4e0d4" />
+      <mesh material={twig} position={[0.02, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.12, 0.055, 5, 9]} /></mesh>
+      <mesh material={twig2} position={[0.02, 0.06, 0]} rotation={[Math.PI / 2, 0, 0.6]}><torusGeometry args={[0.135, 0.03, 4, 8]} /></mesh>
+      <mesh material={twig} position={[0.02, -0.01, 0]}><cylinderGeometry args={[0.1, 0.07, 0.05, 8]} /></mesh>
+      {/* stray straws hanging down the front */}
+      <B p={[0.15, -0.08, 0.03]} rot={[0.2, 0, 0.4]} s={[0.01, 0.16, 0.01]} c="#a07a48" />
+      <B p={[0.13, -0.1, -0.05]} rot={[-0.3, 0, -0.3]} s={[0.01, 0.2, 0.01]} c="#7a5a36" />
+      {[[0.0, 0.035, 0.03], [0.05, 0.035, -0.03], [-0.03, 0.035, -0.035]].map((p, i) => (
+        <mesh key={i} material={egg} position={p} scale={[1, 1.3, 1]}><sphereGeometry args={[0.025, 8, 6]} /></mesh>
+      ))}
+    </group>
+  )
+}
+
 function ApBoxes() {
   const aps = useGame((s) => s.aps)
+  const nest = useGame((s) => !!s.nestShot)
   return (
     <>
       {APS.map((ap) => {
@@ -186,6 +216,7 @@ function ApBoxes() {
                 (playtest: nothing visibly changed when the fuse went in) */}
             <B p={[0.1, 1.2, 0]} s={[0.14, 0.3, 0.2]} c="#8b8f86" />
             <B p={[0.1, 1.31, 0]} s={[0.15, 0.025, 0.21]} c={st && st !== 'off' ? col : '#2a2a26'} e={st && st !== 'off' ? col : null} ei={4} />
+            {nest && ap.id === 'north' && <ApNest />}
           </group>
         )
       })}
@@ -199,10 +230,15 @@ export const FALLEN_LAMP = { x: 13.2, z: -7.6, rot: 0.5 }
 function FallenLamp() {
   return (
     <group position={[FALLEN_LAMP.x, 0.12, FALLEN_LAMP.z]} rotation={[0, FALLEN_LAMP.rot, 0]}>
-      <B p={[0, 0.1, 2.2]} s={[0.14, 0.14, 4.4]} m={metal} />
-      <B p={[0, 0.18, 4.45]} s={[0.5, 0.15, 0.5]} m={metal} />
-      <B p={[0, 0.1, 4.45]} s={[0.4, 0.04, 0.4]} c="#e8dcc0" />
-      <B p={[0, 0.12, -0.1]} s={[0.36, 0.22, 0.36]} c="#6e6a60" />
+      {!OLD_ART && <FallenLampBody />}
+      {OLD_ART && (
+        <>
+          <B p={[0, 0.1, 2.2]} s={[0.14, 0.14, 4.4]} m={metal} />
+          <B p={[0, 0.18, 4.45]} s={[0.5, 0.15, 0.5]} m={metal} />
+          <B p={[0, 0.1, 4.45]} s={[0.4, 0.04, 0.4]} c="#e8dcc0" />
+          <B p={[0, 0.12, -0.1]} s={[0.36, 0.22, 0.36]} c="#6e6a60" />
+        </>
+      )}
       <mesh position={[0.14, 0.24, 0.8]}>
         <boxGeometry args={[0.36, 0.22, 0.26]} />
         <meshStandardMaterial color="#f2c230" emissive="#f2a818" emissiveIntensity={0.35} roughness={0.7} />

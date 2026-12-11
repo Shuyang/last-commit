@@ -42,6 +42,11 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   nick: 'yaox',
   firstNick: 'yao',
   frozen: false,
+  drop: null, // ch1 supply drone: { t0 } while it flies (SupplyDrone.jsx)
+  lunchShot: null, // ch2 2-5a lunch beat (SupplyDrone.jsx LunchShot)
+  cloudShot: null, // ch2 2-5a 6/27 beat: sunset cloud bank (SupplyDrone.jsx CloudBank)
+  nestShot: null, // ch2 2-5a 6/17 beat: nest in the open north AP box (StoryProps ApNest)
+  track: null, // { at: () => [x,y,z], speed }: the camera eases onto a moving thing (Player.jsx)
   locked: false,
   afterLid: false,
   paused: false, // the pause menu is up (only after a deliberate Esc in play)
@@ -52,6 +57,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   lid: false,
   tab: 'irc', // irc | term | notes
   battery: 31,
+  flat: false, // ran down to 0%: won't open again until it's charged back to 5% (user 12-09)
   charging: false,
   lidCue: null,
   needTab: null, // 'irc' | 'term': the story is waiting on that Prismbook tab (HUD cue)
@@ -127,4 +133,8 @@ export const G = () => useGame.getState()
 export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
 
 // on a charger: the RV (solar, not under heavy smoke: 3-4 the battery stays at 34%) or the wired basement
-export const plugged = (s) => !!s.charging && ((s.where === 'rv' && !(s.smoke >= 3)) || (s.where === 'basement' && !!s.flags.basementWired))
+// Under smoke the panel still trickles up to 10%, so a flat Prismbook can always be revived (no soft-lock).
+export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!s.flags.basementWired))
+// flat and away from a charger: the HUD sends the player back (objective + compass)
+export const needsCharge = (s) => !!s.flat && !plugged(s)
+export const chargeWhere = (s) => (s.flags?.basementWired ? '回 RV 或 B23 地下室充电' : '回 RV 充电')

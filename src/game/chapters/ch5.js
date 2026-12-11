@@ -73,7 +73,7 @@ export default async function chapter5() {
         out('')
         out(block('5-14b', 0))
         const k1 = await termChoose('这一行怎么办？', opt(c1))
-        G().set({ repo: { ...G().repo, todo: ['priya', 'keep', 'delete'][k1] } })
+        G().set({ repo: { ...G().repo, todo: ['asha', 'keep', 'delete'][k1] } })
         if (k1 === 0) out("+# Asha's already up there. she always was")
         if (k1 === 2) out('-# TODO: me  —A')
         let asked = false
@@ -96,7 +96,7 @@ export default async function chapter5() {
         G().set({ repo: { ...G().repo, dimitri: k2 === 0 } })
         if (k2 === 0) out('+' + humanRow('Dimitri Volkov', 'dimitri', 2004))
         const k3 = await termChoose('要不要加上许遥自己？', opt(c3))
-        G().set({ repo: { ...G().repo, linyao: k3 === 0 } })
+        G().set({ repo: { ...G().repo, self: k3 === 0 } })
         if (k3 === 0) out('+' + humanRow('Yao Xu', G().nick, 2046))
         out(':wq')
         out(`"humans.txt" written`)
@@ -153,11 +153,14 @@ export default async function chapter5() {
     // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
     G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')
+    G().flag('skyCue', true)
     await waitUse('lookup', '抬头', { replace: true })
+    G().flag('skyCue', false)
     // Shuyang 12-06: the camera has to actually go up (stars), then come down to the fox
     // 12-07: step to a fixed spot on the landing first, so the fox is always in the same place in frame
     const [fx, , fz] = [STAIR_FOX.pos[0], 0, STAIR_FOX.pos[1]]
-    G().set({ frozen: true, face: { at: [fx - 0.6, 30, fz + 14], stand: STAIR_SPOT, glide: true, dur: 2.6, n: Math.random() } })
+    // 12-11: look up to the east, over the rail: the old target (north, steep) was half B23's overhang and a tree
+    G().set({ frozen: true, face: { at: [fx + 13.5, 25, fz + 3], stand: STAIR_SPOT, glide: true, dur: 2.6, n: Math.random() } })
     await sleep(3000)
     await popup(['星星。很多。', '烟散了以后，这是第一次看见。'])
     // down to the fox, and close in a little (narrower fov)
@@ -175,7 +178,7 @@ export default async function chapter5() {
     await listen('5-12', { auto: true })
     await listen('5-12/第三节', { auto: true })
     const four = ircNodes('5-12/第四节')
-    await play(four.slice(0, 3))
+    await play(four.slice(0, -1))
     // the md's long pause: input stays open; a soft placeholder says so (testers read 15 s of nothing as a hang)
     G().set({ dimitriLive: true, inputHint: '（他没再打字。你可以说点什么，也可以就这么等着。）' })
     const typed = await freeText(15000)
@@ -184,7 +187,7 @@ export default async function chapter5() {
       await sleep(1200)
       say('dimitri', '嗯')
     }
-    await play(four.slice(3))
+    await play(four.slice(-1))
     // 5-13 the decision, still on the stairs; then dawn
     await sleep(1500)
     await listen('5-13', { auto: true })
@@ -243,7 +246,7 @@ export default async function chapter5() {
       await popup(['扒开土。最底下一层签名，最早的几年。', 'Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004', ...(got ? ['', gotLine(got)] : [])])
       look.done(L[1])
     })().then(() => talk(async () => {
-      // 5-14d (script 12-06): his own name on the plinth. Right there if there's signal, else at the
+      // 5-14d: his own name on the plinth (the why-did-you-delete-yourself talk is the night before, 5-12). Right there if there's signal, else at the
       // first place with signal (play waits); always before the noon chat and 5-14b
       if (G().flags.chat514d) return
       await openLid('', 'msg')
@@ -271,7 +274,7 @@ export default async function chapter5() {
     await sleep(1200)
     await closeLid()
     const found = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name))
-    G().note(`剩下的人：已找到 ${found.length} 位`)
+    G().note(`名字 · 已抄下 ${found.length} 个`)
     // far from B23: no walk back needed (same choice as ch1)
     if (G().where !== 'basement' && !near(B23_STAIRS.x, B23_STAIRS.z, 18)) {
       const k = await pick('回地下室', ['直接回地下室', '自己走回去'])
@@ -388,7 +391,7 @@ function allowCommit(done) {
   })
 }
 
-// `git commit` on the basement machine: the -m line, grey "today" after 20 s, then the real output
+// `git commit` on the basement machine: the -m line, grey "today" after 5 s idle, then the real output
 export function commitLine(done, given = null) {
   const PROMPT = G().term.prompt
   G().set({ commitPending: true })
@@ -430,8 +433,8 @@ export function commitLine(done, given = null) {
         G().termPrint('".git/COMMIT_EDITMSG" 1L written')
       }
       const r = G().repo || {}
-      const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.linyao ? 1 : 0) + (r.todo === 'priya' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
-      const del = (r.todo === 'priya' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
+      const ins = (r.added || []).length + (r.dimitri ? 1 : 0) + (r.self ? 1 : 0) + (r.todo === 'asha' ? 1 : 0) + (r.scroll === 'loop' ? 2 : r.scroll === 'stop' ? 1 : 0)
+      const del = (r.todo === 'asha' || r.todo === 'delete' ? 1 : 0) + (r.scroll ? 2 : 0)
       const hash = (block('5-15', 2).match(/\[main (\w+)\]/) || [])[1] || 'a7c04d6'
       G().termPrint(`[main ${hash}] ${msg}`)
       G().termPrint(` 2 files changed, ${ins} insertions(+), ${del} deletions(-)`)
@@ -460,7 +463,7 @@ export function commitLine(done, given = null) {
     '#',
     '-- INSERT --   写一句提交说明（这次改了什么），按回车保存并提交。:q 放弃',
   ]) G().termPrint(l)
-  // grey "today" after 20 s without typing
+  // grey "today" after 5 s without typing (Shuyang 12-10: 20 s felt too long)
   ;(async () => {
     // wall-clock time, not loop counts: on a slow machine the timer runs once per frame
     let since = Date.now()
@@ -471,7 +474,7 @@ export function commitLine(done, given = null) {
         since = Date.now()
         continue
       }
-      if (Date.now() - since > 20000 && !G().term.hint) G().termSet({ hint: 'today' })
+      if (Date.now() - since > 5000 && !G().term.hint) G().termSet({ hint: 'today' })
     }
     off()
   })()

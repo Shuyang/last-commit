@@ -15,7 +15,7 @@ export const BUILDINGS = [
 export const PATHS = [
   { x: 0, z: 0, w: 22, d: 22 }, // central plaza
   { x: 0, z: 31, w: 5, d: 42 }, // south walk from the gate (z 52) to the plaza
-  { x: 0, z: -24, w: 5, d: 16 }, // north walk to B23
+  { x: 0, z: -21.5, w: 16.5, d: 21 }, // the north half of Geek Square, up to B23 and the big screen (was a 5 m walk; Shuyang 12-09: one open square)
   { x: -14, z: -2, w: 8, d: 4 }, // to B21
   { x: 14, z: -6, w: 8, d: 4 }, // to B22
   { x: 16, z: 12, w: 4, d: 10 }, // to B24
@@ -27,7 +27,7 @@ export const PATHS = [
 
 // The dinosaur skeleton "老丹" stands in the courtyard between B22 and B23.
 export const DINO = { x: 22, z: -29.5 }
-// Lin Yao's home for the summer: an old RV trailer parked at the edge of the lot.
+// Yao Xu's home for the summer: an old RV trailer parked at the edge of the lot.
 export const RV = { x: -45, z: 26, rot: 0.08 }
 
 export const PLAZA_RADIUS = 11
@@ -69,7 +69,7 @@ export const LAMPS = [
   { x: 3, z: 46, tilt: 0 },
 ]
 
-// The south gate where the shuttle drops Lin Yao off (and where chapter 6 can end).
+// The south gate where the shuttle drops Yao Xu off (and where chapter 6 can end).
 export const GATE = { x: 0, z: 50 }
 
 // Wi-Fi access points live on lamp posts. state comes from the store (aps[id]).
@@ -82,6 +82,9 @@ export const APS = [
   { id: 'north', x: -3, z: -22, range: 24 },
   { id: 'b23', x: 0, z: -34, range: 26 }, // B23 front, from chapter 4 (the ircd box powers it)
 ]
+// The RV's only AP. It never goes yellow (a yellow AP reaches 55%, and 'lot' then misses the RV by 6 m):
+// every RV scene, smoke included, needs signal (user 12-11). tools/playtest/rvsignal.mjs checks it.
+export const RV_AP = 'lot'
 export const DEFAULT_APS = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'off', north: 'off', b23: 'off' }
 
 // Interiors are separate little rooms placed far outside the campus.
@@ -105,10 +108,10 @@ export function buildColliders(trees) {
     c.push({ minX: t.x - r, maxX: t.x + r, minZ: t.z - r, maxZ: t.z + r })
   }
   for (const b of BENCHES) {
-    c.push({ minX: b.x - 1, maxX: b.x + 1, minZ: b.z - 0.5, maxZ: b.z + 0.5 })
+    c.push({ minX: b.x - 1, maxX: b.x + 1, minZ: b.z - 0.5, maxZ: b.z + 0.5, hop: true })
   }
   for (const [x, z] of [[8, 22], [-9, 18], [9, 29]]) {
-    c.push({ minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1 })
+    c.push({ minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1, hop: true })
   }
   // Dinosaur plinth and the RV
   c.push({ minX: DINO.x - 3.4, maxX: DINO.x + 3.4, minZ: DINO.z - 1.4, maxZ: DINO.z + 1.4 })
@@ -123,9 +126,87 @@ export function buildColliders(trees) {
   c.push({ minX: 18.9, maxX: 21.25, minZ: -47.4, maxZ: -47.2 })
   // historic-site sign inside the south gate (HistoricSignFable.jsx)
   c.push({ minX: 3.1, maxX: 6.1, minZ: 45.7, maxZ: 46.9 })
-  // The Commons screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
+  // The Geek Square screen (PlazaScreenFable.jsx): one block per leg, the walk runs between them
   for (const sx of [-1, 1]) c.push({ minX: sx * 4.75 - 0.66, maxX: sx * 4.75 + 0.66, minZ: PLAZA_SCREEN_BOX.minZ, maxZ: PLAZA_SCREEN_BOX.maxZ })
+  // Smaller props (Shuyang 12-08: "栏杆这些直接穿过去"). These are thin: they block walking
+  // but never hide an E prompt (Player leaves `thin` ones out of the line-of-sight test).
+  // hop: low enough to jump over (Space; playtester 12-08 wanted fences jumpable). Posts, signs,
+  // the booth and everything big stay solid.
+  for (const p of propColliders()) c.push(p)
   return c
+}
+
+// A capsule on the ground: the segment a-b, r thick. Lines of fence, benches turned at an angle.
+const seg = (ax, az, bx, bz, r) => ({ ax, az, bx, bz, r, thin: true })
+const post = (x, z, r) => seg(x, z, x, z, r)
+const hop = (c) => ({ ...c, hop: true })
+// a line of length len through (x, z), turned by yaw like a three.js group rotation [0, yaw, 0]
+const bar = (x, z, yaw, len, r) => {
+  const dx = (Math.cos(yaw) * len) / 2
+  const dz = (-Math.sin(yaw) * len) / 2
+  return seg(x - dx, z - dz, x + dx, z + dz, r)
+}
+
+function propColliders() {
+  const c = []
+  // lamp posts and the two bare AP poles (a tilted lamp still stands on its base)
+  for (const l of LAMPS) c.push(post(l.x, l.z, 0.1))
+  for (const ap of APS) if (!LAMPS.some((l) => Math.hypot(l.x - ap.x, l.z - ap.z) < 0.5)) c.push(post(ap.x, ap.z, 0.08))
+  // bins (Props.jsx Bin); the tipped one lies on its side
+  c.push(hop(post(-2.8, 10, 0.3)), hop(post(2.8, -10, 0.45)), hop(post(-12, -1.2, 0.3)))
+  // bike racks with their bikes (BikesFable.jsx, rack along local x)
+  c.push(hop(bar(-15, 9, 0.2, 3.2, 0.35)), hop(bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35)))
+  // benches that aren't in BENCHES: north of B23 (StoryProps NorthBench) and on the walk to B22 (NameSpots2)
+  c.push(hop(bar(9.5, -52, Math.PI, 1.9, 0.3)), hop(bar(15.4, -3.35, Math.PI, 1.9, 0.3)))
+  // the patio set by the B22 entrance (StreetPropsFable PatioSet at (5.0, -20.3), yaw 1.0): the table,
+  // the chair still standing and the one on its back can be hopped; the fallen parasol cannot
+  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.86, -19.53, 0.3)), hop(post(4.1, -21.15, 0.35)))
+  c.push(seg(5.2, -20.5, 5.9, -21.3, 0.15), seg(5.05, -21.5, 6.5, -20.6, 0.35))
+  // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)
+  for (const [x0, z0, x1, z1, up] of [[-40, 40, -10, 46, 5], [38, -30, 44, 10, 9]]) {
+    const len = Math.hypot(x1 - x0, z1 - z0)
+    const k = Math.min(1, (up * 3) / len)
+    c.push(hop(seg(x0, z0, x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0.08)))
+  }
+  // south gate (StoryProps Gate): railings either side of the turnstiles, the turnstiles, the guard booth
+  for (const sx of [-1, 1]) c.push(hop(seg(GATE.x + sx * 2.5, GATE.z, GATE.x + sx * 15.5, GATE.z, 0.06)))
+  for (const tx of [-1.6, 0, 1.6]) c.push(hop(seg(GATE.x + tx, GATE.z - 0.35, GATE.x + tx, GATE.z + 0.35, 0.1))) // slim, so the lanes between stay easy to walk
+  c.push({ minX: GATE.x + 3.3, maxX: GATE.x + 5.5, minZ: GATE.z - 0.5, maxZ: GATE.z + 1.7 })
+  // footbridge columns, and the stair off the east bridge (chained off: nobody walks through or up it)
+  BRIDGES.forEach((br, i) => {
+    const zc = (br.z0 + br.z1) / 2 + BRIDGE_BENT[i]
+    for (const sx of [-1, 1]) c.push(seg(br.x + sx * 1.39, zc, br.x + sx * 1.39, zc, 0.3))
+  })
+  {
+    const br = BRIDGES[1], z = (br.z0 + br.z1) / 2 + BRIDGE_STAIR.z
+    c.push({ minX: br.x - 1.5 - BRIDGE_STAIR.run, maxX: br.x - 1.5, minZ: z - 0.65, maxZ: z + 0.65 })
+  }
+  // white monument signs beside each entrance (BuildingsFable Entrance: local (side * 4.7, 3.4) from the atrium front)
+  for (const b of BUILDINGS) {
+    const a = atriumOf(b)
+    if (!a) continue
+    const rot = a.nx !== 0 ? (a.nx > 0 ? Math.PI / 2 : -Math.PI / 2) : 0
+    const off = a.nx !== 0 ? a.w / 2 : a.d / 2
+    const side = b.id === 'B23' ? -1 : 1
+    const lx = side * 4.7
+    const lz = 3.4
+    const x = a.x + a.nx * off + lx * Math.cos(rot) + lz * Math.sin(rot)
+    const z = a.z + a.nz * off - lx * Math.sin(rot) + lz * Math.cos(rot)
+    c.push(bar(x, z, rot - side * 0.18, 1.7, 0.3))
+  }
+  return c
+}
+
+// Is the point (x, z) within R of collider c? Boxes { minX, maxX, minZ, maxZ } or capsules { ax, az, bx, bz, r }.
+export function hitsCollider(c, x, z, R) {
+  if (c.ax === undefined) return x > c.minX - R && x < c.maxX + R && z > c.minZ - R && z < c.maxZ + R
+  const vx = c.bx - c.ax
+  const vz = c.bz - c.az
+  const l2 = vx * vx + vz * vz
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - c.ax) * vx + (z - c.az) * vz) / l2)) : 0
+  const dx = x - (c.ax + vx * t)
+  const dz = z - (c.az + vz * t)
+  return dx * dx + dz * dz < (c.r + R) * (c.r + R)
 }
 
 // Footprint of the outdoor video wall on its gantry in front of the B23 entrance (legs at x = ±4.75).
@@ -145,6 +226,11 @@ export const BRIDGES = [
   { x: 15, z0: -22, z1: -35 }, // B22 to B23, framing the dinosaur courtyard
 ]
 
+// Each footbridge stands on a pair of columns (z local to the bridge's middle), and the east one has
+// a stair down to the edge of Geek Square: z local, run = its length west of the bridge (SkyBridgesFable).
+export const BRIDGE_BENT = [0.5, 3.4]
+export const BRIDGE_STAIR = { z: 4.6, run: 5.4 }
+
 function footprints() {
   const out = []
   for (const b of BUILDINGS) {
@@ -162,6 +248,12 @@ export function insideAnyBuilding(x, z, pad = 0) {
 // The public road the shuttle comes in on, running east–west just outside the south gate.
 export const ROAD = { z: 55, w: 7, len: 420 }
 export const onRoad = (x, z, pad = 0) => Math.abs(z - ROAD.z) < ROAD.w / 2 + pad && Math.abs(x) < ROAD.len / 2
+
+// South of the road is not the site's: the verge there is a short, striped lawn that a groundskeeper
+// keeps (user 12-11). Nothing wild grows on the road or beyond it. LAWN.z1 is where the lawn gives
+// way to the woods' floor again, LAWN.band the width of one mown stripe.
+export const LAWN = { z0: ROAD.z + ROAD.w / 2 + 0.14, z1: 86, band: 1.8 } // z0 = the far face of the edging
+export const kept = (x, z) => z > ROAD.z - ROAD.w / 2 - 0.15 && Math.abs(x) < ROAD.len / 2
 
 export function onPath(x, z) {
   if (onRoad(x, z)) return true
@@ -203,8 +295,9 @@ export const EGG_SPOTS = {
   screenladder: [-4.52, 1.45, -29.56, 'outside'], // Bao Tran, faces east; stand between the gantry legs
   mug: [-8.56, 1.0, 5.15, 'office'], // Camille Moreau, on the coffee counter by the west wall
   rack7: [-4, 1.7, 2.13, 'basement'], // Sven Lindqvist, faces +z
+  b22sign: [3.4, 1.15, -9.3, 'outside'], // Felicidad Santos, small line on B22's monument sign (west face, towards the square)
   // batch 2
-  rvposter: [-1.08, 1.28, 0.66, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall)
+  rvposter: [-1.08, 1.28, 2.03, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall, front end: off the door's line of sight)
   rangerlog: [0.0, 0.6, 0.1, 'rv'], // Kwame / Leilani / Astrid: in the table drawer, visible once flags.rvDrawer is set
   rvvest: [1.02, 1.6, 0.95, 'rv'], // Hector Salazar, collar tag
   boothkey: [-32.5, 1.35, 19.4, 'outside'], // Farid Haidari, key box on the west face of B25's red stair tower, facing the old lot (moved from the guard booth 12-07; id kept)
@@ -215,15 +308,15 @@ export const EGG_SPOTS = {
   swimbook: [5.4, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
   printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
-  heightmarks: [8.98, 1.12, 4.75, 'office'], // Zoe, pencil marks on the east wall of the landing
+  heightmarks: [8.98, 1.12, 4.75, 'office'], // Anzhi, pencil marks on the east wall of the landing
   cabletag: [-2, 1.15, -1.47, 'basement'], // Giulia Romano
-  parkingspot: [-40.5, 0.17, 21.5, 'outside'], // Lorenzo Ricci, stencil on the asphalt
+  parkingspot: [-38.0, 0.17, 22.0, 'outside'], // Lorenzo Ricci, stencil on the asphalt
   pineribbon: [-5.58, 1.3, 28.47, 'outside'], // Nomvula Dlamini, ribbon faces the south walk (+x)
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
   snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
-  planttag: [5.7, 0.96, -2.13, 'office'], // Jiho Seo
-  tabsspaces: [-8.87, 1.07, -1.13, 'office'], // Sneha / Yu-ting, whiteboard corner
+  planttag: [-5.7, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on the desk by the west end (moved off Asha's desk 12-11)
+  tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
   hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
   hotpotnote: [-4.72, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
