@@ -6,6 +6,7 @@
 
 | id | ch | trigger | lines |
 | --- | --- | --- | --- |
+| `a-fox` | 2–5 | from day 2 (chapter 2), when Yao sees a fox | `<yaox> there's a fox in the square. gray. it looked at me and didn't run` / `<dimitri> that's one of the locals. they were here before the company` / `<dimitri> there used to be a channel called #foxwatch. four hundred-some people. Olu started it` / `<dimitri> he named every one of them after a database. the one with the notch in its ear was Redis` |
 | `a-b24` | 1, 2, 3 | behind the B24 ruin (south or east side, off every path), on any AP | `<dimitri> you wandered off behind B24` / `<dimitri> relax. all I can see is which AP you're on` / `<dimitri> Lan, our team lead, called that caring. HR called it something else` |
 | `a-plaza` | 2 | 6/15, on `plaza1` or `plaza2` | `<dimitri> made it to Geek Square` / `<dimitri> that stretch of fountain ledge used to be Olu's. he hung his swim trunks there to dry at lunch` / `<dimitri> got reported. twice` |
 | `a-cafe` | 2 | after `b22` is fixed, in front of B22 | `<dimitri> B22 ground floor was the cafeteria` / `<dimitri> one of my coworkers said the curry there wasn't curry` / `<dimitri> she ate it every week anyway. said so every week too` |

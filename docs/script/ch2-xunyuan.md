@@ -318,14 +318,7 @@ Tom "Tommy" Brandt
 > `FOX CROSSING`
 > `Please don't feed them. They were here first.`
 
-【对白】下一次和老季说话时（2-8 楼梯口开盖），先说这个，再问门的事：
-
-```
-<yaox> 广场上有只狐狸。灰的，看了我一眼，没跑
-<dimitri> 那是这儿的。它们比公司来得早
-<dimitri> 以前有个 channel 叫 #foxwatch，四百多人。Olu 建的
-<dimitri> 他给每一只都起了数据库的名字。耳朵缺一块的那只叫 Redis
-```
+【对白】许遥那句"广场上有只狐狸"和老季讲 `#foxwatch` 的几行，不在这里，在 `ambient.md` 的 `a-fox`：第二天起，许遥第一次看到狐狸的时候，合着盖子以字幕出现（这里就是它起身走开的时候；之前在南步道看到过的话，这里就不再说）。
 
 ---
 

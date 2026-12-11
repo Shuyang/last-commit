@@ -184,12 +184,8 @@ export default async function chapter2() {
     if (G().signal <= 0) hint('往楼梯口上面走两步，那里有信号')
     await openLid()
     objective('')
-    // the fox first, if the player saw it (2-6f)
-    if (G().flags.foxSeen) {
-      await irc('2-6f')
-      await sleep(800)
-    }
-    await irc('2-8', { auto: !!G().flags.foxSeen })
+    // (Yao's fox line is no longer here: it plays as a closed-lid line when the fox is seen, ambient.js a-fox)
+    await irc('2-8')
     await closeLid()
     // no walk back: fade to that night in the RV
     await cutToRv({ label: '那天晚上', time: 'night', clock: '22:10' })

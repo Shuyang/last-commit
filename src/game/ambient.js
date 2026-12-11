@@ -36,6 +36,9 @@ const b22Front = (x, z) => x > 9 && x < 35 && z > -7 && z < 1.5
 const rvDist = () => Math.hypot(player.x - RV.x, player.z - RV.z)
 
 const WHEN = {
+  // from chapter 2 (day 2) on: Yao has just seen a fox (FoxFable.jsx FoxPatrol marks __lcFoxSeenAt while
+  // one is in view within 14 m: the south-walk campus fox, or the 6/29 one once it gets up and trots off)
+  'a-fox': (s) => s.chapter >= 2 && performance.now() - (globalThis.__lcFoxSeenAt ?? -1e9) < 20000,
   // behind the B24 ruin (B24 spans x 20..34, z 12..24), off every path: its south side
   // (plaza2 reaches it from ch1) or its east side (only b22 reaches, from ch2)
   'a-b24': (s, ap) => s.chapter <= 3 && !!ap && ((player.x > 19 && player.z > 24.5 && player.z < 34) || (player.x > 34 && player.z > 8 && player.z < 30)),
@@ -99,7 +102,7 @@ async function show(a) {
   G().flag('amb_' + a.id)
   const say = (l) => {
     const m = /^<([^>]+)>\s?(.*)$/.exec(l)
-    if (m) G().addMessage({ nick: m[1], text: m[2], kind: 'msg' })
+    if (m) G().addMessage({ nick: m[1] === 'yaox' ? G().nick : m[1], text: m[2], kind: 'msg', mine: m[1] === 'yaox' })
   }
   let skip = false
   const key = (e) => {

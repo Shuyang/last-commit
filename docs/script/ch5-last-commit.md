@@ -895,7 +895,7 @@ still here.
 | "我还欠他一个冰淇淋"；"签了名要请大家吃冰淇淋" | 第三章生日卡 Kenji 那一行；第二章老丹背后的规矩 |
 | "她当着我的面 commit 的" | 第四章 `a77e01b add Yiming. three days counts` |
 | "扶梯子的" | 5-11 第一节、5-14d |
-| 狐狸；`#foxwatch` | 第二章 2-6f；5-12 楼梯口 |
+| 狐狸；`#foxwatch` | 第二章 2-6f、路上的消息 `a-fox`；5-12 楼梯口 |
 | `Claude  claude  2026` | 名单最后一行，代替游戏制作名单 |
 | "待会儿见" → "明天见" | 第一章起的口头禅；第四章日志 `* asha has quit (好吧。明天见)`；5-13；5-18 告别 |
 | `a7c04d6 <message>` | 5-15；第四章 `wip: finish tomorrow` |

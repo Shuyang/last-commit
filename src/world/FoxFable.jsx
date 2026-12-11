@@ -147,6 +147,8 @@ export function Fox({ position = [0, 0, 0], yaw = 0, pose = 'idle', scale = 1, s
   )
 }
 
+const _dir = new THREE.Vector3()
+
 // A fox on a loop of waypoints. At each one it stands or sits for a while, then
 // trots on; if the camera comes within `shy` metres while it rests, it leaves early.
 export function FoxPatrol({ path, speed = 2.1, rest = [5, 11], shy = 4.5, seed = 0, start = 0 }) {
@@ -186,6 +188,15 @@ export function FoxPatrol({ path, speed = 2.1, rest = [5, 11], shy = 4.5, seed =
     }
     g.current.position.set(s.x, heightAt(s.x, s.z) + (onPath(s.x, s.z) ? 0.12 : 0), s.z)
     g.current.rotation.y = s.yaw
+    // the player sees it: within 14 m and inside the middle of the view (ambient.js a-fox, Yao's fox line)
+    const dx = s.x - camera.position.x
+    const dz = s.z - camera.position.z
+    const dist = Math.hypot(dx, dz)
+    if (dist < 14 && dist > 0.1) {
+      camera.getWorldDirection(_dir)
+      const h = Math.hypot(_dir.x, _dir.z) || 1
+      if ((_dir.x * dx + _dir.z * dz) / (h * dist) > 0.8) globalThis.__lcFoxSeenAt = performance.now()
+    }
   })
   return (
     <group ref={g}>

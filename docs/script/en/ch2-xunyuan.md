@@ -244,12 +244,7 @@ Tom "Tommy" Brandt
 > `FOX CROSSING`
 > `Please don't feed them. They were here first.`
 
-```
-<yaox> there's a fox in the square. gray. it looked at me and didn't run
-<dimitri> that's one of the locals. they were here before the company
-<dimitri> there used to be a channel called #foxwatch. four hundred-some people. Olu started it
-<dimitri> he named every one of them after a database. the one with the notch in its ear was Redis
-```
+(Yao's fox line and Dimitri's #foxwatch reply are `a-fox` in `ambient.md`.)
 
 ---
 
