@@ -66,7 +66,7 @@ function NoteReader() {
           <li>晚上很安静。真的很安静。</li>
         </ol>
         <p className="note-sign">—— Ian C.，2046.5.29</p>
-        <p className="note-ps">P.S. 频道里有个老头，人还行。话多。</p>
+        <p className="note-ps">P.S. 频道里有个老头，说是巡护员计划配的志愿陪聊。人还行。话多。</p>
         <p className="note-close"><kbd>E</kbd> 放下</p>
       </article>
     </div>

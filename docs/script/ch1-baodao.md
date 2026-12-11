@@ -91,7 +91,7 @@ I just like fixing old things.
 
 —— Ian C.，2046.5.29
 
-P.S. 频道里有个老头，人还行。话多。
+P.S. 频道里有个老头，说是巡护员计划配的志愿陪聊。人还行。话多。
 ```
 
 <!-- EN:
@@ -107,7 +107,8 @@ To the next ranger:
 
 — Ian C., 5/29/46
 
-P.S. There's an old guy in the channel. He's alright. Talks a lot.
+P.S. There's an old guy in the channel. Some volunteer
+     someone-to-talk-to the program set up. He's alright. Talks a lot.
 -->
 
 【可交互：再看一遍】
