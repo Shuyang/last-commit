@@ -36,7 +36,9 @@ const b22Front = (x, z) => x > 9 && x < 35 && z > -7 && z < 1.5
 const rvDist = () => Math.hypot(player.x - RV.x, player.z - RV.z)
 
 const WHEN = {
-  'a-south': (s, ap) => s.chapter === 2 && ap === 'south',
+  // behind the B24 ruin (B24 spans x 20..34, z 12..24), off every path: its south side
+  // (plaza2 reaches it from ch1) or its east side (only b22 reaches, from ch2)
+  'a-b24': (s, ap) => s.chapter <= 3 && !!ap && ((player.x > 19 && player.z > 24.5 && player.z < 34) || (player.x > 34 && player.z > 8 && player.z < 30)),
   'a-plaza': (s, ap) => s.chapter === 2 && s.date === '2046-06-15' && plaza(ap),
   'a-cafe': (s, ap) => s.chapter === 2 && s.aps.b22 === 'on' && ap === 'b22' && b22Front(player.x, player.z),
   // walking out from the RV: further from it than when the 3 s began
