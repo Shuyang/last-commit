@@ -1111,6 +1111,28 @@ export const GAGS = {
     return done(c, g, { seed: 70, specks: 40, edge: 0.2, bleach: 0.05 })
   },
 
+  // ---- the door from the B23 office onto the B22 footbridge (BridgeDoorFable.jsx) -------------
+  // a laminated facilities notice taped inside the glass
+  bridgeClosed() {
+    const [c, g] = sheet(720, 540, '#f1ead6')
+    g.fillStyle = '#c9503c'; g.fillRect(0, 0, 720, 150)
+    T(g, 'BRIDGE CLOSED', 360, 104, 78, '#f6efdc', { weight: '800', maxW: 660 })
+    T(g, 'Deck not inspected since 2035.', 360, 238, 40, INK, { weight: '700', maxW: 640 })
+    T(g, 'Do not use. Take the stairs.', 360, 296, 40, INK, { weight: '700', maxW: 640 })
+    g.fillStyle = INK; g.fillRect(60, 356, 600, 4)
+    T(g, 'This door is alarmed.', 60, 414, 30, INK, { weight: '600', align: 'left' })
+    T(g, 'The alarm is also not inspected.', 60, 456, 30, INK, { weight: '600', align: 'left' })
+    T(g, 'Logoog Facilities · B23', 660, 512, 22, '#7a7260', { weight: '600', align: 'right' })
+    tapeCorners(g, 720)
+    return done(c, g, { seed: 611, specks: 60, edge: 0.14, bleach: 0.1 })
+  },
+  // the exit sign over it, unlit: green letters on a yellowed white face
+  exitSign() {
+    const [c, g] = sheet(400, 200, '#e4dcc6')
+    g.strokeStyle = '#b9b09a'; g.lineWidth = 8; g.strokeRect(6, 6, 388, 188)
+    T(g, 'EXIT', 200, 142, 128, '#3f7a52', { weight: '800' })
+    return done(c, g, { seed: 612, specks: 40, edge: 0.2, bleach: 0.04 })
+  },
   hvSticker: () => sticker('#4f9a5a', '#f4f1e8', ['ASK A', 'HUMAN'], { sub: 'Human Voices · 2035' }),
 
   // ---- stickers ----------------------------------------------------------------

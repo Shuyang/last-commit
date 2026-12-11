@@ -289,6 +289,27 @@ function cutB23Glass(sh) {
       if (uLcCut > 0.5 && vLcW.x > ${B23_BOX[0]} && vLcW.x < ${B23_BOX[1]} && vLcW.z > ${B23_BOX[2]} && vLcW.z < ${B23_BOX[3]}) discard;`)
 }
 
+// Where a footbridge door stands in a wall (SkyBridgesFable endDoor) the window band stops: its
+// sill, transom, mullions and glass are cut out of the two instanced meshes there, or they would
+// run straight across the door (and across the view out of the office's own bridge door).
+const DOOR_HOLES = BRIDGES.flatMap((br) => [br.z0, br.z1].map((z) =>
+  `(w.x > ${(br.x - 0.92).toFixed(2)} && w.x < ${(br.x + 0.92).toFixed(2)} && w.z > ${(z - 0.45).toFixed(2)} && w.z < ${(z + 0.45).toFixed(2)})`)).join(' || ')
+function cutDoorHoles(sh) {
+  if (!sh.vertexShader.includes('vLcW')) {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 lcW = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          lcW = instanceMatrix * lcW;
+        #endif
+        vLcW = (modelMatrix * lcW).xyz;`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+  }
+  sh.fragmentShader = sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      { vec3 w = vLcW; if (w.y > ${(FLOOR_H - 0.02).toFixed(2)} && w.y < ${(FLOOR_H + 2.7).toFixed(2)} && (${DOOR_HOLES})) discard; }`)
+}
+
 function Panes() {
   const { panes, frames } = usePanes()
   const ref = useRef()
@@ -326,12 +347,12 @@ function Panes() {
     <>
     <instancedMesh ref={fref} args={[undefined, undefined, frames.length]} castShadow receiveShadow>
       <boxGeometry />
-      <meshStandardMaterial color="#cfcabb" roughness={0.55} metalness={0.45} />
+      <meshStandardMaterial onBeforeCompile={cutDoorHoles} color="#cfcabb" roughness={0.55} metalness={0.45} />
     </instancedMesh>
     <instancedMesh ref={ref} args={[undefined, undefined, panes.length]} castShadow={false} receiveShadow>
       <planeGeometry args={[PANE_W, PANE_H]} />
       {/* from inside the B23 office this glass would be a wall of painted sky: B23's panes are cut away while OutsideViewFable draws that view */}
-      <meshStandardMaterial onBeforeCompile={cutB23Glass} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
+      <meshStandardMaterial onBeforeCompile={(sh) => { cutB23Glass(sh); cutDoorHoles(sh) }} map={skyReflection} roughness={0.12} metalness={0.25} side={THREE.DoubleSide} />
     </instancedMesh>
     </>
   )

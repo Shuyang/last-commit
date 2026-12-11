@@ -6,6 +6,7 @@ import { FLOOR_H, ROOMS } from './layout.js'
 import { useGame } from '../game/store.js'
 import { mulberry32 } from './random.js'
 import { OFFICE_CUT, OutsideView } from './OutsideViewFable.jsx'
+import { BRIDGE_DOOR, BridgeDoor } from './BridgeDoorFable.jsx'
 
 // Daylight for the B23 2F office (room-local, sits inside <Shell>).
 // The window band looks out of the real building's south face over Geek Square (user 12-10: by the
@@ -13,8 +14,10 @@ import { OFFICE_CUT, OutsideView } from './OutsideViewFable.jsx'
 // campus from where the eye would be on B23's second floor, east of the entrance atrium: the room
 // is turned half round there, so room -z (the window wall) is the real south and room +x the real
 // west. Some bays have a white roller shade pulled all or part of the way down (user 12-09): fully
-// where the red footbridge to B22 lands on the wall (real x 15) and on the two bays next to the
-// entrance atrium, whose red side wall stands right outside them.
+// on the two bays next to the entrance atrium, whose red side wall stands right outside them.
+// Where the red footbridge to B22 lands on the wall (real x 15, room x -5) the bay is a glass door
+// (user 12-11: "from inside it isn't a door"): BridgeDoorFable.jsx, chained shut; through it you
+// look along the bridge deck.
 // There are no fake sun shafts or bright shapes on the carpet (they read as white geometry, user
 // 12-09). What follows the time of day and the smoke is the colour of the shades, the ceiling and
 // the room's fill light.
@@ -24,12 +27,16 @@ const X = w / 2
 const Z = d / 2
 const WIN = { y0: 1.0, y1: 2.6, z: -Z + 0.02 } // glass opening on the north wall
 // eight bays between the mullions; drop = how far the shade is down (0 up .. 1 shut)
-const BAYS = [-7, -5, -3, -1, 1, 3, 5, 7].map((x, i) => ({ x0: x - 0.95, x1: x + 0.95, drop: [0.42, 1, 0, 0, 0.58, 0, 1, 1][i] }))
+const BAYS = [-7, -5, -3, -1, 1, 3, 5, 7].map((x, i) => ({ x0: x - 0.95, x1: x + 0.95, drop: [0.42, 0, 0, 0, 0.58, 0, 1, 1][i] }))
 // where the room stands in the real B23: second floor, east half, its window wall on the south face.
 // Bays from room x -7 to 7 are at real x 17, 15 (the footbridge), 13, 11, 9, 7, 5, 3 (the atrium).
 const B23 = { x: 0, z: -42, d: 14 }
 const AT = [B23.x + 10, FLOOR_H, B23.z + B23.d / 2 - Z]
-const PANES = [{ id: 'north', p: [0, (WIN.y0 + WIN.y1) / 2, -Z + 0.01], s: [w - 2, WIN.y1 - WIN.y0], ry: 0 }]
+// the bay at room x -5 is the glass door to the B22 footbridge: its glass goes down to the floor
+const PANES = [
+  { id: 'north', p: [0, (WIN.y0 + WIN.y1) / 2, -Z + 0.01], s: [w - 2, WIN.y1 - WIN.y0], ry: 0 },
+  { id: 'door', p: [BRIDGE_DOOR.x, WIN.y0 / 2, -Z + 0.01], s: [1.9, WIN.y0], ry: 0 },
+]
 
 // light per time of day: room/amb = the fill light, lit/shade = the shades (top/bottom), ceil = the tiles
 const LOOK = {
@@ -211,6 +218,7 @@ export function OfficeLight({ pointLight }) {
     <group>
       <ambientLight ref={amb} intensity={0} />
       <OutsideView where="office" at={AT} rotY={Math.PI} panes={PANES} leaf={0} film={0.06} cut={OFFICE_CUT} />
+      <BridgeDoor />
       <mesh geometry={r.shades} material={r.shadeM} />
       {/* each shade's roller cassette, weighted hem bar and bead chain */}
       {BAYS.filter((b) => b.drop > 0.01).map((b) => {
