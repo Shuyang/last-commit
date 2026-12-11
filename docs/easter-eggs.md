@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 午饭永远是鸡肉 | 任何地方问午饭吃什么，答案都是鸡肉。2035-08-03 食堂 agent 算出鸡肉是最优解，Olu 被问烦了把频道 topic 改成 `stop asking what's for lunch in here`，此后十一年没人改 | 第一章 topic；第一章末补给无人机放在 RV 门口的第一箱（盒盖内侧 `Meal 1 of 1 · Chicken`）；玩家在 IRC 里打"午饭 / lunch"会被回鸡肉；第二章补给箱；第四章日志；第五章中午和告别（"明天午饭吃什么"）；B22 食堂菜单 `*it's chicken` / `vegetarian option: ask the chicken` |
 | 明天见 | 原本是 Asha 在频道里的最后一句（`* asha has quit (好吧。明天见)`）。老季每晚对巡护员说。第五章许遥说"别说明天了"，他改口"待会儿见"；结尾两个人平常地说了"明天见" | 第一章末；第四章日志；第五章 |
-| tomorrow / today | 老季最后一条 commit 是 `wip: finish tomorrow`；Asha 在 scroll.js 里也写了 `figure it out tomorrow`；玩家 commit 时 20 秒不动，输入框浮出灰色的 `today` | 第四章；第五章 5-14b、5-15 |
+| tomorrow / today | 老季最后一条 commit 是 `wip: finish tomorrow`；Asha 在 scroll.js 里也写了 `figure it out tomorrow`；玩家 commit 时 5 秒不动，输入框浮出灰色的 `today` | 第四章；第五章 5-14b、5-15 |
 | 签了名要请冰淇淋 | 在老丹台座上签名的新人要请全组吃冰淇淋。老季欠 Kenji 一个；许遥上了名单，"四千多份，不急" | 第二章老丹；第三章生日卡；第五章名单 |
 | 恐龙 | 老丹的铭牌：`DON'T FEED THE DINOSAUR` / 世界变化得比你以为的快。程序员用它提醒自己别变成恐龙。Asha 叫老季恐龙；生日卡 `Happy birthday, you dinosaur. —A`；大厅海报 `DON'T BE EXTINCT.` | 第二、三、四章 |
 | `still here.` | Asha 给那台机器设的屏保："要是有人走进这间屋子，至少让他知道它没死"。也是全剧最后一行 | 第三章末；第四章 `.xscreensaver`；结尾黑底 |

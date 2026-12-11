@@ -391,7 +391,7 @@ function allowCommit(done) {
   })
 }
 
-// `git commit` on the basement machine: the -m line, grey "today" after 20 s, then the real output
+// `git commit` on the basement machine: the -m line, grey "today" after 5 s idle, then the real output
 export function commitLine(done, given = null) {
   const PROMPT = G().term.prompt
   G().set({ commitPending: true })
@@ -463,7 +463,7 @@ export function commitLine(done, given = null) {
     '#',
     '-- INSERT --   写一句提交说明（这次改了什么），按回车保存并提交。:q 放弃',
   ]) G().termPrint(l)
-  // grey "today" after 20 s without typing
+  // grey "today" after 5 s without typing (Shuyang 12-10: 20 s felt too long)
   ;(async () => {
     // wall-clock time, not loop counts: on a slow machine the timer runs once per frame
     let since = Date.now()
@@ -474,7 +474,7 @@ export function commitLine(done, given = null) {
         since = Date.now()
         continue
       }
-      if (Date.now() - since > 20000 && !G().term.hint) G().termSet({ hint: 'today' })
+      if (Date.now() - since > 5000 && !G().term.hint) G().termSet({ hint: 'today' })
     }
     off()
   })()
