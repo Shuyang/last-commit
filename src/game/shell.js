@@ -21,7 +21,7 @@ const PASSWORDS = ['紫薇', 'crape myrtle', 'crapemyrtle', 'lagerstroemia', 'cr
 // Asian names are ~47% overall (Chinese and Indian ~15% each), rising from ~40% in 1999 to ~55%
 // by 2035 (GDD §6.2, Shuyang 12-06: Bay Area engineers).
 const POOLS = [
-  [22, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Zoe', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly'],
+  [22, ['Ben', 'Carla', 'Grace', 'Liam', 'Paula', 'Quinn', 'Sam', 'Tara', 'Jenna', 'Dana', 'Eli', 'Gus', 'Nina', 'Oscar', 'Megan', 'Ryan', 'Kevin', 'Laura', 'Mark', 'Emily', 'Jason', 'Heather', 'Scott', 'Rachel', 'Tyler', 'Amy', 'Brian', 'Katie', 'Greg', 'Holly'],
     ['Smith', 'Brown', 'Abernathy', 'Hartley', 'Jensen', 'Miller', 'Walsh', 'Baker', 'Turner', 'Reed', 'Foster', 'Murphy', 'Hughes', 'Carter', 'Price', 'Shaw', 'Hayes', 'Bennett', 'Coleman', 'Doyle'], 'en'],
   [16, ['Wei', 'Jun', 'Mei', 'Lan', 'Xin', 'Hao', 'Yan', 'Lei', 'Ting', 'Qiang', 'Jing', 'Yu', 'Fang', 'Bo', 'Rui', 'Lin', 'Yifan', 'Zhiwei', 'Xiaoyu', 'Haoyu', 'Jiaqi', 'Siyu', 'Peng', 'Yue', 'Chen', 'Tao'],
     ['Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Huang', 'Zhao', 'Zhou', 'Wu', 'Xu', 'Sun', 'Hu', 'Guo', 'He', 'Lin', 'Tang', 'Yang', 'Ma', 'Luo', 'Zheng', 'Feng', 'Song'], 'asia mix'],

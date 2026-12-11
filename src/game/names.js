@@ -26,7 +26,7 @@ export const CATALOG = [
   ['Paloma Ferreira', 'under a flamingo'], ['Odalys Perez', 'the guest book'], ['Thabo Nkosi', 'the guest book'],
   ['Rustam Karimov', 'the breaker box'], ['Siobhan Kelly', 'the Wi-Fi notice'], ['Anjali Deshmukh', 'the tech debt jar'],
   ['Kalani Akana', 'the launch poster'], ['Tatiana Petrova', 'a swimming book'], ['Gwen Achebe', 'a binder on the bookshelf'],
-  ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Zoe', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
+  ['Dmitry Sokolov', 'the printer'], ['Yusuf Aydin', 'the stairwell'], ['Anzhi', 'a pencil mark on the wall', 2019], ['Emeka Obi', 'a blanket'],
   ['Giulia Romano', 'a cable tag'], ['Lorenzo Ricci', 'a parking space'],
   ['Nomvula Dlamini', 'a ribbon on a pine'],
   // third batch: the B23 2F office (Shuyang 12-06: more Asian engineers)
@@ -98,7 +98,7 @@ export const EGGS = {
   techjar: { lines: ['罐子上贴着一张便签：', 'tech debt jar · IOU $5 — Anjali Deshmukh'], names: ['Anjali Deshmukh'] },
   launchposter: { lines: ['海报右下角一行小字：', 'poster by Kalani Akana'], names: ['Kalani Akana'] },
   firewarden: { lines: ['墙上的消防责任牌：', 'FLOOR WARDEN: Yusuf Aydin'], names: ['Yusuf Aydin'] },
-  heightmarks: { lines: ['墙上几道铅笔画的身高线：', 'Zoe 2019', 'Zoe 2021', 'Zoe 2024 (bring your kid to work day)'], names: ['Zoe'] },
+  heightmarks: { lines: ['墙上几道铅笔画的身高线：', 'Anzhi 2019', 'Anzhi 2021', 'Anzhi 2024 (bring your kid to work day)'], names: ['Anzhi'] },
   cabletag: { lines: ['一根网线上挂着标签：', 'do not unplug. seriously. — Giulia Romano, netops'], names: ['Giulia Romano'] },
   parkingspot: { lines: ['车位上喷着字：', 'RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci'], names: ['Lorenzo Ricci'] },
   pineribbon: { lines: ['树上系着一条布条：', 'for Nomvula Dlamini, who ran this loop every morning'], names: ['Nomvula Dlamini'] },

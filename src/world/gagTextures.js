@@ -1383,7 +1383,7 @@ export const EGG_ARTS = [
   ['eggSwim', 'hand', ['To Olu — lane 3 misses you. Coach Tatiana Petrova'], 0.3, 0.06],
   ['eggPrinter', 'label', ['PAPER JAM? call Dmitry. no, the other one.', 'Dmitry Sokolov, IT'], 0.32, 0.1],
   ['eggWarden', 'sign', ['FLOOR WARDEN: Yusuf Aydin'], 0.44, 0.11],
-  ['eggHeight', 'wall', ['———  Zoe 2024 (bring your kid to work day)', '', '———  Zoe 2021', '', '', '———  Zoe 2019'], 0.6, 0.5, { align: 'left', size: 46, specks: 20, edge: 0 }],
+  ['eggHeight', 'wall', ['———  Anzhi 2024 (bring your kid to work day)', '', '———  Anzhi 2021', '', '', '———  Anzhi 2019'], 0.6, 0.5, { align: 'left', size: 46, specks: 20, edge: 0 }],
   ['eggCable', 'label', ['do not unplug. seriously. — Giulia Romano, netops'], 0.4, 0.07],
   ['eggRibbon', 'ribbon', ['for Nomvula Dlamini, who ran this loop every morning'], 0.62, 0.075, { weather: 0.6, kind: 'paper' }],
   ['eggFridge', 'note', ['whoever took my bento: I know.', '— Haruka Nishimura'], 0.22, 0.14],

@@ -74,7 +74,7 @@
 | 26 | B23 二楼东侧书架上那排活页夹，其中一本的书脊标签（`hrbinder`） | `HR · do not open · Gwen Achebe` | Gwen Achebe | 无 |
 | 27 | B23 二楼打印机上的贴纸（`printer`） | `PAPER JAM? call Dmitry. no, the other one.` / `Dmitry Sokolov, IT` | Dmitry Sokolov | 无 |
 | 28 | B23 楼梯间的消防责任牌 | `FLOOR WARDEN: Yusuf Aydin` | Yusuf Aydin | 无 |
-| 29 | B23 楼梯转角墙上的铅笔身高线 | `Zoe 2019` / `Zoe 2021` / `Zoe 2024 (bring your kid to work day)` | Zoe | 2019 |
+| 29 | B23 楼梯转角墙上的铅笔身高线 | `Anzhi 2019` / `Anzhi 2021` / `Anzhi 2024 (bring your kid to work day)` | Anzhi | 2019 |
 | 30 | 地下室折叠床毯子上缝的布标（`cot`） | `NIGHT SHIFT · Emeka Obi` | Emeka Obi | 无 |
 | 31 | 地下室机柜的网线标签 | `do not unplug. seriously. — Giulia Romano, netops` | Giulia Romano | 无 |
 | 32 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
@@ -144,7 +144,7 @@
 | Gwen Achebe | `a binder on the bookshelf` |
 | Dmitry Sokolov | `the printer` |
 | Yusuf Aydin | `the stairwell` |
-| Zoe | `a pencil mark on the wall` |
+| Anzhi | `a pencil mark on the wall` |
 | Emeka Obi | `a blanket` |
 | Giulia Romano | `a cable tag` |
 | Lorenzo Ricci | `a parking space` |

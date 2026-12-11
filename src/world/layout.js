@@ -302,7 +302,7 @@ export const EGG_SPOTS = {
   swimbook: [5.4, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
   printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
-  heightmarks: [8.98, 1.12, 4.75, 'office'], // Zoe, pencil marks on the east wall of the landing
+  heightmarks: [8.98, 1.12, 4.75, 'office'], // Anzhi, pencil marks on the east wall of the landing
   cabletag: [-2, 1.15, -1.47, 'basement'], // Giulia Romano
   parkingspot: [-38.0, 0.17, 22.0, 'outside'], // Lorenzo Ricci, stencil on the asphalt
   pineribbon: [-5.58, 1.3, 28.47, 'outside'], // Nomvula Dlamini, ribbon faces the south walk (+x)
