@@ -19,13 +19,15 @@ if (!globalThis.__lcPendingHook) {
 
 // Wait until the lid is open and there is signal (for live conversations).
 // While waiting, the HUD shows why (lidCue): lid closed, no signal, or the terminal tab.
-export async function online() {
+// opts: a chat that turns auto while waiting here (ch4: logged in mid-chat from the terminal) stops
+// waiting at once; it plays out by itself and needs neither the IRC tab nor the lid.
+export async function online(opts = {}) {
   let cue = null
   // a montage plays the days' chats wherever the player happened to stand: no signal check there
   // (playtest blocker: Continue into the ch4 montage, no signal at that spot, lid locked open)
   // the end credits (cinema): nothing to open, so no "new message · B" cue (EN run: it contradicted "just watch")
   if (G().cinema) return
-  while (!(G().lid && (G().signal > 0 || G().montage) && G().tab !== 'term')) {
+  while (!(G().lid && (G().signal > 0 || G().montage) && G().tab !== 'term') && !opts.auto) {
     const s = G()
     const want = !s.lid ? 'msg' : s.signal <= 0 && !s.montage ? 'signal' : 'tab'
     if (want !== cue) G().set({ lidCue: (cue = want) })
@@ -64,7 +66,7 @@ async function pause(ms, opts) {
       hurried = false
       return
     }
-    if (!opts.auto) await online()
+    if (!opts.auto) await online(opts)
     await sleep(step)
     t += step * (G().fastForward ? 4 : 1) * (opts.speed || 1)
   }
@@ -138,7 +140,13 @@ async function playLine(l, opts) {
       say(PLAYER, l.text, { stamp })
       return
     }
-    if (!opts.manual) await online()
+    if (!opts.manual) await online(opts)
+    // user 12-11 "输完密码等了好久": the password went in while this line waited for the IRC tab, so the
+    // 'sent' that ends it fired too early and the chat (and the chapter) sat there for good
+    if (opts.auto) {
+      say(PLAYER, l.text, { stamp })
+      return
+    }
     G().set({ suggest: subst(l.text) })
     await waitFor('sent')
     G().set({ suggest: null })

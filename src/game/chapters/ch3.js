@@ -128,7 +128,7 @@ export default async function chapter3() {
       { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
       { nodes: [n[1]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
       { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
-      { nodes: [n[3]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south', 'lot']) } },
+      { nodes: [n[3]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south']) } }, // never 'lot': see RV_AP
       { nodes: [n[4]], date: '2046-07-22', clock: '19:20', shot: { pos: [DINO.x - 9, 1.4, DINO.z + 7], look: [DINO.x, 4, DINO.z], drift: [0.1, 0, 0] }, patch: { time: 'dusk', smoke: 3.5 } },
     ], { title: '之后的三个星期' })
 
@@ -137,9 +137,10 @@ export default async function chapter3() {
     // 3-4 shelter
     await newDay({ date: '2046-07-24', label: '7 月 24 日 · 傍晚', clock: '18:40', time: 'dusk', patch: { smoke: 4, battery: 34 } })
     await caption('天上落灰。烟从窗缝和通风口里灌进来。', 3500)
-    // the APs round the edge are yellow now (3-3a night 4): the RV has no signal (blind test r25)
-    // r26: "新消息 · 按 B" showed where there was no signal and no marker. Now: no signal → say so,
-    // point at the plaza, no message cue; signal → the message cue. Until the lid is open with signal.
+    // 3-4 is set in the RV (the bot's shelter alert arrives there). The RV keeps its AP through the smoke
+    // (layout RV_AP; user 12-11: "no signal in the RV after the smoke" came back three times because this
+    // loop papered over a dead RV instead of fixing the AP). The loop stays as a fallback only: no
+    // signal → say so and point at the plaza; signal → the message cue.
     let m = null
     while (!(G().lid && G().signal > 0)) {
       const s = G()

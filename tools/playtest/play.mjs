@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core'
 import fs from 'fs'
 const [url, ch, stepsFile] = process.argv.slice(2)
 const steps = JSON.parse(fs.readFileSync(stepsFile, 'utf8'))
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
 p.on('pageerror', (e) => console.log('PAGEERROR', e.message))
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('console', m.type(), m.text().slice(0, 200)) })

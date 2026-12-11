@@ -1,7 +1,7 @@
 import { G, INITIAL, useGame } from './store.js'
 import { ABORT, abortRun } from './events.js'
 import { stopCreditsMusic } from './music.js'
-import { DEFAULT_APS } from '../world/layout.js'
+import { DEFAULT_APS, RV_AP } from '../world/layout.js'
 import { registerThings } from './things.js'
 import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
@@ -26,6 +26,8 @@ export function loadSave() {
       if (r.todo === 'priya') r.todo = 'asha'
       if ('linyao' in r) { r.self = r.linyao; delete r.linyao }
     }
+    // saves from before 12-11 kept the RV's AP yellow through the ch3 smoke (no signal in the RV on Continue)
+    if (s?.snap?.aps?.[RV_AP] === 'yellow') s.snap.aps[RV_AP] = 'on'
     // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
     // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
     if (s && (s.v || 2) < 3 && s.chapter === 5 && s.section > 0) {

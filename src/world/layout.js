@@ -82,6 +82,9 @@ export const APS = [
   { id: 'north', x: -3, z: -22, range: 24 },
   { id: 'b23', x: 0, z: -34, range: 26 }, // B23 front, from chapter 4 (the ircd box powers it)
 ]
+// The RV's only AP. It never goes yellow (a yellow AP reaches 55%, and 'lot' then misses the RV by 6 m):
+// every RV scene, smoke included, needs signal (user 12-11). tools/playtest/rvsignal.mjs checks it.
+export const RV_AP = 'lot'
 export const DEFAULT_APS = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'off', north: 'off', b23: 'off' }
 
 // Interiors are separate little rooms placed far outside the campus.

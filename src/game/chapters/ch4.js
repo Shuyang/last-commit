@@ -17,7 +17,7 @@ export default async function chapter4() {
   setupChapter(4, {
     date: '2046-07-24', clock: '23:50', time: 'night', smoke: 4, battery: carryBattery(4, 34), fade: 1, where: 'basement',
     teleport: { pos: BASEMENT_COT, yaw: 160 }, termOpen: true, sshAllowed: true,
-    aps: { plaza1: 'yellow', plaza2: 'on', south: 'yellow', lot: 'yellow', b22: 'yellow', north: 'yellow', b23: 'on' },
+    aps: { plaza1: 'yellow', plaza2: 'on', south: 'yellow', lot: 'on', b22: 'yellow', north: 'yellow', b23: 'on' }, // lot stays on: RV_AP
     term: { lines: [], cwd: '~', prompt: `${G().nick}@prismbook:~$`, handler: null },
   })
   G().set({ flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: false } })
