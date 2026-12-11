@@ -775,8 +775,6 @@ Gordon Hartley           gordon     1999
 ```
 <yaox> 亮了
 <dimitri> ……
-<dimitri> 放的是哪一版
-<yaox> 新的
 <dimitri> 在动吗
 <yaox> 在动。很慢
 <dimitri> 是。她要的就是这个速度

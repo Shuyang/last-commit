@@ -614,8 +614,6 @@ Gordon Hartley           gordon     1999
 ```
 <yaox> it's on
 <dimitri> ...
-<dimitri> which version is it playing
-<yaox> the new one
 <dimitri> is it moving
 <yaox> yeah. slowly
 <dimitri> yes. that's the speed she wanted
