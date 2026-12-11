@@ -288,7 +288,7 @@ export const EGG_SPOTS = {
   rack7: [-4, 1.7, 2.13, 'basement'], // Sven Lindqvist, faces +z
   b22sign: [3.4, 1.15, -9.3, 'outside'], // Felicidad Santos, small line on B22's monument sign (west face, towards the square)
   // batch 2
-  rvposter: [-1.08, 1.28, 0.66, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall)
+  rvposter: [-1.08, 1.28, 2.03, 'rv'], // Marguerite Dubois, tape on the corner of the park poster (west wall, front end: off the door's line of sight)
   rangerlog: [0.0, 0.6, 0.1, 'rv'], // Kwame / Leilani / Astrid: in the table drawer, visible once flags.rvDrawer is set
   rvvest: [1.02, 1.6, 0.95, 'rv'], // Hector Salazar, collar tag
   boothkey: [-32.5, 1.35, 19.4, 'outside'], // Farid Haidari, key box on the west face of B25's red stair tower, facing the old lot (moved from the guard booth 12-07; id kept)

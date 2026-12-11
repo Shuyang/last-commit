@@ -26,7 +26,7 @@ export async function enterRoom(where, pos, yaw) {
   G().set({ floorY: 0, sitting: false, lying: false })
   teleport(where, pos, yaw)
   await new Promise((r) => setTimeout(r, 80))
-  // first time in the RV: look at the Prismbook on the table, not the poster above it
+  // first time in the RV: look at the Prismbook on the table
   if (where === 'rv' && !G().hasPrism) G().set({ face: { at: things.get('rvprism').pos, stand: null, n: Math.random() } })
   await fade(0, 450)
 }

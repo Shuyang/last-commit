@@ -160,14 +160,16 @@ function RVInterior() {
       {!OLD && <RVNames />}
       {!OLD && <ShelfTitles p={[-0.889, 2.1, -3.145]} w={0.412} h={0.3} spines={RV_SPINES} />}
       <Decal art="gagLoop" p={[1.062, 1.42, -0.02]} s={[0.27, 0.378]} rot={[0, -Math.PI / 2, 0.02]} glow={0.12} />
-      <Decal art="gagPark" p={[-1.092, 1.52, 0.75]} s={[0.4, 0.56]} rot={[0, Math.PI / 2, -0.015]} glow={0.12} />
+      {/* the park poster (with Marguerite's tape) sits further down the west wall, off the line of sight
+          from the door: straight ahead it caught E on the way in (user 12-11) */}
+      <Decal art="gagPark" p={[-1.092, 1.52, 2.12]} s={[0.4, 0.56]} rot={[0, Math.PI / 2, -0.015]} glow={0.12} />
       {/* corkboard drawing, calendar, star chart, bird list, postcards, pennant, house rules (12-07: bare walls) */}
       {!OLD && (
         <>
           <Decal art="rvBoard" p={[0, 1.5, room.d / 2 - 0.04]} s={[1.46, 0.75]} rot={[0, Math.PI, 0]} glow={0.14} />
           <Decal art="rvRules" p={[-1.086, 1.5, -0.47]} s={[0.33, 0.458]} rot={[0, Math.PI / 2, 0.02]} glow={0.12} />
-          <Decal art="rvCalendar" p={[-1.086, 1.56, 1.38]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
-          <Decal art="rvStars" p={[-1.086, 1.52, 2.12]} s={[0.5, 0.7]} rot={[0, Math.PI / 2, 0.012]} glow={0.12} />
+          <Decal art="rvCalendar" p={[-1.086, 1.56, 0.75]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
+          <Decal art="rvStars" p={[-1.086, 1.52, 1.38]} s={[0.5, 0.7]} rot={[0, Math.PI / 2, 0.012]} glow={0.12} />
           <Decal art="rvBirds" p={[-1.086, 1.5, 2.86]} s={[0.34, 0.49]} rot={[0, Math.PI / 2, -0.025]} glow={0.12} />
           <Decal art="rvPostcards" p={[1.086, 1.5, 2.72]} s={[0.56, 0.43]} rot={[0, -Math.PI / 2, 0]} glow={0.12} transparent />
           <Decal art="rvPennant" p={[0.1, 1.98, -room.d / 2 + 0.03]} s={[0.66, 0.242]} rot={[0, 0, 0.04]} glow={0.12} transparent />

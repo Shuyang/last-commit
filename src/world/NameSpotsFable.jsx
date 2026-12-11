@@ -266,7 +266,7 @@ export function NameSpots2() {
 export function RVNames() {
   return (
     <group>
-      <Egg art="eggRvPoster" p={[-1.086, 1.275, 0.66]} rot={[0, HALF, 0.03]} glow={0.18} />
+      <Egg art="eggRvPoster" p={[-1.086, 1.275, 2.03]} rot={[0, HALF, 0.03]} glow={0.18} />
       <Egg art="eggVest" p={[1.018, 1.6, 0.95]} rot={[0, -HALF, 0]} glow={0.2} />
     </group>
   )
