@@ -416,7 +416,7 @@ primary: oncall-agent · humans paged only if it gives up
 
 【场景】RV 里。天黑了，窗外只有 RV 门口那盏灯。老季 away。频道里很安静。
 
-【教学提示】（首次出现）`Prismbook 支持 IRC 命令。试试 /help。` 笔记本同时多一行：`他说他住在四十公里外。/whois 能看到一个人是从哪儿连上来的。`（这一章的结尾就是这条命令，不能指望玩家自己想到：20 秒没有输入时，输入框里浮出灰色的 `/whois dimitri`，按 Tab 采用，和第五章的 `today` 同一个做法。）
+【教学提示】（首次出现）`Prismbook 支持 IRC 命令。试试 /help。` 笔记本同时多一行：`他说他住在四十公里外。/whois 能看到一个人是从哪儿连上来的。`（这一章的结尾就是这条命令，不能指望玩家自己想到：5 秒没有输入时，输入框里浮出灰色的 `/whois dimitri`，按 Tab 采用，和第五章的 `today` 同一个做法。）
 
 ```
 /help

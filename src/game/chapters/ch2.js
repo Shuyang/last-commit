@@ -198,16 +198,16 @@ export default async function chapter2() {
     // no new message here, so no "新消息" cue (playtest): just open it, and say how to end the night
     if (!G().lid) await openLid('睡前打开 Prismbook，查查老季是从哪儿连上来的', 'open') // EN blind run: the step read as empty
     hint('Prismbook 支持 IRC 命令。试试 /help 或 /whois。')
-    // script 12-06: the night isn't empty. A note points at /whois; after 20 s a grey
+    // script 12-06: the night isn't empty. A note points at /whois; after 5 s a grey
     // '/whois dimitri' sits in the input (Tab takes it); the night ends once he's been looked up.
     G().note('他说他住在四十公里外。/whois 能看到一个人是从哪儿连上来的。')
     let t0 = performance.now()
     while (!G().flags.whoisDimitri) {
       if (!G().lid) {
         await openLid('睡前看一眼：/whois dimitri', 'open')
-        t0 = performance.now() - 20000
+        t0 = performance.now() - 5000
       }
-      if (performance.now() - t0 > 20000 && !G().ircGhost) G().set({ ircGhost: '/whois dimitri' })
+      if (performance.now() - t0 > 5000 && !G().ircGhost) G().set({ ircGhost: '/whois dimitri' })
       await waitFor('tick')
     }
     // the /whois hint has done its job: off the notes page (r26: it stayed there for good)
