@@ -195,7 +195,7 @@ the world changes faster than you think.
 ```
 
 【可交互：台座背面】
-> The back of the base is covered in marker signatures, one layer over another. The top one, freshest ink, is `Yiming Chen 2035.8.25 ☺`. The layers underneath have washed out in the rain. Only a few are still legible:
+> The back of the base is covered in marker signatures, one layer over another. The top one, freshest ink, is `Yiming Chen 2035.8.24 ☺`. The layers underneath have washed out in the rain. Only a few are still legible:
 
 ```
 沈岚

@@ -301,14 +301,14 @@ $ cat campus-watch.log
 ```
 
 ```
-[2035-08-25 11:20] * yimingc has joined #campus-watch
-[2035-08-25 11:20] <yimingc> hi everyone! I'm the new intern
-[2035-08-25 11:21] <asha> welcome! you know the company closes next week, right?
-[2035-08-25 11:21] <yimingc> yes
-[2035-08-25 11:21] <asha> so why did you come
-[2035-08-25 11:22] <yimingc> I wanted to see what going to work was like
-[2035-08-25 11:22] <asha> ...
-[2035-08-25 11:22] <asha> ok. this afternoon we're taking you to sign the dinosaur
+[2035-08-24 11:20] * yimingc has joined #campus-watch
+[2035-08-24 11:20] <yimingc> hi everyone! I'm the new intern
+[2035-08-24 11:21] <asha> welcome! you know the company closes next week, right?
+[2035-08-24 11:21] <yimingc> yes
+[2035-08-24 11:21] <asha> so why did you come
+[2035-08-24 11:22] <yimingc> I wanted to see what going to work was like
+[2035-08-24 11:22] <asha> ...
+[2035-08-24 11:22] <asha> ok. this afternoon we're taking you to sign the dinosaur
 ```
 
 ```

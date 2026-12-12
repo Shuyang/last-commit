@@ -87,7 +87,7 @@
 | The 502s | Kenji 和保洁 Julian Morales 的乐队（Kenji 打鼓，Julian 唱）（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + JULIAN`（树上只有名，不记名字；姓在保洁排班表上） / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |
 | Asha Raman | 见上面"Asha 的条子"；README；手写体是她挑了一个晚上的；`agent.autocommit = false` |
-| Yiming Chen | 关门前三天来的实习生，"想看看上班是什么样子"。值班表上铅笔写的 `+ shadow: Yiming ☺`；commit `a77e01b add Yiming. three days counts` |
+| Yiming Chen | 关园前最后三个工作日来的实习生（2035-08-24 周五入职），"想看看上班是什么样子"。值班表上铅笔写的 `+ shadow: Yiming ☺`；commit `a77e01b add Yiming. three days counts` |
 | 老季 Dimitri Volkov | 签名在台座最底下一层（要扒开土）；另一个 Dmitry（打印机贴纸 `call Dmitry. no, the other one.`），两个人互相收了十年对方的邮件 |
 
 ## git 和终端里的

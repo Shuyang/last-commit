@@ -672,7 +672,7 @@ const ART = {
     const oldest = [['Marisol Vega 2003', 125, 435, 27, 3, -0.03], ['T. Hughes 2003', 385, 423, 28, 2, 0.03], ['Dimitri V. 2004', 570, 438, 25, 0, -0.04]]
     for (const [n, x, y, size, k, rot] of oldest) text(g, n, x, y, { font: HAND, size, color: inks[k], rot, alpha: 0.8, weight: '700' })
     // newest, on top
-    text(g, 'Yiming Chen 2035.8.25 ☺', 400, 110, { font: HAND, size: 60, color: '#101010', rot: -0.03, weight: '700' })
+    text(g, 'Yiming Chen 2035.8.24 ☺', 400, 110, { font: HAND, size: 60, color: '#101010', rot: -0.03, weight: '700' })
     // rain streaks
     for (let i = 0; i < 30; i++) {
       g.fillStyle = `rgba(167,163,151,${0.15 + rnd() * 0.2})`
@@ -794,7 +794,7 @@ const ART = {
     text(g, 'Yiming Chen', 128, 282, { size: 28, weight: '700', align: 'center' })
     fill(g, G4[2], 78, 298, 100, 30)
     text(g, 'INTERN', 128, 321, { size: 20, weight: '800', align: 'center', color: INK })
-    text(g, '2035-08-25', 128, 358, { font: MONO, size: 18, align: 'center', color: '#6a6458' })
+    text(g, '2035-08-24', 128, 358, { font: MONO, size: 18, align: 'center', color: '#6a6458' })
     // the plastic film nobody peeled
     g.fillStyle = 'rgba(255,255,255,0.28)'
     poly(g, [[0, 250], [256, 60], [256, 130], [0, 320]], 'rgba(255,255,255,0.28)')

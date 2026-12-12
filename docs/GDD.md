@@ -31,7 +31,7 @@
 - **AI 进入工作的过程**：关园前几年，代码由 agent 写、review 由 agent 做、on-call 由 oncall-agent 接，人类只是 escalation 后备，活越来越少（白板上 humans 40 → 22 → 11 → 5，最后三天 → 6；agents 4,000+）。credits 是他们特意不用 agent、手写的最后一件东西（README "No agents"，`agent.autocommit = false`）。
 - AI 是善意的，**没有阴谋**。它只是礼貌、准时、有点空洞。
 - 地点：虚构公司 **Logoog** 的旧园区 **Logoog Bayside Campus**，在 Mountain Park, CA（B21–B25，中央广场 **Geek Square**，B24 已坍塌）。现在的正式名称是 **Logoog Bayside Campus Historic Site**（#A-0291；专有名词，中文版也不翻译），驻守的志愿者叫 **ranger / 巡护员**。关园前的文字（如 2035 年的 README）只写 "Logoog Bayside Campus"。
-- **故事集中在老季的组**：园区里玩家捡到的痕迹尽量指向这六个人（白板上的 `humans … → 5 → 6`：最后那年是五个人，最后三天加上 Yiming）：Lan Shen / 沈岚（组长）、Kenji Watanabe、Olu Adeyemi、Asha Raman、Dimitri、实习生 Yiming Chen。
+- **故事集中在老季的组**：园区里玩家捡到的痕迹尽量指向这六个人（白板上的 `humans … → 5 → 6`：最后那年是五个人，最后三个工作日加上 Yiming：他 2035-08-24 周五入职，上了周五、周一、周二三天班）：Lan Shen / 沈岚（组长）、Kenji Watanabe、Olu Adeyemi、Asha Raman、Dimitri、实习生 Yiming Chen。
   - 老丹台座背面：唯一的汉字签名是"沈岚"；能读清的还有 Kenji、Olu、Yiming。
   - 楼梯间 on-call 值班表：四周全是这个组的人（Kenji / Lan，Olu / Asha，Lan / Kenji，Dimitri / Asha + shadow: Yiming）。
   - `#foxwatch` 是 Olu 建的，狐狸都起了数据库的名字。
