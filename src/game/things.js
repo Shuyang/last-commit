@@ -2,9 +2,9 @@
 // has it; chapters add onUse handlers or wait on ids with waitUse().
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade } from './director.js'
-import { player } from './events.js'
-import { block, examine } from '../story/script.js'
-import { DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { player, waitFor } from './events.js'
+import { block, examine, examineAfter } from '../story/script.js'
+import { CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
@@ -193,6 +193,36 @@ export function registerThings() {
     } })
 
   // ---- chapter 2: the AP on the B22 path ----
+  // ---- ch2 2-2b: Fe's Kitchen, the B22 front door (script 12-12). Yao never gets in: all through glass.
+  const cafe = (s) => s.chapter >= 2
+  thing({ id: 'cafetable', pos: CAFE.table, size: [1.1, 0.6, 1.1], range: 2.4, prompt: '看露台桌', when: cafe, text: () => examine('2-2b', '露台桌') })
+  thing({ id: 'cafedoor', pos: CAFE.door, normal: [-1, 0], size: [2.2, 2.2, 0.2], door: true, range: 2.6, prompt: '看玻璃门', when: cafe, text: () => examine('2-2b', '玻璃门') })
+  thing({
+    id: 'cafecard', pos: CAFE.card, normal: [-1, 0], size: [0.6, 0.6, 0.2], door: true, range: 2.6, prompt: '凑近玻璃看卡片',
+    when: (s) => cafe(s) && Object.keys(s.flags).some((k) => /^used_\d+_cafedoor$/.test(k)),
+    onUse: async () => {
+      await popup(block('2-2b', 0).split('\n'), null, 'note')
+      const after = examineAfter('2-2b', '凑近玻璃看卡片')
+      if (after.length) await popup(after)
+    },
+  })
+  thing({
+    id: 'petboard', pos: CAFE.board, normal: [-1, 0], size: [1.3, 1.0, 0.2], range: 2.6, prompt: '看公告栏', when: cafe,
+    onUse: async () => {
+      await popup(block('2-2b', 1).split('\n'), null, 'board')
+      const after = examineAfter('2-2b', '门边的公告栏')
+      if (after.length) await popup(after)
+      // every photo but the first place opens as a picture (CG hooks in cg.js)
+      const PHOTOS = [['Adobo', 'pet-adobo'], ['Latency', 'pet-latency'], ['Panic', 'pet-panic'], ['Echo', 'pet-echo'], ['Mop', 'pet-mop'], ['Dimitri', 'pet-dimitri']]
+      while (true) {
+        const i = await new Promise((resolve) => G().set({ pick: { question: '看看照片？', options: [...PHOTOS.map(([n]) => n), '不看了'], resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
+        if (i >= PHOTOS.length) break
+        G().set({ popup: { lines: [], style: 'photo', cg: PHOTOS[i][1], title: PHOTOS[i][0] } })
+        await waitFor('popupClosed')
+      }
+      G().flag('boardRead')
+    },
+  })
   thing({ id: 'ap22', pos: [17.1, 1.2, -3.6], range: 2.2, prompt: '看保险丝盒', text: (s) => (s.aps.b22 === 'on' ? ['小盒子的灯是绿的。'] : ['杆子中段有一个灰色的小盒子，指示灯是灭的。']) })
   // the fuse can be taken before the broken box was opened (Shuyang 12-06: no fixed order)
   // the whole fallen pole is the target (user 12-07: hard to hit): a 5 m box along it (StoryProps FALLEN_LAMP)

@@ -65,6 +65,22 @@ export default async function chapter2() {
 
   }
   if (cp(2)) {
+    // 2-2b Fe's Kitchen (script 12-12): B22's front door is on the way to the dinosaur's yard. The board
+    // is what starts the chat; the table and the glass door are there to be looked at. Already read
+    // this chapter (e.g. before the AP was fixed): straight to the chat.
+    if (!G().flags.cafeTalk) {
+      await closeLid()
+      if (!G().flags.boardRead) {
+        objective("去恐龙院子的路上，经过 B22 正门（Fe's Kitchen）。看看门边的公告栏")
+        await waitUse('petboard', null, { early: true })
+        await waitFor('tick', () => G().flags.boardRead) // the board, its note and any photos are closed
+      }
+      objective('问问老季')
+      await openLid()
+      objective('')
+      await irc('2-2b')
+      G().flag('cafeTalk')
+    }
     // 2-3 the dinosaur
     // looked at the dinosaur already today (user 12-07: went there before the lamp, then was sent
     // back): what's been read counts, and with both read there's no walk back at all

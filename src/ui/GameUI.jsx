@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
 import { ROOMS } from '../world/layout.js'
+import { CG } from '../game/cg.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
@@ -294,7 +295,20 @@ function Popup() {
   const p = useGame((s) => s.popup)
   useT()
   if (!p) return null
-  const cls = p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : 'line-box'
+  if (p.style === 'photo') {
+    // a picture the story opens (cg.js); a framed placeholder until the visuals thread draws it
+    const cg = CG[p.cg] || {}
+    return (
+      <div className="popup-wrap">
+        <div className="photo-box">
+          {cg.src ? <img src={cg.src} alt="" /> : <div className="photo-ph">{L(cg.alt || '')}</div>}
+          {p.title && <div className="photo-cap">{L(p.title)}</div>}
+          <div className="close-hint">{t('close')}</div>
+        </div>
+      </div>
+    )
+  }
+  const cls = p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : p.style === 'board' ? 'board-box' : 'line-box'
   return (
     <div className="popup-wrap">
       <div className={cls}>

@@ -53,6 +53,7 @@ export function parseScript(md) {
   let choice = null // current choice node collecting options
   let branchKeys = null // keys waiting for their code block
   let interact = null // { label, lines }
+  let afterOf = null // the interact whose block just closed: its trailing '>' lines go to .after
 
   const open = (id, title) => {
     cur = { id, title, nodes: [], interacts: {}, blocks: [] }
@@ -61,6 +62,7 @@ export function parseScript(md) {
     choice = null
     branchKeys = null
     interact = null
+    afterOf = null
   }
   const push = (node) => {
     if (!cur) return
@@ -88,6 +90,7 @@ export function parseScript(md) {
     }
     if (!cur) continue
     if (line.startsWith('```')) {
+      afterOf = null
       const lang = line.slice(3).trim()
       const body = []
       i++
@@ -97,6 +100,9 @@ export function parseScript(md) {
       const node = codeNode(body, lang)
       if (interact) {
         interact.block = node
+        // '>' lines right after the block are its aftermath (2-2b: "The first-place photo is gone.")
+        interact.after = []
+        afterOf = interact
         interact = null
       }
       push(node)
@@ -125,11 +131,18 @@ export function parseScript(md) {
     }
     const ia = line.match(/^【可交互[：:](.*?)】(.*)$/)
     if (ia) {
+      afterOf = null
       interact = { label: ia[1].trim(), lines: [], note: ia[2].trim() }
       cur.interacts[interact.label] = interact
       continue
     }
     const quote = line.match(/^>\s?(.*)$/)
+    if (quote && afterOf && !/^>\s*\[[A-Z]\]/.test(line)) {
+      afterOf.after.push(quote[1])
+      continue
+    }
+    if (afterOf && line.trim() !== '') afterOf = null
+    else if (afterOf && line.trim() === '' && afterOf.after.length) afterOf = null
     if (quote && interact) {
       interact.lines.push(quote[1])
       continue

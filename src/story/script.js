@@ -58,6 +58,12 @@ export function blockEn(id) {
 
 export const hasEn = (id) => !!find(en, id)
 
+// '>' lines that follow an interact's code block (the card, the board): its aftermath
+export function examineAfter(id, label) {
+  const it = section(id).interacts[label] || find(zh, id)?.interacts[label]
+  return (it?.after ?? []).map((l) => l.replace(/`/g, ''))
+}
+
 export function examine(id, label) {
   const s = section(id)
   const it = s.interacts[label] || find(zh, id)?.interacts[label] // en file missing this label: zh

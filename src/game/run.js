@@ -56,7 +56,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce', 'pineSeen', 'cafeTalk', 'boardRead'])
 
 let resume = null // the save being continued, until its section is reached
 
