@@ -459,7 +459,7 @@ function Crack() {
 // B23 east stairs: the basement door with a dead card reader and the old on-call sheet.
 export const B23_STAIRS = { x: 19.1, z: -46 }
 function BasementDoor() {
-  const open = useGame((s) => s.flags.basementOpen)
+  const open = useGame((s) => !!s.flags.basementOpen && !!s.flags.badged)
   return (
     <group position={[B23_STAIRS.x, 0, B23_STAIRS.z]}>
       <B p={[0.06, 1.1, 0]} s={[0.1, 2.2, 1.1]} c={open ? '#3a3f42' : '#7f8784'} />

@@ -121,7 +121,11 @@ function signTexture() {
 const concMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true })
 
 export function B23Stairwell() {
-  const open = useGame((s) => s.flags.basementOpen)
+  // the door stays shut until the Prismbook is held to the reader (flags.badged), and shuts again
+  // behind you (things.js clears badged on the way in); basementOpen only means the reader takes it
+  const armed = useGame((s) => !!s.flags.basementOpen)
+  const open = useGame((s) => !!s.flags.basementOpen && !!s.flags.badged)
+  const led = open ? '#3f6' : armed ? '#e8b030' : null
   const time = useGame((s) => s.time)
   const geo = useMemo(wellGeo, [])
   const sign = useMemo(signTexture, [])
@@ -157,7 +161,7 @@ export function B23Stairwell() {
       {/* reader LED, lamp glass, the on-call sheet on the wall by the steps */}
       <mesh position={[x0 + 0.058, F + 1.36, dz - 0.9]}>
         <boxGeometry args={[0.01, 0.04, 0.06]} />
-        <meshStandardMaterial color={open ? '#3f6' : '#111'} emissive={open ? '#3f6' : '#000'} emissiveIntensity={open ? 2 : 0} toneMapped={!open} />
+        <meshStandardMaterial color={led || '#111'} emissive={led || '#000'} emissiveIntensity={led ? 2 : 0} toneMapped={!led} />
       </mesh>
       <mesh position={[x0 + 0.09, F + B1_DOOR.h + 0.19, dz]}>
         <boxGeometry args={[0.03, 0.07, 0.2]} />
