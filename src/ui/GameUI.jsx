@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
 import { ROOMS } from '../world/layout.js'
-import { CG } from '../game/cg.js'
+import { CG, cgSrc } from '../game/cg.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
@@ -298,10 +298,11 @@ function Popup() {
   if (p.style === 'photo') {
     // a picture the story opens (cg.js); a framed placeholder until the visuals thread draws it
     const cg = CG[p.cg] || {}
+    const src = cgSrc(p.cg)
     return (
       <div className="popup-wrap">
         <div className="photo-box">
-          {cg.src ? <img src={cg.src} alt="" /> : <div className="photo-ph">{L(cg.alt || '')}</div>}
+          {src ? <img src={src} alt="" /> : <div className="photo-ph">{L(cg.alt || '')}</div>}
           {p.title && <div className="photo-cap">{L(p.title)}</div>}
           <div className="close-hint">{t('close')}</div>
         </div>

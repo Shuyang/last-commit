@@ -4,7 +4,7 @@ import { G } from './store.js'
 import { thing, things, teleport, popup, fade } from './director.js'
 import { player, waitFor } from './events.js'
 import { block, examine, examineAfter } from '../story/script.js'
-import { CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
@@ -195,17 +195,21 @@ export function registerThings() {
   // ---- chapter 2: the AP on the B22 path ----
   // ---- ch2 2-2b: Fe's Kitchen, the B22 front door (script 12-12). Yao never gets in: all through glass.
   const cafe = (s) => s.chapter >= 2
-  thing({ id: 'cafetable', pos: CAFE.table, size: [1.1, 0.6, 1.1], range: 2.4, prompt: '看露台桌', when: cafe, text: () => examine('2-2b', '露台桌') })
-  thing({ id: 'cafedoor', pos: CAFE.door, normal: [-1, 0], size: [2.2, 2.2, 0.2], door: true, range: 2.6, prompt: '看玻璃门', when: cafe, text: () => examine('2-2b', '玻璃门') })
+  thing({ id: 'cafetable', pos: CAFE.table, size: [1.1, 0.9, 1.1], range: 2.4, prompt: '看露台桌', when: cafe, text: () => examine('2-2b', '露台桌') })
+  // the card stands on a table behind the glass: once the door has been looked at, the door itself
+  // offers it (aiming at a low card through a big door was fiddly); the card can also be aimed at
+  const doorSeen = (s) => Object.keys(s.flags).some((k) => /^used_\d+_cafe(door|card)$/.test(k))
+  const readCard = async () => {
+    await popup(block('2-2b', 0).split('\n'), null, 'note')
+    const after = examineAfter('2-2b', '凑近玻璃看卡片')
+    if (after.length) await popup(after)
+  }
   thing({
-    id: 'cafecard', pos: CAFE.card, normal: [-1, 0], size: [0.6, 0.6, 0.2], door: true, range: 2.6, prompt: '凑近玻璃看卡片',
-    when: (s) => cafe(s) && Object.keys(s.flags).some((k) => /^used_\d+_cafedoor$/.test(k)),
-    onUse: async () => {
-      await popup(block('2-2b', 0).split('\n'), null, 'note')
-      const after = examineAfter('2-2b', '凑近玻璃看卡片')
-      if (after.length) await popup(after)
-    },
+    id: 'cafedoor', pos: CAFE.door, normal: [-1, 0], size: [2.2, 2.2, 0.2], door: true, range: 2.6, when: cafe,
+    prompt: (s) => (doorSeen(s) ? '凑近玻璃看卡片' : '看玻璃门'),
+    onUse: async () => (doorSeen(G()) ? readCard() : popup(examine('2-2b', '玻璃门'))),
   })
+  thing({ id: 'cafecard', pos: CAFE.card, normal: [-1, 0], size: [0.6, 0.6, 0.2], door: true, range: 2.6, prompt: '凑近玻璃看卡片', when: (s) => cafe(s) && doorSeen(s), onUse: readCard })
   thing({
     id: 'petboard', pos: CAFE.board, normal: [-1, 0], size: [1.3, 1.0, 0.2], range: 2.6, prompt: '看公告栏', when: cafe,
     onUse: async () => {

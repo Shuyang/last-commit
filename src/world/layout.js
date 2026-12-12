@@ -274,16 +274,6 @@ export function onPath(x, z) {
   return PATHS.some((p) => Math.abs(x - p.x) < p.w / 2 && Math.abs(z - p.z) < p.d / 2)
 }
 
-// Fe's Kitchen, the B22 front door (ch2 2-2b, script 12-12). B22's entrance faces west: the glass
-// front of its atrium is at x = 7. The patio table is StreetPropsFable PATIO. Visuals thread: build the
-// pet-of-the-year board case, the six meal boxes on the table and the reserved card inside to these.
-export const CAFE = {
-  door: [6.95, 1.2, -14], // the locked glass pair
-  card: [6.95, 1.15, -15.9], // the window table just inside, seen through the glass
-  board: [6.9, 1.45, -17.6], // glass case on the atrium front, north of the door, facing west
-  table: [5.0, 0.78, -20.3], // the patio table with the six departure-meal boxes
-}
-
 // Doors into the interiors (outside positions).
 // A trail of solar garden lights left by the previous ranger: plaza -> old lot -> RV.
 // They glow at dusk and at night so the way home can be found in the dark.

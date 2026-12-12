@@ -17,7 +17,7 @@ import { OLD_ART } from './PosterArt.jsx'
 import { RoofSolar } from './RVSolarFable.jsx'
 import { PINE_CARVED } from './vegetation.js'
 import { heightAt } from './terrain.js'
-import { CAFE, DINO } from './layout.js'
+import { DINO } from './layout.js'
 import { FallenLampBody, GateFable } from './StreetPropsFable.jsx'
 
 // World pieces the story needs: the south gate and its shuttle, AP boxes on the lamp
@@ -555,27 +555,7 @@ export function StoryProps() {
       <NorthBench />
       {!OLD_ART && <PlazaScreen />}
       <StoryFox />
-      <CafePlaceholders />
     </>
-  )
-}
-
-// ch2 2-2b PLACEHOLDERS until the visuals thread builds the real ones (it sets
-// globalThis.__lcCafeBuilt or deletes this): the pet board's glass case on the B22 atrium front, and
-// the six meal boxes stacked on the patio table with a rock on top.
-function CafePlaceholders() {
-  if (globalThis.__lcCafeBuilt) return null
-  const [bx, by, bz] = CAFE.board
-  const [tx, ty, tz] = CAFE.table
-  return (
-    <group>
-      <B p={[bx - 0.02, by, bz]} s={[0.08, 1.0, 1.3]} c="#5a4430" />
-      <B p={[bx - 0.07, by, bz]} s={[0.02, 0.86, 1.16]} c="#b48a5c" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <B key={i} p={[tx, ty + 0.03 + i * 0.07, tz]} s={[0.26, 0.065, 0.2]} c={i % 2 ? '#e9e4d6' : '#ded8c8'} rot={[0, (i % 3) * 0.06, 0]} />
-      ))}
-      <B p={[tx, ty + 0.47, tz]} s={[0.14, 0.08, 0.12]} c="#8a857a" rot={[0, 0.4, 0]} />
-    </group>
   )
 }
 
