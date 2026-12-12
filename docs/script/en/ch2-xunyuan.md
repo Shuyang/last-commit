@@ -64,6 +64,114 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 
 ---
 
+## 2-2b Outside Fe's Kitchen
+
+【可交互：露台桌】
+> Six meal boxes, stacked neatly, with a rock on top. Bleached white by the sun.
+> Same boxes as the supply crate that lands outside the RV every day.
+> You can still read the inside of the top lid: `DEPARTURE MEAL · 1 of 1 · Chicken`
+
+【可交互：玻璃门】
+> Locked. Dark inside. Every chair is upside down on a table.
+> Except one table by the window. Six chairs on the floor, set out properly. One of them has a cushion on it.
+> There's a card standing in the middle of the table.
+
+【可交互：凑近玻璃看卡片】
+
+```
+RESERVED
+for Human Compatibility Engineering Team
+Wed Aug 29 · 12:00
+Launch Celebration Lunch · table for 6
+no chicken. please.
+                    —A
+```
+
+> The sign at the south gate says the last workday was August 28.
+
+【可交互：门边的公告栏】
+
+```
+FE'S KITCHEN · PET OF THE YEAR 2031
+one sticker = one vote. no agents.
+
+1  "D." · dinosaur (backend) · entered by Asha R.          214
+   house-trained. mostly.
+2  Adobo · cat · Fe                                         61
+   (pencil) recount requested —Fe
+3  Latency · snail · Kenji W.                               58
+   still arriving.
+4  Panic · alpaca · Lan S.                                  47
+   lives in Half Moon Bay. does not commute.
+5  Echo · parrot · Mehmet Y.                                38
+   voted for himself. loudly.
+6  Mop · dog · Julian M.                                    22
+   knows everyone's name.
+7  Dimitri · turtle · Dimitri V.                            11
+```
+
+> The first-place photo is gone. Four pushpins and a square of paler cork.
+
+```
+<yaox> there's a pet contest by the cafeteria door. first place is named D.
+<dimitri> ...
+<dimitri> that's not a pet
+<yaox> species says dinosaur (backend)
+<dimitri> a coworker entered me. didn't ask
+<dimitri> by the time I found out it had two hundred votes
+<yaox> your photo's gone
+<dimitri> yeah
+<dimitri> somebody took it, I guess
+<yaox> your own entry's a turtle. last place. it's also named Dimitri
+<dimitri> I'm bad at names. eleven votes, and one of them was mine
+<yaox> is it still around
+<dimitri> yes. it'll outlive me
+<yaox> the person who entered you is Asha R.
+<dimitri> coworker. frontend
+<yaox> where is she now
+<dimitri> ...
+<dimitri> a long way off
+<dimitri> I don't know if they still eat chicken over there
+```
+
+> [A] the six meal boxes on the table
+> [B] there's a table reserved inside
+
+**[A]**
+```
+<yaox> six meal boxes stacked on the table out front. same as my supply crate
+<dimitri> same ones. those were the first batch
+<dimitri> came by drone. also chicken
+<yaox> who ate them
+<dimitri> six people
+<dimitri> somebody ate mine. she said I wasn't going to get it down anyway
+```
+
+**[B]**
+```
+<yaox> there's a table reserved by the window. august 29, noon, six people
+<yaox> reserved for Human Compatibility Engineering
+<dimitri> my team
+<dimitri> we kept things compatible with humans
+<dimitri> by the end the only humans left to be compatible with were us
+<yaox> but the sign at the gate says the last workday was the 28th
+<dimitri> the sign went up later
+<dimitri> when she booked it, it was still the 29th
+<yaox> and then
+<dimitri> never happened
+```
+
+**（回到主线）**
+```
+<dimitri> is the door still locked
+<yaox> locked
+<dimitri> good
+<dimitri> then the table's still reserved
+<dimitri> go see the dinosaur. the courtyard's right there
+```
+
+---
+
 ## 2-3 The dinosaur · Old Dan
 
 【可交互：看骨架】
@@ -73,7 +181,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 > The hat says `HAPPY LAUNCH DAY`. No telling which launch.
 
 【可交互：看火烈鸟】
-> Plastic flamingos. One has `PROPERTY OF QA` written on its neck in marker.
+> Plastic flamingos. One has `PROPERTY OF HCE` written on its neck in marker.
 
 【可交互：扶起倒下的火烈鸟】
 > Yao pushes it back into the grass. It won't stand up straight. It leans.
@@ -257,6 +365,7 @@ Tom "Tommy" Brandt
 > You could pry the cover off and get at the wiring, but that won't help here: it needs a badge with access.
 
 ```
+HUMAN COMPATIBILITY ENGINEERING
 HUMAN ESCALATION · 2035
 primary: oncall-agent · humans paged only if it gives up
 

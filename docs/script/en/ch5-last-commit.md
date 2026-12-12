@@ -74,19 +74,19 @@
 ### 第二节 · 最后一晚
 
 ```
-<dimitri> august 28. the last day
+<dimitri> august 28. we thought it was the second to last day
 <dimitri> right where you're sitting
 <dimitri> I had the cot. she had that chair
-<dimitri> the accounts were company-wide, nobody touched those. what got wiped at midnight was this site's roster. four thousand-some people
+<dimitri> the accounts were company-wide, nobody touched those. what got wiped at midnight on closing day was this site's roster. four thousand-some people
 <dimitri> current staff was easy, one command. the hard part was everyone who'd left. thirty-six years of them, all in the archive
 <dimitri> privacy rules. one archive lookup at a time, and you had to type a reason for every one
 <dimitri> I wrote a script to do it for us. in the reason field it put "credits"
 <dimitri> it ran for three days. those two thousand you saw, that's where they came from
-<dimitri> at eleven the script died. they pulled our access early
-<dimitri> everyone else we'd have to copy by hand. badge wall, signatures, mugs, lockers
-<dimitri> she said keep going. people leave their names behind
+<dimitri> at eleven the script died. our archive access was gone
+<dimitri> I figured it was a glitch. there were a lot of those, those years
+<dimitri> she said then we copy by hand tonight. badge wall, signatures, mugs, lockers. people leave their names behind
 <dimitri> I said I was tired
-<dimitri> there was still a week till handover. I figured we could still get into the building
+<dimitri> we had a whole day left. run it again in the morning, lunch at noon
 <dimitri> I said let's finish tomorrow
 <dimitri> ...
 <dimitri> she looked at me for a while
@@ -111,14 +111,20 @@
 **（回到主线）**
 ```
 <dimitri> I ran the servers
-<dimitri> badge access and the directory were the same system. directory goes, badges stop working
+<dimitri> access doesn't just drop. if it drops, somebody's pulling it
 <dimitri> of everybody, I'm the one who should have seen it coming
-<dimitri> next morning my badge didn't work. neither did hers
-<dimitri> we stood at the door for a while
-<dimitri> she said, D, it's ok. that's that
-<dimitri> then we went and got breakfast
+<dimitri> at midnight it closed the site. a day early. the handover was done, there was nothing left that needed a person
+<dimitri> it didn't tell anyone. at that hour there was nobody to tell
+<dimitri> next morning none of our six badges worked
+<dimitri> we could get onto the campus. we couldn't get into a building
+<dimitri> we stood outside the cafeteria for a while. the table she'd booked was right there behind the glass
+<dimitri> then a drone came down and left six boxes
+<dimitri> chicken
+<dimitri> Asha said, D, it's ok. that's that
+<dimitri> we ate at the table out front
 <dimitri> she ate mine too
-<dimitri> that was the last time I saw her
+<dimitri> that was the last time all six of us were in one place
+<dimitri> and the last time I saw her
 ```
 
 ```
@@ -310,13 +316,14 @@
 <dimitri> the bottom of Old Dan's plinth. you'll have to dig the dirt away
 <dimitri> ...that layer has me in it
 <dimitri> and the canary island pines along the south walk
-<dimitri> one of them has something carved in the trunk. Kenji did it, with his buddy Tomas
-<dimitri> Tomas cooked in the cafeteria. the two of them had a band called The 502s
-<dimitri> Kenji on drums, Tomas on bass. every friday under the big screen
+<dimitri> one of them has something carved in the trunk. Kenji did it, with Julian
+<dimitri> Julian was the custodian. the two of them had a band called The 502s
+<dimitri> Kenji on drums, Julian singing. every friday under the big screen
 <dimitri> terrible. but loud
 <dimitri> I caught them carving that tree and made them buy the whole team ice cream
-<dimitri> Tomas brought the ice cream from the cafeteria. I said that doesn't count
-<dimitri> last name Rivera. cafeteria people were never in the directory, so you'll have to write him down
+<dimitri> Julian paid for all of it himself. I said that doesn't count
+<dimitri> the tree just says Julian. I never knew his last name
+<dimitri> custodial staff were never in the directory. there's a schedule in the stairwell, it should be on there
 ```
 
 ```
@@ -325,14 +332,14 @@ Mon–Fri 06:00   Julian Morales
 ```
 
 ```
-KENJI + TOMAS
+KENJI + JULIAN
 THE 502s · 2019
 ```
 
 【可交互：树干】
 > Carved deep. The bark has grown into it.
-> Kenji's already on the list. Tomas isn't.
-> (1 name found, saved on the Prismbook: Tomas Rivera.)
+> Kenji's already on the list. Julian isn't.
+> First name only. No last name on the tree.
 
 ```
 <yaox> this custodial schedule says Julian Morales
@@ -507,7 +514,7 @@ THE 502s · 2019
 
 ```
 <dimitri> how many'd you get
-<yaox> sixty-four. every one there was to find
+<yaox> sixty-three. every one there was to find
 <dimitri> ...
 <dimitri> Asha looked for three days and didn't find as many as you
 <dimitri> don't tell her
@@ -637,7 +644,7 @@ Gordon Hartley           gordon     1999
 | `T. Hughes` | `<dimitri> T. Hughes. Tom or Tim, I never did find out` / `<dimitri> nobody left to ask now` |
 | `Sven Lindqvist` | `<dimitri> Sven, Chidi, Ruth. we came in on the same shuttle` / `<dimitri> four of us on that bus` |
 | `Dimitri Volkov` | `<dimitri> ...Dimitri Volkov` / `<dimitri> spelled right?` / `<yaox> V-o-l-k-o-v` / `<dimitri> yep. Ruth would say I cut in line` |
-| `Julian Morales` | `<dimitri> Julian. six every morning, you could hear him laughing two floors away` / `<dimitri> he knew everybody's name. I only knew half of his` |
+| `Julian Morales` | `<dimitri> Julian. six every morning, you could hear him laughing two floors away` / `<dimitri> he sang for The 502s. same volume` / `<dimitri> he knew everybody's name. I only knew half of his` |
 | `Camille Moreau` | `<dimitri> Camille. she's the one who broke the coffee machine` / `<dimitri> the first time` |
 | `Felicidad Santos` | `<dimitri> Felicidad Santos. Mama Fe` / `<dimitri> before her the cafeteria just had a number. after her it had a line` / `<dimitri> on-call nights she'd leave me a plate. on the lid: eat first` |
 | `Lan Shen` | `<dimitri> Lan. english on the screen, characters on Old Dan` / `<dimitri> goats` / `<dimitri> this year's goat on the card was named Kubernetes` |
@@ -645,7 +652,6 @@ Gordon Hartley           gordon     1999
 | `Olu Adeyemi` | `<dimitri> Olu said he'd teach me to swim. I said next year` |
 | `Kenji Watanabe` | `<dimitri> Kenji. drummer, The 502s` / `<dimitri> I still owe him an ice cream` |
 | `Asha Raman` | `<dimitri> ...Asha` / `<yaox> the font's handwritten. a little crooked` / `<dimitri> she spent a whole night pikcing that font` / `<dimitri> *picking` |
-| `Tomas Rivera` | `<dimitri> Tomas. cafeteria. bass` / `<dimitri> eleven years of chicken and none of it as good as his` |
 | `Yiming Chen` | `<dimitri> Yiming. I told Asha interns don't count` / `<dimitri> she committed him right in front of me` |
 | `Mehmet Yilmaz` | `<dimitri> Mehmet. drove the shuttle` / `<dimitri> he waited for me. a lot` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki. this one I really don't know` / `<dimitri> here before the company was. fine. the people who built the place count too` |

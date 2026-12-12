@@ -489,7 +489,7 @@ function CarvedPine() {
     for (const [dx, col] of [[3, 'rgba(20,12,8,0.9)'], [-1, 'rgba(20,12,8,0.55)'], [0, 'rgba(244,228,188,1)']]) {
       g.fillStyle = col
       g.font = 'bold 46px Georgia, serif'
-      g.fillText('KENJI + TOMAS', 256 + dx, 170 + dx)
+      g.fillText('KENJI + JULIAN', 256 + dx, 170 + dx)
       g.font = 'bold 44px Georgia, serif'
       g.fillText('THE 502s · 2019', 256 + dx, 250 + dx)
     }

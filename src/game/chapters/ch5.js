@@ -44,7 +44,7 @@ export default async function chapter5() {
       if (!G().flags.vimReady) return out(`"${file}" [readonly]  —— 许遥还没想好要往里写什么。先去把剩下的名字找齐。`)
       if (file === 'humans.txt') {
         out('"humans.txt" 2,013L')
-        out('  # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
+        out('  # TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find')
         if (didNames || G().repo?.edited) return out('（已经改过了。）')
         const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name)).map((n) => n.name)
         const k = await termChoose(null, [`插入笔记本里的名字（找到 ${foundCount()} 个，其中 ${names.length} 个不在名单上；Dimitri 另外说）`, ':q'])
@@ -255,8 +255,8 @@ export default async function chapter5() {
       G().flag('chat514d')
     }))
     const gotPine = (async () => {
-      // Kenji + Tomas, The 502s (script 12-06): done once Tomas Rivera is in the notebook
-      if (G().names.some((n) => n.name === 'Tomas Rivera')) return look.done(L[2])
+      // Kenji + Julian, The 502s (script 12-12): the carving gives no name; done once it has been read
+      if (G().flags.pineSeen) return look.done(L[2])
       await waitUse('pine', '看树干上刻的字', { replace: true })
       await popup(pineText())
       readPine()

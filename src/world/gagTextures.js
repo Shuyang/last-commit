@@ -811,7 +811,7 @@ export const GAGS = {
   },
 
   // B23 stairwell: the custodial rota, a sun-faded printout in a plastic sleeve
-  // Kenji's band with Tomas the cafeteria cook; a sun-bleached gig flyer on the plaza screen's east leg
+  // Kenji's band with Julian the custodian; a sun-bleached gig flyer on the plaza screen's east leg
   gig502() {
     const [c, g] = sheet(420, 600, '#e9d9b4')
     g.fillStyle = '#c9503c'

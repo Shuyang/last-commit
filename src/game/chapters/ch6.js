@@ -75,7 +75,6 @@ const HOLDS = [
   [/^Gordon Hartley/, 3.5],
   [/^Dimitri Volkov/, 7, true],
   [/^Julian Morales/, 3.5, true],
-  [/^Tomas Rivera/, 3.5, true],
   [/^Lan Shen/, 3], [/^Olu Adeyemi/, 3], [/^Kenji Watanabe/, 3],
   [/^Shuyang Lin/, 2.5],
   [/^Asha Raman/, 5, true],

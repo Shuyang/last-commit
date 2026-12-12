@@ -139,7 +139,7 @@ Asha Raman               asha       2016
 ...
 (about 2,000 lines)
 ...
-# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find
+# TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find
 #       badge wall, signatures, mugs, lockers. people leave their names behind
 #       -- A, 08/28 22:10
 
@@ -332,9 +332,18 @@ $ cat campus-watch.log
 ```
 
 ```
-[2035-08-27 10:47] * olu has quit (gone swimming. actually going)
-[2035-08-27 18:30] * lans has quit (the goats are waiting)
-[2035-08-28 09:02] * kwatanabe has quit (see you, space cowboy)
+[2035-08-28 17:52] <asha> tomorrow, noon, Fe's Kitchen, the table by the window. it's booked
+[2035-08-28 17:52] <asha> I told the cafeteria agent no chicken tomorrow
+[2035-08-28 17:53] <kwatanabe> what did it say
+[2035-08-28 17:53] <asha> it said "noted"
+[2035-08-28 17:53] <olu> and the launch?
+[2035-08-28 17:54] <asha> morning. D's script finishes tonight
+[2035-08-28 17:54] <dimitri> tomorrow morning
+[2035-08-28 17:54] <asha> tonight
+[2035-08-28 18:10] * olu has quit (gone swimming. actually going)
+[2035-08-28 18:30] * lans has quit (the alpaca is waiting)
+[2035-08-28 18:41] * yimingc has quit (see you tomorrow!)
+[2035-08-28 19:02] * kwatanabe has quit (see you, space cowboy)
 ```
 
 ```
@@ -343,7 +352,11 @@ $ cat campus-watch.log
 [2035-08-28 22:58] <asha> bringing water
 [2035-08-28 23:43] * asha has quit (fine. see you tomorrow)
 [2035-08-28 23:58] * dimitri has quit (Connection reset by peer)
+[2035-08-29 00:00] <offboarding-agent> Handover verified complete, 24 hours ahead of schedule.
+[2035-08-29 00:00] <offboarding-agent> The remaining schedule contains no tasks that require a human.
+[2035-08-29 00:00] <offboarding-agent> The site is now closed. Thank you, everyone.
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved
+[2035-08-29 07:31] <offboarding-agent> 6 former employees detected outside B22. Departure meals dispatched ×6 (chicken).
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch

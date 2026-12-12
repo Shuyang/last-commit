@@ -63,7 +63,7 @@ const FIXED = [
 ]
 // people found by hand around the campus who are NOT in the directory export: no generated row
 // may look like them (a generated "Tina Hughes" would swallow "T. Hughes")
-export const HAND_YEARS = { 'Julian Morales': 2004, 'Marisol Vega': 2003, 'T. Hughes': 2003, 'Tomas Rivera': 2019, 'Ian C.': 2046 }
+export const HAND_YEARS = { 'Julian Morales': 2004, 'Marisol Vega': 2003, 'T. Hughes': 2003, 'Ian C.': 2046 }
 export const handRow = (n) => humanRow(n, '', HAND_YEARS[n] ?? '')
 const HAND_FAMILIES = new Set(['Morales', 'Vega', 'Hughes', 'Al-Sayed', 'Brandt', 'Rivera'])
 let humansCache = null
@@ -173,7 +173,7 @@ export function humansBody() {
   return humansCache
 }
 const HEADER = ['# humans.txt', '# Logoog Bayside Campus · Mountain Park, CA · 1999 – 2035', '# everyone who ever worked here', '# in order of start date', '']
-const TODO = ['', '# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find', '#       badge wall, signatures, mugs, lockers. people leave their names behind', '#       -- A, 08/28 22:10', '# TODO: me  —A']
+const TODO = ['', '# TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find', '#       badge wall, signatures, mugs, lockers. people leave their names behind', '#       -- A, 08/28 22:10', '# TODO: me  —A']
 
 // Is a name from the notebook already a row of the directory export? Matches the given name and
 // the family name, either one may be an initial ("Kenji W.", "T. Hughes"); a nickname in quotes
@@ -335,7 +335,7 @@ export function diffLines() {
       o.push('+' + humanRow('Yao Xu', G().nick, 2046))
     }
     o.push('@@ -2004,6 +2006,' + (6 + (r.added || []).length) + ' @@')
-    o.push(' # TODO: everyone else. directory gets wiped at midnight. write down whoever we can find')
+    o.push(' # TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find')
     for (const a of r.added || []) o.push(`+${handRow(a)}`)
     if (r.todo === 'asha') o.push('-# TODO: me  —A', "+# Asha's already up there. she always was")
     else if (r.todo === 'delete') o.push('-# TODO: me  —A')

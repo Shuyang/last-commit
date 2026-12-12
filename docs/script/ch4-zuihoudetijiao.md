@@ -224,7 +224,7 @@ Asha Raman               asha       2016
 ...
 （约 2,000 行）
 ...
-# TODO: everyone else. directory gets wiped at midnight. write down whoever we can find
+# TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find
 #       badge wall, signatures, mugs, lockers. people leave their names behind
 #       -- A, 08/28 22:10
 
@@ -456,9 +456,18 @@ $ cat campus-watch.log
 ```
 
 ```
-[2035-08-27 10:47] * olu has quit (去游泳了。真的去了)
-[2035-08-27 18:30] * lans has quit (山羊在等我)
-[2035-08-28 09:02] * kwatanabe has quit (see you, space cowboy)
+[2035-08-28 17:52] <asha> 明天十二点，Fe's Kitchen，靠窗那张。我订了
+[2035-08-28 17:52] <asha> 我跟食堂 agent 说了，明天不要鸡肉
+[2035-08-28 17:53] <kwatanabe> 它怎么说
+[2035-08-28 17:53] <asha> 它说 noted
+[2035-08-28 17:53] <olu> 那上线呢
+[2035-08-28 17:54] <asha> 上午。D 的脚本今晚跑完
+[2035-08-28 17:54] <dimitri> 明早
+[2035-08-28 17:54] <asha> 今晚
+[2035-08-28 18:10] * olu has quit (去游泳了。真的去了)
+[2035-08-28 18:30] * lans has quit (羊驼在等我)
+[2035-08-28 18:41] * yimingc has quit (明天见！)
+[2035-08-28 19:02] * kwatanabe has quit (see you, space cowboy)
 ```
 
 ```
@@ -467,7 +476,11 @@ $ cat campus-watch.log
 [2035-08-28 22:58] <asha> 带的是水
 [2035-08-28 23:43] * asha has quit (好吧。明天见)
 [2035-08-28 23:58] * dimitri has quit (Connection reset by peer)
+[2035-08-29 00:00] <offboarding-agent> 交接已验证完成，比计划提前 24 小时
+[2035-08-29 00:00] <offboarding-agent> 剩余日程中没有需要人完成的事项
+[2035-08-29 00:00] <offboarding-agent> 园区即刻关闭。感谢各位
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved
+[2035-08-29 07:31] <offboarding-agent> 检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
@@ -482,8 +495,9 @@ $ cat campus-watch.log
 （注意几件事，剧本不让许遥说出来：
 1. `明天见` 是 Asha 十一年前在这个频道里的最后一句话。老季每晚对许遥说的"明天见"，是她的。
 2. 两人在地下室的最后一个小时（22:58–23:43）没有在 IRC 上说话：他们就坐在一起。那一小时发生了什么，只有第五章老季能讲。
-3. 零点那一行，是 AI 按规定删除目录的记录。一行，礼貌，准时。
-4. 中间空了八年。）
+3. 零点那几行：所有人都以为关园是 29 号的零点，午饭和上线都排在 29 号白天。agent 把交接提前做完了，就提前一天关了园，没有通知任何人。频道里一个人都没有，它还是说了谢谢。07:31 那一行对上第二章食堂门口的六个餐盒。
+4. 28 号傍晚大家是照常下班的，都以为明天还来。Yiming 的下线留言也是"明天见"。
+5. 中间空了八年。）
 
 ---
 

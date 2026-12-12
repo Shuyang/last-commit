@@ -40,9 +40,9 @@ export function exitRoom(where) {
 export function pineText() {
   return ['树干上刻着字：', ...block('5-14a', 1).split('\n'), '', ...examine('5-14a', '树干')]
 }
-// the pine adds Tomas Rivera, Kenji's friend from The 502s (script 12-06)
+// the pine is Kenji + Julian, The 502s (script 12-12): first name only, so no name is recorded here;
+// Julian's family name is on the custodial sheet
 export function readPine() {
-  gain(['Tomas Rivera'], '加那利松')
   G().flag('pineSeen')
 }
 

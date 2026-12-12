@@ -97,19 +97,19 @@
 ### 第二节 · 最后一晚
 
 ```
-<dimitri> 8 月 28 号。最后一天
+<dimitri> 8 月 28 号。我们以为是倒数第二天
 <dimitri> 就在你现在坐的地方
 <dimitri> 我坐折叠床，她坐那把椅子
-<dimitri> 账号是全公司的，那个不动。零点要删的是这个园区的名册，四千多个人
+<dimitri> 账号是全公司的，那个不动。关园那天零点要删的是这个园区的名册，四千多个人
 <dimitri> 在职的好办，一条命令。难的是走了的，三十六年，都在归档里
 <dimitri> 隐私规定，归档一次只能查一个，每次要填理由
 <dimitri> 我写了个脚本替我们填。理由那一栏写的是 credits
 <dimitri> 跑了三天。你看到的那两千个，就是这么出来的
-<dimitri> 十一点，脚本挂了。权限被提前收走了
-<dimitri> 剩下的人只能手抄。工牌墙，签名，杯子，柜子
-<dimitri> 她说，继续。人会留下名字的
+<dimitri> 十一点，脚本挂了。归档的权限没了
+<dimitri> 我以为是故障。那几年这种事常有
+<dimitri> 她说，那今晚手抄。工牌墙，签名，杯子，柜子。人会留下名字的
 <dimitri> 我说我累了
-<dimitri> 交接还有一个星期。我以为楼还进得来
+<dimitri> 还有一整天。上午接着跑，中午吃饭
 <dimitri> 我说明天再弄
 <dimitri> ……
 <dimitri> 她看了我一会儿
@@ -134,14 +134,20 @@
 **（回到主线）**
 ```
 <dimitri> 我是管 server 的
-<dimitri> 门禁和目录是同一个系统。目录删了，卡就刷不开
+<dimitri> 权限不会自己掉。掉了，就是有人在收
 <dimitri> 所有人里，最该想到的就是我
-<dimitri> 第二天早上，我的卡刷不开。她的也刷不开
-<dimitri> 我们在门口站了一会儿
-<dimitri> 她说，D，没事，就这样吧
-<dimitri> 然后我们去吃了早饭
+<dimitri> 零点，它把园关了。提前了一天。交接做完了，没有需要人的事了
+<dimitri> 它没有告诉谁。那个钟点也没有谁可以告诉
+<dimitri> 第二天早上，六个人的卡都刷不开
+<dimitri> 园区进得来，楼进不去
+<dimitri> 我们在食堂门口站了一会儿。订的那张桌子就在玻璃后面
+<dimitri> 然后一架无人机落下来，放了六个盒子
+<dimitri> 鸡肉
+<dimitri> Asha 说，D，没事，就这样吧
+<dimitri> 我们就在门口那张桌子上吃了
 <dimitri> 她把我那份也吃了
-<dimitri> 那是我们最后一次见面
+<dimitri> 那是我们六个人最后一次凑齐
+<dimitri> 也是我最后一次见到她
 ```
 
 （停 3 秒。）
@@ -361,13 +367,14 @@
 <dimitri> 老丹台座最底下。要把土扒开
 <dimitri> ……那一层有我
 <dimitri> 还有，南边步道那几棵加那利松
-<dimitri> 有一棵树干上刻着字。Kenji 刻的，和他朋友 Tomas
-<dimitri> Tomas 是食堂的厨师。他俩组了个乐队，叫 The 502s
-<dimitri> Kenji 打鼓，Tomas 弹 bass。每个星期五在大屏底下演
+<dimitri> 有一棵树干上刻着字。Kenji 刻的，和 Julian
+<dimitri> Julian 是保洁的。他俩组了个乐队，叫 The 502s
+<dimitri> Kenji 打鼓，Julian 唱。每个星期五在大屏底下演
 <dimitri> 难听。但是很响
 <dimitri> 刻树被我抓到了，罚他俩请全组吃冰淇淋
-<dimitri> 冰淇淋是 Tomas 从食堂拿的。我说这不算
-<dimitri> 他姓 Rivera。食堂的人目录里没有，得你抄下来
+<dimitri> 冰淇淋是 Julian 一个人买的。我说这不算
+<dimitri> 树上只刻了 Julian。他姓什么我不知道
+<dimitri> 保洁的人目录里没有。楼梯间有张排班表，上面应该有
 ```
 
 三处，顺序随意，路上先碰到哪个算哪个：
@@ -383,16 +390,16 @@ Mon–Fri 06:00   Julian Morales
 - **加那利松上的刻字**：
 
 ```
-KENJI + TOMAS
+KENJI + JULIAN
 THE 502s · 2019
 ```
 
 【可交互：树干】
 > 刻得很深，已经长进树皮里了。
-> Kenji 已经在名单上了。Tomas 不在。
-> （得到 1 个名字，记在 Prismbook 里了：Tomas Rivera。）
+> Kenji 已经在名单上了。Julian 不在。
+> 树上只有名，没有姓。
 
-（502 是 Bad Gateway。Tomas Rivera 是食堂的厨师，不在公司目录里，所以是手抄的名字：没有用户名，年份 2019。这棵树给名单一个新名字，也让鼓槌的主人在办公室以外多活了一下。）
+（502 是 Bad Gateway。Julian 就是保洁的 Julian Morales，不在公司目录里。树上只有他的名，这里不记名字；姓要到楼梯间的保洁排班表上才有，名字是在那里抄到的。这棵树让鼓槌的主人在办公室以外多活了一下，也让"原来他姓 Morales"那一句更重：连一起组乐队的 Kenji 都只刻了 Julian。）
 
 【在保洁排班表旁重新查看后开盖】（即使之前抄过，也要在第五章回到表旁再看一次。读完排班表就地开盖，许遥发送名字后他才回应；不在地下室或离开现场后补播。）
 
@@ -594,7 +601,7 @@ THE 502s · 2019
 <dimitri> 够了。本来就不会全
 ```
 
-【30 到 63 个】
+【30 到 62 个】
 ```
 <dimitri> 你抄了多少个
 <yaox> （N 个）
@@ -602,10 +609,10 @@ THE 502s · 2019
 <dimitri> 你走的路比我三十一年走的还多
 ```
 
-【64 个，全找到】
+【63 个，全找到】
 ```
 <dimitri> 你抄了多少个
-<yaox> 六十四个。能找到的都在这儿了
+<yaox> 六十三个。能找到的都在这儿了
 <dimitri> ……
 <dimitri> Asha 找了三天，没你找得多
 <dimitri> 别告诉她
@@ -800,7 +807,7 @@ Gordon Hartley           gordon     1999
 | `T. Hughes` | `<dimitri> T. Hughes。Tom 还是 Tim，我一直没弄清` / `<dimitri> 现在也没处问了` |
 | `Sven Lindqvist` | `<dimitri> Sven，Chidi，Ruth。同一辆班车来的` / `<dimitri> 车上四个人` |
 | `Dimitri Volkov` | `<dimitri> ……Dimitri Volkov` / `<dimitri> 拼对了吗` / `<yaox> V-o-l-k-o-v` / `<dimitri> 对。Ruth 要说我插队了` |
-| `Julian Morales` | `<dimitri> Julian。每天早上六点，隔着两层楼都听得到他笑` / `<dimitri> 他记得所有人的名字。我只记得他半个` |
+| `Julian Morales` | `<dimitri> Julian。每天早上六点，隔着两层楼都听得到他笑` / `<dimitri> The 502s 是他唱的。唱歌也是这个音量` / `<dimitri> 他记得所有人的名字。我只记得他半个` |
 | `Camille Moreau` | `<dimitri> Camille。咖啡机是她弄坏的` / `<dimitri> 第一次` |
 | `Felicidad Santos` | `<dimitri> Felicidad Santos。Mama Fe` / `<dimitri> 她来以前食堂只有个编号。她来了才有人排队` / `<dimitri> on-call 的晚上她给我留一份。盒盖上写：eat first` |
 | `Lan Shen` | `<dimitri> Lan。屏上是英文，老丹背后是汉字` / `<dimitri> 山羊` / `<dimitri> 今年贺卡上那只叫 Kubernetes` |
@@ -808,7 +815,6 @@ Gordon Hartley           gordon     1999
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
 | `Kenji Watanabe` | `<dimitri> Kenji。The 502s 的鼓手` / `<dimitri> 我还欠他一个冰淇淋` |
 | `Asha Raman` | `<dimitri> ……Asha` / `<yaox> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
-| `Tomas Rivera` | `<dimitri> Tomas。食堂的，弹 bass 的` / `<dimitri> 这十一年的鸡肉都没他做的好吃` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Asha 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
 | `Mehmet Yilmaz` | `<dimitri> Mehmet。开班车的` / `<dimitri> 他等过我。很多次` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki。这个我真不认识` / `<dimitri> 比公司来得还早。行，盖楼的也算` |
@@ -890,6 +896,7 @@ still here.
 | 内容 | 来自 |
 | --- | --- |
 | "我讲日志里没有的" | 第四章 4-9 campus-watch.log |
+| 提前一天；门口的六个餐盒；订了没吃成的午饭 | 第二章 2-2b；第四章日志零点和 07:31 那几行 |
 | 那把调得很低的椅子 | 第三章合影："看得出谁高谁矮" |
 | 楼梯口的星星 | 第三、四章的烟；第二章 2-8 同一个位置 |
 | "等了十一年，没有好" | 第三章"大部分时候，等一等就好了" |

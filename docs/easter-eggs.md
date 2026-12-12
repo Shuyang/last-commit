@@ -34,7 +34,7 @@
 | 遗址牌 | `LOGOOG BAYSIDE CAMPUS HISTORIC SITE · A-0291`，`Preserved as its people left it. Please do the same.` | 南门内 |
 | 访客告示 | `Agents do not count as escorts.` | 第一章门口 |
 | Geek Square | 广场的名字，从喷泉到大屏整片都是。大屏前的浅色混凝土地面上，用深灰色混凝土板铺出两行和广场一样宽的大字 `GEEK` / `SQUARE`，参考 Meta 园区 Hacker Square 地上的 HACK。大屏下的横幅：`GEEK SQUARE · TGIF · FRIDAYS 4:30 PM · BRING A HUMAN`。检修梯上的贴纸：`if it's too loud, tell Bao Tran. he won't fix it.` | B23 门口钢架 |
-| 火烈鸟 | 老丹周围的塑料火烈鸟，一只写着 `PROPERTY OF QA`，一只肚子底下写着 `adopted by Paloma Ferreira. his name is Kevin.` | 老丹的院子 |
+| 火烈鸟 | 老丹周围的塑料火烈鸟，一只写着 `PROPERTY OF HCE`（Human Compatibility Engineering，老季他们组），一只肚子底下写着 `adopted by Paloma Ferreira. his name is Kevin.` | 老丹的院子 |
 | 导览牌 | `CAMPUS TREE WALK`。紫薇那块是第四章的密码；红杉：`Planted in 1999 at knee height. Still growing. It is in no hurry.`；橡树：`Please do not park under it.`；加那利松：`Drops its cones without warning.` | 各种树下 |
 | 紫薇的铜牌 | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | 喷泉 |
 | 旅游海报 | `VISIT LOGOOG BAYSIDE CAMPUS` / `HUMAN RESERVE · HISTORIC SITE A-0291` / `See where people used to work.`，右下角有第一任巡护员 Marguerite Dubois 的签名 | RV 墙上 |
@@ -80,11 +80,11 @@
 
 | 人 | 留下的东西 |
 | --- | --- |
-| Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `山羊在等我`；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
+| Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `羊驼在等我`（2035 年她在 Half Moon Bay 养着一只叫 Panic 的羊驼；山羊是后来回云南的事）；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
 | Kenji Watanabe | 鼓槌；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
 | Rustam Karimov | 园区电工。B21 大厅配电箱门内侧 `tested 03/2034 — Rustam Karimov, electrical`；第二章路灯上的 AP 是他装的，盒盖里的条子 `if this is blinking, call Rustam. if Rustam is blinking, call Facilities`（Facilities 那时已经是 agent） |
 | Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，2008 年来掌勺，之前只叫 Café B22。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 2008`（可以抄到的名字，年份 2008；结尾老季："她来以前食堂只有个编号"）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
-| The 502s | Kenji 和食堂厨师 Tomas Rivera 的乐队（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + TOMAS` / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
+| The 502s | Kenji 和保洁 Julian Morales 的乐队（Kenji 打鼓，Julian 唱）（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + JULIAN`（树上只有名，不记名字；姓在保洁排班表上） / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |
 | Asha Raman | 见上面"Asha 的条子"；README；手写体是她挑了一个晚上的；`agent.autocommit = false` |
 | Yiming Chen | 关门前三天来的实习生，"想看看上班是什么样子"。值班表上铅笔写的 `+ shadow: Yiming ☺`；commit `a77e01b add Yiming. three days counts` |
@@ -110,7 +110,7 @@
 | `Sven，Chidi，Ruth` | 和老季同一辆班车来的，2004 年那一段四个人挨着；老季的名字加回去时就插在他们中间（"Ruth 要说我插队了"） |
 | 老季的错字 | "她条了一个晚上的字体" / "*挑" |
 | RV 的巡护员登记本 | 最后一行 `2046 ____________` 是留给许遥的，不能填 |
-| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `64 / 64 · everyone you could find` |
+| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `63 / 63 · everyone you could find` |
 | 其余的名字彩蛋 | 班车司机 Mehmet Yilmaz（`he waits for you. don't make him.`）、最后一晚还在巡逻的保安 Desmond Clarke（`last round 08/28/2035 23:40 — all quiet`）、认得出自己那辆公共单车的 Hana Kobayashi、来和桌子告别的 Odalys Perez、终于来还订书机的 Thabo Nkosi、`MOST LGTMs 2031` 的 Haoran Sun、欠全组一顿火锅的 Quang Huynh、星期五麻将的 Jiayi Tang……全部 50 个见 `names.md` |
 | 树木导览牌（美术线程 12-06） | Campus Tree Walk 七块小牌。Stop 1 紫薇（落叶盖着，第四章拨开）；其余：Coast Live Oak `Please do not park under it.`、Coast Redwood `Still growing. It is in no hurry.`、London Plane `A sycamore, more or less. Sheds its bark in plates. This is normal.`、Chinese Pistache `Turns red every November, whether or not anyone is looking.`、Olive `Facilities has stopped fighting it.`、Canary Island Pine `Drops its cones without warning.` |
 | 班车站牌、B24 奠基石等名字物件的位置 | `src/world/layout.js` 的 `EGG_SPOTS`；天桥上的 Ravi + Noor 改成掉在庭院步道上的一块红色踢脚板 |
@@ -118,3 +118,7 @@
 | 搬家纸箱（12-09） | 办公室里没人来取的白纸箱印着 `carryovan · moving humans out since 2031`，标签 `MOVE TO: TBD`，橙色贴纸 `0831`（关园日） |
 | 备用工牌 | 门边挂钩上 Minseo Kwon 的 SPARE BADGE 和 Yiming 的工牌同款，照片的位置是老丹 |
 | 蛋糕盒（12-09） | Olu 桌上的 `CONGRATS ON LAUNCH! Human Voices 1.0` 现在是系着棉线的蛋糕店纸盒，有自己的 E：盒子是空的，纸盘上剩一点碎屑 |
+| Human Compatibility Engineering（HCE） | 老季他们组的名字："负责让东西对人保持兼容。后来要兼容的只剩我们自己"。出现在食堂订位卡、on-call 值班表的抬头、火烈鸟（`PROPERTY OF HCE`）；老季在第二章 2-2b 说一次全称 | 第二章 2-2b、2-3、2-7 |
+| 订了没吃成的午饭 | Fe's Kitchen 靠窗那张桌子上 Asha 手写的订位卡：`RESERVED / for Human Compatibility Engineering Team / Wed Aug 29 · 12:00 / Launch Celebration Lunch · table for 6 / no chicken. please. —A`。日期比南门牌子上的 last workday 晚一天：所有人都以为 29 号才关园，agent 提前一天做完交接，零点就关了，没有通知谁。六把椅子里有一把垫着坐垫（Asha 最矮） | 第二章 2-2b（隔着玻璃看）；第四章日志；第五章 5-11 |
+| 离园餐 | 食堂门口露台桌上摞着六个晒白的餐盒，`DEPARTURE MEAL · 1 of 1 · Chicken`，和许遥的补给箱同一种（第一箱是 `Meal 1 of 1 · Chicken`）。日志 2035-08-29 07:31：`检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）`。Asha 前一天跟食堂 agent 说了不要鸡肉，它回了 noted | 第二章 2-2b；第四章日志 |
+| 宠物评选板 | 食堂门边公告栏 `FE'S KITCHEN · PET OF THE YEAR 2031`（Mama Fe 办的最后一届，她 2031 年离开，之后厨房归食堂 agent）。第一名 `"D."` · dinosaur (backend) · entered by Asha R.，214 票，照片不见了；Fe 的猫 Adobo 61（铅笔字 `recount requested —Fe`）；Kenji 的蜗牛 Latency 58（`still arriving.`）；Lan 的羊驼 Panic 47（`lives in Half Moon Bay. does not commute.`）；Mehmet 的鹦鹉 Echo 38（`voted for himself. loudly.`）；Julian 的狗 Mop 22（`knows everyone's name.`）；老季的乌龟也叫 Dimitri，11 票，照片无聊，没有一句话（"我不会起名字"）。六张照片可以点开 | 第二章 2-2b |
