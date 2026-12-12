@@ -3,6 +3,18 @@
 
 export const FLOOR_H = 3.3
 
+// Ch2 2-2b, the door of Fe's Kitchen (B22's entrance, on its west face at x = 7, looking -x).
+// World positions for the scene (FeKitchenFable.jsx builds it) and for the game's interactables.
+export const FE_KITCHEN = {
+  table: [5.0, 1.2, -20.3], // the patio table: six meal boxes under a rock (lid text art 'feMealLid')
+  crates: [[5.79, -20.09], [5.47, -19.63], [4.33, -19.83], [4.18, -20.37]], // upturned milk crates: with the two chairs, six seats
+  door: [6.75, 1.3, -14.0], // the locked glass doors
+  card: [8.45, 0.84, -14.55], // the RESERVED card on the window table, seen through the glass (art 'feReserved')
+  board: [6.8, 1.5, -17.05], // the notice case with the pet board (art 'fePetBoard'; photos 'fePetAdobo' 'fePetLatency' 'fePetPanic' 'fePetEcho' 'fePetMop' 'fePetDimitri')
+  sign: [6.8, 1.75, -10.95], // the Fe's Kitchen sign by the door
+  reader: [6.78, 1.15, -16.3], // the dark card reader
+}
+
 export const BUILDINGS = [
   { id: 'B21', x: -24, z: -8, w: 16, d: 28, floors: 3, label: 'B21' },
   { id: 'B22', x: 22, z: -14, w: 22, d: 16, floors: 4, label: 'B22' },
@@ -162,6 +174,8 @@ function propColliders() {
   // the chair still standing and the one on its back can be hopped; the fallen parasol cannot
   c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.86, -19.53, 0.3)), hop(post(4.1, -21.15, 0.35)))
   c.push(seg(5.2, -20.5, 5.9, -21.3, 0.15), seg(5.05, -21.5, 6.5, -20.6, 0.35))
+  // the four upturned milk crates round that table (FeKitchenFable, ch2 2-2b)
+  for (const [x, z] of FE_KITCHEN.crates) c.push(hop(post(x, z, 0.24)))
   // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)
   for (const [x0, z0, x1, z1, up] of [[-40, 40, -10, 46, 5], [38, -30, 44, 10, 9]]) {
     const len = Math.hypot(x1 - x0, z1 - z0)

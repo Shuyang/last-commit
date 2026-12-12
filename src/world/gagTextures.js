@@ -1438,3 +1438,6 @@ GAGS.eggParking = () => {
   t.anisotropy = 8
   return t
 }
+
+// shared with feTextures.js
+export { sheet, T, done, rng, SANS, SERIF, HAND, MONO }

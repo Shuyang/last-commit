@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { GAGS } from './gagTextures.js'
+import { FE_ARTS } from './feTextures.js'
 import { mulberry32 } from './random.js'
 
 // Hand-drawn (well, canvas-drawn) art for the things people left behind: the
@@ -439,8 +440,9 @@ const ART = {
     const rnd = mulberry32(18)
     fill(g, '#eadfbf', 0, 0, 420, 560)
     fill(g, RED, 0, 0, 420, 86)
-    text(g, 'HUMAN ESCALATION · 2035', 24, 46, { size: 27, weight: '800', color: CREAM })
-    text(g, 'primary: oncall-agent · humans paged only if it gives up', 24, 70, { size: 13, color: '#f6d8c8' })
+    text(g, 'HUMAN COMPATIBILITY ENGINEERING', 24, 38, { size: 14, weight: '800', color: '#f6d8c8' })
+    text(g, 'HUMAN ESCALATION · 2035', 24, 62, { size: 25, weight: '800', color: CREAM })
+    text(g, 'primary: oncall-agent · humans paged only if it gives up', 24, 79, { size: 12, color: '#f6d8c8' })
     const rows = [['08/03 – 08/09', 'Kenji W. / Lan S.'], ['08/10 – 08/16', 'Olu A. / Asha R.'], ['08/17 – 08/23', 'Lan S. / Kenji W.'], ['08/24 – 08/30', 'Dimitri V. / ']]
     rows.forEach(([d, n], i) => {
       const y = 152 + i * 84
@@ -1028,7 +1030,7 @@ function sticky(lines, { seed = 1, color = '#f3e27a', bleach = 0, size = 60, fon
 }
 
 // office wallpaper with jokes lives in its own file
-Object.assign(ART, GAGS)
+Object.assign(ART, GAGS, FE_ARTS)
 
 // The spare badge on the hook by the office door (name egg 43): the same card as Yiming's
 // (`badge`), but a loaner has no photo, it has the dinosaur (user 12-09).

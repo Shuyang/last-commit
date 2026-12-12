@@ -465,7 +465,7 @@ function BasementDoor() {
       <B p={[0.06, 1.1, 0]} s={[0.1, 2.2, 1.1]} c={open ? '#3a3f42' : '#7f8784'} />
       <B p={[0.12, 1.3, -0.8]} s={[0.04, 0.16, 0.1]} c="#222" />
       <B p={[0.145, 1.36, -0.8]} s={[0.01, 0.04, 0.06]} c={open ? '#3f6' : '#111'} e={open ? '#3f6' : null} />
-      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Asha R.', '08/17 – 08/23  Lan S. / Kenji W.', '08/24 – 08/30  Dimitri V. / Asha R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
+      <Paper p={[0.12, 1.55, 1.15]} rot={[0, Math.PI / 2, 0]} s={[0.42, 0.56]} art="oncall" lines={['HUMAN COMPATIBILITY ENGINEERING', 'HUMAN ESCALATION · 2035', '08/03 – 08/09  Kenji W. / Lan S.', '08/10 – 08/16  Olu A. / Asha R.', '08/17 – 08/23  Lan S. / Kenji W.', '08/24 – 08/30  Dimitri V. / Asha R.', '+ shadow: Yiming ☺']} opts={{ w: 320, h: 420, bg: '#e9dfbf', fg: '#444', size: 22 }} />
       <Paper p={[0.12, 2.0, 0]} rot={[0, Math.PI / 2, 0]} s={[0.8, 0.2]} art="basementSign" lines={['B23 · LEVEL B1 · SERVER ROOM · AUTHORIZED PERSONNEL ONLY']} opts={{ w: 512, h: 128, bg: '#c33', fg: '#fff', size: 34, align: 'center', pad: 40 }} />
     </group>
   )

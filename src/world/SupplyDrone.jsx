@@ -22,7 +22,7 @@ const g0 = () => heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1])
 const HOVER = 4.3 // body height over the ground while the box goes down
 const SPAN = 2.4 // wing tip to wing tip, m
 const K = SPAN / DRONE_SPAN
-const BOX = [0.46 * K * 1.3, 0.34 * K * 1.3, 0.56 * K * 1.3] // the stock parcel's shape (DroneFable loaded), a size up: a day's meal, w h d
+export const BOX = [0.46 * K * 1.3, 0.34 * K * 1.3, 0.56 * K * 1.3] // the stock parcel's shape (DroneFable loaded), a size up: a day's meal, w h d
 const BOX_H = BOX[1]
 const HANG = -DRONE_HOOK[1] * K + BOX_H / 2 // (the box is wider than the cradle; fine from below) // box centre below the body when hooked up
 const BOX_YAW = 0.08 // long side along the van (its yaw), label on its +x side, out to the lot

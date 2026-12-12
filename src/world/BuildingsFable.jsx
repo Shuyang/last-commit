@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { SkyBridges } from './SkyBridgesFable.jsx'
 import { atriumOf, BRIDGES, BUILDINGS, FLOOR_H } from './layout.js'
+import { FeKitchenDoor, FE_HOLE } from './FeKitchenFable.jsx'
 import { OFFICE_CUT } from './OutsideViewFable.jsx'
 import { mulberry32 } from './random.js'
 import { seamTexture, vineTexture } from './textures.js'
@@ -438,6 +439,25 @@ const plinthMat = new THREE.MeshStandardMaterial({ color: '#5f574f', roughness: 
 const matMat = new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 1 })
 
 const roofMat = new THREE.MeshStandardMaterial({ color: '#9aa6ad', metalness: 0.55, roughness: 0.45 })
+// Fe's Kitchen: glass you can see the dark dining room through
+const seeGlass = new THREE.MeshStandardMaterial({ color: '#1d3236', roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.34, depthWrite: false })
+const OLD_FE = typeof location !== 'undefined' && new URLSearchParams(location.search).has('oldmodels')
+// ...and the lobby's glass box and its steel grid are cut away behind that door (world space)
+function cutFeDoor(sh) {
+  if (!sh.vertexShader.includes('vLcW')) {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 lcW = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          lcW = instanceMatrix * lcW;
+        #endif
+        vLcW = (modelMatrix * lcW).xyz;`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLcW;')
+  }
+  sh.fragmentShader = sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      if (vLcW.x > ${FE_HOLE[0].toFixed(2)} && vLcW.x < ${FE_HOLE[1].toFixed(2)} && vLcW.z > ${FE_HOLE[2].toFixed(2)} && vLcW.z < ${FE_HOLE[3].toFixed(2)} && vLcW.y < ${FE_HOLE[4].toFixed(2)}) discard;`)
+}
 const atriumGlass = new THREE.MeshStandardMaterial({ color: '#8fabae', map: skyReflection, roughness: 0.08, metalness: 0.35, emissive: '#ffffff', emissiveMap: skyReflection, emissiveIntensity: 0.22 })
 const steel = new THREE.MeshStandardMaterial({ color: '#f1ede2', roughness: 0.55, metalness: 0.3 })
 
@@ -559,6 +579,7 @@ function Entrance({ b, accent, width }) {
   const D = 3.0 // canopy depth
   const CY = 3.15
   const side = b.id === 'B23' ? -1 : 1
+  const fe = b.id === 'B22' && !OLD_FE
   return (
     <group>
       {/* landing and mat */}
@@ -605,30 +626,64 @@ function Entrance({ b, accent, width }) {
         </group>
       ))}
       {/* door wall: pale frame, transom, two leaves, one a little open */}
-      <mesh position={[0, 1.55, 0.1]} material={frameMat} castShadow>
-        <boxGeometry args={[4.8, 3.1, 0.16]} />
-      </mesh>
+      {fe ? (
+        // Fe's Kitchen (2-2b): the same door wall as a real frame, so the glass can be looked through
+        <group>
+          <mesh position={[0, 2.775, 0.1]} material={frameMat} castShadow>
+            <boxGeometry args={[4.8, 0.65, 0.16]} />
+          </mesh>
+          {[-2.3, -1.46, 1.46, 2.3].map((x) => (
+            <mesh key={x} position={[x, 1.225, 0.1]} material={frameMat} castShadow>
+              <boxGeometry args={[Math.abs(x) > 2 ? 0.2 : 0.1, 2.45, 0.16]} />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.17, 0.1]} material={frameMat}>
+            <boxGeometry args={[4.8, 0.06, 0.16]} />
+          </mesh>
+          <FeKitchenDoor />
+        </group>
+      ) : (
+        <mesh position={[0, 1.55, 0.1]} material={frameMat} castShadow>
+          <boxGeometry args={[4.8, 3.1, 0.16]} />
+        </mesh>
+      )}
       <mesh position={[0, 2.72, 0.19]} material={doorGlass}>
         <planeGeometry args={[4.4, 0.5]} />
       </mesh>
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 1.85, 1.3, 0.19]} material={doorGlass}>
+        <mesh key={s} position={[s * 1.85, 1.3, 0.19]} material={fe ? seeGlass : doorGlass}>
           <planeGeometry args={[0.7, 2.3]} />
         </mesh>
       ))}
       {[-1, 1].map((s) => (
-        <group key={s} position={[s * 1.42, 0, 0.2]} rotation={[0, s === side ? -s * 0.22 : 0, 0]}>
+        <group key={s} position={[s * 1.42, 0, 0.2]} rotation={[0, s === side && !fe ? -s * 0.22 : 0, 0]}>
           <group position={[-s * 0.71, 0, 0]}>
-            <mesh position={[0, 1.3, 0.03]} material={frameMat} castShadow>
-              <boxGeometry args={[1.38, 2.5, 0.07]} />
-            </mesh>
-            <mesh position={[0, 1.35, 0.07]} material={doorGlass}>
+            {fe ? (
+              // locked shut, and a frame rather than a slab: stiles and rails round clear glass
+              <group>
+                {[-0.62, 0.62].map((x) => (
+                  <mesh key={x} position={[x, 1.3, 0.03]} material={frameMat} castShadow>
+                    <boxGeometry args={[0.14, 2.5, 0.07]} />
+                  </mesh>
+                ))}
+                {[[0.175, 0.25], [2.475, 0.15]].map(([y, hh]) => (
+                  <mesh key={y} position={[0, y, 0.03]} material={frameMat}>
+                    <boxGeometry args={[1.1, hh, 0.07]} />
+                  </mesh>
+                ))}
+              </group>
+            ) : (
+              <mesh position={[0, 1.3, 0.03]} material={frameMat} castShadow>
+                <boxGeometry args={[1.38, 2.5, 0.07]} />
+              </mesh>
+            )}
+            <mesh position={[0, 1.35, fe ? 0.04 : 0.07]} material={fe ? seeGlass : doorGlass}>
               <planeGeometry args={[1.1, 2.1]} />
             </mesh>
             <mesh position={[0, 1.1, 0.12]} material={steel}>
               <boxGeometry args={[1.0, 0.07, 0.06]} />
             </mesh>
-            {s !== side && <Decal art="tailgate" p={[0, 1.62, 0.085]} s={[0.36, 0.36]} glow={0.2} />}
+            {s !== (fe ? -side : side) && <Decal art="tailgate" p={[0, 1.62, 0.085]} s={[0.36, 0.36]} glow={0.2} />}
           </group>
         </group>
       ))}
@@ -700,8 +755,16 @@ function Atrium({ b, h, trimMat, accent, blade }) {
     t.wrapT = THREE.RepeatWrapping
     t.repeat.set(1, Math.max(1, Math.round((h + 1.2) / (FLOOR_H / 2))))
     t.needsUpdate = true
-    return new THREE.MeshStandardMaterial({ color: '#9fc0b4', map: t, roughness: 0.1, metalness: 0.3, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.1 })
-  }, [h])
+    const m = new THREE.MeshStandardMaterial({ color: '#9fc0b4', map: t, roughness: 0.1, metalness: 0.3, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.1 })
+    if (b.id === 'B22' && !OLD_FE) m.onBeforeCompile = cutFeDoor
+    return m
+  }, [h, b.id])
+  const gridMat = useMemo(() => {
+    if (b.id !== 'B22' || OLD_FE) return steel
+    const m = steel.clone()
+    m.onBeforeCompile = cutFeDoor
+    return m
+  }, [b.id])
   const bladeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: blade, roughness: 0.95 }), [blade])
   if (!a) return null
   const ah = h + 1.2
@@ -723,7 +786,7 @@ function Atrium({ b, h, trimMat, accent, blade }) {
           <boxGeometry args={[0.55, bh, a.d + 4.2]} />
         </mesh>
       )}
-      <instancedMesh ref={ref} args={[undefined, steel, grid.length]} castShadow>
+      <instancedMesh ref={ref} args={[undefined, gridMat, grid.length]} castShadow>
         <boxGeometry />
       </instancedMesh>
       {/* sloped glass roof leaning back onto the building */}

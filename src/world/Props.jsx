@@ -17,6 +17,7 @@ import { TreePlaques } from './TreePlaquesFable.jsx'
 import { mulberry32 } from './random.js'
 import { chainTexture, signTexture } from './textures.js'
 import { Debris as DebrisFable, LampPosts, PatioSet } from './StreetPropsFable.jsx'
+import { FeKitchenPatio } from './FeKitchenFable.jsx'
 
 const metal = new THREE.MeshStandardMaterial({ color: '#4d4a45', roughness: 0.6, metalness: 0.7 })
 const rust = new THREE.MeshStandardMaterial({ color: '#6e4a33', roughness: 0.9, metalness: 0.3 })
@@ -334,6 +335,7 @@ export function Props({ noteHighlighted }) {
       {OLD_MODELS ? LAMPS.map((l, i) => <Lamp key={i} {...l} />) : <LampPosts />}
       {OLD_MODELS ? <Debris /> : <DebrisFable />}
       {!OLD_MODELS && <PatioSet />}
+      {!OLD_MODELS && <FeKitchenPatio />}
       <FallenO />
       <RVTrailer />
       <Dino />
