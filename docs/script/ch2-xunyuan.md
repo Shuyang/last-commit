@@ -87,10 +87,12 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> 好手艺
 <yaox> 保险丝盒里有只干掉的蜗牛
 <dimitri> ……
-<dimitri> 别告诉 Kenji
-<dimitri> 他养过一只，叫 Latency。有一年丢了，他找了一个星期
-<dimitri> 这条路走到头是食堂。门边的板子上应该还有它的照片
-<dimitri> 你去对一下，是不是它
+<dimitri> 壳上有没有一道白的
+<yaox> 看不清。都干了
+<dimitri> 我们组以前有人养过一只蜗牛，叫 Latency
+<dimitri> 带来上班，有一年丢了。他找了一个星期
+<dimitri> 这条路走到头是食堂。门口有块板子，那年评过一回宠物，它上过榜
+<dimitri> 照片应该还在。你去对一下，是不是它
 ```
 
 （合盖后笔记本提示：`食堂门口的板子。是不是那只蜗牛？` 罗盘指向 B22 的门。）
@@ -197,25 +199,26 @@ one sticker = one vote. no agents.
 ```
 <yaox> 对上了。壳上有一道白的
 <dimitri> 是它
+<yaox> 板上写的主人是 Kenji W.
+<dimitri> Kenji Watanabe。我们组的，打鼓的
 <dimitri> 他一直以为它是自己走的
-<yaox> 这个评选的第一名叫 D.
+<yaox> 第一名叫 D.，品种写的是 dinosaur (backend)
+<yaox> 两百一十四票。这是谁
 <dimitri> ……
-<dimitri> 那不是宠物
-<yaox> 物种写的是 dinosaur (backend)
-<dimitri> 有个同事替我报的名。没问过我
+<dimitri> 我
+<dimitri> 组里只有一个人叫我 D。恐龙也是她起的外号
+<dimitri> Asha。做前端的。她替我报的名，没问过我
 <dimitri> 等我知道，已经两百多票了
-<yaox> 报名的人叫 Asha R.
-<dimitri> 同事。做前端的
 <yaox> 她现在呢
 <dimitri> ……
 <dimitri> 在很远的地方
 <dimitri> 那边还吃不吃鸡肉，我不知道
-<yaox> 第一名的照片没了。只剩四个图钉
+<yaox> 你的照片没了。卡片上只剩四个图钉孔
 <dimitri> 我不知道谁拿的
 <dimitri> 你要是在附近看到，告诉我一声
 <yaox> 最后一名是一只乌龟。也叫 Dimitri
-<dimitri> 我报的。我不会起名字
-<dimitri> 十一票，有一票是我投的
+<dimitri> 那只是真的。我的
+<dimitri> 我不会起名字。十一票，有一票是我投的
 <yaox> 它还在吗
 <dimitri> 在。它会比我活得久
 ```
@@ -226,13 +229,13 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> 门口桌上摞着六个餐盒。和我的补给箱一样
-<dimitri> 一样的。那是头一批
+<dimitri> 一样的盒子。十一年了，还是这个盒子
 <dimitri> 无人机送的。也是鸡肉
 <yaox> 没人来收
 <dimitri> 那天以后这里就没有要收的东西了
 <yaox> 谁吃的
-<dimitri> 六个人
-<dimitri> 我那份被人吃了。她说我反正吃不下
+<dimitri> 我们组。六个人，最后那天的早饭
+<dimitri> 我那份被 Asha 吃了。她说我反正吃不下
 ```
 
 【看过卡片后开盖】（先是照片，这几行只在看过公告栏以后出现；没看过公告栏就从下一块开始。）
@@ -242,15 +245,15 @@ one sticker = one vote. no agents.
 <yaox> 背面写着 D sits here. no excuses.
 <dimitri> ……
 <dimitri> 组里吃饭我总是不去
-<dimitri> 她就把我钉在那儿了
+<dimitri> Asha 就把我钉在那儿了
 ```
 
 （然后是订位。）
 
 ```
 <yaox> 那张桌子是 8 月 29 号中午订的，六个人
-<yaox> 订位的是 Human Compatibility Engineering
-<dimitri> 我们组
+<yaox> 订位的是 Human Compatibility Engineering。签名是 —A
+<dimitri> Asha 订的。我们组
 <dimitri> 负责让东西对人保持兼容
 <dimitri> 后来要兼容的只剩我们自己
 <yaox> 可是南门牌子上写最后一个工作日是 28 号

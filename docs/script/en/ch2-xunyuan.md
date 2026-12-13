@@ -62,10 +62,12 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> nice work
 <yaox> there's a dried-up snail in the fuse box
 <dimitri> ...
-<dimitri> don't tell Kenji
-<dimitri> he had one. Latency. it went missing one year and he looked for a week
-<dimitri> the cafeteria's at the end of this path. there should still be a photo of it on the board by the door
-<dimitri> go check if it's the same one
+<dimitri> does the shell have a white streak on it
+<yaox> can't tell. it's all dried out
+<dimitri> somebody on my team used to have a snail. Latency
+<dimitri> brought it to work. it went missing one year and he looked for a week
+<dimitri> the cafeteria's at the end of this path. there's a board by the door. they ran a pet contest one year and it placed
+<dimitri> the photo should still be up. go check if it's the same one
 ```
 
 ---
@@ -140,38 +142,39 @@ one sticker = one vote. no agents.
 ```
 <yaox> it's a match. white streak on the shell
 <dimitri> that's him
-<dimitri> Kenji always figured he just left
-<yaox> first place in this contest is named D.
+<yaox> the board says the owner's Kenji W.
+<dimitri> Kenji Watanabe. my team. the drummer
+<dimitri> he always figured the snail just left
+<yaox> first place is D. species: dinosaur (backend)
+<yaox> 214 votes. who's that
 <dimitri> ...
-<dimitri> that's not a pet
-<yaox> species says dinosaur (backend)
-<dimitri> a coworker entered me. didn't ask
+<dimitri> me
+<dimitri> only one person on the team called me D. the dinosaur thing was hers too
+<dimitri> Asha. frontend. she entered me. didn't ask
 <dimitri> by the time I found out it had two hundred votes
-<yaox> the person who entered you is Asha R.
-<dimitri> coworker. frontend
 <yaox> where is she now
 <dimitri> ...
 <dimitri> a long way off
 <dimitri> I don't know if they still eat chicken over there
-<yaox> the first-place photo's gone. just four pushpins
+<yaox> your photo's gone. just four pinholes on the card
 <dimitri> I don't know who took it
 <dimitri> if you see it around, tell me
 <yaox> last place is a turtle. also named Dimitri
-<dimitri> mine. I'm bad at names
-<dimitri> eleven votes, and one of them was mine
+<dimitri> that one's real. mine
+<dimitri> I'm bad at names. eleven votes, and one of them was mine
 <yaox> is it still around
 <dimitri> yes. it'll outlive me
 ```
 
 ```
 <yaox> six meal boxes stacked on the table out front. same as my supply crate
-<dimitri> same ones. those were the first batch
+<dimitri> same boxes. eleven years and it's still the same box
 <dimitri> came by drone. also chicken
 <yaox> nobody picked them up
 <dimitri> after that day there was nothing here to pick up
 <yaox> who ate them
-<dimitri> six people
-<dimitri> somebody ate mine. she said I wasn't going to get it down anyway
+<dimitri> my team. six of us. breakfast, the last day
+<dimitri> Asha ate mine. she said I wasn't going to get it down anyway
 ```
 
 ```
@@ -179,13 +182,13 @@ one sticker = one vote. no agents.
 <yaox> the back says D sits here. no excuses.
 <dimitri> ...
 <dimitri> I never showed up to team lunch
-<dimitri> so she pinned me to the table
+<dimitri> so Asha pinned me to the table
 ```
 
 ```
 <yaox> that table's reserved for noon, august 29. six people
-<yaox> reserved for Human Compatibility Engineering
-<dimitri> my team
+<yaox> reserved for Human Compatibility Engineering. signed —A
+<dimitri> Asha booked it. my team
 <dimitri> we kept things compatible with humans
 <dimitri> by the end the only humans left to be compatible with were us
 <yaox> but the sign at the gate says the last workday was the 28th
