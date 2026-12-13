@@ -262,18 +262,31 @@ export const FE_ARTS = {
   fePetMop: () => print('mop', 615),
   fePetDimitri: () => print('dimitri', 616),
 
-  // the card standing on the one table that is still laid (handwritten, by A)
+  // the card standing on the one table that is still laid: Fe's Kitchen's printed table card in
+  // the campus colours (same family as the badges and building plates), filled in by hand by A
   feReserved() {
-    const [c, g] = sheet(720, 520, '#f6f0e0')
-    g.strokeStyle = '#c9a44c'; g.lineWidth = 5; g.strokeRect(18, 18, 684, 484)
+    const [c, g] = sheet(720, 520, '#f4f1e8')
+    const G4 = ['#3d7fc0', '#d2523c', '#e8b030', '#4f9a5a']
+    rc(g, 0, 0, 720, 150, G4[3])
+    G4.forEach((col, i) => rc(g, i * 180, 150, 180, 10, col))
+    ;['#fff', '#fff', '#fff', '#fff'].forEach((col, i) => el(g, 44 + i * 26, 40, 9, 9, i === 3 ? '#f4f1e8' : G4[i]))
+    for (let i = 0; i < 4; i++) { g.strokeStyle = '#f4f1e8'; g.lineWidth = 2.5; g.beginPath(); g.arc(44 + i * 26, 40, 9, 0, 6.3); g.stroke() }
+    T(g, 'Logoog', 152, 50, 30, '#fff', { align: 'left', weight: '700' })
+    T(g, "FE'S KITCHEN · B22", 680, 50, 22, '#e3f0df', { align: 'right', weight: '800' })
+    T(g, 'RESERVED', 360, 124, 70, '#fff', { weight: '800' })
     const ink = '#22306a'
-    T(g, 'RESERVED', 360, 104, 74, ink, { font: HAND, weight: '700' })
-    line(g, [[196, 122], [520, 118]], ink, 3)
-    T(g, 'for Human Compatibility Engineering Team', 360, 184, 34, ink, { font: HAND, weight: '700', maxW: 640 })
-    T(g, 'Wed Aug 29 · 12:00', 360, 244, 38, ink, { font: HAND, weight: '700' })
-    T(g, 'Launch Celebration Lunch · table for 6', 360, 304, 34, ink, { font: HAND, weight: '700', maxW: 640 })
-    T(g, 'no chicken. please.', 360, 372, 38, ink, { font: HAND, weight: '700', rot: -0.02 })
-    T(g, '—A', 640, 452, 48, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
+    const row = (label, text, y, col) => {
+      rc(g, 40, y - 30, 8, 40, col)
+      T(g, label, 60, y - 6, 15, '#8a8474', { align: 'left', weight: '800' })
+      rc(g, 150, y + 8, 530, 2, '#cfc8b6')
+      T(g, text, 160, y, 31, ink, { align: 'left', font: HAND, weight: '700', maxW: 515, rot: -0.008 })
+    }
+    row('FOR', 'Human Compatibility Engineering Team', 222, G4[0])
+    row('WHEN', 'Wed Aug 29 · 12:00', 288, G4[1])
+    row('OCCASION', 'Launch Celebration Lunch · table for 6', 354, G4[2])
+    row('NOTES', 'no chicken. please.', 420, G4[3])
+    T(g, '—A', 676, 482, 46, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
+    T(g, 'Please leave this card on the table.', 40, 496, 14, '#a8a290', { align: 'left', weight: '600' })
     return done(c, g, { seed: 829, specks: 90, edge: 0.12, bleach: 0.06 })
   },
 
