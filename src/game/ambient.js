@@ -104,9 +104,13 @@ async function show(a) {
     const m = /^<([^>]+)>\s?(.*)$/.exec(l)
     if (m) G().addMessage({ nick: m[1] === 'yaox' ? G().nick : m[1], text: m[2], kind: 'msg', mine: m[1] === 'yaox' })
   }
+  // a key press only hurries the line on screen (user 12-13: one key used to drop every line after it
+  // into the chat, so 'B25 的楼顶以前能上去' was the last one shown); the story taking the caption or
+  // leaving play ends the whole thing
   let skip = false
+  let stop = false
   const key = (e) => {
-    // any key skips, except walking (he writes while the player is on the move)
+    // any key hurries, except walking (he writes while the player is on the move)
     if (!e.repeat && !MOVE.test(e.code)) skip = true
   }
   window.addEventListener('keydown', key, true)
@@ -114,7 +118,8 @@ async function show(a) {
     try { chime() } catch {}
     for (const l of a.lines) {
       say(l)
-      if (skip) continue
+      if (stop) continue
+      skip = false
       // reading time: CJK by character, English by word (EN blind run: lines timed out mid-read)
       const cjk = (l.match(/[\u3400-\u9fff]/g) || []).length
       const words = l.replace(/[\u3400-\u9fff]/g, ' ').split(/\s+/).filter(Boolean).length
@@ -122,13 +127,14 @@ async function show(a) {
       const t0 = performance.now()
       const open = G().lid // Prismbook open: the line is just in the chat
       if (!open) G().set({ caption: l })
-      while (!skip && performance.now() - t0 < ms) {
+      // a key right as the line appears doesn't count: at least 0.8 s on screen
+      while (!stop && (performance.now() - t0 < 800 || (!skip && performance.now() - t0 < ms))) {
         await new Promise((r) => setTimeout(r, 100))
-        if (!open && G().caption !== l) skip = true // the story took the caption line
-        if (G().phase !== 'play') skip = true
+        if (!open && G().caption !== l) stop = true // the story took the caption line
+        if (G().phase !== 'play') stop = true
       }
       if (G().caption === l) G().set({ caption: null })
-      if (!skip) await new Promise((r) => setTimeout(r, 350))
+      if (!stop) await new Promise((r) => setTimeout(r, 350))
     }
   } finally {
     window.removeEventListener('keydown', key, true)
@@ -139,4 +145,5 @@ async function show(a) {
 }
 
 if (!globalThis.__lcAmbient) globalThis.__lcAmbient = setInterval(() => tick(), 250)
-export const ambientDebug = { tick, reset: () => { last = -Infinity; cand = null } }
+export const ambientDebug = { tick, reset: () => { last = -Infinity; cand = null }, show: (id) => show(ambientList().find((a) => a.id === id)) }
+globalThis.__lcAmbientDebug = ambientDebug
