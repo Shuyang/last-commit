@@ -3,7 +3,7 @@
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade, closeUp } from './director.js'
 import { player, waitFor, sleep } from './events.js'
-import { block, examine, examineAfter, miniGame } from '../story/script.js'
+import { block, examine, examineAfter, examineNarr, miniGame } from '../story/script.js'
 import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
@@ -48,17 +48,14 @@ export function readPine() {
 
 export function registerThings() {
   // ---- chapter 1 route ----
-  thing({ id: 'booth', pos: [GATE.x + 3.28, 1.75, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 2.05, GATE.z + 1.05], prompt: '看门卫亭', text: ['窗玻璃上贴着一张褪色的 A4 纸：', 'VISITORS must be escorted by a badged employee at all times.', 'Agents do not count as escorts.'] })
+  thing({ id: 'booth', pos: [GATE.x + 3.28, 1.75, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 2.05, GATE.z + 1.05], prompt: '看门卫亭', art: 'boothNotice', lead: '窗玻璃上贴着一张褪色的 A4 纸：' })
   thing({ id: 'graffiti', pos: [GATE.x + 4.4, 1.25, GATE.z + 1.7], range: 4, prompt: '看涂鸦', text: ['门卫亭侧面喷着橙色的漆：RV，一个往西的箭头。', '漆还挺新。大概是上一任看护人喷的。'] })
   // each face is its own thing (user 12-09: E at the back read the front): the front faces the gate (+z),
   // the back still carries the previous tenant's sign (Props.jsx Sign, art 'moonMacro')
   thing({ id: 'sign', pos: [0, 1.1, 14.5], normal: [0, 1], size: [3.2, 1.4, 0.2], range: 3.2, prompt: '看立牌', text: () => examine('1-2', '看立牌') })
   thing({
     id: 'signback', pos: [0, 1.1, 13.5], normal: [0, -1], size: [3.2, 1.4, 0.2], range: 3.2, prompt: '看立牌背面',
-    text: () => {
-      const md = examine('1-2', '看立牌背面')
-      return md.length ? md : ['背面还有一块招牌，漆快掉光了。', 'Moon Macrosystems', 'THE NETWORK IS THE COMMUTE', 'Mountain Park, CA · Est. 1994']
-    },
+    art: 'moonMacro', lead: () => examineNarr('1-2', '看立牌背面'),
   })
   thing({ id: 'o', pos: [2.4, 0.2, 16.2], range: 2.2, prompt: '看地上的 o', text: () => examine('1-2', '看地上的 o') })
   thing({
@@ -102,7 +99,7 @@ export function registerThings() {
   thing({ id: 'screenbreaker', pos: [SC.x + 4.85, 1.4, SC.z - 0.1], range: 2.4, prompt: '看 SCREEN SERVICE 柜', when: (s) => s.chapter === 6, text: (s) => (s.flags.screenOn || s.flags.screenBreaker ? ['配电板上 PLAZA SCREEN 那一路的灯是绿的。'] : ['柜门没锁。配电板上，PLAZA SCREEN 那一路的闸是拉下来的。']) })
   thing({ id: 'fountainrim', pos: [0, 0.5, -2.75], range: 3.2, stand: [0, -3.2], lookAt: [SC.x, 7.2, SC.z], prompt: '坐下', when: (s) => s.chapter === 6 && s.flags.screenOn, text: [] })
   // 2-6f: the FOX CROSSING sign on the north walk (FoxFable.jsx FOX_SIGN)
-  thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', text: () => examine('2-6f', '小牌子') })
+  thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', art: 'foxCrossing', after: () => examineNarr('2-6f', '小牌子') })
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
   thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
@@ -142,7 +139,7 @@ export function registerThings() {
   drawer('rvbench1', 'rvBenchA', -0.1, 0.3, -3.15, ['一条叠好的条纹毯子，一个备用枕套。有樟脑丸的味道。'])
   drawer('rvbench2', 'rvBenchB', -0.1, 0.3, -2.3, ['几个罐头，两桶泡面，一口露营锅。罐头的保质期还有很多年。'])
   drawer('rvbench3', 'rvBenchC', -0.1, 0.3, -1.45, ['一支手电筒，一副扑克牌，一本翻旧了的平装书，一卷橙色的绳子。', '上一任看护人留下的。'])
-  thing({ id: 'rvvest', where: 'rv', pos: rp('rv', 1.0, 1.45, 1.0), range: 1.6, prompt: '看背心', text: ['一件卡其色的巡护员背心。胸口的布章上绣着：HISTORIC SITE RANGER · VOLUNTEER'] })
+  thing({ id: 'rvvest', where: 'rv', pos: rp('rv', 1.0, 1.45, 1.0), range: 1.6, prompt: '看背心', art: 'vest', lead: '一件卡其色的巡护员背心。胸口的布章上绣着：' })
   thing({ id: 'rvprism', where: 'rv', pos: rp('rv', -0.6, 0.8, 0.1), range: 1.6, prompt: '拿起 Prismbook', when: (s) => !s.hasPrism })
   thing({
     id: 'ladder', pos: DOORS.rvLadder, range: 2.4, prompt: '爬上车顶',
@@ -328,7 +325,7 @@ export function registerThings() {
       G().flag('flamingoUp')
     },
   })
-  thing({ id: 'plaque', pos: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, stand: [DINO.x - 5.0, DINO.z], prompt: '看台座正面的铭牌', onUse: () => popup(block('2-3', 0).split('\n'), '老丹', 'plaque') })
+  thing({ id: 'plaque', pos: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, stand: [DINO.x - 5.0, DINO.z], prompt: '看台座正面的铭牌', onUse: () => closeUp('plaque', { title: '老丹' }) })
   thing({
     id: 'signatures', pos: [DINO.x + 3.3, 0.8, DINO.z], range: 2.6, stand: [DINO.x + 5.1, DINO.z], prompt: '看台座背面',
     onUse: async () => {
@@ -398,8 +395,8 @@ export function registerThings() {
   thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
   thing({ id: 'officeexit', where: 'office', pos: o(8.5, 0.8, 3.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
-  thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', text: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写：', 'team: humans 40 → 22 → 11 → 5 → 6 ☺ · agents 4,000+'] })
-  thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', text: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
+  thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
+  thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
     onUse: async () => {
       // script exception (3-1): the card is read in the game's language; the art's body is squiggles
@@ -410,15 +407,18 @@ export function registerThings() {
         await popup([got ? gotLine(got) : '这几个名字已经记过了。'])
       }
     } })
-  const desk = (id, pos, prompt, lines) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => { await popup(lines); G().flag('desk_' + id) } })
+  // art: the close-up shows the thing itself (user 12-13), lines are the narration under it
+  const desk = (id, pos, prompt, lines, art) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => {
+    const l = typeof lines === 'function' ? lines() : lines
+    await (art ? closeUp(art, { after: l }) : popup(l)); G().flag('desk_' + id) } })
   desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
   desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
-  desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。《成人零基础游泳》。'])
+  desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。'], 'swimBook')
   // the launch cake box on Olu's desk: its own E (12-09: aiming at it offered the swimming book)
-  thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', text: ['一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', 'CONGRATS ON LAUNCH! Human Voices 1.0', '透过盒盖的小窗看进去，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
-  desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。', 'Yiming Chen · INTERN · 2035-08-24'])
+  thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', art: 'hvCake', lead: '一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', after: ['透过盒盖的小窗看进去，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
+  desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。'], 'badge')
   desk('keyboard', [0.2, 0.8, 2.35], '看键盘', ['一只坏掉的机械键盘。少了几个键帽。'])
-  desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', [...examine('3-1', '第六张桌子'), '', '// TODO: learn to cook'])
+  desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', () => examine('3-1', '第六张桌子'), 'stickyTodo')
   thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {
       await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'print') // printed, no art for the page: typed paper
@@ -438,13 +438,13 @@ export function registerThings() {
     onUse: async () => { await closeUp('sshNote', { lead: '显示器边上贴着一张便利贴：' }); G().note(SSH_NOTE) } })
   thing({ id: 'cot', where: 'basement', pos: bm(4.6, 0.5, -3.4), range: 2, prompt: '坐在折叠床上', text: ['一张折叠床，床上叠着一条毯子。'] })
   thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
-  thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
+  thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', art: 'mug', after: ['杯底有一圈干掉的咖啡渍。'] })
 
   // ---- B21 lobby (open from chapter 3, user 12-07). The old lobby-screen ending moved outdoors:
   // the lobby is just a dead lobby now (no plug, cable or names on its screen) ----
   const lb = (x, y, z) => rp('lobby', x, y, z)
   thing({ id: 'lobbyexit', where: 'lobby', pos: lb(7.9, 1.2, 0), range: 2.2, prompt: '出去', onUse: () => enterRoom('outside', [-10.8, -8], -90) })
-  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', text: () => { const md = examine('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
+  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
   thing({ id: 'breaker', where: 'lobby', pos: lb(3, 1.5, -5.85), range: 2.2, prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
   thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
@@ -474,5 +474,5 @@ export function registerThings() {
   if (things.has('rangerlog')) Object.assign(things.get('rangerlog'), { pos: rp('rv', 0.0, 0.56, 0.1), size: [0.26, 0.04, 0.38], when: (s) => !!s.flags.rvDrawer && !s.flags.egg_rangerlog && !(s.names || []).some((n) => n.name === 'Kwame Mensah') })
   // on a texture only (the Human Voices launch poster in the office)
   thing({ id: 'launchposter', where: 'office', pos: rp('office', 5.35, 1.4, 5.98), range: 2.2, prompt: EGG_PROMPTS.launchposter,
-    text: (s) => (s.flags.egg_launchposter ? EGGS.launchposter.lines : ['Human Voices 上线的海报。']) })
+    art: 'hvPoster', after: (s) => (s.flags.egg_launchposter ? [EGGS.launchposter.lines[0]] : ['Human Voices 上线的海报。']) })
 }

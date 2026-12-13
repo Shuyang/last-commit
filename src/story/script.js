@@ -94,6 +94,14 @@ export function examineAfter(id, label) {
   return (it?.after ?? []).map((l) => l.replace(/`/g, ''))
 }
 
+// examine() without the lines that are the object's own text (a close-up shows those in its art):
+// a zh line with no Chinese in it is in-world text; the en file has the same lines in the same order
+const CJK = /[\u3400-\u9fff]/
+export function examineNarr(id, label) {
+  const zhLines = (find(zh, id)?.interacts[label]?.lines ?? []).map((l) => l.replace(/`/g, ''))
+  return examine(id, label).filter((_, i) => CJK.test(zhLines[i] ?? '一'))
+}
+
 export function examine(id, label) {
   const s = section(id)
   const it = s.interacts[label] || find(zh, id)?.interacts[label] // en file missing this label: zh

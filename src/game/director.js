@@ -152,7 +152,11 @@ export async function use(id) {
     if (t?.stand) await new Promise((r) => setTimeout(r, 480))
     if (!w || !w.replace) {
       if (t?.onUse && (!t.when || t.when(G()) || w)) await t.onUse()
-      else if (t?.text) {
+      else if (t?.art) {
+        // a close-up of something with writing on it: its own art (user 12-13), narration around it
+        const val = (v) => (typeof v === 'function' ? v(G()) : v)
+        await closeUp(val(t.art), { lead: val(t.lead) || [], after: val(t.after) || [], title: t.title })
+      } else if (t?.text) {
         const lines = typeof t.text === 'function' ? t.text(G()) : t.text
         if (lines?.length) await popup(lines, t.title)
       }

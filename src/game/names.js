@@ -123,7 +123,7 @@ export const EGG_ART = {
   snackrota: 'eggSnacks', planttag: 'eggPlant', tabsspaces: 'eggTabs', trophy: 'eggTrophy', hotpotnote: 'eggHotpot',
   bookedplate: 'eggBooked', mahjong: 'eggMahjong', sparebadge: 'eggBadge', shuttlesign: 'nameShuttle', boothboard: 'nameDuty',
   myrtleplaque: 'nameBrass', frontdesk: 'nameDesk', bikebell: 'nameBell', bridgeglass: 'nameScratch', b24stone: 'nameStone',
-  screenladder: 'nameAV', mug: 'nameMug', rack7: 'nameRack', parkingspot: 'eggParking',
+  screenladder: 'nameAV', mug: 'nameMug', rack7: 'nameRack', parkingspot: 'eggParking', launchposter: 'hvPoster',
 }
 // handwritten with no art of their own: these keep the handwriting
 const EGG_HAND = new Set(['flamingo', 'guestbook'])
