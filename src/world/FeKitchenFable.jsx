@@ -5,7 +5,7 @@ import { FE_KITCHEN } from './layout.js'
 import { heightAt } from './terrain.js'
 import { Decal } from './PosterArt.jsx'
 import { PATIO } from './StreetPropsFable.jsx'
-import { BD, BH, BW, LID, mealBox, mealLid, SUN, TUB } from './MealBoxFable.js'
+import { BD, BH, BW, mealBox, SUN, TUB } from './MealBoxFable.js'
 import { mulberry32 } from './random.js'
 import { PET_KEYS, PET_SLOTS } from './feTextures.js'
 import { useGame } from '../game/store.js'
@@ -64,18 +64,11 @@ function mealBoxes() {
   const top = 0.745 + 3 * BH
   for (const sx of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
-      const open = sx > 0 && i === 2
+      const open = false // all six shut (Shuyang 12-13: the raised lid read as a sign)
       put(p, mealBox(SUN, open, i === 2 ? SUN.pale : SUN.shell), [sx * lx, 0.745 + i * BH, 0], [0, (rnd() - 0.5) * 0.07, 0])
     }
   }
-  // the top box on the +x pile: its clips let go years ago and the wind has had the lid up since.
-  // It leans back on its hinge, the moulded lettering inside still legible
-  const hinge = [lx, 0.745 + 2 * BH + TUB + 0.005, -BD / 2]
-  const lid = []
-  put(lid, mealLid(SUN, SUN.pale), [0, 0, BD / 2])
-  put(p, lid, hinge, [-LID, 0, 0])
-  for (const s of [-1, 1]) p.push(cy(0.012, 0.05, MEAL.clip, lx + s * 0.09, hinge[1], hinge[2] - 0.004, 6, 0.012, [0, 0, Math.PI / 2]))
-  // the rock, on the other pile
+  // the rock, across both piles
   const rock = new THREE.IcosahedronGeometry(0.115, 1)
   const q = rock.attributes.position
   for (let i = 0; i < q.count; i++) {
@@ -83,11 +76,12 @@ function mealBoxes() {
     q.setXYZ(i, q.getX(i) * 1.5 * k, q.getY(i) * 0.48 * k, q.getZ(i) * 1.0 * k)
   }
   rock.computeVertexNormals()
-  p.push(xform(paint(rock.toNonIndexed(), MEAL.rock), { pos: [-lx + 0.05, top + 0.05, 0.02], rot: [0.05, 0.4, 0.03] }))
-  p.push(xform(ball(0.03, MEAL.rockDark, 0), { pos: [-lx - 0.02, top + 0.012, -0.13], scale: [1.4, 0.5, 1] }))
+  p.push(xform(paint(rock.toNonIndexed(), MEAL.rock), { pos: [-0.02, top + 0.05, -0.06], rot: [0.05, 0.25, 0.03] }))
+  p.push(xform(ball(0.03, MEAL.rockDark, 0), { pos: [lx + 0.04, top + 0.012, -0.11], scale: [1.4, 0.5, 1] }))
   return p
 }
 
+const LX = BW / 2 + 0.026
 export function FeKitchenPatio() {
   const crates = useMemo(() => {
     const p = []
@@ -95,16 +89,21 @@ export function FeKitchenPatio() {
     return fuse(p, { jitter: 0.05, seed: 31 })
   }, [])
   const boxes = useMemo(() => fuse(mealBoxes(), { jitter: 0.035, seed: 29 }), [])
-  const lx = BW / 2 + 0.026
   return (
     <group>
       <mesh geometry={crates} material={mat} castShadow receiveShadow />
       <group position={[PATIO.x, heightAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]}>
         <mesh geometry={boxes} material={mat} castShadow receiveShadow />
-        {/* moulded into the underside of the open lid: DEPARTURE MEAL · 1 of 1 · Chicken */}
-        <group position={[lx, 0.745 + 2 * BH + TUB + 0.005, -BD / 2]} rotation={[-LID, 0, 0]}>
-          <Decal art="feMealLid" p={[0, -0.002, BD / 2]} s={[BW - 0.03, (BW - 0.03) / 1.6]} rot={[Math.PI / 2, 0, 0]} glow={0.25} />
-        </group>
+        {/* DEPARTURE MEAL · 1 of 1 · Chicken is on the boxes themselves: pressed into the two top
+            lids, and on the return tag on the end of each box */}
+        {[-1, 1].map((sx) => (
+          <group key={sx}>
+            <Decal art="feMealLid" p={[sx * LX, 0.745 + 3 * BH - 0.0045, 0.118]} s={[0.2, 0.0625]} rot={[-Math.PI / 2, 0, 0]} glow={0.2} />
+            {[0, 1, 2].map((i) => (
+              <Decal key={i} art="feMealTag" p={[sx * LX, 0.745 + i * BH + TUB * 0.5 + 0.008, BD / 2 + 0.003]} s={[0.17, 0.085]} glow={0.25} />
+            ))}
+          </group>
+        ))}
       </group>
     </group>
   )

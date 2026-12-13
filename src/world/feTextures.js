@@ -290,29 +290,27 @@ export const FE_ARTS = {
     return done(c, g, { seed: 829, specks: 90, edge: 0.12, bleach: 0.06 })
   },
 
-  // the underside of a meal container's lid: lettering moulded into the plastic, sun-chalked
+  // pressed into the top of each meal container's lid, sun-chalked
   feMealLid() {
-    const [c, g] = sheet(640, 400, '#eebd96')
-    const emb = (s, y, size) => {
-      T(g, s, 322, y + 3, size, 'rgba(255,244,228,0.9)', { font: SANS, weight: '800', maxW: 540 })
-      T(g, s, 317, y - 3, size, 'rgba(120,62,30,0.95)', { font: SANS, weight: '800', maxW: 540 })
-      T(g, s, 320, y, size, '#cf8a5c', { font: SANS, weight: '800', maxW: 540 })
+    const [c, g] = sheet(640, 200, '#f0bd94')
+    const emb = (t, y, size) => {
+      T(g, t, 322, y + 3, size, 'rgba(255,244,228,0.9)', { font: SANS, weight: '800', maxW: 600 })
+      T(g, t, 317, y - 3, size, 'rgba(120,62,30,0.95)', { font: SANS, weight: '800', maxW: 600 })
+      T(g, t, 320, y, size, '#cf8a5c', { font: SANS, weight: '800', maxW: 600 })
     }
-    // the moulded frame and stiffening ribs
-    g.lineWidth = 10; g.strokeStyle = 'rgba(150,84,44,0.45)'; g.strokeRect(22, 22, 596, 356)
-    g.lineWidth = 4; g.strokeStyle = 'rgba(255,244,228,0.7)'; g.strokeRect(30, 30, 596, 356)
-    emb('DEPARTURE MEAL', 150, 62)
-    emb('1 of 1 · Chicken', 236, 54)
-    // the return mark: two chasing arrows, and the mould's date wheel
-    for (const [x, r0] of [[120, 0], [120, Math.PI]]) {
-      g.strokeStyle = 'rgba(150,84,44,0.6)'; g.lineWidth = 7; g.beginPath(); g.arc(x, 318, 26, r0 + 0.5, r0 + 2.7); g.stroke()
-      const a = r0 + 2.7
-      poly(g, [[x + Math.cos(a) * 26 - Math.cos(a) * 12, 318 + Math.sin(a) * 26 - Math.sin(a) * 12], [x + Math.cos(a) * 38, 318 + Math.sin(a) * 38], [x + Math.cos(a + 0.6) * 22, 318 + Math.sin(a + 0.6) * 22]], 'rgba(150,84,44,0.6)')
-    }
-    g.strokeStyle = 'rgba(150,84,44,0.45)'; g.lineWidth = 3; g.beginPath(); g.arc(520, 318, 28, 0, 6.3); g.stroke()
-    for (let i = 0; i < 12; i++) rc(g, 520 + Math.cos(i * 0.5236) * 20 - 2, 318 + Math.sin(i * 0.5236) * 20 - 2, 4, 4, 'rgba(150,84,44,0.5)')
-    for (let i = 0; i < 9; i++) rc(g, 200 + i * 28, 300, 14, 36, 'rgba(150,84,44,0.14)')
-    return done(c, g, { seed: 78, specks: 240, edge: 0.14, bleach: 0.35 })
+    emb('DEPARTURE MEAL', 86, 68)
+    emb('1 of 1 · Chicken', 164, 56)
+    return done(c, g, { seed: 78, specks: 120, edge: 0.05, bleach: 0.2 })
+  },
+  // the return tag on the end of each meal container
+  feMealTag() {
+    const [c, g] = sheet(480, 240, '#f1ece0')
+    rc(g, 0, 0, 480, 46, '#e9a06c')
+    T(g, 'LOGOOG FOOD · RETURNABLE', 20, 32, 22, '#fff6e6', { align: 'left', weight: '800' })
+    T(g, 'DEPARTURE MEAL', 240, 116, 50, 'rgba(60,50,40,0.8)', { weight: '800', maxW: 440 })
+    T(g, '1 of 1 · Chicken', 240, 176, 42, 'rgba(60,50,40,0.8)', { weight: '700', maxW: 440 })
+    for (let i = 0; i < 30; i++) rc(g, 30 + i * 14, 200, i % 3 ? 4 : 8, 24, 'rgba(60,50,40,0.55)')
+    return done(c, g, { seed: 79, specks: 160, edge: 0.18, bleach: 0.45, weather: 0.3, kind: 'paper' })
   },
 
   // the back of the photo standing on the reserved table (its face is never seen): four pinholes, A's hand
