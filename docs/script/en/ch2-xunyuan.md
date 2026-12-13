@@ -64,10 +64,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> ...
 <dimitri> does the shell have a white streak on it
 <yaox> yeah. one white streak. hard to miss
-<dimitri> somebody on my team used to have a snail. Latency
-<dimitri> brought it to work. it went missing one year and he looked for a week
-<dimitri> the cafeteria's at the end of this path. there's a board by the door. they ran a pet contest one year and it placed
-<dimitri> the photo should still be up. go check if it's the same one
+<dimitri> somebody on my team had one. Latency. it went missing one year
+<dimitri> the cafeteria's at the end of the path. the pet contest board by the door should still have its photo. go check
 ```
 
 ---
@@ -141,67 +139,46 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> it's a match. white streak on the shell
-<dimitri> that's him
-<yaox> the board says the owner's Kenji W.
-<dimitri> Kenji Watanabe. my team. the drummer
-<dimitri> he always figured the snail just left
-<yaox> first place is D. species: dinosaur (backend)
-<yaox> 214 votes. who's that
+<dimitri> that's him. Kenji's. he always figured it just left
+<yaox> first place is D. species: dinosaur (backend). who's that
 <dimitri> ...
 <dimitri> me
-<dimitri> a coworker, Asha. frontend. she sent in a photo of me. said I was the team's pet dinosaur
-<dimitri> didn't ask. by the time I found out it had two hundred votes
+<dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
 <yaox> is D. a nickname too?
 <dimitri> ...
 <dimitri> she was the only one who called me that
-<yaox> your photo's gone. just four pinholes on the card
-<dimitri> I don't know who took it
+<yaox> your photo's gone. just four pinholes
 <dimitri> if you see it around, tell me
-<yaox> last place is a turtle. also named Dimitri
-<dimitri> that one's real. mine
-<dimitri> I'm bad at names. eleven votes, and one of them was mine
-<yaox> is it still around
-<dimitri> yes. it'll outlive me
+<yaox> the turtle in last place is also named Dimitri
+<dimitri> that one's real. I'm bad at names
+<dimitri> it'll outlive me
 ```
 
 ```
 <yaox> six meal boxes stacked on the table out front. same as my supply crate
-<dimitri> same boxes. eleven years and it's still the same box
-<dimitri> came by drone. also chicken
-<yaox> nobody picked them up
-<dimitri> after that day there was nothing here to pick up
-<yaox> who ate them
-<dimitri> my team. six of us. breakfast, the last day
+<dimitri> my team's. six of us, breakfast on the last day. chicken, of course
 <dimitri> Asha ate mine. she said I wasn't going to get it down anyway
 ```
 
 ```
 <yaox> found it. your photo's inside, standing on a table that's reserved
 <yaox> the back says D sits here. no excuses.
-<dimitri> ...
-<dimitri> I never showed up to team lunch
-<dimitri> so Asha pinned me to the table
+<dimitri> I never showed up to team lunch. so she pinned me to the table
 ```
 
 ```
-<yaox> that table's reserved for noon, august 29. six people
-<yaox> reserved for Human Compatibility Engineering
-<dimitri> my team
-<dimitri> we kept things compatible with humans
+<yaox> the table's reserved for Human Compatibility Engineering, noon, august 29
+<dimitri> my team. we kept things compatible with humans
 <dimitri> by the end the only humans left to be compatible with were us
-<yaox> but the sign at the gate says the last workday was the 28th
-<dimitri> the sign went up later
+<yaox> the sign at the gate says the last workday was the 28th
 <dimitri> when she booked it, it was still the 29th
-<yaox> and then
 <dimitri> never happened
 ```
 
 ```
 <dimitri> is the door still locked
 <yaox> locked
-<dimitri> good
-<dimitri> then the table's still reserved
-<dimitri> go see the dinosaur. the courtyard's right there
+<dimitri> then the table's still reserved. go see the dinosaur, the courtyard's right there
 ```
 
 ---
