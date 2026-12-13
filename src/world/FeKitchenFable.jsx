@@ -159,12 +159,11 @@ function dining() {
   const cu = new THREE.SphereGeometry(0.2, 10, 6)
   p.push(xform(paint(cu.toNonIndexed(), IN.cushion), { scale: [0.95, 0.24, 0.95], pos: [T.x + 0.45, 0.14 + 0.5, T.z + 0.62] }))
   p.push(bx(0.36, 0.012, 0.36, IN.cushionB, T.x + 0.45, 0.14 + 0.476, T.z + 0.62, [0, -0.06, 0]))
-  // six napkins, squared up, and the back of the card's tent
-  for (const [x, z] of seats) p.push(bx(0.13, 0.006, 0.13, IN.cloth, T.x + x * (Math.abs(x) > 1 ? 0.62 : 1), 0.14 + 0.747, T.z + z * 0.42, [0, x * 0.2, 0]))
-  p.push(bx(0.22, 0.004, 0.16, IN.card, T.x, 0.14 + 0.823, T.z - 0.03, [0.32, 0, 0]))
-  // beside it a water glass, and a photo print leaning on the glass with its back to the window
-  p.push(cy(0.034, 0.12, '#7f9a9a', T.x + 0.36, 0.14 + 0.803, T.z - 0.075, 8, 0.03))
-  p.push(bx(0.2, 0.004, 0.15, '#2f3a3a', T.x + 0.36, 0.14 + 0.818, T.z - 0.022, [Math.PI / 2 - 0.3, 0, 0]))
+  // nothing else on the table (Shuyang 12-13): the card, and near the window edge a water glass
+  // with a photo print leaning on it, its back to the window
+  p.push(bx(0.22, 0.004, 0.16, IN.card, T.x - 0.2, 0.14 + 0.823, T.z - 0.03, [0.32, 0, 0]))
+  p.push(cy(0.034, 0.12, '#7f9a9a', T.x + 0.12, 0.14 + 0.803, T.z + 0.225, 8, 0.03))
+  p.push(bx(0.2, 0.004, 0.15, '#2f3a3a', T.x + 0.12, 0.14 + 0.818, T.z + 0.278, [Math.PI / 2 - 0.3, 0, 0]))
   // every other table: its chairs upside down on the top, legs in the air
   const rnd = mulberry32(22)
   for (const [x, z, r] of [[1.6, -1.25, 0.1], [1.9, -2.75, -0.2], [-0.2, -2.85, 0.3], [-2.55, -2.7, 0.05], [-2.95, -1.2, -0.12], [3.45, -1.9, 0.2]]) {
@@ -238,8 +237,8 @@ export function FeKitchenDoor() {
   return (
     <group>
       <mesh geometry={room} material={darkMat} />
-      <Decal art="feReserved" p={[-0.55, 0.14 + 0.83, -1.445]} s={[0.22, 0.16]} rot={[-0.32, 0, 0]} glow={0.55} />
-      <Decal art="fePhotoBack" p={[-0.55 + 0.36, 0.14 + 0.818, -1.45 - 0.019]} s={[0.2, 0.15]} rot={[-0.3, 0, 0]} glow={0.5} />
+      <Decal art="feReserved" p={[-0.75, 0.14 + 0.83, -1.445]} s={[0.22, 0.16]} rot={[-0.32, 0, 0]} glow={0.55} />
+      <Decal art="fePhotoBack" p={[-0.43, 0.14 + 0.818, -1.45 + 0.281]} s={[0.2, 0.15]} rot={[-0.3, 0, 0]} glow={0.5} />
       <Decal art="gagMenu" p={[2.4, 2.05, -3.83]} s={[0.9, 1.22]} glow={0.03} />
       <group position={[CASE.x, CASE.y, 0.16]}>
         <mesh geometry={frame} material={mat} castShadow />
