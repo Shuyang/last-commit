@@ -63,7 +63,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <yaox> there's a dried-up snail in the fuse box
 <dimitri> ...
 <dimitri> does the shell have a white streak on it
-<yaox> can't tell. it's all dried out
+<yaox> yeah. one white streak. hard to miss
 <dimitri> somebody on my team used to have a snail. Latency
 <dimitri> brought it to work. it went missing one year and he looked for a week
 <dimitri> the cafeteria's at the end of this path. there's a board by the door. they ran a pet contest one year and it placed
