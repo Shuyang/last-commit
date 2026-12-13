@@ -150,8 +150,8 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> me
 <dimitri> only one person on the team called me D. the dinosaur thing was hers too
-<dimitri> Asha. frontend. she entered me. didn't ask
-<dimitri> by the time I found out it had two hundred votes
+<dimitri> Asha. frontend. she sent in a photo of me. said I was the team's pet dinosaur
+<dimitri> didn't ask. by the time I found out it had two hundred votes
 <yaox> where is she now
 <dimitri> ...
 <dimitri> a long way off
