@@ -176,8 +176,16 @@ const CARDS = [
 ]
 const DOTS = ['#d2523c', '#e8b030', '#3d7fc0', '#4f9a5a', '#d98ab0']
 
-export const FE_ARTS = {
-  fePetBoard() {
+// Where each card's photo hangs on the board, as fractions of the board (x right, y down), for the
+// prints the player pins back (FeKitchenFable PetBoard), and each card's key in flags.petPin_<key>.
+export const PET_KEYS = ['d', 'adobo', 'latency', 'panic', 'echo', 'mop', 'dimitri']
+export const PET_SLOTS = PET_KEYS.map((_, i) => {
+  const x = 32 + (i < 4 ? i : i - 4) * 312 + (i < 4 ? 0 : 6)
+  const y = i < 4 ? 162 : 540
+  return { photo: [(x + 141) / 1280, (y + 103) / 920], dot: [(x + 250) / 1280, (y + 318) / 920] }
+})
+
+function petBoard(full) {
     const W = 1280
     const H = 920
     const [c, g] = sheet(W, H, '#b98a58')
@@ -205,14 +213,15 @@ export const FE_ARTS = {
         const out = votes > 100 && k % 3 === 0
         el(g, out ? -16 + rnd() * (CW + 34) : 14 + rnd() * (CW - 28), out ? CH - 6 + rnd() * 22 : CH - 12 - rnd() * 30, 7, 7, DOTS[Math.floor(rnd() * DOTS.length)])
       }
-      if (photo) {
+      if (photo && full) {
         rc(g, 22, 18, CW - 40, 178, 'rgba(0,0,0,0.2)'); rc(g, 18, 14, CW - 36, 178, '#f8f4e8')
         snap(g, photo, 26, 22, CW - 52, 162)
         pin(g, CW / 2, 16, i % 2 ? '#e8b030' : '#c9503c')
       } else {
         // first place: the photo is gone. A paler square where it hung, and its four pins
         rc(g, 18, 14, CW - 36, 178, '#f6efd6')
-        for (const [px, py] of [[26, 22], [CW - 26, 22], [26, 184], [CW - 26, 184]]) pin(g, px, py, '#c9503c')
+        if (i === 0) for (const [px, py] of [[26, 22], [CW - 26, 22], [26, 184], [CW - 26, 184]]) pin(g, px, py, '#c9503c')
+        else el(g, CW / 2, 20, 3, 3, '#5a4630') // the others hung on one pin each; only its hole is left
       }
       el(g, 34, 226, 19, 19, i === 0 ? '#e8b030' : '#22424a'); T(g, String(i + 1), 34, 235, 26, i === 0 ? INK : '#f1e6cf', { weight: '800' })
       T(g, name, 62, 236, 30, INK, { align: 'left', weight: '800', maxW: 130 })
@@ -224,13 +233,23 @@ export const FE_ARTS = {
       }
       g.restore()
     })
-    // what was left of the sticker sheet
-    g.save(); g.translate(1100, 716); g.rotate(0.05)
-    rc(g, -84, -110, 172, 224, 'rgba(0,0,0,0.2)'); rc(g, -88, -114, 172, 224, '#f8f4e8')
-    for (let r = 0; r < 6; r++) for (let k = 0; k < 5; k++) { const used = (r * 5 + k) % 7 !== 3; g.strokeStyle = '#d9d2bd'; g.lineWidth = 1.5; g.beginPath(); g.arc(-64 + k * 31, -86 + r * 34, 11, 0, 6.3); g.stroke(); if (!used) el(g, -64 + k * 31, -86 + r * 34, 10, 10, DOTS[(r + k) % 5]) }
-    pin(g, -2, -104, '#4f9a5a')
-    g.restore()
     return done(c, g, { seed: 2031, specks: 300, edge: 0.2, bleach: 0.3 })
+}
+
+export const FE_ARTS = {
+  // the board as it hangs now: seven cards, the photos fallen off (the six prints lie in the case)
+  fePetBoard: () => petBoard(false),
+  // ...and with the six photos up, as it was (for a full-picture view)
+  fePetBoardFull: () => petBoard(true),
+  // what is left of the sticker sheet, in a corner of the case
+  feStickers() {
+    const [c, g] = sheet(200, 260, '#f8f4e8')
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 5; k++) {
+      const left = (r * 5 + k) % 7 === 3 || (r === 5 && k === 4)
+      g.strokeStyle = '#d9d2bd'; g.lineWidth = 1.5; g.beginPath(); g.arc(38 + k * 31, 44 + r * 34, 11, 0, 6.3); g.stroke()
+      if (left) el(g, 38 + k * 31, 44 + r * 34, 10, 10, DOTS[(r + k) % 5])
+    }
+    return done(c, g, { seed: 55, specks: 40, edge: 0.12, bleach: 0.2 })
   },
   fePetAdobo: () => print('adobo', 611),
   fePetLatency: () => print('latency', 612),

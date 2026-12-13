@@ -4,6 +4,7 @@ import { box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { LAMPS } from './layout.js'
 import { heightAt } from './terrain.js'
 import { mulberry32 } from './random.js'
+import { draft } from './MealBoxFable.js'
 
 // Remakes of the last first-prototype props outdoors (12-09): the lamp posts, the south gate
 // (turnstiles, fence, guard booth), the monitors in the grass
@@ -202,14 +203,6 @@ export function GateFable() {
 }
 
 // ---- left-behind debris ------------------------------------------------------------------
-// a box whose bottom is a little smaller than its top: a moulded tub drafts inwards so tubs nest
-export function draft(w, h, d, c, k = 0.9) {
-  const g = box(w, h, d, c)
-  const q = g.attributes.position
-  for (let i = 0; i < q.count; i++) if (q.getY(i) < 0) q.setXYZ(i, q.getX(i) * k, q.getY(i), q.getZ(i) * k)
-  g.computeVertexNormals()
-  return g
-}
 // A plastic moving tote, the kind the movers leave by the hundred (Shuyang 12-13: cartons would
 // not have lasted eleven years outdoors; these do): a drafted tub with ribs under a rolled rim,
 // a hand hole and a label pocket on each end, and a lid in two interlocking flaps. Sun-chalked.

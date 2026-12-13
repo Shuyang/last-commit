@@ -16,13 +16,13 @@ import { droneHum } from '../game/audio.js'
 // look); the box is its orange parcel, at the same scale, so the far ones read as the same service.
 
 import { boxHere, boxOpen } from '../game/supply.js'
+import { BOX, supplyBox, SUPPLY_TOP } from './MealBoxFable.js'
 
 export const SUPPLY_BOX = [-40.9, 26.3] // on the doorstep of the RV (DOORS.rv), just past the awning's edge so the cable clears it
 const g0 = () => heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1])
 const HOVER = 4.3 // body height over the ground while the box goes down
 const SPAN = 2.4 // wing tip to wing tip, m
 const K = SPAN / DRONE_SPAN
-export const BOX = [0.46 * K * 1.3, 0.34 * K * 1.3, 0.56 * K * 1.3] // the stock parcel's shape (DroneFable loaded), a size up: a day's meal, w h d
 const BOX_H = BOX[1]
 const HANG = -DRONE_HOOK[1] * K + BOX_H / 2 // (the box is wider than the cradle; fine from below) // box centre below the body when hooked up
 const BOX_YAW = 0.08 // long side along the van (its yaw), label on its +x side, out to the lot
@@ -90,24 +90,19 @@ export function dropLook(t) {
 const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: true })
 const C = { parcel: '#e8742c', tape: '#f4e6cf', inside: '#7a3f1c', tray: '#c98a4a', apple: '#b8442e', bottle: '#9cc3c4' }
 
+// The supply box is a hard-shell returnable container (Shuyang 12-13), the same one as the six
+// left on the Fe's Kitchen table: MealBoxFable.js.
 function crateGeo() {
-  const [w, h, d] = BOX
-  return fuse([box(w, h, d, C.parcel), box(w + 0.01, 0.04, d * 0.18, C.tape)], { jitter: 0.04, seed: 5 })
+  return fuse(supplyBox(false), { jitter: 0.04, seed: 5 })
 }
 function openCrateGeo() {
-  // top flaps folded out, the meal inside
-  const [w, h, d] = BOX
-  const p = [
-    box(w, h * 0.96, d, C.parcel).translate(0, -h * 0.02, 0),
-    box(w - 0.03, 0.01, d - 0.03, C.inside).translate(0, h / 2 - 0.03, 0),
-    box(w * 0.55, 0.05, d * 0.42, C.tray).translate(-w * 0.12, h / 2 - 0.01, d * 0.12),
-    box(0.07, 0.07, 0.07, C.apple).translate(w * 0.27, h / 2 - 0.0, -d * 0.2),
-    xform(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 6).toNonIndexed(), { rot: [0, 0, Math.PI / 2], pos: [0, h / 2 - 0.01, -d * 0.3] }),
-  ]
-  // flaps: two long ones out over the sides, two short ones over the ends
-  for (const sx of [-1, 1]) p.push(xform(box(w / 2, 0.012, d, C.parcel), { rot: [0, 0, sx * 2.5], pos: [sx * (w / 2 + w * 0.2), h / 2 + w * 0.12, 0] }))
-  for (const sz of [-1, 1]) p.push(xform(box(w, 0.012, d * 0.3, C.parcel), { rot: [-sz * 2.4, 0, 0], pos: [0, h / 2 + d * 0.08, sz * (d / 2 + d * 0.1)] }))
-  p[4] = paintIt(p[4], C.bottle)
+  // lid swung back, the meal in the liner's wells
+  const [w, , d] = BOX
+  const y = SUPPLY_TOP
+  const p = supplyBox(true)
+  p.push(box(w * 0.5, 0.05, d * 0.36, C.tray).translate(0, y + 0.03, d * 0.2))
+  p.push(box(0.07, 0.07, 0.07, C.apple).translate(w * 0.2, y + 0.04, -d * 0.22))
+  p.push(paintIt(xform(new THREE.CylinderGeometry(0.03, 0.03, 0.18, 6).toNonIndexed(), { rot: [Math.PI / 2, 0, 0], pos: [-w * 0.2, y + 0.035, -d * 0.22] }), C.bottle))
   return fuse(p, { jitter: 0.04, seed: 6 })
 }
 function paintIt(g, color) {
@@ -126,8 +121,8 @@ function Crate({ open }) {
     <group>
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
       {/* label on the long +x side, which faces out to the lot */}
-      <mesh position={[BOX[0] / 2 + 0.003, -BOX_H * 0.12, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[BOX[2] * 0.7, BOX[2] * 0.26]} />
+      <mesh position={[BOX[0] / 2 + 0.006, -BOX_H * 0.14, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[BOX[2] * 0.52, BOX[2] * 0.2]} />
         <meshStandardMaterial map={label} roughness={0.9} />
       </mesh>
     </group>
