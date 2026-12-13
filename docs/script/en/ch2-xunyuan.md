@@ -149,13 +149,11 @@ one sticker = one vote. no agents.
 <yaox> 214 votes. who's that
 <dimitri> ...
 <dimitri> me
-<dimitri> only one person on the team called me D. the dinosaur thing was hers too
-<dimitri> Asha. frontend. she sent in a photo of me. said I was the team's pet dinosaur
+<dimitri> a coworker, Asha. frontend. she sent in a photo of me. said I was the team's pet dinosaur
 <dimitri> didn't ask. by the time I found out it had two hundred votes
-<yaox> where is she now
+<yaox> is D. a nickname too?
 <dimitri> ...
-<dimitri> a long way off
-<dimitri> I don't know if they still eat chicken over there
+<dimitri> she was the only one who called me that
 <yaox> your photo's gone. just four pinholes on the card
 <dimitri> I don't know who took it
 <dimitri> if you see it around, tell me

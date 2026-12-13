@@ -214,7 +214,10 @@ Camila Silva             csilva     2016
 <yaox> 生日卡上那个 A 是她吗
 <dimitri> 是
 <dimitri> 她做前端
-<dimitri> 后来搬走了
+<yaox> 她现在呢
+<dimitri> ……
+<dimitri> 在很远的地方
+<dimitri> 那边还吃不吃鸡肉，我不知道
 <yaox> Credits 是什么
 <dimitri> 一个小东西
 <dimitri> 没做完
@@ -224,7 +227,7 @@ Camila Silva             csilva     2016
 <dimitri> 早点睡
 ```
 
-（老季第一次明显地回避。之后这一章不再提。）
+（老季第一次明显地回避。"很远的地方 / 那边"听起来像她不在了，其实是火星（第五章）。之后这一章不再提。）
 
 ---
 

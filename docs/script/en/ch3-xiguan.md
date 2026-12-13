@@ -148,7 +148,10 @@ Camila Silva             csilva     2016
 <yaox> is she the A on the birthday card
 <dimitri> yes
 <dimitri> she did frontend
-<dimitri> she moved away, later
+<yaox> where is she now
+<dimitri> ...
+<dimitri> a long way off
+<dimitri> I don't know if they still eat chicken over there
 <yaox> what's Credits
 <dimitri> a little thing
 <dimitri> never got finished
