@@ -252,7 +252,7 @@ export function registerThings() {
   }
   async function pinGame() {
     // user 12-13: each photo comes up with its text, then "which one?" with the cards; a wrong card
-    // sends the photo back to the bottom of the pile (and says so above the next one)
+    // says so and asks again for the same photo
     const mg = miniGame('2-2b', '【小游戏 · 对号入座】')
     const wrong = (mg.text.match(/一行字：`([^`]+)`/) || [])[1] || (mg.quotes.length > 1 ? mg.quotes[0] : '钉不住。不是这张。')
     const cards = boardCards()
@@ -272,7 +272,7 @@ export function registerThings() {
         await sleep(queue.length ? 900 : 1400)
         G().set({ petPinned: null })
         note = null
-      } else { queue.push(ph); note = wrong }
+      } else { queue.unshift(ph); note = wrong } // user 12-13: a wrong card means pick again for the same photo
     }
     G().set({ pick: null })
     const done = mg.quotes[mg.quotes.length - 1]
