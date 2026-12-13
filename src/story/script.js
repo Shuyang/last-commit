@@ -58,6 +58,36 @@ export function blockEn(id) {
 
 export const hasEn = (id) => !!find(en, id)
 
+// The raw md of a section (English file first in the English game).
+const RAW_EN = Object.values(EN_MD).join('\n')
+function cutSection(raw, id) {
+  const at = raw.search(new RegExp(`^##\\s+${id.replace(/[-/]/g, '\\$&')}\\b`, 'm'))
+  if (at < 0) return ''
+  const rest = raw.slice(at + 3)
+  const end = rest.search(/^##\s/m)
+  return end < 0 ? rest : rest.slice(0, end)
+}
+// A 【小游戏 · …】 part of a section (2-2b pet board): its '>' lines, its backticked strings and its
+// table rows whose first cell is backticked ({ key, cells: [[...' / ' parts]] }).
+export function miniGame(id, label, { zh = false } = {}) {
+  let sec = (!zh && G().lang === 'en' && cutSection(RAW_EN, id)) || cutSection(RAW, id)
+  if (!sec.includes(label)) sec = cutSection(RAW, id) // en file without this part: zh
+  const i = sec.indexOf(label)
+  if (i < 0) return { quotes: [], rows: [], lines: [], table: [], text: '' }
+  let rest = sec.slice(i + label.length)
+  const end = rest.search(/^【/m)
+  if (end >= 0) rest = rest.slice(0, end)
+  const lines = rest.split('\n')
+  const quotes = lines.filter((l) => l.startsWith('>')).map((l) => l.replace(/^>\s*/, '').replace(/`/g, ''))
+  const cells = (l) => l.split('|').map((x) => x.trim()).filter(Boolean)
+  const rows = lines.filter((l) => /^\|\s*`/.test(l)).map((l) => {
+    const c = cells(l)
+    return { key: c[0].replace(/`/g, ''), cells: c.slice(1).map((x) => x.split(' / ').map((y) => y.replace(/`/g, '').trim())) }
+  })
+  const plain = lines.filter((l) => /^\|/.test(l) && !/^\|\s*(---|照片|投给)/.test(l)).map(cells)
+  return { quotes, rows, lines, table: plain, text: rest }
+}
+
 // '>' lines that follow an interact's code block (the card, the board): its aftermath
 export function examineAfter(id, label) {
   const it = section(id).interacts[label] || find(zh, id)?.interacts[label]

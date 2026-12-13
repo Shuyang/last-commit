@@ -2,7 +2,8 @@
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, fade, hint, irc, near, objective, play, popup, reach, setTarget, clearTarget, sleep, teleport, things, montage, waitFor, waitUse, assign, usedSince } from '../director.js'
-import { examine, ircNodes } from '../../story/script.js'
+import { examine, ircNodes, miniGame } from '../../story/script.js'
+import { parseLine } from '../../story/parse.js'
 import { DINO, FE_KITCHEN as CAFE } from '../../world/layout.js'
 import { player } from '../events.js'
 
@@ -37,6 +38,9 @@ async function cafeTalk() {
     const f = G().flags
     if (k === 'board') {
       await play([n[0]])
+      // the leftover sticker (补投一票): Dimitri's line for whoever got it, after "tell me"
+      const v = miniGame('2-2b', '【小游戏 · 补投一票】').rows.find((r) => r.key.replace(/\W/g, '').toLowerCase() === f.petVote)
+      if (v) await play([{ type: 'irc', lines: v.cells[0].map(parseLine) }])
       G().flag('talkBoard')
       G().note(PHOTO_Q)
     } else if (k === 'table') {

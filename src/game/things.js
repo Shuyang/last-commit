@@ -3,7 +3,7 @@
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade } from './director.js'
 import { player, waitFor } from './events.js'
-import { block, examine, examineAfter } from '../story/script.js'
+import { block, examine, examineAfter, miniGame } from '../story/script.js'
 import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
@@ -218,21 +218,90 @@ export function registerThings() {
     onUse: async () => (doorSeen(G()) ? readCard() : popup(examine('2-2b', '玻璃门'))),
   })
   thing({ id: 'cafecard', pos: CAFE.card, normal: [-1, 0], size: [0.6, 0.6, 0.2], door: true, range: 2.6, prompt: '凑近玻璃看卡片', when: (s) => cafe(s) && doorSeen(s), onUse: readCard })
+  // the pet board (script 59c090b): two small games. 对号入座: the six photos have dropped to the bottom
+  // of the case; pin each back on its card by the tagline (wrong ones slide back, no limit). Then one
+  // leftover sticker to vote with; Dimitri answers it in the board talk.
+  // The world reads flags.petPin_<key> (adobo latency panic echo mop dimitri: the print hangs on its card)
+  // and flags.petVote ('d' or a key: the sticker dot); petVoted = the vote was cast or skipped.
+  const choose = (question, options) => new Promise((resolve) => G().set({ pick: { question, options, resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
+  const boardCards = () => {
+    // from the board block: '1  "D." · dinosaur (backend) · …  214' then the tagline on the next line
+    const rows = block('2-2b', 1).split('\n')
+    const out = []
+    rows.forEach((l, i) => {
+      const m = l.match(/^\d+\s+"?([^"·]+?)"?\s+·/)
+      if (!m) return
+      const next = rows[i + 1] || ''
+      const tag = /^\s{2,}\S/.test(next) && !/^\d/.test(next.trim()) ? next.trim() : ''
+      out.push({ key: m[1].trim(), label: tag ? `${m[1].trim()} · ${tag}` : m[1].trim() })
+    })
+    return out
+  }
+  // photo labels from the zh table (the en file has no table; en.js translates the labels)
+  const petPhotos = () => miniGame('2-2b', '【小游戏 · 对号入座】', { zh: true }).table
+    .map(([label, clue]) => ({ label, key: (clue.match(/`([^`]+)`/) || [])[1] }))
+    .filter((p) => p.key)
+  const petKey = (k) => k.replace(/\W/g, '').toLowerCase() // 'D.' → 'd'
+  const pinKey = (k) => 'petPin_' + k.toLowerCase()
+  const showPhoto = async (key, named = true) => {
+    // while pinning, no caption: the name is the answer
+    G().set({ popup: { lines: [], style: 'photo', cg: 'pet-' + key.toLowerCase(), title: named ? key : null } })
+    await waitFor('popupClosed')
+  }
+  async function pinGame() {
+    const mg = miniGame('2-2b', '【小游戏 · 对号入座】')
+    const wrong = (mg.text.match(/一行字：`([^`]+)`/) || [])[1] || (mg.quotes.length > 1 ? mg.quotes[0] : '钉不住。不是这张。')
+    const photos = petPhotos()
+    const cards = boardCards()
+    let q = '柜底的照片'
+    while (true) {
+      const left = photos.filter((p) => !G().flags[pinKey(p.key)])
+      if (!left.length) break
+      const i = await choose(q, [...left.map((p) => p.label), '先不弄了'])
+      q = '柜底的照片'
+      if (i >= left.length) return false
+      const ph = left[i]
+      while (true) {
+        const open = cards.filter((c) => !photos.some((p) => p.key === c.key && G().flags[pinKey(p.key)]))
+        const j = await choose('钉到哪张卡片上？', ['先看看大图', ...open.map((c) => c.label), '放回去'])
+        if (j === 0) { await showPhoto(ph.key, false); continue }
+        if (j > open.length) break
+        if (open[j - 1].key === ph.key) G().flag(pinKey(ph.key))
+        else q = wrong
+        break
+      }
+    }
+    const done = mg.quotes[mg.quotes.length - 1]
+    if (done) await popup([done])
+    return true
+  }
+  async function voteGame() {
+    const mg = miniGame('2-2b', '【小游戏 · 补投一票】')
+    const hint = (mg.text.match(/提示：`([^`]+)`/) || [])[1] || mg.quotes[0] || '还剩一张贴纸。'
+    const keys = mg.rows.map((r) => r.key)
+    const i = await choose(hint, [...keys, '不投'])
+    if (i < keys.length) G().flag('petVote', petKey(keys[i]))
+    G().flag('petVoted')
+  }
   thing({
     id: 'petboard', pos: CAFE.board, normal: [-1, 0], size: [1.3, 1.0, 0.2], range: 2.6, prompt: '看公告栏', when: cafe,
     onUse: async () => {
       await popup(block('2-2b', 1).split('\n'), null, 'board')
-      const after = examineAfter('2-2b', '门边的公告栏')
-      if (after.length) await popup(after)
-      // every photo but the first place opens as a picture (CG hooks in cg.js)
-      const PHOTOS = [['Adobo', 'pet-adobo'], ['Latency', 'pet-latency'], ['Panic', 'pet-panic'], ['Echo', 'pet-echo'], ['Mop', 'pet-mop'], ['Dimitri', 'pet-dimitri']]
-      while (true) {
-        const i = await new Promise((resolve) => G().set({ pick: { question: '看看照片？', options: [...PHOTOS.map(([n]) => n), '不看了'], resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
-        if (i >= PHOTOS.length) break
-        G().set({ popup: { lines: [], style: 'photo', cg: PHOTOS[i][1], title: PHOTOS[i][0] } })
-        await waitFor('popupClosed')
+      if (!G().flags.boardRead) {
+        const after = examineAfter('2-2b', '门边的公告栏')
+        if (after.length) await popup(after)
+        if (!(await pinGame())) return
+        if (!G().flags.petVoted) await voteGame()
+        G().flag('boardRead')
+        return
       }
-      G().flag('boardRead')
+      // read before: the photos are back up, look at any of them
+      const photos = petPhotos()
+      while (true) {
+        const i = await choose('看看照片？', [...photos.map((p) => p.key), '不看了'])
+        if (i >= photos.length) break
+        await showPhoto(photos[i].key)
+      }
     },
   })
   thing({ id: 'ap22', pos: [17.1, 1.2, -3.6], range: 2.2, prompt: '看保险丝盒', text: (s) => (s.aps.b22 === 'on' ? ['小盒子的灯是绿的。'] : ['杆子中段有一个灰色的小盒子，指示灯是灭的。']) })
