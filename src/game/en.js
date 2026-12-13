@@ -43,6 +43,7 @@ export const EN = {
   "问问老季": "Ask Dimitri",
   "食堂门口的板子。是不是那只蜗牛？": "The board by the cafeteria door. Is it the same snail?",
   "D. 的照片去哪了？": "Where did D.'s photo go?",
+  "D. 的照片去哪了？在食堂附近找找": "Where did D.'s photo go? Look around the cafeteria",
   "一只橘猫，趴在灶台边的米袋上。": "An orange cat, flat out on a sack of rice by the stove.",
   "一只蜗牛，趴在键盘的空格键上。屏幕上是一整屏空格。": "A snail on the space bar of a keyboard. The screen is full of spaces.",
   "一只羊驼，站在海边的雾里，嘴里叼着一顶草帽。": "An alpaca in the fog by the sea, holding a straw hat in its mouth.",

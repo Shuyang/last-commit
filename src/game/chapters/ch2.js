@@ -18,6 +18,7 @@ import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openL
 // ircNodes('2-2b'): 0 board, 1 table, 2 photo found, 3 reservation, 4 closing.
 const SNAIL_GOAL = '食堂门口的板子。是不是那只蜗牛？'
 const PHOTO_Q = 'D. 的照片去哪了？'
+const PHOTO_GOAL = 'D. 的照片去哪了？在食堂附近找找'
 function cafeDue() {
   const f = G().flags
   if (f.cafeDone || f.cafeTalk) return [] // cafeTalk: a save from the one-chat version
@@ -60,7 +61,7 @@ async function cafeTalk() {
     await play([n[4]])
     G().flag('cafeDone')
   }
-  objective(goal === SNAIL_GOAL && f.talkBoard ? '' : goal)
+  objective((goal === SNAIL_GOAL && f.talkBoard) || (goal === PHOTO_GOAL && f.photoFound) ? '' : goal)
 }
 // wait for p, telling Dimitri about the cafe whenever something there was just looked at
 async function withCafe(p) {
@@ -138,6 +139,16 @@ export default async function chapter2() {
       objective(SNAIL_GOAL)
       const m = setTarget(CAFE.board[0], CAFE.board[2], 'use')
       await withCafe(waitFor('tick', () => G().flags.talkBoard || near(DINO.x, DINO.z, 12) || seenDino()))
+      clearTarget(m)
+      await closeLid()
+    }
+    // the board asked where D.'s photo went (user 12-13: the objective jumped to the dinosaur before the
+    // photo behind the glass was found): look around the cafe first. Walking on to the yard still ends it.
+    const f2 = () => G().flags
+    if (f2().talkBoard && !f2().photoFound && !f2().cafeDone && !seenDino() && !near(DINO.x, DINO.z, 12)) {
+      objective(PHOTO_GOAL)
+      const m = setTarget(CAFE.door[0], CAFE.door[2], 'use')
+      await withCafe(waitFor('tick', () => f2().photoFound || f2().cafeDone || near(DINO.x, DINO.z, 12) || seenDino()))
       clearTarget(m)
       await closeLid()
     }
