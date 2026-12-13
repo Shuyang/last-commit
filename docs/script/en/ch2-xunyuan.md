@@ -147,10 +147,6 @@ one sticker = one vote. no agents.
 <yaox> species says dinosaur (backend)
 <dimitri> a coworker entered me. didn't ask
 <dimitri> by the time I found out it had two hundred votes
-<yaox> your own entry's a turtle. last place. it's also named Dimitri
-<dimitri> I'm bad at names. eleven votes, and one of them was mine
-<yaox> is it still around
-<dimitri> yes. it'll outlive me
 <yaox> the person who entered you is Asha R.
 <dimitri> coworker. frontend
 <yaox> where is she now
@@ -160,6 +156,11 @@ one sticker = one vote. no agents.
 <yaox> the first-place photo's gone. just four pushpins
 <dimitri> I don't know who took it
 <dimitri> if you see it around, tell me
+<yaox> last place is a turtle. also named Dimitri
+<dimitri> mine. I'm bad at names
+<dimitri> eleven votes, and one of them was mine
+<yaox> is it still around
+<dimitri> yes. it'll outlive me
 ```
 
 ```
