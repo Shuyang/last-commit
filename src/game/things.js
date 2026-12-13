@@ -195,7 +195,14 @@ export function registerThings() {
   // ---- chapter 2: the AP on the B22 path ----
   // ---- ch2 2-2b: Fe's Kitchen, the B22 front door (script 12-12). Yao never gets in: all through glass.
   const cafe = (s) => s.chapter >= 2
-  thing({ id: 'cafetable', pos: CAFE.table, size: [1.1, 0.9, 1.1], range: 2.4, prompt: '看露台桌', when: cafe, text: () => examine('2-2b', '露台桌') })
+  // the last line ("the photo isn't here") only while the board has left the photo question open
+  const photoOpen = (s) => !!s.flags.talkBoard && !s.flags.photoFound
+  thing({ id: 'cafetable', pos: CAFE.table, size: [1.1, 0.9, 1.1], range: 2.4, prompt: '看露台桌', when: cafe,
+    onUse: async () => {
+      const lines = examine('2-2b', '露台桌')
+      await popup(photoOpen(G()) ? lines : lines.slice(0, -1))
+      G().flag('tableSeen')
+    } })
   // the card stands on a table behind the glass: once the door has been looked at, the door itself
   // offers it (aiming at a low card through a big door was fiddly); the card can also be aimed at
   const doorSeen = (s) => Object.keys(s.flags).some((k) => /^used_\d+_cafe(door|card)$/.test(k))
@@ -203,6 +210,7 @@ export function registerThings() {
     await popup(block('2-2b', 0).split('\n'), null, 'note')
     const after = examineAfter('2-2b', '凑近玻璃看卡片')
     if (after.length) await popup(after)
+    G().flag('cardRead')
   }
   thing({
     id: 'cafedoor', pos: CAFE.door, normal: [-1, 0], size: [2.2, 2.2, 0.2], door: true, range: 2.6, when: cafe,

@@ -1,14 +1,76 @@
 // 第二章 · 信号 (docs/script/ch2-xunyuan.md)
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
-import { arrive, caption, card, fade, hint, irc, objective, popup, reach, sleep, teleport, things, montage, waitFor, waitUse, assign, usedSince } from '../director.js'
+import { arrive, caption, card, fade, hint, irc, near, objective, play, popup, reach, setTarget, clearTarget, sleep, teleport, things, montage, waitFor, waitUse, assign, usedSince } from '../director.js'
 import { examine, ircNodes } from '../../story/script.js'
-import { DINO } from '../../world/layout.js'
+import { DINO, FE_KITCHEN as CAFE } from '../../world/layout.js'
 import { player } from '../events.js'
 
 // 2-6f: sitting in the middle of the north walk, back to the player, facing B23
 const WALK_FOX = { pos: [0.2, -19.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
 import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN } from './common.js'
+
+// 2-2b Fe's Kitchen (script d70bcd6): three short lid talks, any order, none required. Each plays
+// once its spot has been looked at: the board (pets; leaves the question where D.'s photo went),
+// the patio table (the breakfast), the card behind the glass (the photo, if the board asked for
+// it, then the reservation). With all three told, the closing is added to the last one.
+// ircNodes('2-2b'): 0 board, 1 table, 2 photo found, 3 reservation, 4 closing.
+const SNAIL_GOAL = '食堂门口的板子。是不是那只蜗牛？'
+const PHOTO_Q = 'D. 的照片去哪了？'
+function cafeDue() {
+  const f = G().flags
+  if (f.cafeDone || f.cafeTalk) return [] // cafeTalk: a save from the one-chat version
+  const due = []
+  if (f.boardRead && !f.talkBoard) due.push('board')
+  if (f.tableSeen && !f.talkTable) due.push('table')
+  if (f.cardRead && !f.photoFound && (f.talkBoard || f.boardRead)) due.push('photo') // after the board talk, even in the same go
+  if (f.cardRead && !f.talkCard) due.push('card')
+  return due
+}
+async function cafeTalk() {
+  const goal = G().objective
+  objective('告诉老季')
+  await openLid()
+  objective('')
+  const n = ircNodes('2-2b')
+  for (const k of cafeDue()) {
+    const f = G().flags
+    if (k === 'board') {
+      await play([n[0]])
+      G().flag('talkBoard')
+      G().note(PHOTO_Q)
+    } else if (k === 'table') {
+      await play([n[1]])
+      G().flag('talkTable')
+    } else if (k === 'photo' && f.talkBoard) {
+      await play([n[2]])
+      G().flag('photoFound')
+      G().set({ notes: G().notes.filter((x) => x !== PHOTO_Q) })
+    } else if (k === 'card') {
+      await play([n[3]])
+      G().flag('talkCard')
+    }
+  }
+  const f = G().flags
+  if (f.talkBoard && f.talkTable && f.talkCard) {
+    await play([n[4]])
+    G().flag('cafeDone')
+  }
+  objective(goal === SNAIL_GOAL && f.talkBoard ? '' : goal)
+}
+// wait for p, telling Dimitri about the cafe whenever something there was just looked at
+async function withCafe(p) {
+  let done = false
+  let val
+  p.then((v) => { done = true; val = v }, () => {})
+  while (true) {
+    const due = waitFor('tick', () => cafeDue().length > 0)
+    due.catch(() => {})
+    await Promise.race([p, due])
+    if (done) return val
+    await cafeTalk()
+  }
+}
 
 export default async function chapter2() {
   setupChapter(2, { date: '2046-06-15', battery: 100, // charged overnight in the RV (testers: dropped to 72 under a ⚡)
@@ -65,21 +127,15 @@ export default async function chapter2() {
 
   }
   if (cp(2)) {
-    // 2-2b Fe's Kitchen (script 12-12): B22's front door is on the way to the dinosaur's yard. The board
-    // is what starts the chat; the table and the glass door are there to be looked at. Already read
-    // this chapter (e.g. before the AP was fixed): straight to the chat.
-    if (!G().flags.cafeTalk) {
+    // 2-2b: Dimitri sent Yao to the board by the cafeteria door. Going straight to the dinosaur is fine too.
+    await closeLid()
+    const seenDino = () => usedSince('signatures', 'dino') || usedSince('plaque', 'dino')
+    if (!G().flags.talkBoard && !G().flags.cafeDone && !G().flags.cafeTalk && !seenDino()) {
+      objective(SNAIL_GOAL)
+      const m = setTarget(CAFE.board[0], CAFE.board[2], 'use')
+      await withCafe(waitFor('tick', () => G().flags.talkBoard || near(DINO.x, DINO.z, 12) || seenDino()))
+      clearTarget(m)
       await closeLid()
-      if (!G().flags.boardRead) {
-        objective("去恐龙院子的路上，经过 B22 正门（Fe's Kitchen）。看看门边的公告栏")
-        await waitUse('petboard', null, { early: true })
-        await waitFor('tick', () => G().flags.boardRead) // the board, its note and any photos are closed
-      }
-      objective('问问老季')
-      await openLid()
-      objective('')
-      await irc('2-2b')
-      G().flag('cafeTalk')
     }
     // 2-3 the dinosaur
     // looked at the dinosaur already today (user 12-07: went there before the lamp, then was sent
@@ -89,7 +145,7 @@ export default async function chapter2() {
     if (!before) objective('去 B22 和 B23 中间的院子，看看恐龙')
     await closeLid()
     if (before) await caption('恐龙上午已经去看过了。', 2600)
-    else await reach(DINO.x, DINO.z, 9)
+    else await withCafe(reach(DINO.x, DINO.z, 9))
     // the pedestal's back is where the story is; say so (playtest: looking at the skeleton didn't count)
     if (!seen('signatures')) {
       objective('台座背面好像写满了签名，绕过去看看')
@@ -98,7 +154,7 @@ export default async function chapter2() {
     // the front plaque too: the chat quotes it (r26: "铭牌我看了" though it was never read)
     const need = new Set(['signatures', 'plaque'])
     while (need.size) {
-      need.delete(await waitUse([...need], null, { early: true, since: 'dino' }))
+      need.delete(await withCafe(waitUse([...need], null, { early: true, since: 'dino' })))
       if (need.has('plaque')) objective('台座正面还有一块铭牌，看看')
       else if (need.has('signatures')) objective('台座背面好像写满了签名，绕过去看看')
     }
