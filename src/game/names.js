@@ -114,6 +114,21 @@ export const EGGS = {
   mahjong: { lines: ['桌子底下一个麻将盒：', 'Friday 5 pm. bring cash.', '— Jiayi Tang'], names: ['Jiayi Tang'] },
   sparebadge: { lines: ['挂钩上一张备用工牌：', 'SPARE BADGE · Minseo Kwon', '(lost: 4 times)'], names: ['Minseo Kwon'] },
 }
+// the egg's own art (gagTextures EGG_ARTS / name*): the close-up shows it (user 12-13: the real
+// thing, not re-typed). Eggs without one show their text as print.
+export const EGG_ART = {
+  rvposter: 'eggRvPoster', rangerlog: 'eggRangerLog', rvvest: 'eggVest', boothkey: 'eggBoothKey', shuttlebench: 'eggBench',
+  northbench: 'eggNorthBench', wifinotice: 'eggWifi', techjar: 'eggTechJar', swimbook: 'eggSwim', printer: 'eggPrinter',
+  firewarden: 'eggWarden', heightmarks: 'eggHeight', cabletag: 'eggCable', pineribbon: 'eggRibbon', fridgenote: 'eggFridge',
+  snackrota: 'eggSnacks', planttag: 'eggPlant', tabsspaces: 'eggTabs', trophy: 'eggTrophy', hotpotnote: 'eggHotpot',
+  bookedplate: 'eggBooked', mahjong: 'eggMahjong', sparebadge: 'eggBadge', shuttlesign: 'nameShuttle', boothboard: 'nameDuty',
+  myrtleplaque: 'nameBrass', frontdesk: 'nameDesk', bikebell: 'nameBell', bridgeglass: 'nameScratch', b24stone: 'nameStone',
+  screenladder: 'nameAV', mug: 'nameMug', rack7: 'nameRack', parkingspot: 'eggParking',
+}
+// handwritten with no art of their own: these keep the handwriting
+const EGG_HAND = new Set(['flamingo', 'guestbook'])
+export const eggStyle = (id) => (EGG_HAND.has(id) ? 'note' : 'print')
+
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
   hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签', b22sign: '看指示牌',

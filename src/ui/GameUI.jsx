@@ -310,13 +310,27 @@ function Popup() {
       </div>
     )
   }
-  const cls = p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : p.style === 'board' ? 'board-box' : 'line-box'
+  if (p.art) {
+    const src = p.art === 'petBoard' ? null : artSrc(p.art)
+    return (
+      <div className="popup-wrap">
+        <div className="art-box">
+          {p.title && <h3>{L(p.title)}</h3>}
+          {(p.lead || []).filter(Boolean).map((l, i) => <p key={'l' + i} className="art-lead">{L(l)}</p>)}
+          {p.art === 'petBoard' ? <div className="art-board"><PetBoardView /></div> : src && <img className="art-img" src={src} alt="" />}
+          {p.lines.map((l, i) => <p key={i} className="art-after">{L(l) || ' '}</p>)}
+          <div className="close-hint">{t('close')}</div>
+        </div>
+      </div>
+    )
+  }
+  const cls = p.style === 'print' ? 'print-paper' : p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : p.style === 'board' ? 'board-box' : 'line-box'
   return (
     <div className="popup-wrap">
       <div className={cls}>
         {p.title && <h3>{L(p.title)}</h3>}
         {p.lines.map((l, i) => (
-          <p key={i} className={p.style === 'note' && /^[（(].*[）)]$|：$/.test(l) ? 'note-narr' : undefined}>{L(l) || ' '}</p>
+          <p key={i} className={(p.style === 'note' || p.style === 'print') && /^[（(].*[）)]$|：$/.test(l) ? 'note-narr' : undefined}>{L(l) || ' '}</p>
         ))}
         <div className="close-hint">{t('close')}</div>
       </div>

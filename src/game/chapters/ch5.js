@@ -2,7 +2,7 @@
 import { G } from '../store.js'
 import { emit, player } from '../events.js'
 import { cp, setupChapter, carryBattery } from '../run.js'
-import { arrive, caption, card, clearTarget, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, clearTarget, closeUp, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
 import { pineText, readPine } from '../things.js'
 import { MANY, TOTAL, foundCount, gain, gotLine, zhNum } from '../names.js'
@@ -228,7 +228,7 @@ export default async function chapter5() {
         G().set({ frozen: true })
         try {
           const got = gain(['Julian Morales'], '楼梯间的保洁排班表')
-          await popup([...block('5-14a', 0).split('\\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note')
+          await closeUp('custodial', { title: '保洁排班表', after: got ? [gotLine(got)] : [] })
           await openLid('把排班表上的名字告诉 Dimitri。')
           G().set({ tab: 'irc' })
           await play([a[1]])

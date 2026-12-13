@@ -2,7 +2,7 @@
 // Runs as internal chapter 6 right after ch5.js; the player sees one chapter.
 import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
-import { caption, card, clearTarget, fade, hint, objective, play, popup, setTarget, sleep, things, waitFor, waitUse } from '../director.js'
+import { caption, card, clearTarget, closeUp, fade, hint, objective, play, popup, setTarget, sleep, things, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
 import { HAND_YEARS, humanRow, humansBody } from '../shell.js'
 import { TOTAL, YEARS as NAME_YEARS, foundCount } from '../names.js'
@@ -254,7 +254,7 @@ export default async function chapter6() {
 
     objective('立柱脚下那圈电缆，插头拔出来了')
     await waitUse('screenplug', '插上插头', { replace: true })
-    await popup(['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0), '', '（插回立柱上的接口。）'], null, 'note')
+    await closeUp('stickyPlug', { lead: '插头上贴着一张便利贴，字迹被晒得发白：', after: ['（插回立柱上的接口。）'] })
     G().flag('screenPlugged')
     // optional: open the lid after the plug and he answers (5-17, not cued)
     ;(async () => {

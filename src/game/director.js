@@ -2,7 +2,7 @@ import { G } from './store.js'
 import { emit, on, player, waitFor } from './events.js'
 import { play } from './irc.js'
 import { ircNodes } from '../story/script.js'
-import { eggLines, gotLine, takeEgg } from './names.js'
+import { eggLines, gotLine, takeEgg, EGG_ART, eggStyle } from './names.js'
 
 export { sleep } from './events.js'
 import { sleep } from './events.js'
@@ -161,7 +161,9 @@ export async function use(id) {
       if (egg) {
         const n = takeEgg(id)
         const got = gotLine(n)
-        await popup(got ? [...egg.lines, '', got] : egg.lines, null, 'note')
+        const art = EGG_ART[id]
+        if (art) await closeUp(art, { lead: egg.lines[0], after: got ? [got] : [] })
+        else await popup(got ? [...egg.lines, '', got] : egg.lines, null, eggStyle(id))
       }
     }
   } finally {
@@ -180,8 +182,14 @@ export function hint(text) {
   G().set({ hints: [...G().hints.slice(-4), text] })
 }
 
-export async function popup(lines, title, style) {
-  G().set({ popup: { lines: Array.isArray(lines) ? lines : String(lines).split('\n'), title, style } })
+// A close-up of a thing: its in-world art big, a narration line above (lead) and below (lines).
+// art 'petBoard' = the Fe's Kitchen board with the pinned prints (GameUI PetBoardView).
+export function closeUp(art, { lead = [], after = [], title } = {}) {
+  return popup(after, title, 'art', { art, lead: Array.isArray(lead) ? lead : [lead] })
+}
+
+export async function popup(lines, title, style, extra = {}) {
+  G().set({ popup: { lines: Array.isArray(lines) ? lines : String(lines).split('\n'), title, style, ...extra } })
   await waitFor('popupClosed')
 }
 

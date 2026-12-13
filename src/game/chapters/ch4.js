@@ -1,7 +1,7 @@
 // 第四章 · 沉默 (docs/script/ch4-zuihoudetijiao.md)
 import { G } from '../store.js'
 import { carryBattery, cp, setupChapter } from '../run.js'
-import { arrive, caption, card, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, closeUp, fade, hint, irc, objective, popup, sleep, things, montage, unwant, waitFor, waitUse } from '../director.js'
 import { freeText } from '../irc.js'
 import { emit } from '../events.js'
 import { block, examine, ircNodes } from '../../story/script.js'
@@ -106,7 +106,7 @@ export default async function chapter4() {
           found = true
           if (read) {
             G().flag('vinesCleared')
-            await popup(block('4-2', 0).split('\n'), null, 'note')
+            await closeUp('treeTagMyrtle')
           } else unwant('plantsign')
           G().note('喷泉里那棵树：紫薇 / crape myrtle')
           things.get('tree').text = ['许遥挠了挠树干。叶子好像真的动了一下。也可能是风。']

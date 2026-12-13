@@ -1,7 +1,7 @@
 // Everything on campus the player can look at. Text comes from the script where it
 // has it; chapters add onUse handlers or wait on ids with waitUse().
 import { G } from './store.js'
-import { thing, things, teleport, popup, fade } from './director.js'
+import { thing, things, teleport, popup, fade, closeUp } from './director.js'
 import { player, waitFor, sleep } from './events.js'
 import { block, examine, examineAfter, miniGame } from '../story/script.js'
 import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
@@ -64,6 +64,7 @@ export function registerThings() {
   thing({
     id: 'note', pos: NOTE.position, range: 2.2, prompt: '阅读便签',
     onUse: async () => {
+      // script exception: Ian's note is read in the game's language (the art's lines are squiggles)
       await popup(block('1-3').split('\n'), null, 'note')
       if (G().flags.noteRead) await popup(examine('1-3', '再看一遍'))
       G().flag('noteRead')
@@ -105,7 +106,7 @@ export function registerThings() {
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
   thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
-    onUse: async () => { const got = gain(['Julian Morales'], '楼梯间的保洁排班表'); await popup([...block('5-14a', 0).split('\n'), ...(got ? ['', gotLine(got)] : [])], '保洁排班表', 'note') } })
+    onUse: async () => { const got = gain(['Julian Morales'], '楼梯间的保洁排班表'); await closeUp('custodial', { title: '保洁排班表', after: got ? [gotLine(got)] : [] }) } })
   thing({
     id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
     text: (s) => (s.flags.vinesCleared ? block('4-2', 0).split('\n') : examine('1-6', '喷泉边的植物导览牌')),
@@ -207,9 +208,10 @@ export function registerThings() {
   // offers it (aiming at a low card through a big door was fiddly); the card can also be aimed at
   const doorSeen = (s) => Object.keys(s.flags).some((k) => /^used_\d+_cafe(door|card)$/.test(k))
   const readCard = async () => {
-    await popup(block('2-2b', 0).split('\n'), null, 'note')
     const after = examineAfter('2-2b', '凑近玻璃看卡片')
-    if (after.length) await popup(after)
+    // the card itself, then the photo's back beside it (user 12-13: the real card, not re-typed)
+    await closeUp('feReserved', { after: after.slice(0, 1) })
+    if (after.length > 1) await closeUp('fePhotoBack', { after: after.slice(1) })
     G().flag('cardRead')
   }
   thing({
@@ -288,10 +290,8 @@ export function registerThings() {
   thing({
     id: 'petboard', pos: CAFE.board, normal: [-1, 0], size: [1.3, 1.0, 0.2], range: 2.6, prompt: '看公告栏', when: cafe,
     onUse: async () => {
-      await popup(block('2-2b', 1).split('\n'), null, 'board')
       if (!G().flags.boardRead) {
-        const after = examineAfter('2-2b', '门边的公告栏')
-        if (after.length) await popup(after)
+        await closeUp('petBoard', { after: examineAfter('2-2b', '门边的公告栏') })
         if (!(await pinGame())) return
         if (!G().flags.petVoted) await voteGame()
         G().flag('boardRead')
@@ -381,7 +381,7 @@ export function registerThings() {
   thing({
     id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看墙上的值班表', // on the stairwell's west wall, facing east (12-07),
     onUse: async () => {
-      await popup([...block('2-7', 0).split('\n'), '', '（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'], '楼梯间墙上的值班表', 'note')
+      await closeUp('oncall', { title: '楼梯间墙上的值班表', after: ['（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'] })
       if (!G().flags.oncallNames) {
         const got = gain(['Kenji W.', 'Lan S.', 'Olu A.', 'Dimitri V.', 'Asha R.'], '值班表')
         G().flag('oncallNames')
@@ -402,6 +402,7 @@ export function registerThings() {
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', text: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
     onUse: async () => {
+      // script exception (3-1): the card is read in the game's language; the art's body is squiggles
       await popup(block('3-1', 0).split('\n'), '生日卡', 'note')
       if (!G().flags.cardNames) {
         G().flag('cardNames')
@@ -420,7 +421,7 @@ export function registerThings() {
   desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', [...examine('3-1', '第六张桌子'), '', '// TODO: learn to cook'])
   thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {
-      await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'note')
+      await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'print') // printed, no art for the page: typed paper
       await popup(['"Credits"。电影最后滚的那种？'])
       G().flag('printer')
     } })
@@ -434,7 +435,7 @@ export function registerThings() {
       : ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
   // a sticky note on the monitor bezel with the address (user 12-06: so a reload never strands the player)
   thing({ id: 'sshnote', where: 'basement', pos: bm(3.17, 0.95, -4.85), range: 1.8, prompt: '看便利贴',
-    onUse: async () => { await popup(['显示器边上贴着一张便利贴：', 'ssh dimitri@10.0.3.1', '(from a laptop on campus Wi-Fi)'], null, 'note'); G().note(SSH_NOTE) } })
+    onUse: async () => { await closeUp('sshNote', { lead: '显示器边上贴着一张便利贴：' }); G().note(SSH_NOTE) } })
   thing({ id: 'cot', where: 'basement', pos: bm(4.6, 0.5, -3.4), range: 2, prompt: '坐在折叠床上', text: ['一张折叠床，床上叠着一条毯子。'] })
   thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
   thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', text: ['杯底有一圈干掉的咖啡渍。', '杯身印着 #coffee-incident。'] })
