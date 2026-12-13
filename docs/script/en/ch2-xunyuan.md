@@ -60,6 +60,12 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> I mean
 <dimitri> your signal's better. your messages are coming through faster
 <dimitri> nice work
+<yaox> there's a dried-up snail in the fuse box
+<dimitri> ...
+<dimitri> don't tell Kenji
+<dimitri> he had one. Latency. it went missing one year and he looked for a week
+<dimitri> the cafeteria's at the end of this path. there should still be a photo of it on the board by the door
+<dimitri> go check if it's the same one
 ```
 
 ---
@@ -67,14 +73,15 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 ## 2-2b Outside Fe's Kitchen
 
 【可交互：露台桌】
-> Six meal boxes, stacked neatly, with a rock on top. Bleached white by the sun.
-> Same boxes as the supply crate that lands outside the RV every day.
-> You can still read the inside of the top lid: `DEPARTURE MEAL · 1 of 1 · Chicken`
+> Six hard-shell meal boxes, stacked neatly, with a rock on top. Bleached white by the sun.
+> Same boxes as the supply crate that lands outside the RV every day. A drone takes those back the next morning. Nobody took these.
+> You can still read the letters pressed into the top lid: `DEPARTURE MEAL · 1 of 1 · Chicken`
+> The photo isn't here.
 
 【可交互：玻璃门】
 > Locked. Dark inside. Every chair is upside down on a table.
 > Except one table by the window. Six chairs on the floor, set out properly. One of them has a cushion on it.
-> There's a card standing in the middle of the table.
+> There's a card standing in the middle of the table. Next to it, a photo, its back to the window.
 
 【可交互：凑近玻璃看卡片】
 
@@ -88,6 +95,7 @@ no chicken. please.
 ```
 
 > The sign at the south gate says the last workday was August 28.
+> You can only see the back of the photo next to it. Pinholes in all four corners. On the back: `D sits here. no excuses. —A`
 
 【可交互：门边的公告栏】
 
@@ -113,15 +121,15 @@ one sticker = one vote. no agents.
 > The first-place photo is gone. Four pushpins and a square of paler cork.
 
 ```
-<yaox> there's a pet contest by the cafeteria door. first place is named D.
+<yaox> it's a match. white streak on the shell
+<dimitri> that's him
+<dimitri> Kenji always figured he just left
+<yaox> first place in this contest is named D.
 <dimitri> ...
 <dimitri> that's not a pet
 <yaox> species says dinosaur (backend)
 <dimitri> a coworker entered me. didn't ask
 <dimitri> by the time I found out it had two hundred votes
-<yaox> your photo's gone
-<dimitri> yeah
-<dimitri> somebody took it, I guess
 <yaox> your own entry's a turtle. last place. it's also named Dimitri
 <dimitri> I'm bad at names. eleven votes, and one of them was mine
 <yaox> is it still around
@@ -132,24 +140,32 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> a long way off
 <dimitri> I don't know if they still eat chicken over there
+<yaox> the first-place photo's gone. just four pushpins
+<dimitri> I don't know who took it
+<dimitri> if you see it around, tell me
 ```
 
-> [A] the six meal boxes on the table
-> [B] there's a table reserved inside
-
-**[A]**
 ```
 <yaox> six meal boxes stacked on the table out front. same as my supply crate
 <dimitri> same ones. those were the first batch
 <dimitri> came by drone. also chicken
+<yaox> nobody picked them up
+<dimitri> after that day there was nothing here to pick up
 <yaox> who ate them
 <dimitri> six people
 <dimitri> somebody ate mine. she said I wasn't going to get it down anyway
 ```
 
-**[B]**
 ```
-<yaox> there's a table reserved by the window. august 29, noon, six people
+<yaox> found it. your photo's inside, standing on a table that's reserved
+<yaox> the back says D sits here. no excuses.
+<dimitri> ...
+<dimitri> I never showed up to team lunch
+<dimitri> so she pinned me to the table
+```
+
+```
+<yaox> that table's reserved for noon, august 29. six people
 <yaox> reserved for Human Compatibility Engineering
 <dimitri> my team
 <dimitri> we kept things compatible with humans
@@ -161,7 +177,6 @@ one sticker = one vote. no agents.
 <dimitri> never happened
 ```
 
-**（回到主线）**
 ```
 <dimitri> is the door still locked
 <yaox> locked
