@@ -118,7 +118,24 @@ one sticker = one vote. no agents.
 7  Dimitri · turtle · Dimitri V.                            11
 ```
 
-> The first-place photo is gone. Four pushpins and a square of paler cork.
+> Only the cards are left on the board. The photos have dropped to the bottom of the case. Six of them.
+
+【小游戏 · 对号入座】
+> Won't hold. Not this one.
+> All six are back up. The first-place photo isn't in the case. Just four pinholes on the card, and a square of paler cork.
+
+【小游戏 · 补投一票】
+> One sticker left on the sheet. one sticker = one vote. no agents.
+
+| 投给 | 对话 |
+| --- | --- |
+| `D.` | `<yaox> I voted too. for D.` / `<dimitri> ...don't` / `<dimitri> it's embarrassing enough already` |
+| `Adobo` | `<yaox> I voted too. for the cat` / `<dimitri> still a hundred fifty-some short` / `<dimitri> Fe would say keep voting` |
+| `Latency` | `<yaox> I voted too. for the snail` / `<dimitri> Kenji'll be happy. I'll tell him` / `<dimitri> ...never mind` |
+| `Panic` | `<yaox> I voted too. for the alpaca` / `<dimitri> Lan said every year it should have won` / `<dimitri> now two people say so` |
+| `Echo` | `<yaox> I voted too. for the parrot` / `<dimitri> it called out the shuttle stops. always the wrong ones` / `<dimitri> Mehmet said that was the joke` |
+| `Mop` | `<yaox> I voted too. for the dog` / `<dimitri> if Julian knew, you'd hear him thanking you from two floors away` |
+| `Dimitri` | `<yaox> I voted too. for the turtle` / `<dimitri> twelve votes now` / `<dimitri> it doesn't know` |
 
 ```
 <yaox> it's a match. white streak on the shell
