@@ -2,7 +2,7 @@
 // has it; chapters add onUse handlers or wait on ids with waitUse().
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade } from './director.js'
-import { player, waitFor } from './events.js'
+import { player, waitFor, sleep } from './events.js'
 import { block, examine, examineAfter, miniGame } from '../story/script.js'
 import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
@@ -259,11 +259,20 @@ export function registerThings() {
     while (queue.length) {
       const ph = queue[0]
       const open = cards.filter((c) => !G().flags[pinKey(c.key)])
-      const j = await new Promise((resolve) => G().set({ pick: { note, question: '是哪个呢？', cg: 'pet-' + ph.key.toLowerCase(), caption: ph.label, options: [...open.map((c) => c.label), '先不弄了'], resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
-      if (j >= open.length) return false
+      const ask = (extra) => new Promise((resolve) => G().set({ pick: { board: true, note, question: '是哪个呢？', cg: 'pet-' + ph.key.toLowerCase(), caption: ph.label, options: [...open.map((c) => c.label), '先不弄了'], resolve: (k) => resolve(k), ...extra } }))
+      const j = await ask()
+      if (j >= open.length) { G().set({ pick: null }); return false }
       queue.shift()
-      if (open[j].key === ph.key) { G().flag(pinKey(ph.key)); note = null } else { queue.push(ph); note = wrong }
+      if (open[j].key === ph.key) {
+        // user 12-13: the whole board stays up; the print drops onto its card before the next one
+        G().flag(pinKey(ph.key))
+        G().set({ petPinned: ph.key.toLowerCase(), pick: { ...G().pick, cg: null, caption: null, note: null, question: '', options: [], resolve: () => {} } })
+        await sleep(queue.length ? 900 : 1400)
+        G().set({ petPinned: null })
+        note = null
+      } else { queue.push(ph); note = wrong }
     }
+    G().set({ pick: null })
     const done = mg.quotes[mg.quotes.length - 1]
     if (done) await popup([done])
     return true

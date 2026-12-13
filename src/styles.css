@@ -235,6 +235,28 @@ kbd {
 .pick.with-photo .photo-box img { max-width: min(460px, 46vw); max-height: 62vh; }
 .pick.with-photo .photo-ph { width: min(400px, 44vw); }
 .pick.with-photo .photo-cap { font-family: inherit; font-size: 14px; max-width: min(460px, 46vw); }
+.pick.with-board { inset: 0; left: 0; bottom: 0; transform: none; width: auto; display: block; padding: 0; background: rgba(12, 9, 6, 0.55); border: none; border-radius: 0; }
+.petboard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, calc(92vh * 1280 / 920)); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+.petboard > img { display: block; width: 100%; height: auto; }
+.petboard-print { position: absolute; background: #f8f4e8; padding: 0.6%; box-sizing: border-box; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.petboard-print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.petboard-print i { position: absolute; left: 50%; top: -3px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #c9503c; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.petboard-print.fresh { animation: pinIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes pinIn { 0% { opacity: 0; transform: translate(40%, -30%) scale(1.8) rotate(8deg); } 70% { opacity: 1; } 100% { opacity: 1; } }
+/* the photo and the question sit in front of the board (user 12-13: the board stays behind, all the time) */
+.pick-side { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: row; align-items: center; gap: 18px; padding: 16px 18px; background: rgba(20, 16, 10, 0.88); border: 1px solid rgba(255, 207, 122, 0.4); border-radius: 4px; box-shadow: 0 12px 50px rgba(0, 0, 0, 0.6); max-width: 92vw; animation: fadein 0.3s; }
+.pick-side:empty { display: none; }
+.photo-box.small { padding: 8px 8px 6px; flex: 0 0 auto; }
+.photo-box.small img { max-width: min(340px, 36vw); max-height: 46vh; margin: 0 auto; }
+.photo-box.small .photo-ph { width: min(320px, 34vw); }
+.photo-box.small .photo-cap { font-family: inherit; font-size: 13px; margin-top: 5px; max-width: min(340px, 36vw); }
+.pick.with-board .pick-opts { min-width: 280px; }
+.pick.with-board button { font-size: 14px; padding: 7px 11px; }
+html.touch .pick-side { flex-direction: column; width: 92vw; }
+.pick-opts { min-width: 0; }
+.pick.with-board button { font-size: 13px; padding: 6px 10px; }
+html.touch .pick.with-board { flex-direction: column; width: 96vw; }
+html.touch .pick-side { width: 100%; flex: none; }
 .pick-opts { display: flex; flex-direction: column; gap: 8px; min-width: 300px; }
 .pick-note { font-size: 14px; color: #ffb48a; }
 html.touch .pick.with-photo { flex-direction: column; }

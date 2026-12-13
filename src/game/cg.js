@@ -22,3 +22,13 @@ export function cgSrc(key) {
   }
   return c.src
 }
+
+// any poster art as an <img> source (made once): the pet board
+const ART_SRC = {}
+export function artSrc(art) {
+  if (!ART_SRC[art]) {
+    const img = posterTexture(art)?.image
+    if (img?.toDataURL) ART_SRC[art] = img.toDataURL('image/png')
+  }
+  return ART_SRC[art] || null
+}

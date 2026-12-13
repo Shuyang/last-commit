@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
 import { ROOMS } from '../world/layout.js'
-import { CG, cgSrc } from '../game/cg.js'
+import { CG, cgSrc, artSrc } from '../game/cg.js'
+import { PET_KEYS, PET_SLOTS } from '../world/feTextures.js'
 import { emit, player } from '../game/events.js'
 import { compassAim, holdOf, things, promptFor, use } from '../game/director.js'
 import { keys, L, t, useT } from '../game/i18n.js'
@@ -410,7 +411,25 @@ function Pick() {
       ))}
     </>
   )
-  // a picture asked about (pet board: the photo and its text first, then "which one?")
+  // the pet board (user 12-13): the whole board big, each photo pinned onto its card as it's matched
+  if (p.board) {
+    const src = cgSrc(p.cg)
+    return (
+      <div className="pick with-board">
+        <PetBoardView />
+        {p.cg && <div className="pick-side">
+          {(
+            <div className="photo-box small">
+              {src ? <img src={src} alt="" /> : <div className="photo-ph">{L(CG[p.cg]?.alt || '')}</div>}
+              {p.caption && <div className="photo-cap">{L(p.caption)}</div>}
+            </div>
+          )}
+          <div className="pick-opts">{buttons}</div>
+        </div>}
+      </div>
+    )
+  }
+  // a picture asked about (the photo and its text first, then "which one?")
   if (p.cg) {
     const src = cgSrc(p.cg)
     return (
@@ -424,6 +443,31 @@ function Pick() {
     )
   }
   return <div className="pick">{buttons}</div>
+}
+
+// The pet board as one picture: the cards-only art with the pinned prints laid on their slots.
+// A print pinned in the last second drops in (pin-in animation).
+const PHOTO_W = 246 / 1280
+const PHOTO_H = 178 / 920
+function PetBoardView() {
+  const flags = useGame((s) => s.flags)
+  const fresh = useGame((s) => s.petPinned)
+  return (
+    <div className="petboard">
+      <img src={artSrc('fePetBoard') || ''} alt="" />
+      {PET_KEYS.map((k, i) => {
+        if (!i || !flags['petPin_' + k]) return null
+        const [fx, fy] = PET_SLOTS[i].photo
+        const st = { left: `${(fx - PHOTO_W / 2) * 100}%`, top: `${(fy - PHOTO_H / 2) * 100}%`, width: `${PHOTO_W * 100}%`, height: `${PHOTO_H * 100}%`, transform: `rotate(${((i * 37) % 7 - 3) * 0.5}deg)` }
+        return (
+          <div key={k} className={'petboard-print' + (fresh === k ? ' fresh' : '')} style={st}>
+            <img src={cgSrc('pet-' + k) || ''} alt="" />
+            <i />
+          </div>
+        )
+      })}
+    </div>
+  )
 }
 
 // phones have no M key: a sound switch in the pause menu
