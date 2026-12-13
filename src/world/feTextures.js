@@ -285,7 +285,7 @@ export const FE_ARTS = {
     row('WHEN', 'Wed Aug 29 · 12:00', 288, G4[1])
     row('OCCASION', 'Launch Celebration Lunch · table for 6', 354, G4[2])
     row('NOTES', 'no chicken. please.', 420, G4[3])
-    T(g, '—A', 676, 482, 46, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
+    T(g, '—Asha', 676, 484, 42, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
     T(g, 'Please leave this card on the table.', 40, 496, 14, '#a8a290', { align: 'left', weight: '600' })
     return done(c, g, { seed: 829, specks: 90, edge: 0.12, bleach: 0.06 })
   },
