@@ -4,7 +4,7 @@ import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { FE_KITCHEN } from './layout.js'
 import { heightAt } from './terrain.js'
 import { Decal } from './PosterArt.jsx'
-import { PATIO } from './StreetPropsFable.jsx'
+import { draft, PATIO } from './StreetPropsFable.jsx'
 import { BOX } from './SupplyDrone.jsx'
 import { mulberry32 } from './random.js'
 
@@ -54,40 +54,69 @@ function milkCrate(c, dark) {
 }
 const CRATE_COL = [['#7f9cb8', '#637f9a'], ['#bf7868', '#9c5c50'], ['#8ea585', '#70876a'], ['#7f9cb8', '#637f9a']]
 
-const MEAL = { parcel: '#eba06a', pale: '#f0bd94', dark: '#e2935c', label: '#f4eee0', ink: '#7a6a58', tape: '#f1e9d8', kraft: '#c9a57a', rock: '#8f8b80', rockDark: '#6f6c63' }
+const MEAL = { shell: '#e9a06c', pale: '#f0bb92', dark: '#d98c58', rib: '#dc9460', clip: '#8f948c', clipDark: '#6b706a', inner: '#cfc8b6', innerDark: '#a9a290', label: '#f1ece0', ink: '#7a6a58', rock: '#8f8b80', rockDark: '#6f6c63' }
 const LID = 1.75 // how far the open lid has swung back, rad
 const MS = 0.6 // a single meal: the day box from the RV door, a size down
 const [BW, BH, BD] = BOX.map((v) => v * MS)
+const TUB = BH * 0.72 // height of the tub; the lid is the rest
+// The returnable meal container the drones carry (Shuyang 12-13: a hard shell, not a carton):
+// a drafted tub with ribs, a rolled rim, a clip at each end, and a lid with a raised stacking
+// panel, a recessed grab bar for the hook, and four pockets that take the feet of the tub above.
+// Origin at the middle of the base. `open`: no lid (it is drawn swung back, separately).
+function mealBox(c, open) {
+  const p = []
+  p.push(draft(BW - 0.012, TUB, BD - 0.012, c).translate(0, TUB / 2 + 0.008, 0))
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) p.push(bx(0.04, 0.012, 0.04, MEAL.dark, sx * (BW / 2 - 0.05), 0.006, sz * (BD / 2 - 0.05))) // feet
+  // ribs: three down each long side, two on each end, standing proud of the drafted wall
+  for (const sx of [-1, 1]) for (const z of [-0.1, 0, 0.1]) p.push(bx(0.012, TUB - 0.03, 0.022, MEAL.rib, sx * (BW / 2 - 0.012), TUB / 2 + 0.012, z, [0, 0, sx * 0.05]))
+  for (const sz of [-1, 1]) for (const x of [-0.105, 0.105]) p.push(bx(0.022, TUB - 0.03, 0.012, MEAL.rib, x, TUB / 2 + 0.012, sz * (BD / 2 - 0.012), [-sz * 0.05, 0, 0]))
+  // the rolled rim, and on each end the return tag in its recess: a pale plate, the print nearly gone
+  p.push(bx(BW + 0.008, 0.018, BD + 0.008, MEAL.dark, 0, TUB - 0.004, 0))
+  for (const sz of [-1, 1]) {
+    p.push(bx(0.11, 0.07, 0.004, MEAL.label, 0, TUB * 0.5, sz * (BD / 2 - 0.004)))
+    for (let k = 0; k < 3; k++) p.push(bx(0.08 - k * 0.018, 0.006, 0.003, MEAL.ink, -0.01 - k * 0.009, TUB * 0.5 + 0.02 - k * 0.016, sz * (BD / 2 - 0.002)))
+  }
+  if (open) {
+    // inside: a pale liner with three wells, empty
+    p.push(bx(BW - 0.04, 0.004, BD - 0.04, MEAL.inner, 0, TUB - 0.012, 0))
+    p.push(bx(BW - 0.07, 0.004, BD * 0.44, MEAL.innerDark, 0, TUB - 0.01, BD * 0.2), bx(BW * 0.36, 0.004, BD * 0.3, MEAL.innerDark, -BW * 0.2, TUB - 0.01, -BD * 0.22), bx(BW * 0.36, 0.004, BD * 0.3, MEAL.innerDark, BW * 0.2, TUB - 0.01, -BD * 0.22))
+    return p
+  }
+  put(p, mealLid(c), [0, TUB + 0.005, 0])
+  // end clips, snapped shut over rim and lid
+  for (const sz of [-1, 1]) p.push(bx(0.07, 0.06, 0.014, MEAL.clip, 0, TUB + 0.012, sz * (BD / 2 + 0.006)), bx(0.05, 0.012, 0.018, MEAL.clipDark, 0, TUB - 0.012, sz * (BD / 2 + 0.008)))
+  return p
+}
+// the lid on its own, its underside at y = 0
+function mealLid(c) {
+  const p = []
+  const LH = BH - TUB - 0.012
+  p.push(bx(BW + 0.004, LH * 0.55, BD + 0.004, c, 0, LH * 0.275, 0))
+  p.push(xform(draft(BW - 0.03, LH * 0.45, BD - 0.03, c, 1.06), { rot: [Math.PI, 0, 0], pos: [0, LH * 0.775, 0] })) // chamfered shoulder
+  // the hook's grab bar in a dark recess, and the four foot pockets
+  p.push(bx(0.13, 0.004, 0.06, MEAL.dark, 0, LH + 0.001, 0), bx(0.1, 0.012, 0.014, MEAL.clip, 0, LH + 0.007, 0))
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) p.push(bx(0.046, 0.004, 0.046, MEAL.dark, sx * (BW / 2 - 0.05), LH + 0.001, sz * (BD / 2 - 0.05)))
+  return p
+}
 function mealBoxes() {
   const p = []
   const rnd = mulberry32(829)
-  const flapZ = -BD / 2
-  for (const sx of [-1, 1]) {
-    for (let i = 0; i < 3; i++) {
-      const top = i === 2
-      const yaw = (rnd() - 0.5) * 0.07
-      const b = []
-      b.push(bx(BW, BH - 0.006, BD, top ? MEAL.pale : i ? MEAL.parcel : MEAL.dark, 0, BH / 2, 0))
-      b.push(bx(BW + 0.006, 0.026, BD * 0.18, MEAL.tape, 0, BH - 0.012, 0))
-      // the lid's edge all round, and on each end the shipping label, its print almost gone
-      b.push(bx(BW + 0.008, 0.012, BD + 0.008, i ? MEAL.dark : MEAL.parcel, 0, BH - 0.045, 0))
-      for (const sz of [-1, 1]) {
-        b.push(bx(BW * 0.5, BH * 0.42, 0.003, MEAL.label, -BW * 0.14, BH * 0.42, sz * (BD / 2 + 0.002)))
-        for (let k = 0; k < 3; k++) b.push(bx(BW * (0.36 - k * 0.08), 0.008, 0.003, MEAL.ink, -BW * (0.17 + k * 0.04), BH * (0.52 - k * 0.09), sz * (BD / 2 + 0.004)))
-        b.push(bx(0.035, 0.035, 0.003, '#c9503c', BW * 0.3, BH * 0.42, sz * (BD / 2 + 0.002)))
-      }
-      for (const sx2 of [-1, 1]) b.push(bx(0.003, BH * 0.3, BD * 0.18, MEAL.tape, sx2 * (BW / 2 + 0.002), BH - 0.15 * BH - 0.01, 0))
-      put(p, b, [sx * (BW / 2 + 0.026), 0.745 + i * BH, 0], [0, yaw, 0])
-    }
-  }
-  // the top box on the +x pile: the wind has had its lid up for years. It leans back on its hinge,
-  // the print inside still legible; the box under it is empty but for a fork
   const lx = BW / 2 + 0.026
   const top = 0.745 + 3 * BH
-  p.push(xform(box(BW - 0.006, 0.006, BD - 0.01, MEAL.kraft).translate(0, 0, BD / 2), { rot: [-LID, 0, 0] }).translate(lx, top - 0.004, flapZ))
-  p.push(bx(BW - 0.03, 0.004, BD - 0.03, '#9a7450', lx, top - 0.002, 0))
-  p.push(bx(0.012, 0.004, 0.14, '#e9e2cf', lx + 0.05, top + 0.001, 0.03, [0, 0.5, 0]))
-  // the rock, across both piles
+  for (const sx of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const open = sx > 0 && i === 2
+      put(p, mealBox(i === 2 ? MEAL.pale : MEAL.shell, open), [sx * lx, 0.745 + i * BH, 0], [0, (rnd() - 0.5) * 0.07, 0])
+    }
+  }
+  // the top box on the +x pile: its clips let go years ago and the wind has had the lid up since.
+  // It leans back on its hinge, the moulded lettering inside still legible
+  const hinge = [lx, 0.745 + 2 * BH + TUB + 0.005, -BD / 2]
+  const lid = []
+  put(lid, mealLid(MEAL.pale), [0, 0, BD / 2])
+  put(p, lid, hinge, [-LID, 0, 0])
+  for (const s of [-1, 1]) p.push(cy(0.012, 0.05, MEAL.clip, lx + s * 0.09, hinge[1], hinge[2] - 0.004, 6, 0.012, [0, 0, Math.PI / 2]))
+  // the rock, on the other pile
   const rock = new THREE.IcosahedronGeometry(0.115, 1)
   const q = rock.attributes.position
   for (let i = 0; i < q.count; i++) {
@@ -108,15 +137,14 @@ export function FeKitchenPatio() {
   }, [])
   const boxes = useMemo(() => fuse(mealBoxes(), { jitter: 0.035, seed: 29 }), [])
   const lx = BW / 2 + 0.026
-  const top = 0.745 + 3 * BH
   return (
     <group>
       <mesh geometry={crates} material={mat} castShadow receiveShadow />
       <group position={[PATIO.x, heightAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]}>
         <mesh geometry={boxes} material={mat} castShadow receiveShadow />
-        {/* inside of the sprung lid: DEPARTURE MEAL · 1 of 1 · Chicken */}
-        <group position={[lx, top - 0.004, -BD / 2]} rotation={[-LID, 0, 0]}>
-          <Decal art="feMealLid" p={[0, -0.0045, BD / 2]} s={[BW - 0.03, (BW - 0.03) / 2.133]} rot={[Math.PI / 2, 0, 0]} glow={0.25} />
+        {/* moulded into the underside of the open lid: DEPARTURE MEAL · 1 of 1 · Chicken */}
+        <group position={[lx, 0.745 + 2 * BH + TUB + 0.005, -BD / 2]} rotation={[-LID, 0, 0]}>
+          <Decal art="feMealLid" p={[0, -0.002, BD / 2]} s={[BW - 0.03, (BW - 0.03) / 1.6]} rot={[Math.PI / 2, 0, 0]} glow={0.25} />
         </group>
       </group>
     </group>
@@ -175,6 +203,9 @@ function dining() {
   // six napkins, squared up, and the back of the card's tent
   for (const [x, z] of seats) p.push(bx(0.13, 0.006, 0.13, IN.cloth, T.x + x * (Math.abs(x) > 1 ? 0.62 : 1), 0.14 + 0.747, T.z + z * 0.42, [0, x * 0.2, 0]))
   p.push(bx(0.22, 0.004, 0.16, IN.card, T.x, 0.14 + 0.823, T.z - 0.03, [0.32, 0, 0]))
+  // beside it a water glass, and a photo print leaning on the glass with its back to the window
+  p.push(cy(0.034, 0.12, '#7f9a9a', T.x + 0.36, 0.14 + 0.803, T.z - 0.075, 8, 0.03))
+  p.push(bx(0.2, 0.004, 0.15, '#2f3a3a', T.x + 0.36, 0.14 + 0.818, T.z - 0.022, [Math.PI / 2 - 0.3, 0, 0]))
   // every other table: its chairs upside down on the top, legs in the air
   const rnd = mulberry32(22)
   for (const [x, z, r] of [[1.6, -1.25, 0.1], [1.9, -2.75, -0.2], [-0.2, -2.85, 0.3], [-2.55, -2.7, 0.05], [-2.95, -1.2, -0.12], [3.45, -1.9, 0.2]]) {
@@ -209,6 +240,7 @@ export function FeKitchenDoor() {
     <group>
       <mesh geometry={room} material={darkMat} />
       <Decal art="feReserved" p={[-0.55, 0.14 + 0.83, -1.445]} s={[0.22, 0.16]} rot={[-0.32, 0, 0]} glow={0.55} />
+      <Decal art="fePhotoBack" p={[-0.55 + 0.36, 0.14 + 0.818, -1.45 - 0.019]} s={[0.2, 0.15]} rot={[-0.3, 0, 0]} glow={0.5} />
       <Decal art="gagMenu" p={[2.4, 2.05, -3.83]} s={[0.9, 1.22]} glow={0.03} />
       <group position={[CASE.x, CASE.y, 0.16]}>
         <mesh geometry={frame} material={mat} castShadow />

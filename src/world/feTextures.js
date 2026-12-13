@@ -64,6 +64,7 @@ const PETS = {
     line(g, [[282, 250], [276, 222]], '#cdb898', 4); line(g, [[290, 250], [296, 226]], '#cdb898', 4)
     el(g, 276, 220, 4, 4, INK); el(g, 297, 224, 4, 4, INK)
     el(g, 228, 240, 36, 33, '#9a5f2c'); el(g, 228, 240, 27, 25, '#c98a3c'); el(g, 229, 241, 18, 17, '#9a5f2c'); el(g, 230, 242, 10, 9, '#e0aa55'); el(g, 231, 243, 4, 4, '#9a5f2c')
+    line(g, [[204, 222], [216, 236], [222, 254], [220, 268]], '#f6f1e4', 6) // the white streak across its shell (the same one on the dried shell in the fuse box)
   },
   // Panic: an alpaca in sea fog, a straw hat in its mouth
   panic(g) {
@@ -253,16 +254,41 @@ export const FE_ARTS = {
     return done(c, g, { seed: 829, specks: 90, edge: 0.12, bleach: 0.06 })
   },
 
-  // inside the lid of the top meal box on the patio table
+  // the underside of a meal container's lid: lettering moulded into the plastic, sun-chalked
   feMealLid() {
-    const [c, g] = sheet(640, 300, '#c9a57a')
-    const rnd = rng(77)
-    for (let i = 0; i < 60; i++) rc(g, 0, rnd() * 300, 640, 1 + rnd() * 2, 'rgba(120,84,48,0.12)')
-    g.strokeStyle = 'rgba(70,48,28,0.75)'; g.lineWidth = 4; g.strokeRect(34, 44, 572, 212)
-    T(g, 'DEPARTURE MEAL', 320, 122, 54, 'rgba(60,40,24,0.85)', { font: MONO, weight: '700', maxW: 520 })
-    T(g, '1 of 1 · Chicken', 320, 196, 46, 'rgba(60,40,24,0.85)', { font: MONO, weight: '700', maxW: 520 })
-    for (let i = 0; i < 22; i++) rc(g, 60 + i * 9, 222, i % 3 ? 3 : 6, 22, 'rgba(60,40,24,0.7)')
-    return done(c, g, { seed: 78, specks: 200, edge: 0.2, bleach: 0.5, weather: 0.35, kind: 'paper' })
+    const [c, g] = sheet(640, 400, '#eebd96')
+    const emb = (s, y, size) => {
+      T(g, s, 322, y + 3, size, 'rgba(255,244,228,0.9)', { font: SANS, weight: '800', maxW: 540 })
+      T(g, s, 317, y - 3, size, 'rgba(120,62,30,0.95)', { font: SANS, weight: '800', maxW: 540 })
+      T(g, s, 320, y, size, '#cf8a5c', { font: SANS, weight: '800', maxW: 540 })
+    }
+    // the moulded frame and stiffening ribs
+    g.lineWidth = 10; g.strokeStyle = 'rgba(150,84,44,0.45)'; g.strokeRect(22, 22, 596, 356)
+    g.lineWidth = 4; g.strokeStyle = 'rgba(255,244,228,0.7)'; g.strokeRect(30, 30, 596, 356)
+    emb('DEPARTURE MEAL', 150, 62)
+    emb('1 of 1 · Chicken', 236, 54)
+    // the return mark: two chasing arrows, and the mould's date wheel
+    for (const [x, r0] of [[120, 0], [120, Math.PI]]) {
+      g.strokeStyle = 'rgba(150,84,44,0.6)'; g.lineWidth = 7; g.beginPath(); g.arc(x, 318, 26, r0 + 0.5, r0 + 2.7); g.stroke()
+      const a = r0 + 2.7
+      poly(g, [[x + Math.cos(a) * 26 - Math.cos(a) * 12, 318 + Math.sin(a) * 26 - Math.sin(a) * 12], [x + Math.cos(a) * 38, 318 + Math.sin(a) * 38], [x + Math.cos(a + 0.6) * 22, 318 + Math.sin(a + 0.6) * 22]], 'rgba(150,84,44,0.6)')
+    }
+    g.strokeStyle = 'rgba(150,84,44,0.45)'; g.lineWidth = 3; g.beginPath(); g.arc(520, 318, 28, 0, 6.3); g.stroke()
+    for (let i = 0; i < 12; i++) rc(g, 520 + Math.cos(i * 0.5236) * 20 - 2, 318 + Math.sin(i * 0.5236) * 20 - 2, 4, 4, 'rgba(150,84,44,0.5)')
+    for (let i = 0; i < 9; i++) rc(g, 200 + i * 28, 300, 14, 36, 'rgba(150,84,44,0.14)')
+    return done(c, g, { seed: 78, specks: 240, edge: 0.14, bleach: 0.35 })
+  },
+
+  // the back of the photo standing on the reserved table (its face is never seen): four pinholes, A's hand
+  fePhotoBack() {
+    const [c, g] = sheet(640, 480, '#f3eee0')
+    T(g, 'LOGOOG PRINT · B22', 320, 452, 14, 'rgba(120,110,95,0.35)', { font: SANS, weight: '700' })
+    for (const [x, y] of [[34, 34], [606, 34], [34, 446], [606, 446]]) { el(g, x, y, 9, 9, 'rgba(120,100,70,0.25)'); el(g, x, y, 4, 4, '#3a332c') }
+    const ink = '#22306a'
+    T(g, 'D sits here.', 300, 200, 78, ink, { font: HAND, weight: '700', rot: -0.03 })
+    T(g, 'no excuses.', 320, 290, 70, ink, { font: HAND, weight: '700', rot: -0.02 })
+    T(g, '—A', 560, 390, 60, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
+    return done(c, g, { seed: 830, specks: 120, edge: 0.14, bleach: 0.06 })
   },
 
   // the sign by the door

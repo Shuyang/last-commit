@@ -202,22 +202,39 @@ export function GateFable() {
 }
 
 // ---- left-behind debris ------------------------------------------------------------------
-// A cardboard moving box: taped seam, one corner crushed, flaps if open.
-function movingBox(w, h, d, { open = false, soft = 0 } = {}) {
-  const p = [bx(w, h, d, C.card, 0, h / 2, 0)]
-  p.push(bx(w + 0.004, 0.02, d + 0.004, C.cardDark, 0, 0.01, 0)) // damp foot
-  if (open) {
-    p.push(bx(w, 0.006, d * 0.5, C.card, 0, h + d * 0.17, -d / 2 - d * 0.14, [0.95, 0, 0]))
-    p.push(bx(w, 0.006, d * 0.5, C.cardDark, 0, h - 0.03, d / 2 + d * 0.22, [-2.2, 0, 0]))
-    p.push(bx(w * 0.5, 0.006, d, C.card, w / 2 + w * 0.18, h + 0.04, 0, [0, 0, 0.6]))
-    p.push(bx(w - 0.02, 0.01, d - 0.02, '#5a4630', 0, h - 0.05, 0))
-  } else {
-    p.push(bx(0.07, 0.006, d + 0.006, C.tape, 0, h + 0.002, 0))
-    p.push(bx(0.07, h * 0.3, 0.006, C.tape, 0, h * 0.86, d / 2 + 0.002))
-    p.push(bx(0.07, h * 0.3, 0.006, C.tape, 0, h * 0.86, -d / 2 - 0.002))
-    p.push(bx(w * 0.4, h * 0.3, 0.005, '#e6dfcc', w * 0.15, h * 0.5, d / 2 + 0.002)) // label
+// a box whose bottom is a little smaller than its top: a moulded tub drafts inwards so tubs nest
+export function draft(w, h, d, c, k = 0.9) {
+  const g = box(w, h, d, c)
+  const q = g.attributes.position
+  for (let i = 0; i < q.count; i++) if (q.getY(i) < 0) q.setXYZ(i, q.getX(i) * k, q.getY(i), q.getZ(i) * k)
+  g.computeVertexNormals()
+  return g
+}
+// A plastic moving tote, the kind the movers leave by the hundred (Shuyang 12-13: cartons would
+// not have lasted eleven years outdoors; these do): a drafted tub with ribs under a rolled rim,
+// a hand hole and a label pocket on each end, and a lid in two interlocking flaps. Sun-chalked.
+// `open`: the flaps hang down the sides, rainwater and leaves inside.
+const TOTE = [['#8f9a9c', '#737e80'], ['#8fa5b8', '#70869a'], ['#c9b06a', '#a89052'], ['#8f9a9c', '#737e80']]
+function movingBox(w, h, d, { open = false, soft = 0, tone = 0 } = {}) {
+  const [c, cd] = TOTE[tone % TOTE.length]
+  const p = [draft(w - 0.02, h, d - 0.02, c, 0.88).translate(0, h / 2, 0)]
+  p.push(bx(w + 0.02, 0.035, d + 0.02, cd, 0, h - 0.03, 0)) // rim
+  for (const sz of [-1, 1]) for (let i = -2; i <= 2; i++) p.push(bx(0.02, h * 0.3, 0.02, cd, i * w * 0.2, h * 0.8, sz * (d / 2 - 0.012)))
+  for (const sx of [-1, 1]) {
+    p.push(bx(0.012, 0.035, d * 0.34, '#3a4244', sx * (w / 2 - 0.012), h * 0.78, 0)) // hand hole
+    p.push(bx(0.008, h * 0.2, d * 0.4, '#e6dfcc', sx * (w / 2 - 0.022), h * 0.45, 0, [0, 0, sx * 0.05])) // label pocket
+    for (const z of [-d * 0.36, d * 0.36]) p.push(bx(0.02, h * 0.62, 0.02, cd, sx * (w / 2 - 0.02), h * 0.5, z, [0, 0, sx * 0.05]))
   }
-  if (soft) p.push(bx(w * 0.5, h * 0.5, d * 0.5, C.cardDark, w * 0.27, h * 0.78, d * 0.27, [0.2, 0.3, soft]))
+  if (open) {
+    for (const sz of [-1, 1]) p.push(bx(w - 0.03, 0.014, d * 0.5, cd, 0, h - d * 0.24, sz * (d / 2 + 0.03), [sz * 1.45, 0, 0]))
+    p.push(bx(w - 0.07, 0.006, d - 0.07, '#4a5648', 0, h * 0.42, 0)) // standing water
+    for (let i = 0; i < 4; i++) p.push(quad(0.07, 0.04, i % 2 ? '#b98a3a' : C.rust, (i - 1.5) * w * 0.16, h * 0.425, ((i * 37) % 10 - 5) * d * 0.05, i * 1.3))
+  } else {
+    // the two lid flaps, their fingers meshed along the middle
+    for (const sz of [-1, 1]) p.push(bx(w + 0.01, 0.022, d * 0.5 - 0.004, c, 0, h + 0.008, sz * d * 0.25, [sz * 0.03, 0, 0]))
+    for (let i = -3; i <= 3; i++) p.push(bx(w * 0.09, 0.012, 0.06, i % 2 ? cd : c, i * w * 0.13, h + 0.024, 0))
+  }
+  if (soft) p.push(xform(paint(new THREE.IcosahedronGeometry(0.07, 0), '#6c7a3a'), { scale: [1.6, 0.3, 1], pos: [w * 0.2, h + 0.03, d * 0.2] })) // moss on the lid
   return p
 }
 // A flat monitor that has lain in the grass for years: panel in a bezel, the stand still on it.
@@ -391,7 +408,7 @@ export function Debris() {
   const geo = useMemo(() => {
     const out = []
     const rnd = mulberry32(77)
-    // moving boxes dropped at the B22 entrance: a low heap on the paving, clear of the wall
+    // moving totes dropped by B22: a low heap on the paving, clear of the wall
     const spots = [[11.6, -5.2, 0], [12.25, -5.0, 0], [11.9, -5.15, 1], [13.0, -5.3, 0], [13.6, -4.7, 0], [12.9, -4.5, 0], [11.2, -4.4, 0], [13.25, -5.2, 1], [14.3, -5.2, 0]]
     const top = {}
     spots.forEach(([x, z, up], i) => {
@@ -399,7 +416,7 @@ export function Debris() {
       const w = s * 1.3
       const y = up ? top[i - 1] || s : 0
       top[i] = s
-      put(out, movingBox(w, s, s, { open: i === 4 || i === 6, soft: i % 3 === 1 ? 0.3 : 0 }), [x, heightAt(x, z) + y, z], [0, rnd() * 3, i === 5 ? 0.12 : 0])
+      put(out, movingBox(w, s, s, { open: i === 4 || i === 6, soft: i % 3 === 1 ? 0.3 : 0, tone: i }), [x, heightAt(x, z) + y + (up ? 0.03 : 0), z], [0, rnd() * 3, i === 5 ? 0.12 : 0])
     })
     // monitors in the long grass west of the plaza: some face down, one propped on its stand
     for (let i = 0; i < 5; i++) {

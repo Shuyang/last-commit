@@ -201,6 +201,7 @@ function ApNest() {
 function ApBoxes() {
   const aps = useGame((s) => s.aps)
   const nest = useGame((s) => !!s.nestShot)
+  const opened = useGame((s) => !!s.flags.ap22Opened)
   return (
     <>
       {APS.map((ap) => {
@@ -216,6 +217,17 @@ function ApBoxes() {
                 (playtest: nothing visibly changed when the fuse went in) */}
             <B p={[0.1, 1.2, 0]} s={[0.14, 0.3, 0.2]} c="#8b8f86" />
             <B p={[0.1, 1.31, 0]} s={[0.15, 0.025, 0.21]} c={st && st !== 'off' ? col : '#2a2a26'} e={st && st !== 'off' ? col : null} ei={4} />
+            {/* ch2 2-2: once opened, the B22 box stands open. Inside, a dried snail, a white streak
+                across its shell (the same streak as on Latency's photo on the pet board) */}
+            {opened && ap.id === 'b22' && (
+              <group>
+                <B p={[0.172, 1.2, 0]} s={[0.006, 0.26, 0.17]} c="#1f2422" />
+                <B p={[0.21, 1.2, 0.135]} rot={[0, -1.2, 0]} s={[0.012, 0.29, 0.19]} c="#8b8f86" />
+                <mesh position={[0.183, 1.105, -0.03]} scale={[0.5, 1, 1]}><sphereGeometry args={[0.024, 8, 6]} /><meshStandardMaterial color="#a87a48" roughness={0.9} /></mesh>
+                <B p={[0.196, 1.108, -0.03]} rot={[0.5, 0, 0]} s={[0.004, 0.04, 0.008]} c="#f6f1e4" />
+                <B p={[0.18, 1.2, 0.02]} s={[0.012, 0.07, 0.02]} c="#2a2622" />
+              </group>
+            )}
             {nest && ap.id === 'north' && <ApNest />}
           </group>
         )
