@@ -231,6 +231,14 @@ kbd {
 .pick-q { font-size: 13px; opacity: 0.75; letter-spacing: 0.1em; margin-bottom: 2px; }
 .pick button { font: inherit; font-size: 15px; text-align: left; color: #f2e6cc; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 3px; padding: 8px 12px; cursor: pointer; }
 .pick button.on { border-color: rgba(255, 207, 122, 0.8); color: #ffe3ad; }
+.pick.with-photo { top: 50%; bottom: auto; transform: translate(-50%, -50%); flex-direction: row; align-items: center; gap: 22px; max-width: 94vw; }
+.pick.with-photo .photo-box img { max-width: min(460px, 46vw); max-height: 62vh; }
+.pick.with-photo .photo-ph { width: min(400px, 44vw); }
+.pick.with-photo .photo-cap { font-family: inherit; font-size: 14px; max-width: min(460px, 46vw); }
+.pick-opts { display: flex; flex-direction: column; gap: 8px; min-width: 300px; }
+.pick-note { font-size: 14px; color: #ffb48a; }
+html.touch .pick.with-photo { flex-direction: column; }
+html.touch .pick.with-photo .photo-box img { max-width: 80vw; max-height: 34vh; }
 .pick kbd { font-size: 12px; opacity: 0.8; margin-right: 6px; }
 
 /* after closing the Prismbook with Esc: one click takes the mouse back (no pause menu) */

@@ -399,16 +399,31 @@ function Pick() {
     return () => window.removeEventListener('keydown', k)
   }, [p])
   if (!p) return null
-  return (
-    <div className="pick">
+  const buttons = (
+    <>
+      {p.note && <div className="pick-note">{L(p.note)}</div>}
       <div className="pick-q">{L(p.question)}</div>
       {p.options.map((o, i) => (
         <button key={i} onClick={() => { p.resolve(i); lockPointer() }}>
           <kbd>{i + 1}</kbd> {L(o)}
         </button>
       ))}
-    </div>
+    </>
   )
+  // a picture asked about (pet board: the photo and its text first, then "which one?")
+  if (p.cg) {
+    const src = cgSrc(p.cg)
+    return (
+      <div className="pick with-photo">
+        <div className="photo-box">
+          {src ? <img src={src} alt="" /> : <div className="photo-ph">{L(CG[p.cg]?.alt || '')}</div>}
+          {p.caption && <div className="photo-cap">{L(p.caption)}</div>}
+        </div>
+        <div className="pick-opts">{buttons}</div>
+      </div>
+    )
+  }
+  return <div className="pick">{buttons}</div>
 }
 
 // phones have no M key: a sound switch in the pause menu

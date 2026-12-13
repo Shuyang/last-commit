@@ -249,27 +249,20 @@ export function registerThings() {
     await waitFor('popupClosed')
   }
   async function pinGame() {
+    // user 12-13: each photo comes up with its text, then "which one?" with the cards; a wrong card
+    // sends the photo back to the bottom of the pile (and says so above the next one)
     const mg = miniGame('2-2b', '【小游戏 · 对号入座】')
     const wrong = (mg.text.match(/一行字：`([^`]+)`/) || [])[1] || (mg.quotes.length > 1 ? mg.quotes[0] : '钉不住。不是这张。')
-    const photos = petPhotos()
     const cards = boardCards()
-    let q = '柜底的照片'
-    while (true) {
-      const left = photos.filter((p) => !G().flags[pinKey(p.key)])
-      if (!left.length) break
-      const i = await choose(q, [...left.map((p) => p.label), '先不弄了'])
-      q = '柜底的照片'
-      if (i >= left.length) return false
-      const ph = left[i]
-      while (true) {
-        const open = cards.filter((c) => !photos.some((p) => p.key === c.key && G().flags[pinKey(p.key)]))
-        const j = await choose('钉到哪张卡片上？', ['先看看大图', ...open.map((c) => c.label), '放回去'])
-        if (j === 0) { await showPhoto(ph.key, false); continue }
-        if (j > open.length) break
-        if (open[j - 1].key === ph.key) G().flag(pinKey(ph.key))
-        else q = wrong
-        break
-      }
+    const queue = petPhotos().filter((p) => !G().flags[pinKey(p.key)])
+    let note = null
+    while (queue.length) {
+      const ph = queue[0]
+      const open = cards.filter((c) => !G().flags[pinKey(c.key)])
+      const j = await new Promise((resolve) => G().set({ pick: { note, question: '是哪个呢？', cg: 'pet-' + ph.key.toLowerCase(), caption: ph.label, options: [...open.map((c) => c.label), '先不弄了'], resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
+      if (j >= open.length) return false
+      queue.shift()
+      if (open[j].key === ph.key) { G().flag(pinKey(ph.key)); note = null } else { queue.push(ph); note = wrong }
     }
     const done = mg.quotes[mg.quotes.length - 1]
     if (done) await popup([done])
