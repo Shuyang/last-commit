@@ -107,7 +107,7 @@ export default async function chapter2() {
     if (!G().flags.ap22Opened) {
       await waitUse('ap22', '打开保险丝盒', { replace: true })
       G().flag('ap22Opened')
-      await popup(['保险丝盒果然没锁。', '里面有一只干掉的蜗牛和一根烧黑的保险丝。', G().flags.fuseTaken ? '正好身上有一根，刚从倒掉的那根路灯上拆的。' : '身上没有保险丝。'])
+      await popup(['保险丝盒果然没锁。', '里面有一只干掉的蜗牛和一根烧黑的保险丝。', '蜗牛壳上有一道白，很显眼。', G().flags.fuseTaken ? '正好身上有一根，刚从倒掉的那根路灯上拆的。' : '身上没有保险丝。'])
     }
     if (!G().flags.fuseTaken) {
       objective('旁边倒在地上的那根路灯，底部也有保险丝盒')

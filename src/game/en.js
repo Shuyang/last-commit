@@ -120,6 +120,7 @@ export const EN = {
   "打开保险丝盒": "Open the fuse box",
   "保险丝盒果然没锁。": "The fuse box isn't locked. Of course.",
   "里面有一只干掉的蜗牛和一根烧黑的保险丝。": "Inside: a dried-up snail and a blackened fuse.",
+  "蜗牛壳上有一道白，很显眼。": "There's a white streak across the shell. Hard to miss.",
   "正好身上有一根，刚从倒掉的那根路灯上拆的。": "Good thing you've got one, from the lamp post that fell over.",
   "身上没有保险丝。": "You don't have a fuse.",
   "旁边倒在地上的那根路灯，底部也有保险丝盒": "The fallen lamp post nearby has a fuse box at its base too",
