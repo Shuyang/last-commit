@@ -207,12 +207,10 @@ function petBoard(full) {
       g.save(); g.translate(x + CW / 2, y + CH / 2); g.rotate((rnd() - 0.5) * 0.035); g.translate(-CW / 2, -CH / 2)
       rc(g, 5, 6, CW, CH, 'rgba(0,0,0,0.22)'); rc(g, 0, 0, CW, CH, '#efe6cc')
       // stickers: the votes, round dots crowding the bottom of the card
-      const n = Math.min(70, Math.round(votes / 3.2))
-      for (let k = 0; k < n; k++) {
-        // the winner ran out of card: its stickers spill over the edges onto the cork
-        const out = votes > 100 && k % 3 === 0
-        el(g, out ? -16 + rnd() * (CW + 34) : 14 + rnd() * (CW - 28), out ? CH - 6 + rnd() * 22 : CH - 12 - rnd() * 30, 7, 7, DOTS[Math.floor(rnd() * DOTS.length)])
-      }
+      const n = Math.min(90, Math.round(votes / 2.4))
+      // every sticker is on its card, none on the cork: the cards were re-pinned in order after the
+      // count, and the stickers moved with them. The winner's are three deep
+      for (let k = 0; k < n; k++) el(g, 12 + rnd() * (CW - 24), CH - 10 - rnd() * (votes > 100 ? 40 : 30), 7, 7, DOTS[Math.floor(rnd() * DOTS.length)])
       if (photo && full) {
         rc(g, 22, 18, CW - 40, 178, 'rgba(0,0,0,0.2)'); rc(g, 18, 14, CW - 36, 178, '#f8f4e8')
         snap(g, photo, 26, 22, CW - 52, 162)
