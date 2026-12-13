@@ -130,7 +130,7 @@ for Human Compatibility Engineering Team
 Wed Aug 29 · 12:00
 Launch Celebration Lunch · table for 6
 no chicken. please.
-                    —A
+                    —Asha
 ```
 
 > 南门的牌子上写着，最后一个工作日是 8 月 28 日。
@@ -250,8 +250,8 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> 那张桌子是 8 月 29 号中午订的，六个人
-<yaox> 订位的是 Human Compatibility Engineering。签名是 —A
-<dimitri> Asha 订的。我们组
+<yaox> 订位的是 Human Compatibility Engineering
+<dimitri> 我们组
 <dimitri> 负责让东西对人保持兼容
 <dimitri> 后来要兼容的只剩我们自己
 <yaox> 可是南门牌子上写最后一个工作日是 28 号

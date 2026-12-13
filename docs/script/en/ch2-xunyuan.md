@@ -93,7 +93,7 @@ for Human Compatibility Engineering Team
 Wed Aug 29 · 12:00
 Launch Celebration Lunch · table for 6
 no chicken. please.
-                    —A
+                    —Asha
 ```
 
 > The sign at the south gate says the last workday was August 28.
@@ -185,8 +185,8 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> that table's reserved for noon, august 29. six people
-<yaox> reserved for Human Compatibility Engineering. signed —A
-<dimitri> Asha booked it. my team
+<yaox> reserved for Human Compatibility Engineering
+<dimitri> my team
 <dimitri> we kept things compatible with humans
 <dimitri> by the end the only humans left to be compatible with were us
 <yaox> but the sign at the gate says the last workday was the 28th
