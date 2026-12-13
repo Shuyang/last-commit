@@ -127,7 +127,7 @@ one sticker = one vote. no agents.
 > All six are back up. The first-place photo isn't in the case. Just four pinholes on the card, and a square of paler cork.
 
 【小游戏 · 补投一票】
-> One sticker left on the sheet. one sticker = one vote. no agents.
+> There are still a few stickers left on the sheet. Want to cast a vote too?
 
 | 投给 | 对话 |
 | --- | --- |

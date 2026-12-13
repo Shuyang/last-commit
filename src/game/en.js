@@ -32,7 +32,7 @@ export const EN = {
   "先不弄了": "Leave it for now",
   "不投": "Don't vote",
   "钉不住。不是这张。": "Won't hold. Not this one.",
-  "还剩一张贴纸。one sticker = one vote. no agents.": "One sticker left on the sheet. one sticker = one vote. no agents.",
+  "边上还有剩余的贴纸，要不要也投票呢？": "There are still a few stickers left on the sheet. Want to cast a vote too?",
   "壳上有一道白的蜗牛，趴在空格键上": "A snail with a white streak on its shell, on a space bar",
   "站在海边雾里的羊驼": "An alpaca standing in the fog by the sea",
   "站在班车方向盘上的鹦鹉": "A parrot standing on a shuttle's steering wheel",
