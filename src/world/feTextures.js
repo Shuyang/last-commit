@@ -205,7 +205,7 @@ function petBoard(full) {
       const x = 32 + col * (CW + 30) + (i < 4 ? 0 : 6)
       const y = i < 4 ? 162 : 540
       g.save(); g.translate(x + CW / 2, y + CH / 2); g.rotate((rnd() - 0.5) * 0.035); g.translate(-CW / 2, -CH / 2)
-      rc(g, 5, 6, CW, CH, 'rgba(0,0,0,0.22)'); rc(g, 0, 0, CW, CH, i === 0 ? '#eadcae' : '#efe6cc')
+      rc(g, 5, 6, CW, CH, 'rgba(0,0,0,0.22)'); rc(g, 0, 0, CW, CH, '#efe6cc')
       // stickers: the votes, round dots crowding the bottom of the card
       const n = Math.min(70, Math.round(votes / 3.2))
       for (let k = 0; k < n; k++) {
@@ -223,9 +223,15 @@ function petBoard(full) {
         if (i === 0) for (const [px, py] of [[26, 22], [CW - 26, 22], [26, 184], [CW - 26, 184]]) pin(g, px, py, '#c9503c')
         else el(g, CW / 2, 20, 3, 3, '#5a4630') // the others hung on one pin each; only its hole is left
       }
-      el(g, 34, 226, 19, 19, i === 0 ? '#e8b030' : '#22424a'); T(g, String(i + 1), 34, 235, 26, i === 0 ? INK : '#f1e6cf', { weight: '800' })
+      // The cards were printed before the vote: name, kind, owner and the owner's line. The place
+      // and the total were written on by hand at the count (Fe's marker), the place in a ring.
       T(g, name, 62, 236, 30, INK, { align: 'left', weight: '800', maxW: 130 })
-      T(g, String(votes), CW - 16, 238, 38, '#b8432f', { align: 'right', font: SERIF, weight: '700' })
+      const mk = '#b8432f'
+      T(g, String(votes), CW - 16, 240, 40, mk, { align: 'right', font: HAND, weight: '700', rot: -0.05 + (i % 3) * 0.03 })
+      g.save(); g.translate(34, 226); g.rotate(0.1 - (i % 2) * 0.2)
+      g.strokeStyle = mk; g.lineWidth = 3.5; g.beginPath(); g.ellipse(0, 0, 20, 18, 0.2, 0.3, 6.6); g.stroke()
+      T(g, String(i + 1), 0, 10, 28, mk, { font: HAND, weight: '700' })
+      g.restore()
       T(g, who, 18, 266, 17, '#5a5246', { align: 'left', weight: '600', maxW: CW - 36 })
       if (quip) {
         if (i === 1) T(g, quip, 22, 298, 21, '#77726a', { align: 'left', font: HAND, weight: '400', maxW: CW - 40, rot: -0.03 }) // pencil
