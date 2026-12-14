@@ -148,7 +148,8 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> she was the only one who called me that
 <yaox> your photo's gone. just four pinholes
-<dimitri> if you see it around, tell me
+<dimitri> she put it up, so she probably took it down too
+<dimitri> she never took anything far. look around the door
 <yaox> the turtle in last place is also named Dimitri
 <dimitri> that one's real. I'm bad at names
 <dimitri> it'll outlive me
