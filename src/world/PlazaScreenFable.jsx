@@ -461,7 +461,7 @@ export function PlazaScreen() {
       {/* GEEK SQUARE in dark slabs; canvas top is north, so it reads walking up from the fountain */}
       <mesh position={[0, 0.137, APRON.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[APRON.w, APRON.d]} />
-        <meshStandardMaterial map={apron} roughness={0.95} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+        <meshStandardMaterial map={apron} roughness={0.95} polygonOffset polygonOffsetFactor={-6} polygonOffsetUnits={-12} />
       </mesh>
       <mesh geometry={ivy} material={leafMat} castShadow />
       {/* the picture */}

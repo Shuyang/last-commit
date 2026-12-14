@@ -366,7 +366,7 @@ export function registerThings() {
   })
 
   // ---- B23 ----
-  thing({ id: 'crack', pos: [9.6, 2.2, -49.1], range: 5.5, lookAt: [9.4, 2.6, -49], stand: [9.6, -53], prompt: '看裂缝', when: (s) => s.chapter === 2, text: ['墙上一道裂缝，从二楼窗台斜着往下走。'] })
+  thing({ id: 'crack', pos: [11.6, 2.4, -49.1], range: 5.5, lookAt: [11.6, 2.6, -49], stand: [11.6, -53], prompt: '看裂缝', when: (s) => s.chapter === 2, text: ['墙上一道裂缝，从二楼窗台斜着往下走。'] })
   thing({ id: 'vent', pos: [12.3, 0.5, -49.2], range: 2.8, lookAt: [12.3, 0.5, -49], stand: [12.3, -51], prompt: '看通风窗', text: ['一个通风口。里面有风在往外吹，暖的。', '旁边一盏小绿灯，一闪一闪。'] })
   thing({ id: 'northbench', pos: [9.5, 0.6, -52], range: 2.2, prompt: '坐下', text: ['一张长椅，正对着 B23 的北墙。'] })
   thing({

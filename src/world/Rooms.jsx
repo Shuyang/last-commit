@@ -58,7 +58,8 @@ function Panel({ p, s, lines, opts, rot = [0, 0, 0], glow = 1, art }) {
   return (
     <mesh position={p} rotation={rot}>
       <planeGeometry args={s} />
-      <meshStandardMaterial map={tex} emissive="#fff" emissiveMap={tex} emissiveIntensity={glow} roughness={0.9} />
+      {/* pulled towards the camera in depth: a sheet stuck on a monitor or desk flickered (user 12-13) */}
+      <meshStandardMaterial map={tex} emissive="#fff" emissiveMap={tex} emissiveIntensity={glow} roughness={0.9} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} />
     </mesh>
   )
 }
