@@ -55,6 +55,7 @@
 | `GUEST WI-FI` · password `ask-an-agent-nicely` / `Humans: 2 devices. Agents: please stop joining.` | B23 一楼大厅 |
 | `EXPRESS · 2F → LOBBY` / `Feet first. Close your laptop.`（滑梯入口的牌子；老季一次都没坐过，"总想着下次"，和 2-2b 聚餐"十次有九次说下次"是同一件事） | B23 二楼滑梯口（3-lobby） |
 | `READER OFFLINE · 03:12` / `FAIL-SAFE MODE · DOOR RELEASED`（7/4 凌晨 3:12 读卡器掉线，老季在网上看到；没风没雨，原因永远不交代，伪悬疑） | B23 正门读卡器（3-lobby） |
+| 会议室门牌：`HALTING PROBLEM`（B23-2-01，`Next: never (probably)`）、`REPLY ALL`（B23-2-02，seats 8，`Booked by 412 people`）、`404 · ROOM NOT FOUND`（B23-2-03，`You are here anyway`）；每块都写着 `AVAILABLE since 08/28/2035` / `Tap to book. Humans welcome.` | B23 二楼后墙外的走廊 |
 | `YOUR AGENT IS IN A MEETING so you don't have to be.` / `Go outside. This is not optional. (It is optional.)` | B23 二楼 |
 | `Q3 2035 OKRs` · `final quarter` · `stretch goal!` | B23 二楼 |
 | `DAILY STAND-UP` / `Updates are generated. Please look interested.` | B23 二楼 |
