@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { chargeWhere, plugged } from './store.js'
 import { G } from './store.js'
 import { emit, player } from './events.js'
+import { ircBusy } from './irc.js'
 import { APS, ROOMS } from '../world/layout.js'
 
 // Ticks the game clock: Wi-Fi signal from where the player stands, battery drain and
@@ -52,6 +53,7 @@ export function apAt(x, z, where) {
   return best
 }
 
+let walkClock = 0
 export function Systems() {
   useFrame((_, dt) => {
     acc += dt
@@ -72,7 +74,9 @@ export function Systems() {
     // laptop loses charge in standby too (a day of walking used to end at 100%)
     // user 12-09: charging three times slower again (1%/3 s); ch1's first boot only needs 5%
     if (plugged(s)) drain -= step * ff / 3.0
-    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 6 : 24)
+    // EN run 12-14: a story chat no longer drains it (61% → 0% just from reading felt like a punishment for reading);
+    // open with nothing playing (terminal, free chat, idle) still does
+    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen && !(s.lid && ircBusy())) drain += step * ff / (s.lid ? 6 : 24)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d
@@ -89,6 +93,22 @@ export function Systems() {
       }
     }
     if (s.flat && (patch.battery ?? s.battery) >= 5) patch.flat = false
+    // the RV's solar panel gets nothing through heavy smoke (store.plugged): say so once a day (EN run 12-14:
+    // it just didn't charge, with no reason given)
+    if (s.charging && s.where === 'rv' && s.smoke >= 3 && !plugged(s) && !s.flags['smokeNoCharge_' + s.date]) {
+      patch.toast = s.flags.basementWired ? '烟太厚，车顶的太阳能板充不进电。去 B23 地下室充。' : '烟太厚，车顶的太阳能板充不进电。'
+      patch.flags = { ...s.flags, ['smokeNoCharge_' + s.date]: true }
+    }
+    // the clock walks on while you play (EN run 12-14: day 2 sat at 10:40 for 40 minutes): a minute per 12 s,
+    // never during scripted shots and never past 23:59; scripts still set their own times
+    if (!s.montage && !s.shot && !s.cinema && !s.card && !s.frozen && s.clock) {
+      walkClock += step
+      if (walkClock >= 12) {
+        walkClock = 0
+        const t = +s.clock.slice(0, 2) * 60 + +s.clock.slice(3, 5) + 1
+        if (t < 24 * 60) patch.clock = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
+      }
+    }
     if (Object.keys(patch).length) s.set(patch)
     if (patch.toast) setTimeout(() => G().toast === patch.toast && G().set({ toast: null }), 4500)
     emit('tick')

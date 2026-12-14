@@ -105,7 +105,16 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   target: null, // { x, z, kind } compass marker for the current objective
   loading: false,
 
-  set: (patch) => set(patch),
+  set: (patch) => set((s) => {
+    // the Prismbook clock never steps back a few minutes on the same day (EN run 12-14: 20:16 → 20:15 when a
+    // script's fixed time landed after a chat's stamps or the walking clock); new days and big jumps go through
+    if (patch && patch.clock && s.clock && (patch.date == null || patch.date === s.date)) {
+      const m = (c) => +c.slice(0, 2) * 60 + +c.slice(3, 5)
+      const back = m(s.clock) - m(patch.clock)
+      if (back > 0 && back < 45) { const { clock, ...rest } = patch; return rest }
+    }
+    return patch
+  }),
   flag: (k, v = true) => set((s) => ({ flags: { ...s.flags, [k]: v } })),
   addMessage: (m) => set((s) => ({ messages: [...s.messages.slice(-300), m] })),
   // the same person found twice (Fatima A. on the roster, Fatima Al-Sayed on the dino; 沈岚 on the

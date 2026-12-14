@@ -77,6 +77,7 @@ export default async function chapter4() {
         if (!inNow()) objective('很晚了。明天再出去找找，先躺下睡吧。')
         const slept = await Promise.race([waitUse('cot', '躺下', { replace: true }).then(() => true), loggedIn().then(() => false)])
         if (!slept) unwant('cot')
+        objective('') // EN run 12-14: "it's late, sleep" stayed up after waking
         if (slept && !inNow()) {
           sitOnCot({ lying: true })
           await sleep(2200)
@@ -125,7 +126,7 @@ export default async function chapter4() {
     hint('cd credits，ls，然后 cat humans.txt（Tab 可以补全）')
     G().note('终端：ls · cd · cat · git log · git show <commit>')
     await term('cat humans.txt')
-    await sleep(800)
+    await sleep(3200) // EN run 12-14: the popup came up over the end of the file before it could be read
     const missing = G().names.filter((n) => !inList(n.name))
     // the same count as the vim option and Yao's answer in ch5 (EN playtest: 20 / 22 / 28)
     await popup([`你在园区里捡到 ${foundCount()} 个名字，其中 ${missing.length} 个不在这份名单里。`], '笔记本自动比对')

@@ -256,7 +256,7 @@ export default async function chapter2() {
     check(0, '裂缝没有变宽。')
     await popup(['墙上一道裂缝从二楼窗台斜着往下走。', '和上次的照片比了比：裂缝没有变宽。'])
     objective('墙根下的通风窗里，有一点绿光')
-    hint('往东看，墙根底下')
+    hint('就在裂缝正下方，墙根底下') // the crack ends on the vent well's sill (EN run 12-14: "look east" was wrong)
     await waitUse('vent', '走近通风窗', { replace: true })
     await popup(examine('2-6', '走近通风窗'))
 

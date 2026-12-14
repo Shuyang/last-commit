@@ -292,6 +292,14 @@ export function Prismbook() {
         G().set({ tab })
         e.preventDefault()
       }
+      // scrollback from the keyboard too (EN run 12-14: cat output scrolled off with no way back): PageUp/PageDown,
+      // Shift+↑/↓ (plain ↑/↓ stay with the terminal's history)
+      const up = e.code === 'PageUp' || (e.shiftKey && e.code === 'ArrowUp')
+      const down = e.code === 'PageDown' || (e.shiftKey && e.code === 'ArrowDown')
+      if (up || down) {
+        const log = [...document.querySelectorAll('.prism .term-log, .prism .irc-log')].find((x) => x.offsetParent)
+        if (log) { log.scrollBy({ top: (up ? -0.8 : 0.8) * log.clientHeight }); e.preventDefault() }
+      }
     }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)

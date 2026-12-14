@@ -31,7 +31,8 @@ const box = (where, x, z, w, d) => {
 
 export const ROOM_COLLIDERS = {
   rv: [box('rv', -0.65, -2.3, 0.9, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
-  basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62)],
+  basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62),
+    box('basement', 6.4, 4.05, 1.2, 1.9)], // the stair flight (EN run 12-14: the camera walked into the steps); walking up to it goes out (things.js)
   office: [
     ...[...OFFICE_DESKS, ...OFFICE_EMPTY].map(([x, z]) => box('office', x, z, 2.3, 1.2)),
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition

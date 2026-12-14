@@ -156,6 +156,7 @@ export function usernameFor(name, year, taken = new Set()) {
   return take(u)
 }
 
+const TEAM_GIVEN = new Set(['Lan', 'Kenji', 'Olu', 'Asha', 'Dimitri', 'Yiming', 'Julian', 'Yao', 'Shuyang'])
 export function humansBody() {
   if (humansCache) return humansCache
   const rnd = mulberry32(2035)
@@ -164,7 +165,8 @@ export function humansBody() {
   while (rows.length < 2000) {
     const y = 1999 + Math.floor(Math.pow(rnd(), 0.8) * 36)
     const n = randomName(rnd, y)
-    if (seen.has(n) || HAND_FAMILIES.has(n.split(' ').slice(1).join(' ')) || CATALOG.some((c) => c[0] === n)) continue
+    // EN run 12-14: "Lan Zhang 2034" read as a mistake for Lan Shen: no generated namesakes of the team
+    if (seen.has(n) || HAND_FAMILIES.has(n.split(' ').slice(1).join(' ')) || CATALOG.some((c) => c[0] === n) || TEAM_GIVEN.has(n.split(' ')[0])) continue
     seen.add(n)
     rows.push([n, y])
   }

@@ -106,7 +106,8 @@ export default async function chapter3() {
     await play(a.filter((n) => n.type === 'irc' && a.indexOf(n) < a.indexOf(menu)))
     const asked = new Set()
     while (menu && asked.size < menu.options.length) {
-      const left = menu.options.filter((o) => !asked.has(o.key))
+      // F ("you've told me about five", ends on Kenji's drum solo) only once the other five are asked (EN run 12-14)
+      const left = menu.options.filter((o) => !asked.has(o.key) && (o.key !== 'F' || menu.options.every((x) => x.key === 'F' || asked.has(x.key))))
       const stop = asked.has('E') ? [{ key: 'STOP', text: '（不问了）' }] : []
       const [k] = await play([{ ...menu, options: [...left, ...stop], branches: { ...menu.branches, STOP: [] } }], { silentWait: 300 })
       if (k === 'STOP') break
@@ -128,7 +129,7 @@ export default async function chapter3() {
     await montage([
       { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
       { nodes: [n[1]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
-      { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
+      { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [1, 1.7, 6], look: [0, 5, -28], drift: [0, 0, -0.05] } /* the fountain tree; the old spot had two trunks across the frame (EN run 12-14) */, patch: { time: 'dusk', smoke: 2 } },
       // the night of Asha's dinner (07/17): the RV door in the smoke, that day's supply box open on the step,
       // the meal in it untouched (flags.supplyOpenKey = 07/17, set below)
       { nodes: [n[3]], date: '2046-07-17', clock: '20:40', shot: { pos: [-40.0, 1.25, 27.9], look: [-41.1, 0.4, 26.0], drift: [-0.006, 0.003, -0.008] }, patch: { time: 'dusk', smoke: 2.5 } },
@@ -188,6 +189,7 @@ export default async function chapter3() {
     objective('坐在折叠床上')
     await waitUse('cot', '坐下', { replace: true })
     sitOnCot()
+    objective('') // EN run 12-14: it stayed up while sitting
     G().flag('basementWired')
     await sleep(1300)
     await openLid()

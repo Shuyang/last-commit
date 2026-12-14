@@ -1,8 +1,8 @@
 // Everything on campus the player can look at. Text comes from the script where it
 // has it; chapters add onUse handlers or wait on ids with waitUse().
 import { G } from './store.js'
-import { thing, things, teleport, popup, fade, closeUp } from './director.js'
-import { player, waitFor, sleep } from './events.js'
+import { thing, things, teleport, popup, fade, closeUp, isActive, use } from './director.js'
+import { on, player, waitFor, sleep } from './events.js'
 import { PET_KEYS } from '../world/feTextures.js'
 import { block, examine, examineAfter, examineNarr, miniGame } from '../story/script.js'
 import { B23_F1, deskShift, FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
@@ -375,7 +375,7 @@ export function registerThings() {
       G().flag('flamingoUp')
     },
   })
-  thing({ id: 'plaque', pos: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, stand: [DINO.x - 5.0, DINO.z], prompt: '看台座正面的铭牌', onUse: () => closeUp('plaque', { title: '老丹' }) })
+  thing({ id: 'plaque', pos: [DINO.x - 3.6, 0.9, DINO.z], range: 2.4, stand: [DINO.x - 5.0, DINO.z], prompt: '看台座正面的铭牌', onUse: () => closeUp('plaque') }) // no title: the name 老丹 comes from Dimitri later (EN run 12-14)
   thing({
     id: 'signatures', pos: [DINO.x + 3.3, 0.8, DINO.z], range: 2.6, stand: [DINO.x + 5.1, DINO.z], prompt: '看台座背面',
     onUse: async () => {
@@ -439,6 +439,23 @@ export function registerThings() {
   // the shelter night (7/24, ch3 3-5 into ch4 4-1): no going back out into the smoke (user 12-14)
   thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去',
     onUse: () => (G().date === '2046-07-24' ? popup(examine('3-5', '地下室的门（当晚）').length ? examine('3-5', '地下室的门（当晚）') : [SHELTER_STAY]) : enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180)) })
+  // walking up to the foot of the stair is going out (EN run 12-14: the steps looked walkable but wanted E);
+  // once per approach, so the 7/24 "stay put" line doesn't repeat while standing there
+  if (!globalThis.__lcStairOut) {
+    globalThis.__lcStairOut = true
+    let armed = true
+    on((type) => {
+      if (type !== 'tick') return
+      const s = G()
+      const r = ROOMS.basement
+      const at = s.where === 'basement' && player.x - r.x > 5.7 && player.z - r.z > 2.55
+      if (!at) { armed = true; return }
+      const t = things.get('basementexit')
+      if (!armed || s.popup || s.lid || s.frozen || s.card || s.sitting || s.lying || !t || !isActive(t)) return
+      armed = false
+      use('basementexit')
+    })
+  }
   // B23's front door: locked in ch1-2; from ch3 its reader is offline and fails open (3-1, 3-lobby).
   // Inside is the ground-floor lobby; the office is up the stair (user 12-14)
   thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: (st) => (st.flags.b23Released ? '进去' : '推门'),
@@ -486,7 +503,7 @@ export function registerThings() {
     await (art ? closeUp(art, { after: l }) : popup(l)); G().flag('desk_' + id) } })
   desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
   desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
-  desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。'], 'swimBook')
+  desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材，摊开着。'], 'swimBookOpen') // open on the desk (visuals 126c506)
   // the launch cake box on Olu's desk: its own E (12-09: aiming at it offered the swimming book)
   thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', art: 'hvCake', lead: '一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', after: ['盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
   desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。'], 'badge')
