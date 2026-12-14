@@ -22,6 +22,9 @@ import { heightAt } from '../world/terrain.js'
 // which kind of door sits between outside and each interior
 const DOOR_KIND = { rv: 'rv', b23f1: 'glass', office: 'glass', basement: 'metal' }
 
+// 3-5 / 4-1 the shelter night: the basement door stays shut (user 12-14)
+const SHELTER_STAY = '烟太大，外面又黑。明天白天再说吧。'
+
 // the slide ride (3-lobby): Prismbook shut, ~4 s down the open spiral on a keyed camera path, then
 // standing on the lobby mat. flags.slid = when (Dimitri's a-slide line waits for it)
 export async function slideDown() {
@@ -426,7 +429,9 @@ export function registerThings() {
       }
     },
   })
-  thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去', onUse: () => enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180) })
+  // the shelter night (7/24, ch3 3-5 into ch4 4-1): no going back out into the smoke (user 12-14)
+  thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去',
+    onUse: () => (G().date === '2046-07-24' ? popup([SHELTER_STAY]) : enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180)) })
   // B23's front door: locked in ch1-2; from ch3 its reader is offline and fails open (3-1, 3-lobby).
   // Inside is the ground-floor lobby; the office is up the stair (user 12-14)
   thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: (st) => (st.flags.b23Released ? '进去' : '推门'),
@@ -498,7 +503,8 @@ export function registerThings() {
     ? ['显示器上是一个登录着的终端。', '光标在闪。']
     : st.flags.used_4_tower || st.chapter > 4
       ? ['显示器上是登录界面。', 'gw-credits-01 login: _', '键盘按不动。要从 Prismbook 连过去。']
-      : ['机器的显示器亮着，屏幕保护是一行字在慢慢移动：', 'still here.'] })
+      // 3-5: the one look at the desktop (the entry narration stops at the green blink; script 0a4953e)
+      : [...examine('3-5', '床边的台式机'), ...(block('3-5', 0) || 'still here.').split('\n')] })
   // a sticky note on the monitor bezel with the address (user 12-06: so a reload never strands the player)
   thing({ id: 'sshnote', where: 'basement', pos: bm(3.17, 0.95, -4.85), range: 1.8, prompt: '看便利贴',
     onUse: async () => { await closeUp('sshNote', { lead: '显示器边上贴着一张便利贴：' }); G().note(SSH_NOTE) } })

@@ -180,7 +180,7 @@ export default async function chapter3() {
     objective('')
     G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
     // once only (r26: Continue replayed it)
-    if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，全黑。最里面靠墙是一张折叠床，床上叠着一条毯子。', '床边一张小桌子，桌上一台老式的台式机：机箱侧面的绿灯一秒亮，一秒灭。', '显示器亮着，屏幕保护是一行字在慢慢移动：still here.'])
+    if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，全黑。最里面靠墙是一张折叠床，床上叠着一条毯子。', '床边一张小桌子，桌上一点绿光，一秒亮，一秒灭。'])
     G().flag('basementSeen')
     objective('看看折叠床边那台台式机')
     await waitUse('tower', '看显示器', { early: true })
