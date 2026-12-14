@@ -48,13 +48,15 @@ export async function bootAndLdap() {
   G().set({ screen: 'ldap', ldap: { value: 'yao', error: null } })
   const first = await waitFor('ldap')
   const taken = (n) => [`✗ username "${n}" is already taken.`, '  Per Logoog policy, usernames are never reused, even after deletion.', '  Try another:']
-  G().set({ ldap: { value: 'yaox', error: taken(first) } })
+  // the prefill never offers the name that was just refused (EN retest 12-14c: typing "yaox" first got "yaox" back)
+  const suggest = (no) => ['yaox', 'yaoxu', 'xyao', 'yxu'].find((n) => n !== no && n !== first && !RESERVED.has(n))
+  G().set({ ldap: { value: suggest(first), error: taken(first) } })
   let second
   while (true) {
     second = await waitFor('ldap')
     // the people in the story have theirs already (usernames are company-wide, never reused)
     if (second !== first && !RESERVED.has(second.toLowerCase())) break
-    G().set({ ldap: { value: second === first || RESERVED.has(second.toLowerCase()) ? 'yaox' : second, error: taken(second) } })
+    G().set({ ldap: { value: suggest(second), error: taken(second) } })
   }
   G().set({ firstNick: first, nick: second, screen: 'boot', bootLines: [`✓ Welcome, ${second}.`, '  Your username has been created. It will always be yours.', ''] })
   await sleep(1800)
@@ -275,7 +277,14 @@ export default async function chapter1() {
     const walkWait = (async () => {
       // user 12-09: it boots at 5% (about 15 s on the panel), no fixed wait
       while (G().battery < 5 && !waited) await waitFor('tick')
-      if (!waited) G().set({ time: 'day', clock: '16:40' })
+      if (waited) return
+      // the same few hours as sitting on the bed (EN retest 12-14c: a bare 07:48 → 16:40 with 11%)
+      waited = true
+      unwant('rvbed')
+      await fade(1, 1200)
+      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), sitting: false })
+      await card('下午', null, 2000)
+      await fade(0, 1200)
     })()
     await Promise.race([sitWait, walkWait])
     waited = true

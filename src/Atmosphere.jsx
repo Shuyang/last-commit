@@ -231,7 +231,7 @@ function target(time, smoke, where) {
     fog: fogC,
     // smoke leaks into the RV and the offices too (playtest: "smoke pours in" but the RV looked clean);
     // the sealed basement is the shelter, it stays clear
-    density: indoor ? 0.004 + (where === 'basement' ? 0 : k * 0.2) : p.density + k * 0.02,
+    density: indoor ? 0.004 + (where === 'basement' ? 0 : k * (where === 'rv' ? 0.12 : 0.05)) : p.density + k * 0.02, // EN retest 12-14c: the B23 lobby was a wall of fog
     sun: new THREE.Color(p.sun).lerp(SMOKE.sun, k * 0.55),
     sunI: p.sunI * (1 - k * 0.25),
     dir: new THREE.Vector3(...p.dir).normalize(),

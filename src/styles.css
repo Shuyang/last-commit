@@ -196,7 +196,7 @@ kbd {
 .term-log { color: #cfd8c8; white-space: pre-wrap; }
 .term-form { display: flex; }
 .term-in { position: relative; flex: 1; display: flex; }
-.term-in .ghost { position: absolute; left: 0; top: 0; color: #555; pointer-events: none; }
+.term-in .ghost { position: absolute; left: 0; top: 0; color: #8a8a8a; opacity: 0.85; z-index: 1; pointer-events: none; font: inherit; line-height: inherit; } /* EN retest 12-14c: #555 was not seen */
 .notes { padding: 14px 18px; overflow-y: auto; line-height: 1.7; }
 .notes h4 { margin: 0 0 4px; color: #ffcf7a; font-weight: 400; }
 .notes section { margin-bottom: 14px; }

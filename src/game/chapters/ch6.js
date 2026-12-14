@@ -322,6 +322,17 @@ export default async function chapter6() {
     G().set({ clock: '19:50' })
     await montageNames(lines)
     G().set({ time: 'night', clock: '21:05', skyMix: null })
+    // loop: the roll wraps as soon as the last name is off the top (EN retest 12-14c: it sat black
+    // through the whole goodbye, over a minute, and read as the stop ending)
+    if ((G().repo || {}).scroll !== 'stop') (async () => {
+      // once the last name is off the top, start again from the bottom
+      for (let i = 0; i < 1200; i++) {
+        const sc = globalThis.__lcScreen
+        if (!sc || sc.y >= sc.n * sc.lh + sc.h - 1) break
+        await sleep(50)
+      }
+      if (G().credits) G().set({ creditsOnce: false, creditsSpeed: 40, creditsJump: { y: 0, n: 'loop' + Math.random() } })
+    })()
     // the goodbye: no 明天见, no 待会儿见
     await sleep(1500 / (G().fastForward ? 8 : 1))
     await typed(FAREWELL, G().fastForward ? 8 : 1, 1.35) // md: slower than the asides
@@ -348,7 +359,7 @@ export default async function chapter6() {
       await fade(1, 2000)
     } else {
       // loop: Gordon Hartley comes up again, and the camera pulls away from the plaza
-      G().set({ credits: [...lines], creditsSpeed: 40, creditsOnce: false, screenCorner: corner, screenCornerA: 1 })
+      G().set({ creditsSpeed: 40, creditsOnce: false, screenCorner: corner, screenCornerA: 1 }) // already wrapping since the last name
       // make the scroll.js choice visible (playtest: "loop" looked the same as black)
       caption('最后一个名字过去，又从第一个开始。这样不会挂。', 4500)
       await sleep(3000)

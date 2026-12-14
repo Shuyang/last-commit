@@ -17,6 +17,7 @@ import { BASEMENT_COT } from './ch4.js'
 const term = termStep
 // 5-12: the fox sits on the walk below the B23 stair exit, facing it (the exit's top is near (20.25, -42))
 // Shuyang 12-07: the fox sits right at the edge of the steps (top right corner of the stairwell), close enough to see
+// below the player on the steps; the caption now says so (EN retest 12-14c: it read "the top of the steps")
 const STAIR_FOX = { pos: [20.3, -43.1], yaw: Math.PI + 0.45, pose: 'sit', y: 0.02 }
 // the top of the outdoor stairwell, back on the ground (script 5-12: 上半层楼梯，到 B23 东侧的楼梯口; the EN run
 // had "top of the stairs" said down on the landing)
@@ -56,7 +57,12 @@ export default async function chapter5() {
         // the afternoon goes by in here (no sky in the basement)
         out('')
         out('（许遥一个一个敲进去，对了三遍。）')
+        // the afternoon goes by: a short fade over the open Prismbook (EN retest 12-14c: 13:13 → 18:05 in under a second)
+        await sleep(1500)
+        await fade(1, 700)
         G().set({ clock: '18:05' })
+        await sleep(600)
+        await fade(0, 900)
         // 5-14n: how many names she copied, one of three lines from Dimitri (names.md)
         {
           const n = foundCount()
@@ -64,7 +70,7 @@ export default async function chapter5() {
           if (pickN) {
             const num = G().lang === 'en' ? `${n}` : `${zhNum(n)}个`
             const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
-            G().set({ tab: 'irc' })
+            await toTab('irc') // the player switches over (Alt+1) when Dimitri asks (EN retest: no auto-switch)
             await play([node])
             await sleep(1200)
             await toTab('term') // back on Alt+2, after reading
@@ -171,7 +177,7 @@ export default async function chapter5() {
     // down to the fox, and close in a little (narrower fov)
     G().set({ zoom: 46, face: { at: [fx, heightAt(fx, fz) + 0.35, fz], dur: 2.2, n: Math.random() } })
     await sleep(2400)
-    await caption('台阶最上面，坐着一只狐狸。它也在看你。', 4000)
+    await caption('台阶下面的步道上，坐着一只狐狸。它也在看你。', 4000) // the script's wording (5-12)
     G().set({ zoom: null, frozen: false })
     objective('')
   }
@@ -289,7 +295,7 @@ export default async function chapter5() {
     G().note(SSH_NOTE) // a chapter-select start never saw the sticky note (EN run 12-14)
     objective('回地下室。终端里 ssh dimitri@10.0.3.1，cd credits，vim humans.txt')
     if (G().where !== 'basement') await Promise.race([arrive('basement'), waitFor('tick', () => G().repo?.edited || G().repo?.scroll)])
-    G().set({ clock: '13:10' })
+    // the walking clock carries the time on (EN retest 12-14c: a hard 12:24 → 13:11 on coming back in)
   }
   if (cp(4)) {
     G().flag('vimReady')
