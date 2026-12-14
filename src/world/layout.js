@@ -107,7 +107,42 @@ export const ROOMS = {
   lobby: { x: 300, z: 60, w: 16, d: 12, h: 6, outside: [-24, -8], exit: [-10.8, -8, -90] },
   basement: { x: 300, z: 120, w: 14, d: 10, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
   office: { x: 300, z: 180, w: 18, d: 12, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
+  // B23 ground floor: the lobby right under the 2F office, same footprint, its floor B23_F1.y below the
+  // office floor (the stair and the slide join the two; Rooms.jsx B23Lobby, B23LobbyFable.jsx)
+  b23f1: { x: 300, z: 180, w: 18, d: 12, h: 3.2, y: -3.4, outside: [0, -34], exit: [0, -29.6, 180] },
 }
+
+// How the two B23 floors join, in office-local x/z with y measured from the 2F floor (0 = 2F, -3.4 = lobby).
+// stair: a straight flight along the east wall, walk it as a ramp between `top` and `foot`.
+// slide: the centre line of the open steel slide, top to bottom (B23_SLIDE.path, built below).
+export const B23_F1 = {
+  y: -3.4,
+  door: [0, 5.75], // inside the front door (south wall), looking north (-z) as you come in
+  stair: { x0: 8.05, x1: 8.95, top: [8.5, 0, 3.5], foot: [8.5, -3.4, -1.72], steps: 18 },
+  well: { x0: -8.97, x1: -6.0, z0: -5.7, z1: -2.7 }, // the opening in the 2F floor the slide drops through
+}
+export const B23_SLIDE = (() => {
+  const C = [-7.5, -4.2]
+  const R = 1.05
+  const yTop = 0.12 // the seat of the trough where you sit down, a step above the 2F carpet
+  const yEnd = -3.4 + 0.34 // the lip at the bottom, knee height over the lobby floor
+  const path = []
+  // a short level entry from the gate at the well's south edge, heading north along the west wall
+  path.push([C[0] - R, yTop, -2.62], [C[0] - R, yTop - 0.02, -3.4])
+  // one and a quarter turns clockwise seen from above (west → north → east → south → west → north)
+  const N = 40
+  const a0 = Math.PI
+  const sweep = Math.PI * 2.5
+  for (let i = 0; i <= N; i++) {
+    const t = i / N
+    const a = a0 + t * sweep
+    const k = t * t * (3 - 2 * t) * 0.25 + t * 0.75 // eases in at the top and out at the bottom
+    path.push([C[0] + Math.cos(a) * R, yTop - 0.06 + (yEnd + 0.06 - yTop + 0.06) * k - 0.06 * k, C[1] + Math.sin(a) * R].map((v) => +v.toFixed(3)))
+  }
+  // run-out along the north wall, flattening onto the mat
+  path.push([C[0] + 0.7, yEnd - 0.03, C[1] - R], [C[0] + 1.5, yEnd - 0.04, C[1] - R])
+  return { centre: C, radius: R, path, mat: [C[0] + 2.55, C[1] - R], land: [C[0] + 2.4, C[1] - R + 0.1], yaw: 270 }
+})()
 
 // Axis-aligned boxes the player cannot walk into: { minX, maxX, minZ, maxZ }.
 export function buildColliders(trees) {

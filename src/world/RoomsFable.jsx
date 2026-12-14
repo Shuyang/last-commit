@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { ROOMS } from './layout.js'
+import { B23_F1, ROOMS } from './layout.js'
 import { useGame } from '../game/store.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { strawHat } from './RoomPropsFable.jsx'
@@ -618,6 +618,25 @@ function buildRV(s, g, sun) {
 }
 
 // ------------------------------------------------------------------ B21 lobby
+// The front desk (long axis along z, visitors stand on its +x side), centred on (-1, 0): the B21 lobby
+// had it first, the B23 ground floor has it now (B23LobbyFable.jsx shifts it into place).
+export function receptionDesk(s) {
+  // reception desk: long counter, four coloured front panels, a lower visitor shelf
+  s.push(bx(1.2, 1.06, 4, P.paper, -1, 0.53, 0))
+  s.push(bx(1.4, 0.06, 4.2, P.woodDark, -1, 1.1, 0))
+  ;[P.blue, P.rust, P.ochre, P.leaf].forEach((c, i) => s.push(bx(0.03, 0.8, 0.9, c, -0.385, 0.55, -1.5 + i * 1.0)))
+  s.push(bx(0.3, 0.04, 4.0, P.wood, -0.25, 0.86, 0))
+  // dead monitor facing the receptionist's side: bezel, dark glass, neck and foot (12-09: was a bare slab)
+  for (const g of [bx(0.035, 0.34, 0.54, P.greyDark, 0, 0.26, 0), bx(0.006, 0.29, 0.49, P.tealDeep, -0.019, 0.265, 0), bx(0.03, 0.16, 0.07, P.greyDark, 0.03, 0.1, 0), bx(0.2, 0.016, 0.28, P.greyDark, 0.02, 0.008, 0), bx(0.004, 0.02, 0.05, P.greyPale, 0.019, 0.12, 0)]) s.push(xform(g, { rot: [0, 0.2, 0], pos: [-1.25, 1.13, -1.0] }))
+  // desk phone: wedge base, handset in its cradle, keypad, a curl of cord
+  for (const g of [bx(0.22, 0.05, 0.24, P.greyPale, 0, 0.025, 0, [0, 0, 0.12]), bx(0.05, 0.035, 0.22, P.greyDark, -0.075, 0.07, 0, [0, 0, 0.12]), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, -0.09), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, 0.09), bx(0.1, 0.006, 0.12, P.charcoal, 0.04, 0.062, 0.02, [0, 0, 0.12]), bx(0.1, 0.02, 0.05, P.tealPale, 0.04, 0.066, -0.08, [0, 0, 0.12])]) s.push(xform(g, { rot: [0, -0.3, 0], pos: [-1.0, 1.13, 0.2] }))
+  for (let i = 0; i < 6; i++) s.push(cy(0.012, 0.012, P.greyDark, -1.12 - i * 0.012, 1.14, 0.32 + i * 0.018, 6))
+  s.push(cy(0.07, 0.16, P.tealPale, -0.9, 1.21, -0.5, 8)) // pen pot
+  s.push(bx(0.5, 0.05, 0.12, P.cream, -0.8, 1.155, 1.75)) // "sign in" tent card
+  chair(s, -2.0, -0.8, 1.2, P.greyDark)
+  chair(s, -2.2, 0.9, 0, P.greyDark, true)
+}
+
 function buildLobby(s, g, sun) {
   const { w, d, h } = ROOMS.lobby
   const X = w / 2
@@ -663,20 +682,7 @@ function buildLobby(s, g, sun) {
     g.push(bl(0.2, '#fff0cf', x, h - drop - 0.4, z, [1, 0.3, 1]))
   }
 
-  // reception desk: long counter, four coloured front panels, a lower visitor shelf
-  s.push(bx(1.2, 1.06, 4, P.paper, -1, 0.53, 0))
-  s.push(bx(1.4, 0.06, 4.2, P.woodDark, -1, 1.1, 0))
-  ;[P.blue, P.rust, P.ochre, P.leaf].forEach((c, i) => s.push(bx(0.03, 0.8, 0.9, c, -0.385, 0.55, -1.5 + i * 1.0)))
-  s.push(bx(0.3, 0.04, 4.0, P.wood, -0.25, 0.86, 0))
-  // dead monitor facing the receptionist's side: bezel, dark glass, neck and foot (12-09: was a bare slab)
-  for (const g of [bx(0.035, 0.34, 0.54, P.greyDark, 0, 0.26, 0), bx(0.006, 0.29, 0.49, P.tealDeep, -0.019, 0.265, 0), bx(0.03, 0.16, 0.07, P.greyDark, 0.03, 0.1, 0), bx(0.2, 0.016, 0.28, P.greyDark, 0.02, 0.008, 0), bx(0.004, 0.02, 0.05, P.greyPale, 0.019, 0.12, 0)]) s.push(xform(g, { rot: [0, 0.2, 0], pos: [-1.25, 1.13, -1.0] }))
-  // desk phone: wedge base, handset in its cradle, keypad, a curl of cord
-  for (const g of [bx(0.22, 0.05, 0.24, P.greyPale, 0, 0.025, 0, [0, 0, 0.12]), bx(0.05, 0.035, 0.22, P.greyDark, -0.075, 0.07, 0, [0, 0, 0.12]), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, -0.09), bx(0.06, 0.03, 0.05, P.greyDark, -0.075, 0.062, 0.09), bx(0.1, 0.006, 0.12, P.charcoal, 0.04, 0.062, 0.02, [0, 0, 0.12]), bx(0.1, 0.02, 0.05, P.tealPale, 0.04, 0.066, -0.08, [0, 0, 0.12])]) s.push(xform(g, { rot: [0, -0.3, 0], pos: [-1.0, 1.13, 0.2] }))
-  for (let i = 0; i < 6; i++) s.push(cy(0.012, 0.012, P.greyDark, -1.12 - i * 0.012, 1.14, 0.32 + i * 0.018, 6))
-  s.push(cy(0.07, 0.16, P.tealPale, -0.9, 1.21, -0.5, 8)) // pen pot
-  s.push(bx(0.5, 0.05, 0.12, P.cream, -0.8, 1.155, 1.75)) // "sign in" tent card
-  chair(s, -2.0, -0.8, 1.2, P.greyDark)
-  chair(s, -2.2, 0.9, 0, P.greyDark, true)
+  receptionDesk(s)
 
   // waiting corner: two low sofas, a table, magazines, a floor lamp
   const sofa = (x, z, ry, c) => {
@@ -758,7 +764,9 @@ function buildOffice(s, g, sun) {
   const X = w / 2
   const Z = d / 2
   // carpet tiles in two warm greys (like the reference photo) with a walkway band down the middle
-  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i * 3 + j * 5) % 4 === 0) s.push(quad(2, 2, '#5e5a4e', -X + 1 + i * 2, 0.005, -Z + 1 + j * 2))
+  // (the two tiles at the slide well in the north-west corner are left out or cut to fit: B23_F1.well)
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i * 3 + j * 5) % 4 === 0 && !(i < 2 && j < 2)) s.push(quad(2, 2, '#5e5a4e', -X + 1 + i * 2, 0.005, -Z + 1 + j * 2))
+  s.push(quad(1, 2, '#5e5a4e', -5.5, 0.005, -3), quad(1, 0.7, '#5e5a4e', -6.5, 0.005, -2.35))
   s.push(quad(w - 2.4, 1.3, P.sand, -1.2, 0.007, 0.1))
   // ceiling grid with lit and dead panels; a couple of tiles have dropped
   for (let x = -8; x <= 8; x += 2) s.push(bx(0.05, 0.03, d, P.greyPale, x, h - 0.015, 0))
@@ -823,7 +831,7 @@ function buildOffice(s, g, sun) {
   s.push(bx(0.03, 1.5, 3.1, P.greyPale, -X + 0.09, 1.6, 0))
   s.push(bx(0.1, 0.03, 2.6, P.greyPale, -X + 0.15, 0.86, 0))
   for (const [z, c] of [[-0.6, P.blue], [-0.4, P.rust], [0.5, P.leaf]]) s.push(bx(0.02, 0.02, 0.12, c, -X + 0.16, 0.885, z))
-  s.push(bl(0.45, P.orange, -7.6, 0.3, -3.6, [1, 0.6, 1]))
+  s.push(bl(0.45, P.orange, -7.3, 0.3, -1.75, [1, 0.6, 1])) // out of the slide well's corner (12-14)
   s.push(bl(0.4, P.teal, -7.4, 0.26, 3.8, [1, 0.6, 1]))
   // shelves on the back wall with binders and boxes, a recycling bin, a water cooler
   bookcase(s, -6, Z - 0.2, 11)
@@ -853,41 +861,49 @@ function buildOffice(s, g, sun) {
   g.push(bx(0.03, 0.02, 0.01, '#ffb040', 7.25, 0.92, -4.99))
   s.push(bx(0.4, 0.26, 0.3, P.tan, 6.3, 0.13, -5.5))
   s.push(bx(0.4, 0.26, 0.3, P.tan, 6.25, 0.39, -5.52, [0, 0.2, 0]))
-  // the stairwell behind the partition: a flight coming up along the east wall from the lobby
-  // below, arriving on the landing by the door (OFFICE_STAIR is the hole in the floor)
+  // the stairwell behind the partition: one straight flight along the east wall, down to the B23 lobby
+  // (ROOMS.b23f1, 3.4 m below; OFFICE_STAIR is the hole in this floor, layout.js B23_F1.stair the ramp)
   {
     const { x0, x1, z0, z1 } = OFFICE_STAIR
-    const n = 11
-    const run = (z1 - z0) / n
-    for (let i = 0; i < n; i++) {
+    const n = B23_F1.stair.steps
+    const rise = -B23_F1.y / n
+    const run = (z1 - B23_F1.stair.foot[2]) / n
+    const xm = (x0 + x1) / 2
+    for (let i = 0; i < n - 1; i++) {
       // step i counts down from the landing; each is a tread on a riser
-      const y = -0.19 * (i + 1)
+      const y = -rise * (i + 1)
       const z = z1 - run * (i + 0.5)
-      s.push(bx(x1 - x0, 0.04, run + 0.02, i % 2 ? P.grey : P.greyPale, (x0 + x1) / 2, y, z))
-      s.push(bx(x1 - x0, 0.19, 0.03, P.greyDark, (x0 + x1) / 2, y - 0.095, z + run / 2))
-      s.push(bx(x1 - x0, 0.012, 0.04, P.ochre, (x0 + x1) / 2, y + 0.027, z + run / 2 - 0.03))
+      s.push(bx(x1 - x0, 0.04, run + 0.02, i % 2 ? P.grey : P.greyPale, xm, y, z))
+      s.push(bx(x1 - x0, rise, 0.03, P.greyDark, xm, y - rise / 2, z + run / 2))
+      s.push(bx(x1 - x0, 0.012, 0.04, P.ochre, xm, y + 0.027, z + run / 2 - 0.03))
     }
-    // the shaft: side walls, the lower landing, the wall at the bottom with daylight from the lobby door
-    s.push(bx(0.06, 2.6, z1 - z0 + 1.2, P.greyDark, x0 - 0.03, -1.3, (z0 + z1) / 2 - 0.6))
-    s.push(bx(0.06, 2.6, z1 - z0 + 1.2, P.greyDark, x1 + 0.03, -1.3, (z0 + z1) / 2 - 0.6))
-    s.push(bx(x1 - x0, 0.05, 1.3, P.grey, (x0 + x1) / 2, -0.19 * n - 0.03, z0 - 0.6))
-    s.push(bx(x1 - x0 + 0.1, 2.7, 0.06, P.charcoal, (x0 + x1) / 2, -1.3, z0 - 1.25))
-    g.push(bx(x1 - x0 - 0.2, 0.9, 0.02, '#ffe2b0', (x0 + x1) / 2, -1.5, z0 - 1.21))
-    s.push(bx(x1 - x0 + 0.1, 0.06, z1 - z0 + 1.3, P.charcoal, (x0 + x1) / 2, -2.6, (z0 + z1) / 2 - 0.6))
-    // guard rail round the opening (west side and north end), handrail on the wall side
+    s.push(bx(x1 - x0, rise, 0.03, P.greyDark, xm, B23_F1.y + rise / 2, z1 - run * (n - 1)))
+    // the two stringers the treads sit on, and the slab edge round the opening
+    const zf = B23_F1.stair.foot[2]
+    const len = Math.hypot(z1 - zf, B23_F1.y)
+    const tilt = -Math.atan2(-B23_F1.y, z1 - zf)
+    for (const x of [x0 - 0.02, x1 + 0.01]) s.push(bx(0.05, 0.26, len, P.steel, x, B23_F1.y / 2 - 0.16, (z1 + zf) / 2, [tilt, 0, 0]))
+    s.push(bx(0.06, 0.2, z1 - z0, P.greyPale, x0 - 0.03, -0.1, (z0 + z1) / 2))
+    s.push(bx(x1 - x0 + 0.1, 0.2, 0.06, P.greyPale, xm, -0.1, z0 - 0.03))
+    // balusters and a handrail on the open side all the way down, a rail on the wall side
+    const at = (z) => -((z1 - z) / (z1 - zf)) * -B23_F1.y
+    for (let z = z0 - 0.35; z > zf; z -= run * 2) s.push(rod(V(x0 - 0.04, at(z), z), V(x0 - 0.04, at(z) + 0.95, z), 0.014, 0.014, P.steel, 5))
+    s.push(rod(V(x0 - 0.04, at(z0) + 0.95, z0), V(x0 - 0.04, B23_F1.y + 0.95, zf), 0.025, 0.025, P.ochre, 5))
+    s.push(rod(V(x0 - 0.04, B23_F1.y, zf - 0.05), V(x0 - 0.04, B23_F1.y + 0.97, zf - 0.05), 0.03, 0.03, P.steel, 6))
+    s.push(rod(V(x1 - 0.05, 0.95, z1 - 0.1), V(x1 - 0.05, B23_F1.y + 0.95, zf), 0.02, 0.02, P.ochre, 5))
+    // guard rail round the opening on this floor (west side and north end)
     for (let z = z0; z <= z1 - 0.2; z += 0.55) s.push(rod(V(x0 - 0.04, 0, z), V(x0 - 0.04, 1.0, z), 0.018, 0.018, P.steel, 5))
     s.push(rod(V(x0 - 0.04, 1.0, z0 - 0.02), V(x0 - 0.04, 1.0, z1 - 0.2), 0.025, 0.025, P.ochre, 5))
     s.push(rod(V(x0 - 0.04, 0.5, z0 - 0.02), V(x0 - 0.04, 0.5, z1 - 0.2), 0.012, 0.012, P.steel, 4))
     s.push(rod(V(x0 - 0.04, 1.0, z0 - 0.02), V(x1, 1.0, z0 - 0.02), 0.025, 0.025, P.ochre, 5))
     s.push(rod(V(x0 - 0.04, 0.5, z0 - 0.02), V(x1, 0.5, z0 - 0.02), 0.012, 0.012, P.steel, 4))
-    s.push(rod(V(x1 - 0.05, 0.95, z1 - 0.1), V(x1 - 0.05, 0.95 - 0.19 * n, z0), 0.02, 0.02, P.ochre, 5))
     // the strip north of the opening is closed off: a wall with a fire-hose cabinet
     // its west end stops inside the partition (x 7.4–7.6): ending flush with the partition's face drew a
     // flickering vertical seam beside the OKR poster (user 12-07, z-fighting)
     s.push(bx(x1 + 0.05 - 7.5, 3.18, 0.08, P.paper, (x1 + 0.05 + 7.5) / 2, 1.59, z0 - 0.5))
     s.push(bx(0.5, 0.7, 0.1, P.rust, x0 + 0.2, 1.3, z0 - 0.44))
-    // floor number on the landing wall, nosing strip at the top step
-    s.push(bx(x1 - x0, 0.012, 0.06, P.ochre, (x0 + x1) / 2, 0.008, z1 + 0.03))
+    // nosing strip at the top step
+    s.push(bx(x1 - x0, 0.012, 0.06, P.ochre, xm, 0.008, z1 + 0.03))
   }
   leaves(s, 6.5, 5.2, 12, 2.2, 7)
 }
@@ -1174,3 +1190,5 @@ export const RVDecor = () => (
 export const LobbyDecor = () => <Decor build={buildLobby} seed={12} />
 export const OfficeDecor = () => <Decor build={buildOffice} seed={13} />
 export const BasementDecor = () => <Decor build={buildBasement} seed={14} />
+
+export { P as ROOM_P, bx, cy, bl, quad, ceil, chair, plant, leaves, Decor }

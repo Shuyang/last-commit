@@ -179,6 +179,26 @@ function sticker(bg, fg, lines, { w = 360, h = 150, sub = '' } = {}) {
 }
 
 export const GAGS = {
+  // ---- B23 (12-14): the plate at the top of the slide, the front door reader's display ----------
+  slideSign() {
+    const [c, g] = sheet(720, 400, '#b5533c')
+    g.strokeStyle = '#f6f0e0'; g.lineWidth = 8; g.strokeRect(20, 20, 680, 360)
+    T(g, 'EXPRESS', 360, 150, 118, '#f6f0e0', { weight: '900', maxW: 600 })
+    T(g, '2F  →  LOBBY', 360, 232, 62, '#f3d489', { weight: '800', maxW: 600 })
+    g.fillStyle = '#f6f0e0'; g.fillRect(120, 262, 480, 4)
+    T(g, 'Feet first. Close your laptop.', 360, 324, 38, '#f6f0e0', { weight: '600', maxW: 620 })
+    for (const [x, y] of [[44, 44], [676, 44], [44, 356], [676, 356]]) { g.fillStyle = '#7d3626'; g.beginPath(); g.arc(x, y, 9, 0, 6.3); g.fill(); g.fillStyle = '#d9d4c8'; g.beginPath(); g.arc(x - 1, y - 1, 6, 0, 6.3); g.fill() }
+    return done(c, g, { seed: 2323, specks: 90, edge: 0.14, bleach: 0.12 })
+  },
+  failSafe() {
+    const [c, g] = sheet(640, 240, '#1c1608')
+    g.fillStyle = '#2a2009'; g.fillRect(10, 10, 620, 220)
+    for (let y = 12; y < 228; y += 4) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(10, y, 620, 1) }
+    T(g, 'DIRECTORY UNREACHABLE', 320, 72, 40, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
+    T(g, 'RETRY LIMIT REACHED', 320, 116, 34, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
+    T(g, 'FAIL-SAFE MODE · DOOR RELEASED', 320, 186, 34, '#ffd27a', { font: MONO, weight: '700', maxW: 590 })
+    return c
+  },
   // ---- RV interior (12-07): what two rangers taped to the walls of a trailer -------------------
   // the corkboard over the work shelf: a hand-drawn campus map, notes, a snapshot, a timetable
   rvBoard() {

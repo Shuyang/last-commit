@@ -11,6 +11,8 @@ import { OfficeLight } from './OfficeLightFable.jsx'
 import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from './OfficePropsFable.jsx'
 import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { RVWindows } from './RVWindowsFable.jsx'
+import { B23_DESK, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
+import { B23_F1 } from './layout.js'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -38,6 +40,16 @@ export const ROOM_COLLIDERS = {
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
     box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
+    box('office', -7.5, -4.2, 3.0, 3.0), // the slide well and its rail (B23LobbyFable.jsx, layout.js B23_F1.well)
+  ],
+  // the lobby under it (B23LobbyFable.jsx). The stair itself (x 8.05–8.95, z -1.72–3.5) is left open.
+  b23f1: [
+    box('b23f1', B23_DESK.dx - 1, B23_DESK.dz, 1.4, 4.2), // front desk
+    box('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
+    box('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
+    box('b23f1', 8.5, 1.9, 1.0, 3.2), // under the stair where the head room runs out
+    box('b23f1', 4.6, 5.3, 1.9, 0.8), box('b23f1', 6.9, 3.9, 0.8, 1.9), box('b23f1', 4.8, 3.8, 0.9, 0.9), // sofas, table
+    box('b23f1', 3, -5.85, 0.7, 0.3), // breaker box
   ],
 }
 
@@ -67,27 +79,43 @@ function Panel({ p, s, lines, opts, rot = [0, 0, 0], glow = 1, art }) {
 const QS = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams()
 const PAINTED_WIN = OLD || QS.has('paintedwin') || QS.has('test')
 
+// A flat slab in the x/z plane between (xa, za) and (xb, zb) with rectangular openings ({ x0, x1, z0, z1 }).
+function holedGeo(xa, xb, za, zb, holes) {
+  const sh = new THREE.Shape()
+  sh.moveTo(xa, -za); sh.lineTo(xb, -za); sh.lineTo(xb, -zb); sh.lineTo(xa, -zb); sh.closePath()
+  for (const h of holes) {
+    const p = new THREE.Path()
+    p.moveTo(h.x0, -h.z0); p.lineTo(h.x0, -h.z1); p.lineTo(h.x1, -h.z1); p.lineTo(h.x1, -h.z0); p.closePath()
+    sh.holes.push(p)
+  }
+  return new THREE.ShapeGeometry(sh)
+}
+
 // Four walls, a floor and a ceiling. Walls cast shadows so the sun can't get in.
-function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, lightRef, children }) {
-  const { x, z, w, d, h } = room
-  // floor as up to four slabs, leaving `hole` ({ x0, x1, z0, z1 }, room-local) open
-  const slabs = hole
-    ? [[-w / 2, hole.x0, -d / 2, d / 2], [hole.x1, w / 2, -d / 2, d / 2], [hole.x0, hole.x1, -d / 2, hole.z0], [hole.x0, hole.x1, hole.z1, d / 2]]
-    : [[-w / 2, w / 2, -d / 2, d / 2]]
+// holes: openings in the floor (room-local { x0, x1, z0, z1 }); ceilHoles: the same in the ceiling, which
+// is then a thin sheet (the room above is the lid); y: the floor's height (ROOMS[room].y).
+function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, holes = hole ? [hole] : [], ceilHoles = null, lightRef, lightAt, children }) {
+  const { x, z, w, d, h, y = 0 } = room
+  const key = JSON.stringify([holes, ceilHoles])
+  const floorGeo = useMemo(() => holedGeo(-w / 2, w / 2, -d / 2, d / 2, holes), [w, d, key])
+  const ceilGeo = useMemo(() => ceilHoles && holedGeo(-w / 2, w / 2, -d / 2, d / 2, ceilHoles), [w, d, key])
   return (
-    <group position={[x, 0, z]}>
-      {slabs.map(([xa, xb, za, zb], i) => (
-        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[(xa + xb) / 2, 0, (za + zb) / 2]} receiveShadow>
-          <planeGeometry args={[xb - xa, zb - za]} />
-          <meshStandardMaterial color={floor} roughness={0.95} />
+    <group position={[x, y, z]}>
+      <mesh geometry={floorGeo} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <meshStandardMaterial color={floor} roughness={0.95} />
+      </mesh>
+      {ceilGeo ? (
+        <mesh geometry={ceilGeo} rotation={[-Math.PI / 2, 0, 0]} position={[0, h, 0]}>
+          <meshBasicMaterial color={ceil} side={THREE.BackSide} />
         </mesh>
-      ))}
-      <B p={[0, h + 0.05, 0]} s={[w + 0.4, 0.1, d + 0.4]} c={ceil} />
+      ) : (
+        <B p={[0, h + 0.05, 0]} s={[w + 0.4, 0.1, d + 0.4]} c={ceil} />
+      )}
       <B p={[w / 2 + 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
       <B p={[-w / 2 - 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
       <B p={[0, h / 2, d / 2 + 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
       <B p={[0, h / 2, -d / 2 - 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
-      <pointLight ref={lightRef} position={[0, h - 0.3, 0]} intensity={li} distance={Math.max(w, d) * 1.6} decay={1.4} color={light} />
+      <pointLight ref={lightRef} position={lightAt || [0, h - 0.3, 0]} intensity={li} distance={Math.max(w, d) * 1.6} decay={1.4} color={light} />
       {children}
     </group>
   )
@@ -284,6 +312,49 @@ function Lobby() {
   )
 }
 
+// B23's ground floor, under the office: what was the B21 lobby's dressing (front desk, guest book,
+// breaker box, Wi-Fi card, the dead wall screen, the posters) stands here now. Lobby-local coordinates,
+// floor at ROOMS.b23f1.y. Front door in the south wall, stair on the east wall, the slide at the back.
+function B23Lobby() {
+  const room = ROOMS.b23f1
+  const Z = room.d / 2
+  const S = Z - 0.105 // face of the front wall either side of the glass
+  if (OLD) return null
+  return (
+    <Shell room={room} wall="#d9d4c8" floor="#a49a8a" ceil="#bdb6a4" li={4.5} lightAt={[-1, room.h - 0.4, 1.5]} ceilHoles={[OFFICE_STAIR, B23_F1.well]}>
+      {/* the glass bay round the doors, Geek Square's light behind it */}
+      <Window p={[0, room.h / 2, Z - 0.03]} s={[5, room.h - 0.1]} rot={[0, Math.PI, 0]} />
+      <B23LobbyDecor />
+      {/* the wall screen behind the desk: dead since the names moved to the screen outside */}
+      <group rotation={[0, Math.PI / 2, 0]} position={[-room.w / 2 + 0.12, 2.0, B23_DESK.dz]}>
+        <BigScreen p={[0, 0, 0]} w={3.3} h={1.86} dead />
+      </group>
+      {/* everything that sits on the desk keeps its place on it */}
+      <group position={[B23_DESK.dx, 0, B23_DESK.dz]}>
+        <LobbyNameplate />
+        <LobbyNames />
+        <B p={[-0.8, 1.17, 1.2]} s={[0.4, 0.04, 0.3]} c="#7a2e2a" />
+        <Decal art="guestbook" p={[-0.8, 1.193, 1.2]} s={[0.4, 0.3]} rot={[-Math.PI / 2, 0, -Math.PI / 2]} />
+        <Decal art="gagWifi" p={[-0.78, 1.28, -1.7]} s={[0.36, 0.27]} rot={[-0.25, Math.PI / 2, 0, 'YXZ']} glow={0.2} />
+      </group>
+      {/* breaker box and the cleaning roster on the back wall */}
+      <BreakerBox z={-Z} />
+      <Panel p={[3, 1.5, -Z + 0.072]} s={[0.5, 0.65]} art="roster" lines={['CLEANING', 'Julian Morales  M W F', '…']} opts={{ w: 256, h: 320, bg: '#e8e2d0', fg: '#333', size: 24 }} glow={0.15} />
+      {/* what the walls still say */}
+      <Decal art="gagExtinct" p={[-3.0, 1.65, -Z + 0.02]} s={[1.1, 1.57]} rot={[0, 0, 0.015]} glow={0.25} />
+      <Decal art="gagPaged" p={[-0.6, 1.75, -Z + 0.02]} s={[2.1, 1.17]} glow={0.25} />
+      <Decal art="sloganConnect" p={[6.1, 2.0, -Z + 0.02]} s={[3.6, 0.765]} glow={0.25} />
+      <Decal art="posterCampus" p={[-7.4, 1.5, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0]} glow={0.25} />
+      <Decal art="posterBike" p={[-5.9, 1.47, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.03]} glow={0.25} />
+      <Decal art="slogan80" p={[-4.4, 1.5, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.015]} glow={0.25} />
+      <Decal art="sloganTokens" p={[-5.9, 2.72, S]} s={[3.4, 0.72]} rot={[0, Math.PI, 0]} glow={0.25} />
+      <Decal art="gagMission" p={[3.75, 1.8, S]} s={[1.1, 1.57]} rot={[0, Math.PI, -0.01]} glow={0.25} />
+      <Decal art="gagAllHands" p={[5.3, 1.77, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.02]} glow={0.25} />
+      <Decal art="tailgate" p={[0.48, 1.5, Z - 0.07]} s={[0.3, 0.3]} rot={[0, Math.PI, 0]} glow={0.2} />
+    </Shell>
+  )
+}
+
 const LED_COLS = ['#3f8', '#3f8', '#fb3', '#3f8', '#4af']
 function Rack({ p, blink, seed = 0 }) {
   const ref = useRef()
@@ -451,7 +522,8 @@ function Office() {
   const room = ROOMS.office
   const light = useRef()
   return (
-    <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} hole={OLD ? null : OFFICE_STAIR} lightRef={light}>
+    <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} holes={OLD ? [] : [OFFICE_STAIR, B23_F1.well]} lightRef={light}>
+      {!OLD && <B23Slide />}
       {OLD ? <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} /> : <OfficeLight pointLight={light} />}
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}
@@ -517,6 +589,7 @@ export function Rooms() {
     <>
       <RVInterior />
       <Lobby />
+      <B23Lobby />
       <Basement />
       <Office />
     </>
