@@ -103,19 +103,19 @@ no chicken. please.
 FE'S KITCHEN · PET OF THE YEAR 2031
 one sticker = one vote. no agents.
 
-1  "D." · dinosaur (backend) · entered by Asha R.          214
+1  "D." · dinosaur (backend) · entered by Asha             214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
    official taster. unpaid.
-3  Latency · snail · Kenji W.                               58
+3  Latency · snail · Kenji                                  58
    still arriving.
-4  Panic · alpaca · Lan S.                                  47
+4  Panic · alpaca · Lan                                     47
    lives in Half Moon Bay. does not commute.
-5  Echo · parrot · Mehmet Y.                                38
+5  Echo · parrot · Mehmet                                   38
    repeats everything. loudly.
-6  Mop · dog · Julian M.                                    22
+6  Mop · dog · Julian                                       22
    knows everyone's name.
-7  Dimitri · turtle · Dimitri V.                            11
+7  Dimitri · turtle · Dimitri                               11
 ```
 
 > Only the cards are left on the board. The photos have dropped to the bottom of the case. Six of them.

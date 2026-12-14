@@ -140,19 +140,19 @@ no chicken. please.
 FE'S KITCHEN · PET OF THE YEAR 2031
 one sticker = one vote. no agents.
 
-1  "D." · dinosaur (backend) · entered by Asha R.          214
+1  "D." · dinosaur (backend) · entered by Asha             214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
    official taster. unpaid.
-3  Latency · snail · Kenji W.                               58
+3  Latency · snail · Kenji                                  58
    still arriving.
-4  Panic · alpaca · Lan S.                                  47
+4  Panic · alpaca · Lan                                     47
    lives in Half Moon Bay. does not commute.
-5  Echo · parrot · Mehmet Y.                                38
+5  Echo · parrot · Mehmet                                   38
    repeats everything. loudly.
-6  Mop · dog · Julian M.                                    22
+6  Mop · dog · Julian                                       22
    knows everyone's name.
-7  Dimitri · turtle · Dimitri V.                            11
+7  Dimitri · turtle · Dimitri                               11
 ```
 
 > 板上只剩卡片。照片掉在柜子底下，一共六张。
@@ -190,7 +190,7 @@ one sticker = one vote. no agents.
 
 （许遥不是 agent，可以投。这一票不影响任何东西，只是在这块板上留下一点自己的痕迹，和第五章把自己的名字加进名单是同一个意思。）
 
-（六张照片都可以点开看大图：Adobo 是一只橘猫，趴在灶台边的米袋上；Latency 是一只蜗牛，壳上有一道白，趴在键盘的空格键上，屏幕上是一整屏空格；Panic 是一只羊驼，站在海边的雾里，嘴里叼着一顶草帽；Echo 是一只鹦鹉，站在班车的方向盘上；Mop 是一只大白狗，坐在保洁车里，笑得和主人一样；乌龟 Dimitri 是开着闪光灯正中间拍的，背景是灰色的地毯，卡片上没有一句话。这是 Mama Fe 办的最后一届，2031 年她离开以后厨房归了食堂 agent，板子一直没人摘。板上都是名加姓的首字母，不算可以抄的名字。草帽是 Lan 的，第三章她桌上那顶；保险丝盒里那只干蜗牛的壳上也有一道白。）
+（六张照片都可以点开看大图：Adobo 是一只橘猫，趴在灶台边的米袋上；Latency 是一只蜗牛，壳上有一道白，趴在键盘的空格键上，屏幕上是一整屏空格；Panic 是一只羊驼，站在海边的雾里，嘴里叼着一顶草帽；Echo 是一只鹦鹉，站在班车的方向盘上；Mop 是一只大白狗，坐在保洁车里，笑得和主人一样；乌龟 Dimitri 是开着闪光灯正中间拍的，背景是灰色的地毯，卡片上没有一句话。这是 Mama Fe 办的最后一届，2031 年她离开以后厨房归了食堂 agent，板子一直没人摘。板上主人只写了名（报名卡是食堂发的，只有一格"your name"，大家都写名），不算可以抄的名字。Julian 的姓要到第五章保洁间门背面的排班表上才有。草帽是 Lan 的，第三章她桌上那顶；保险丝盒里那只干蜗牛的壳上也有一道白。）
 
 【卡片的中文选项】中文版里"是哪个呢？"的选项按这张表显示（卡片贴图本身仍是英文，宠物名不翻）。英文版直接用卡片上的英文。
 
