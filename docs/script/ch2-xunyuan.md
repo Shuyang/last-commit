@@ -607,7 +607,7 @@ primary: oncall-agent · humans paged only if it gives up
 <dimitri> 94。不错
 <yaox> 楼梯间贴着你们组的值班表。最后一周是你和 Asha
 <dimitri> 本来不是她
-<dimitri> 她自己划了换进来的。说最后一班不能让我一个人值
+<dimitri> 那格原来印的是 solo。她拿笔划了，把自己写上去。说最后一班不能让我一个人值
 <dimitri> ……
 <dimitri> 后来都是我一个人值
 <yaox> 剩下 6% 是哪

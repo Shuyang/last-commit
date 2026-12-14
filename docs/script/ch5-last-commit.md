@@ -86,7 +86,7 @@
 <dimitri> 来搜的全是 agent
 <dimitri> 所以她想做一个谁也不来搜的
 <dimitri> 那年夏天大家都很轻松。只有我不会
-<dimitri> 你让我休息，我会问"那 server 谁管"
+<dimitri> 你要是那时候在，劝我歇一下午，我会问你"那 server 谁管"
 <dimitri> Asha 说我是恐龙
 <yaox> 她是什么样的人
 <dimitri> 嗯

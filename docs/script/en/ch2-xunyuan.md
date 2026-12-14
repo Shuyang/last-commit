@@ -462,7 +462,7 @@ primary: oncall-agent · humans paged only if it gives up
 <dimitri> 94. not bad
 <yaox> your team's on-call sheet is up in the stairwell. the last week is you and Asha
 <dimitri> it wasn't supposed to be her
-<dimitri> she crossed someone out and wrote herself in. said I shouldn't take the last shift alone
+<dimitri> that slot was printed "solo". she crossed it out and wrote herself in. said I shouldn't take the last shift alone
 <dimitri> ...
 <dimitri> I've taken every one since alone
 <yaox> where's the other 6%

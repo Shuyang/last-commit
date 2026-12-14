@@ -63,7 +63,7 @@
 <dimitri> everything that came to search it was an agent
 <dimitri> so she wanted to make one thing nobody would ever search
 <dimitri> that summer everybody finally relaxed. except me. I didn't know how
-<dimitri> you'd tell me to take the afternoon off and I'd ask who's watching the servers
+<dimitri> if you'd been around back then and told me to take the afternoon off, I'd have asked you who's watching the servers
 <dimitri> Asha said I was a dinosaur
 <yaox> what was she like
 <dimitri> hm
