@@ -441,10 +441,10 @@ export function registerThings() {
       return enterRoom('b23f1', [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1]], 0)
     } })
   const f1 = (x, y, z) => rp('b23f1', x, y + ROOMS.b23f1.y, z) // lobby-local, y from the lobby floor
-  thing({ id: 'b23exit', where: 'b23f1', pos: f1(0, 1.2, 5.95), range: 2.2, normal: [0, -1], prompt: '出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
-  thing({ id: 'guestbook', where: 'b23f1', pos: f1(-4.2, 1.19, 2.5), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
-  thing({ id: 'breaker', where: 'b23f1', pos: f1(3, 1.5, -5.93), range: 2.2, normal: [0, 1], prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
-  thing({ id: 'screen', where: 'b23f1', pos: f1(-8.88, 2.0, 1.3), range: 6, normal: [1, 0], prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
+  thing({ id: 'b23exit', where: 'b23f1', pos: f1(0, 1.2, 3.55), range: 2.2, normal: [0, -1], prompt: '出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
+  thing({ id: 'guestbook', where: 'b23f1', pos: f1(-0.6, 1.19, -3.3), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
+  thing({ id: 'breaker', where: 'b23f1', pos: f1(8.0, 1.5, -5.93), range: 2.2, normal: [0, 1], prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
+  thing({ id: 'screen', where: 'b23f1', pos: f1(-8.88, 2.0, 1.9), range: 6, normal: [1, 0], prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
   // the slide (3-lobby): one way, 2F → lobby. First E reads the sign, later E just goes
   thing({ id: 'slide', where: 'office', pos: rp('office', -7.63, 1.0, -2.61), stand: [ROOMS.office.x - 8.55, ROOMS.office.z - 2.2], lookAt: [ROOMS.office.x - 8.55, 0.4, ROOMS.office.z - 3.6], range: 2.4, prompt: (s) => (s.flags.slideRead ? '滑下去' : '看滑梯'),
     onUse: async () => {
