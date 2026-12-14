@@ -73,7 +73,8 @@ kbd {
 /* ---- game UI ---- */
 .overlay.title { background: radial-gradient(ellipse at center, rgba(30, 26, 20, 0.25), rgba(20, 16, 10, 0.8)); z-index: 20; }
 .overlay.pause { z-index: 15; cursor: pointer; }
-.menu { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.menu { display: grid; gap: 10px; justify-items: stretch; width: max-content; margin-left: auto; margin-right: auto; } /* every button as wide as the widest (user 12-14: the en chapter list was ragged) */
+.menu .btn.small { justify-self: center; }
 .btn {
   font: inherit; font-size: 16px; padding: 11px 34px; min-width: 240px; cursor: pointer;
   color: #2a241a; background: #f4ecd8; border: 1px solid #f4ecd8; border-radius: 2px;
