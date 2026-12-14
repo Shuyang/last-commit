@@ -591,7 +591,7 @@ primary: oncall-agent · humans paged only if it gives up
                 + shadow: Yiming ☺
 ```
 
-（最后一周的 `Asha R.` 被划掉又重写过：原来排的不是她，她自己换进来的，2-8 开头老季说。最下面那行 `+ shadow: Yiming ☺` 是铅笔写的，字很小：实习生才来三天，不能独立 on-call，但他自己把名字加在了最后一周下面，"跟着看看"。第三章老季讲 Yiming 时可以对上。）
+（最后一周原来印的是 `Dimitri V. / (solo)`，`(solo)` 被划掉，旁边手写了一个 `Asha R.`：她自己换进来的，2-8 开头老季说。最下面那行 `+ shadow: Yiming ☺` 是铅笔写的，字很小：实习生才来三天，不能独立 on-call，但他自己把名字加在了最后一周下面，"跟着看看"。第三章老季讲 Yiming 时可以对上。）
 （"Asha" 第一次以文字形式出现是 2-2b 的评选板和订位卡；这张表上是第二次，在两周里各出现一次。抬头那行 `HUMAN COMPATIBILITY ENGINEERING` 是老季他们组的名字，火烈鸟脖子上的 `HCE` 是它的缩写。）
 
 【场景】看完值班表，笔记本提示：`问问老季。`玩家就在楼梯口开盖，不用走回去。

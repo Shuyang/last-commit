@@ -26,7 +26,7 @@
 <yaox> did the basement door open too?
 <dimitri> that one isn't on its system
 <dimitri> stairs are on your right as you walk in. there's a filing cabinet lying across them. just shove it. it's empty
-<dimitri> the desks by the windows were my old team
+<dimitri> the desks under the whiteboard were my old team
 <dimitri> you like old stuff. there's plenty of old stuff up there
 ```
 
@@ -151,7 +151,7 @@ Camila Silva             csilva     2016
 
 **[F]**
 ```
-<yaox> there's one more at the end of the window row. cleared off
+<yaox> there's one more at the end of the row. cleared off
 <yaox> six desks and you've told me about five. that one's Asha's, isn't it
 <dimitri> mm
 <yaox> everyone else left something. she left nothing
