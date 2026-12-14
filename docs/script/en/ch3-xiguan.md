@@ -349,6 +349,9 @@ still here.
 * dimitri is away
 ```
 
+【可交互：地下室的门（当晚）】
+> Too much smoke, and it's dark out. Tomorrow, in daylight.
+
 **End of Chapter 3**
 
 ## 3-lobby
