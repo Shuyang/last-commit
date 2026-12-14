@@ -353,7 +353,8 @@ export default async function chapter5() {
       await sleep(300)
       await play([{ ...c[1].branches.A[0], lines: c[1].branches.A[0].lines.slice(1) }, ...c[1].branches.A.slice(1)])
     } else {
-      await play([{ ...c[1].branches.B[0], lines: c[1].branches.B[0].lines.slice(1) }, ...c[1].branches.B.slice(1)])
+      // B opens with Yao's own "不告诉你" (choose() doesn't echo the option): play it as written
+      await play(c[1].branches.B)
     }
     await play([c[2]])
     // the last lines stay until the player closes the lid (playtest: Enter skipped past them)
