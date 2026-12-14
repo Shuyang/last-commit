@@ -143,13 +143,13 @@ one sticker = one vote. no agents.
 1  "D." · dinosaur (backend) · entered by Asha R.          214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
-   (pencil) recount requested —Fe
+   official taster. unpaid.
 3  Latency · snail · Kenji W.                               58
    still arriving.
 4  Panic · alpaca · Lan S.                                  47
    lives in Half Moon Bay. does not commute.
 5  Echo · parrot · Mehmet Y.                                38
-   voted for himself. loudly.
+   repeats everything. loudly.
 6  Mop · dog · Julian M.                                    22
    knows everyone's name.
 7  Dimitri · turtle · Dimitri V.                            11
@@ -164,9 +164,9 @@ one sticker = one vote. no agents.
 | --- | --- |
 | 壳上有一道白的蜗牛，趴在空格键上 | `Latency` · `still arriving.` |
 | 站在海边雾里的羊驼 | `Panic` · `lives in Half Moon Bay. does not commute.` |
-| 站在班车方向盘上的鹦鹉 | `Echo` · `voted for himself. loudly.` |
+| 站在班车方向盘上的鹦鹉 | `Echo` · `repeats everything. loudly.` |
 | 坐在保洁车里、笑得很开的大白狗 | `Mop` · `knows everyone's name.` |
-| 趴在米袋上的橘猫 | `Adobo`，旁边有铅笔字 `recount requested —Fe` |
+| 趴在米袋上的橘猫 | `Adobo` · `official taster. unpaid.` |
 | 开着闪光灯拍的一只乌龟 | `Dimitri`，卡片上一句话都没有 |
 
 - 钉错了：图钉自己松开，照片滑回柜底。屏幕下方一行字：`钉不住。不是这张。` 不扣分，不限次数。
@@ -191,6 +191,18 @@ one sticker = one vote. no agents.
 （许遥不是 agent，可以投。这一票不影响任何东西，只是在这块板上留下一点自己的痕迹，和第五章把自己的名字加进名单是同一个意思。）
 
 （六张照片都可以点开看大图：Adobo 是一只橘猫，趴在灶台边的米袋上；Latency 是一只蜗牛，壳上有一道白，趴在键盘的空格键上，屏幕上是一整屏空格；Panic 是一只羊驼，站在海边的雾里，嘴里叼着一顶草帽；Echo 是一只鹦鹉，站在班车的方向盘上；Mop 是一只大白狗，坐在保洁车里，笑得和主人一样；乌龟 Dimitri 是开着闪光灯正中间拍的，背景是灰色的地毯，卡片上没有一句话。这是 Mama Fe 办的最后一届，2031 年她离开以后厨房归了食堂 agent，板子一直没人摘。板上都是名加姓的首字母，不算可以抄的名字。草帽是 Lan 的，第三章她桌上那顶；保险丝盒里那只干蜗牛的壳上也有一道白。）
+
+【卡片的中文选项】中文版里"是哪个呢？"的选项按这张表显示（卡片贴图本身仍是英文，宠物名不翻）。英文版直接用卡片上的英文。
+
+| 卡片 | 中文版选项 |
+| --- | --- |
+| `D.` | D. · 基本训练好了。基本上 |
+| `Adobo` | Adobo · 官方试吃员。没工资 |
+| `Latency` | Latency · 还在路上 |
+| `Panic` | Panic · 住在半月湾。不通勤 |
+| `Echo` | Echo · 什么都学。很大声 |
+| `Mop` | Mop · 认识每一个人 |
+| `Dimitri` | Dimitri |
 
 【看过公告栏后开盖】笔记本提示：`告诉老季。`（只讲宠物。顺序：蜗牛 → D.（是谁、Asha、照片没了）→ 乌龟，一个话题说完再换下一个。）
 

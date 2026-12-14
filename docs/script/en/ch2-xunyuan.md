@@ -106,13 +106,13 @@ one sticker = one vote. no agents.
 1  "D." · dinosaur (backend) · entered by Asha R.          214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
-   (pencil) recount requested —Fe
+   official taster. unpaid.
 3  Latency · snail · Kenji W.                               58
    still arriving.
 4  Panic · alpaca · Lan S.                                  47
    lives in Half Moon Bay. does not commute.
 5  Echo · parrot · Mehmet Y.                                38
-   voted for himself. loudly.
+   repeats everything. loudly.
 6  Mop · dog · Julian M.                                    22
    knows everyone's name.
 7  Dimitri · turtle · Dimitri V.                            11
