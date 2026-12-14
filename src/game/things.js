@@ -475,7 +475,8 @@ export function registerThings() {
   // art: the close-up shows the thing itself (user 12-13), lines are the narration under it
   const desk = (id, pos, prompt, lines, art) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => {
     const l = typeof lines === 'function' ? lines() : lines
-    await (art ? closeUp(art, { after: l }) : popup(l)); G().flag('desk_' + id) } })
+    await (art ? closeUp(art, { after: l }) : popup(l)); G().flag('desk_' + id)
+    if (id === 'keyboard') G().flag('martianTaken') } }) // Yao takes The Martian (3-1): it moves to the RV shelf
   desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
   desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
   desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材。'], 'swimBook')

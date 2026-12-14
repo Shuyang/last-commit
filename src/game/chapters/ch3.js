@@ -123,10 +123,12 @@ export default async function chapter3() {
     // 3-3a six evenings (script 12-13 adds the night of the book, n[1]); was five evenings in the smoke (12-06 pacing pass): a shot, the chat typed over it, the bot's
     // air report as the first line; smoke 0 → 3.5; APs go yellow on the fourth night
     const n = ircNodes('3-3a')
+    G().flag('martianTaken') // chapter select / Continue into this section: the book is already in the RV
     const yellow = (ids) => Object.fromEntries(Object.entries(G().aps).map(([k, v]) => [k, ids.includes(k) ? 'yellow' : v]))
     await montage([
       { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
-      { nodes: [n[1]], date: '2046-07-08', clock: '22:30', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [-0.02, 0, 0.02] }, patch: { time: 'night', smoke: 0 } },
+      // the night of the book: inside the RV, The Martian open face down on the shelf over the bed (OfficeHallFable MARTIAN.rv)
+      { nodes: [n[1]], date: '2046-07-08', clock: '22:30', shot: { pos: [ROOMS.rv.x - 0.55, 2.17, ROOMS.rv.z - 0.72], look: [ROOMS.rv.x - 0.97, 1.96, ROOMS.rv.z - 1.28], drift: [0.004, -0.002, 0.006] }, patch: { time: 'night', smoke: 0 } },
       { nodes: [n[2]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
       { nodes: [n[3]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
       { nodes: [n[4]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south']) } }, // never 'lot': see RV_AP
