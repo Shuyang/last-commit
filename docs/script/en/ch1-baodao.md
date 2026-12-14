@@ -76,7 +76,7 @@ P.S. There's an old guy in the channel. He's alright. Talks a lot.
 ```
 Prismbook OS 3.2 (unsupported since 2021)
 battery: 31%  ▮▮▮▯▯▯▯▯▯▯
-wifi: Logoog-Campus-Guest  ▂▄__
+wifi: Logoog-Campus-Guest  2/4
 assistant: disabled (heritage site · period tech only)
 
 ```

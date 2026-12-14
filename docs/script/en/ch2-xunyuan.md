@@ -24,7 +24,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> real skeleton. fake bones. resin casts
 <dimitri> t. rex. in the courtyard between B22 and B23
 <dimitri> you'll see
-<dimitri> oh, and if you want another bar of signal
+<dimitri> oh, and if you want better wifi
 <dimitri> east from the square, the path to B22, second lamp post
 <dimitri> I watched that one go in. guy who installed it was Rustam, the campus electrician
 <dimitri> neat work. never locked a fuse box in his life
