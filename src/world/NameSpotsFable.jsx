@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import { GATE } from './layout.js'
+import { BRIDGES, BRIDGE_STAIR, FLOOR_H, GATE } from './layout.js'
 import { ParkBench } from './GardenFable.jsx'
 import { heightAt } from './terrain.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
@@ -18,7 +18,16 @@ const brass = new THREE.MeshStandardMaterial({ color: '#b8923f', roughness: 0.45
 // the bike the bell sticker sits on: first bike of the rack at (-15, 9), see BikeRackFable
 const BIKE = { rack: [-15, 9], r: 0.2, at: [-1.0, 0.08], lean: 0.13 }
 const STOP = { x: -3.7, z: 51.6 }
-const PLATE = { x: 14.3, z: -27.0 }
+// 6: on the south handrail of the stair off the east footbridge (SkyBridgesFable: the rail runs from
+// (x0, FLOOR_H + 1.05) down to (x0 - run, 1.17), x0 = bridge x - 1.5), about a metre up from its foot
+const RAIL = (() => {
+  const br = BRIDGES[1]
+  const foot = br.x - 1.5 - BRIDGE_STAIR.run
+  const k = (FLOOR_H + 1.05 - 1.17) / BRIDGE_STAIR.run
+  const d = 0.95
+  return { x: foot + d, y: 1.17 + d * k, z: (br.z0 + br.z1) / 2 + BRIDGE_STAIR.z + 0.55, tilt: Math.atan(k) }
+})()
+export const RAIL_SCRATCH = RAIL
 const STONE = { x: 19.2, z: 11.4 }
 const TAG = { x: 0.9, z: 3.08 }
 
@@ -38,13 +47,6 @@ function outdoorGeo() {
     const y = heightAt(TAG.x, TAG.z)
     p.push(rod(V(TAG.x, y, TAG.z - 0.03), V(TAG.x, y + 0.42, TAG.z - 0.05), 0.014, 0.014, '#4a4d4f', 5))
     p.push(at(box(0.36, 0.16, 0.014, '#5a4520'), TAG.x, y + 0.45, TAG.z, [-0.6, 0, 0]))
-  }
-  // 6: the kick plate that dropped off the footbridge, and two of its bolts
-  {
-    const y = heightAt(PLATE.x, PLATE.z)
-    p.push(at(box(1.06, 0.024, 0.33, '#c44424'), PLATE.x, y + 0.15, PLATE.z, [0.03, 0.25, 0.02]))
-    p.push(at(box(0.05, 0.03, 0.05, '#8a4a26'), PLATE.x + 0.75, y + 0.15, PLATE.z + 0.2, [0, 0.6, 0]))
-    p.push(at(box(0.05, 0.03, 0.05, '#8a4a26'), PLATE.x - 0.5, y + 0.15, PLATE.z - 0.35, [0, 0.2, 0]))
   }
   // 7: the cornerstone, and chips of the wall that used to sit on it
   {
@@ -91,7 +93,6 @@ export function NameSpots() {
   const geo = useMemo(outdoorGeo, [])
   const ys = heightAt(STOP.x, STOP.z)
   const yt = heightAt(TAG.x, TAG.z)
-  const yp = heightAt(PLATE.x, PLATE.z)
   const yc = heightAt(STONE.x, STONE.z)
   return (
     <group>
@@ -104,8 +105,9 @@ export function NameSpots() {
         <Decal art="nameBrass" p={[0, 0, 0.009]} s={[0.34, 0.138]} glow={0.12} rough={0.5} />
       </group>
       <BellSticker />
-      <group position={[PLATE.x, yp + 0.15, PLATE.z]} rotation={[0.03, 0.25, 0.02]}>
-        <Decal art="nameScratch" p={[0, 0.0135, 0]} s={[1.02, 0.295]} rot={[-Math.PI / 2, 0, 0]} glow={0.12} />
+      {/* 6: scratched through the paint of the footbridge stair's handrail, no plate (Shuyang 12-14) */}
+      <group position={[RAIL.x, RAIL.y, RAIL.z]} rotation={[0, 0, RAIL.tilt]}>
+        <Decal art="nameScratchRail" p={[0, 0.027, 0.027]} s={[0.6, 0.052]} rot={[-Math.PI / 4, 0, 0]} glow={0.25} transparent />
       </group>
       <group position={[STONE.x, yc + 0.28, STONE.z]} rotation={[0, -Math.PI / 2 + 0.12, 0.05]}>
         <Decal art="nameStone" p={[0, 0, 0.253]} s={[0.92, 0.58]} glow={0.1} rough={1} />

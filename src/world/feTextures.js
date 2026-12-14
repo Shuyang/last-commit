@@ -166,13 +166,13 @@ function print(name, seed) {
 const pin = (g, x, y, c = '#c9503c') => { el(g, x + 2, y + 3, 7, 7, 'rgba(0,0,0,0.28)'); el(g, x, y, 7, 7, c); el(g, x - 2, y - 2, 2.4, 2.4, 'rgba(255,255,255,0.7)') }
 
 const CARDS = [
-  ['"D."', 'dinosaur (backend) · entered by Asha R.', 214, 'house-trained. mostly.', null],
+  ['"D."', 'dinosaur (backend) · entered by Asha', 214, 'house-trained. mostly.', null],
   ['Adobo', 'cat · Fe', 61, 'official taster. unpaid.', 'adobo'],
-  ['Latency', 'snail · Kenji W.', 58, 'still arriving.', 'latency'],
-  ['Panic', 'alpaca · Lan S.', 47, 'lives in Half Moon Bay. does not commute.', 'panic'],
-  ['Echo', 'parrot · Mehmet Y.', 38, 'repeats everything. loudly.', 'echo'],
-  ['Mop', 'dog · Julian M.', 22, "knows everyone's name.", 'mop'],
-  ['Dimitri', 'turtle · Dimitri V.', 11, '', 'dimitri'],
+  ['Latency', 'snail · Kenji', 58, 'still arriving.', 'latency'],
+  ['Panic', 'alpaca · Lan', 47, 'lives in Half Moon Bay. does not commute.', 'panic'],
+  ['Echo', 'parrot · Mehmet', 38, 'repeats everything. loudly.', 'echo'],
+  ['Mop', 'dog · Julian', 22, "knows everyone's name.", 'mop'],
+  ['Dimitri', 'turtle · Dimitri', 11, '', 'dimitri'],
 ]
 const DOTS = ['#d2523c', '#e8b030', '#3d7fc0', '#4f9a5a', '#d98ab0']
 

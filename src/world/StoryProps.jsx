@@ -556,48 +556,7 @@ function NorthBench() {
 }
 
 
-// Ch5: the carved Canary pine on the south walk. A pale scar facing the path with the letters cut
-// into it (playtest: "looks like every other pine, carving not visible").
-function CarvedPine() {
-  const tex = useMemo(() => {
-    const c = document.createElement('canvas')
-    c.width = 512
-    c.height = 384
-    const g = c.getContext('2d')
-    g.textAlign = 'center'
-    // pale, freshly cut wood on dark bark (user 12-07: dark letters could not be read), with a dark edge under each stroke
-    for (const [dx, col] of [[3, 'rgba(20,12,8,0.9)'], [-1, 'rgba(20,12,8,0.55)'], [0, 'rgba(244,228,188,1)']]) {
-      g.fillStyle = col
-      g.font = 'bold 46px Georgia, serif'
-      g.fillText('KENJI + JULIAN', 256 + dx, 170 + dx)
-      g.font = 'bold 44px Georgia, serif'
-      g.fillText('THE 502s · 2019', 256 + dx, 250 + dx)
-    }
-    const t = new THREE.CanvasTexture(c)
-    t.colorSpace = THREE.SRGBColorSpace
-    return t
-  }, [])
-  const geo = useMemo(() => {
-    if (!PINE_CARVED) return null
-    const { x, z } = PINE_CARVED
-    const mesh = pineSurfaceMesh(PINE_CARVED)
-    const towardWalk = new THREE.Vector3(-Math.sign(x), 0, 0)
-    const origin = new THREE.Vector3(x, 1.45, z).addScaledVector(towardWalk, 3)
-    const ray = new THREE.Raycaster(origin, towardWalk.clone().negate(), 0, 6)
-    const hit = ray.intersectObject(mesh)[0]
-    if (!hit) { mesh.geometry.dispose(); return null }
-    const yaw = Math.atan2(towardWalk.x, towardWalk.z)
-    const decal = new DecalGeometry(mesh, hit.point, new THREE.Euler(0, yaw, 0), new THREE.Vector3(0.72, 0.54, 0.28))
-    mesh.geometry.dispose()
-    return decal
-  }, [])
-  if (!geo) return null
-  return (
-    <mesh geometry={geo} renderOrder={2}>
-      <meshStandardMaterial map={tex} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} roughness={1} emissive="#fff" emissiveMap={tex} emissiveIntensity={0.3} />
-    </mesh>
-  )
-}
+// (the carved pine, KENJI + JULIAN / THE 502s, was cut from the script 12-14: no carving on any tree now)
 
 // The soil banked against the foot of the dinosaur plinth's back, over the oldest signatures,
 // until it is scraped away in chapter 5 (DinoBaseFable.jsx). Old look: a mound that shows up in ch5.
@@ -629,7 +588,6 @@ export function StoryProps() {
       <PlantSign />
       <Vent />
       <Crack />
-      <CarvedPine />
       <DigMound />
       {OLD_ART ? <BasementDoor /> : <B23Stairwell />}
       <NorthBench />

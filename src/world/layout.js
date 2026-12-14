@@ -344,7 +344,7 @@ export const EGG_SPOTS = {
   myrtleplaque: [0.9, 0.57, 3.08, 'outside'], // Bea Lindholm, brass tag at the fountain's south rim
   frontdesk: [-0.3, 1.22 - 3.4, -2.92, 'b23f1'], // Rosa Delgado, faces +x (visitor side); B23 lobby desk (y from the 2F floor)
   bikebell: [-15.97, 1.1, 9.61, 'outside'], // Hana Kobayashi, first bike of the rack at (-15, 9)
-  bridgeglass: [14.3, 0.18, -27.0, 'outside'], // Ravi + Noor, a kick plate fallen from the east footbridge onto the courtyard path
+  bridgeglass: [9.05, 1.6, -23.33, 'outside'], // Ravi + Noor, scratched into the south handrail of the east footbridge's stair (NameSpotsFable RAIL)
   b24stone: [18.94, 0.3, 11.4, 'outside'], // Stan Nowicki, faces west towards the B24 path
   screenladder: [-4.52, 1.45, -29.56, 'outside'], // Bao Tran, faces east; stand between the gantry legs
   mug: [-8.56, 1.0, 5.15, 'office'], // Camille Moreau, on the coffee counter by the west wall

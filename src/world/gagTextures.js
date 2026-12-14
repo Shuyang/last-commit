@@ -890,6 +890,13 @@ export const GAGS = {
     return done(c, g, { seed: 502, specks: 220, edge: 0.3, bleach: 0.45 , weather: 0.6, kind: 'paper' })
   },
 
+  // the plate on the closet door in the B23 stairwell
+  custodialSign() {
+    const [c, g] = sheet(640, 144, '#2f3a3c')
+    g.strokeStyle = '#d9d4c8'; g.lineWidth = 5; g.strokeRect(10, 10, 620, 124)
+    T(g, 'CUSTODIAL', 320, 98, 76, '#efe9dc', { weight: '800', maxW: 560 })
+    return done(c, g, { seed: 61, specks: 120, edge: 0.2, bleach: 0.2, weather: 0.5 })
+  },
   custodial() {
     const [c, g] = sheet(420, 560, '#e6e1d0')
     g.fillStyle = '#b9c4bd'
@@ -900,12 +907,12 @@ export const GAGS = {
     g.lineWidth = 2
     for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(28, 150 + i * 62); g.lineTo(392, 150 + i * 62); g.stroke() }
     g.beginPath(); g.moveTo(190, 110); g.lineTo(190, 460); g.stroke()
-    T(g, 'Mon–Fri 06:00', 30, 190, 21, '#5d665f', { align: 'left', weight: '600', maxW: 150 })
-    T(g, 'Julian Morales', 204, 192, 28, '#4a524c', { align: 'left', weight: '700', maxW: 190 })
-    T(g, 'Sat–Sun', 30, 252, 21, '#8a918a', { align: 'left', weight: '600', alpha: 0.7 })
-    T(g, '—', 204, 252, 24, '#8a918a', { align: 'left', alpha: 0.7 })
+    ;[['Mon–Fri 06:00', 'Julian Morales'], ['Mon–Fri 14:00', 'Esperanza Ruiz'], ['Mon–Fri 22:00', 'Min-jun Oh'], ['Sat–Sun 07:00', 'Deshawn Carter']].forEach(([when, who], i) => {
+      T(g, when, 30, 190 + i * 62, 21, '#5d665f', { align: 'left', weight: '600', maxW: 150 })
+      T(g, who, 204, 192 + i * 62, 28, '#4a524c', { align: 'left', weight: '700', maxW: 190 })
+    })
     T(g, 'floors · bins · restrooms · B1 landing', 210, 500, 18, '#7a827b', { weight: '600', maxW: 380, alpha: 0.8 })
-    T(g, 'thank you, Julian! ☺', 300, 420, 26, '#4a6a9a', { font: '"Bradley Hand", "Segoe Print", cursive', weight: '600', rot: -0.08, alpha: 0.8, maxW: 220 })
+    T(g, 'thank you, Julian! ☺', 300, 440, 26, '#4a6a9a', { font: '"Bradley Hand", "Segoe Print", cursive', weight: '600', rot: -0.08, alpha: 0.8, maxW: 220 })
     g.fillStyle = 'rgba(255,255,255,0.22)'
     g.fillRect(0, 0, 420, 560)
     return done(c, g, { seed: 71, specks: 160, edge: 0.22, bleach: 0.3 })
@@ -1287,14 +1294,26 @@ Object.assign(GAGS, {
     T(g, 'yes, I can tell them apart.', 240, 226, 34, '#1f3f8a', { font: HAND, weight: '700', maxW: 420 })
     return done(c, g, { seed: 306, specks: 120, edge: 0.2, bleach: 0.25 , weather: 0.6, kind: 'paper' })
   },
-  // 6: scratched into the paint of a kick plate that dropped off the east footbridge
+  // 6: scratched through the red paint of the footbridge stair's handrail. nameScratch is the close
+  // look (a length of the rail), nameScratchRail the bare scratches that lie on the rail in the world.
   nameScratch() {
-    const [c, g] = sheet(900, 260, '#d9502b')
-    g.fillStyle = 'rgba(120,50,20,0.35)'
-    for (let i = 0; i < 30; i++) g.fillRect((i * 131) % 900, (i * 71) % 260, 30 + (i % 7) * 12, 6 + (i % 4) * 5)
-    for (const x of [40, 860]) for (const y of [40, 220]) { g.fillStyle = '#8a3a1c'; g.beginPath(); g.arc(x, y, 14, 0, 6.3); g.fill() }
-    for (const [dx, col] of [[2, 'rgba(90,30,10,0.7)'], [0, '#e8dccb']]) T(g, 'Ravi + Noor were here 2027', 450 + dx, 150 + dx, 62, col, { font: HAND, weight: '700', maxW: 760, rot: -0.025 })
-    return done(c, g, { seed: 307, specks: 300, edge: 0.3, bleach: 0.2 , weather: 0.8 })
+    const [c, g] = sheet(900, 260, '#b9b2a4')
+    const tube = g.createLinearGradient(0, 50, 0, 210)
+    tube.addColorStop(0, '#a53a1e'); tube.addColorStop(0.25, '#e2603a'); tube.addColorStop(0.55, '#d9502b'); tube.addColorStop(1, '#8f2f18')
+    g.fillStyle = tube; g.fillRect(0, 50, 900, 160)
+    g.fillStyle = 'rgba(120,50,20,0.3)'
+    for (let i = 0; i < 26; i++) g.fillRect((i * 131) % 900, 60 + (i * 71) % 140, 30 + (i % 7) * 12, 4 + (i % 4) * 4)
+    for (const [dx, col] of [[2, 'rgba(90,30,10,0.7)'], [0, '#e8dccb']]) T(g, 'Ravi + Noor were here 2027', 450 + dx, 150 + dx, 58, col, { font: HAND, weight: '700', maxW: 800, rot: -0.01 })
+    return done(c, g, { seed: 307, specks: 200, edge: 0.2, bleach: 0.15, weather: 0.5 })
+  },
+  nameScratchRail() {
+    const [c, g] = sheet(1200, 104, '#000')
+    g.clearRect(0, 0, 1200, 104)
+    for (const [dx, col] of [[2, 'rgba(110,40,16,0.9)'], [0, '#efe6d6']]) T(g, 'Ravi + Noor were here 2027', 600 + dx, 72 + dx, 74, col, { font: HAND, weight: '700', maxW: 1160 })
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
   },
   // 7: the cornerstone of B24, shaken loose
   nameStone() {
