@@ -396,9 +396,23 @@ const ART = {
     return tex(c)
   },
 
-  // 2-x: "DON'T UNPLUG —Asha" on the big screen's plug, bleached
+  // 2-x: "DON'T UNPLUG — Rustam, electrical" on the big screen's plug, bleached
   stickyPlug() {
-    return sticky(["DON'T", 'UNPLUG', '—Asha'], { seed: 3, bleach: 0.35, size: 58 })
+    // Rustam Karimov's, the campus electrician (script 785cd2a): not Asha's hand, so square capitals
+    // in a fat permanent marker, underlined twice, the name small underneath
+    const [c, g] = make(320, 320)
+    const rnd = mulberry32(3)
+    fill(g, '#f3e27a', 0, 0, 320, 320)
+    fill(g, 'rgba(0,0,0,0.06)', 0, 0, 320, 44)
+    text(g, "DON'T", 26, 110, { size: 70, weight: '900', color: '#1f1d1a', rot: 0.015 })
+    text(g, 'UNPLUG', 26, 178, { size: 64, weight: '900', color: '#1f1d1a', rot: 0.015 })
+    g.strokeStyle = '#1f1d1a'; g.lineWidth = 6; g.lineCap = 'round'
+    for (const y of [192, 205]) { g.beginPath(); g.moveTo(28, y); g.lineTo(286, y + 5); g.stroke() }
+    text(g, '— Rustam, electrical', 30, 242, { size: 24, weight: '700', color: '#2a2722', rot: 0.015 })
+    poly(g, [[320, 320], [250, 320], [320, 250]], 'rgba(0,0,0,0.14)')
+    poly(g, [[320, 250], [262, 262], [250, 320]], '#fbf1a6')
+    age(g, 320, 320, rnd, { specks: 50, tone: '120,100,30', edge: 0.1, bleach: 0.35 })
+    return tex(c)
   },
   // 3-1: the sixth desk
   stickyTodo() {
@@ -412,7 +426,7 @@ const ART = {
     fill(g, PAPER, 0, 0, 400, 520)
     fill(g, TEAL, 0, 0, 400, 78)
     text(g, 'CLEANING', 24, 52, { size: 40, weight: '700', color: CREAM })
-    text(g, 'B21 · WEEKLY', 376, 50, { size: 18, color: '#cfe3e0', align: 'right' })
+    text(g, 'B23 · WEEKLY', 376, 50, { size: 18, color: '#cfe3e0', align: 'right' })
     const days = ['M', 'T', 'W', 'T', 'F']
     days.forEach((d, i) => text(g, d, 176 + i * 44, 124, { size: 26, weight: '700', color: DEEP, align: 'center' }))
     g.strokeStyle = '#8a8f86'
