@@ -150,7 +150,7 @@ one sticker = one vote. no agents.
 <dimitri> nobody does now
 <yaox> your photo's gone. just four pinholes
 <dimitri> she put it up, so she probably took it down too
-<dimitri> she never took anything far. look around the door
+<dimitri> she never took anything far. it's probably still around here
 <yaox> the turtle in last place is also named Dimitri
 <dimitri> that one's real. I'm bad at names
 <dimitri> it'll outlive me
