@@ -105,10 +105,10 @@ export function registerThings() {
   // the whole screen, any side (Shuyang 12-10: the objective says the big screen, the back alone was hard to hit):
   // the box is the casing (cheeks to the columns, chin to lid, picture to the catwalk), reach 10 m;
   // door: the columns sit inside the box and must not hide it from the side
-  thing({ id: 'screenback', pos: [SC.x, 7.0, SC.z - 0.58], size: [9.1, 5.5, 1.4], door: true, range: 10, lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })
+  thing({ id: 'screenback', pos: [SC.x, 7.0, SC.z - 0.58], size: [9.1, 5.5, 1.4], door: true, range: 10, sky: true, /* sky: right under it, looking up is enough (EN run 12-14: 160 actions under the screen) */ lookAt: [SC.x + 3.0, 5.7, SC.z - 0.3], prompt: '看大屏', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: () => examine('5-16', '大屏背面 / 那格空位') })
   thing({ id: 'screenpanel', pos: [SC.x + 3.45, 0.6, SC.z - 0.9], range: 2.6, prompt: '看那块灯板', when: (s) => s.chapter === 6 && !s.flags.screenPanel, text: ['一块拆下来的 LED 灯板，面朝下靠在立柱上，落满了灰。'] })
   thing({ id: 'screenplug', pos: [SC.x + 5.1, 0.3, SC.z + 1.35], range: 2.4, size: [0.6, 0.6, 0.6], door: true, /* EN run: the service box hid it unless looking very low */ prompt: '看插头', when: (s) => s.chapter === 6 && !s.flags.screenPlugged, text: () => ['插头上贴着一张便利贴，字迹被晒得发白：', block('5-17', 0)] })
-  thing({ id: 'screenbreaker', pos: [SC.x + 4.85, 1.4, SC.z - 0.1], range: 2.4, prompt: '看 SCREEN SERVICE 柜', when: (s) => s.chapter === 6, text: (s) => (s.flags.screenOn || s.flags.screenBreaker ? ['配电板上 PLAZA SCREEN 那一路的灯是绿的。'] : ['柜门没锁。配电板上，PLAZA SCREEN 那一路的闸是拉下来的。']) })
+  thing({ id: 'screenbreaker', pos: [SC.x + 4.85, 1.4, SC.z - 0.1], range: 2.4, prompt: '看 SCREEN SERVICE 柜', when: (s) => s.chapter === 6 && !!(s.flags.screenPlugged || s.flags.screenBreaker || s.flags.screenOn), /* not before the plug (EN run: read as the next step) */ text: (s) => (s.flags.screenOn || s.flags.screenBreaker ? ['配电板上 PLAZA SCREEN 那一路的灯是绿的。'] : ['柜门没锁。配电板上，PLAZA SCREEN 那一路的闸是拉下来的。']) })
   thing({ id: 'fountainrim', pos: [0, 0.5, -2.75], range: 3.2, stand: [0, -3.2], lookAt: [SC.x, 7.2, SC.z], prompt: '坐下', when: (s) => s.chapter === 6 && s.flags.screenOn, text: [] })
   // 2-6f: the FOX CROSSING sign on the north walk (FoxFable.jsx FOX_SIGN)
   thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', art: 'foxCrossing', after: () => examineNarr('2-6f', '小牌子') })
@@ -470,7 +470,7 @@ export function registerThings() {
       return enterRoom('b23f1', [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1]], 0)
     } })
   const f1 = (x, y, z) => rp('b23f1', x, y + ROOMS.b23f1.y, z) // lobby-local, y from the lobby floor
-  thing({ id: 'b23exit', where: 'b23f1', pos: f1(0, 1.2, 3.55), range: 2.2, normal: [0, -1], prompt: '出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
+  thing({ id: 'b23exit', where: 'b23f1', pos: f1(0, 1.2, 3.55), range: 2.2, normal: [0, -1], size: [2.4, 2.4, 0.2], door: true, prompt: '出去', /* the whole glass doors (EN run: no prompt right in front of them) */ onUse: () => enterRoom('outside', [0, -29.6], 180) })
   thing({ id: 'guestbook', where: 'b23f1', pos: f1(-0.6, 1.19, -3.3), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
   thing({ id: 'breaker', where: 'b23f1', pos: f1(8.0, 1.5, -5.93), range: 2.2, normal: [0, 1], prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
   thing({ id: 'screen', where: 'b23f1', pos: f1(-8.88, 2.0, 1.9), range: 6, normal: [1, 0], prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
