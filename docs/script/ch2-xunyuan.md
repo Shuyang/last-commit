@@ -196,7 +196,7 @@ one sticker = one vote. no agents.
 
 | 卡片 | 中文版选项 |
 | --- | --- |
-| `D.` | D. · 基本训练好了。基本上 |
+| `D.` | D. · 会定点上厕所。大多数时候 |
 | `Adobo` | Adobo · 官方试吃员。没工资 |
 | `Latency` | Latency · 还在路上 |
 | `Panic` | Panic · 住在半月湾。不通勤 |
