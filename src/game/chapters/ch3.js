@@ -33,7 +33,7 @@ export default async function chapter3() {
       // it lies flat, below eye level: look down at it
       G().set({ face: { at: [ROOMS.office.x + 7.0, 0.9, ROOMS.office.z + 4.5], stand: null, n: Math.random() } })
       await sleep(500)
-      await popup(['（推开正门，大堂里一片昏暗。顺着楼梯爬上二楼。）', '楼梯口横着一个倒下的文件柜，把路堵住了。'])
+      await popup(['楼梯口横着一个倒下的文件柜，把路堵住了。'])
       hint('文件柜就在面前。按住 E 推开')
       await waitFor('tick', () => G().flags.cabinetMoved)
     }

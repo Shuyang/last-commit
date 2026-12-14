@@ -341,7 +341,7 @@ export const EGG_SPOTS = {
   shuttlesign: [-3.7, 1.45, 51.67, 'outside'], // Mehmet Yilmaz, plaque faces the road (south)
   boothboard: [GATE.x + 3.27, 1.5, GATE.z + 0.25, 'outside'], // Desmond Clarke, behind the booth's west window
   myrtleplaque: [0.9, 0.57, 3.08, 'outside'], // Bea Lindholm, brass tag at the fountain's south rim
-  frontdesk: [-0.42, 1.22, 0.9, 'lobby'], // Rosa Delgado, faces +x (visitor side)
+  frontdesk: [-3.82, 1.22 - 3.4, 2.2, 'b23f1'], // Rosa Delgado, faces +x (visitor side); B23 lobby desk (y from the 2F floor)
   bikebell: [-15.97, 1.1, 9.61, 'outside'], // Hana Kobayashi, first bike of the rack at (-15, 9)
   bridgeglass: [14.3, 0.18, -27.0, 'outside'], // Ravi + Noor, a kick plate fallen from the east footbridge onto the courtyard path
   b24stone: [18.94, 0.3, 11.4, 'outside'], // Stan Nowicki, faces west towards the B24 path
@@ -356,7 +356,7 @@ export const EGG_SPOTS = {
   boothkey: [-32.5, 1.35, 19.4, 'outside'], // Farid Haidari, key box on the west face of B25's red stair tower, facing the old lot (moved from the guard booth 12-07; id kept)
   shuttlebench: [15.4, 0.8, -3.15, 'outside'], // Deja & Imani, bench on the south side of the walk to B22, read it from the path (moved from the gate 12-07; id kept)
   northbench: [9.9, 0.8, -51.8, 'outside'], // Abebe Girma, brass plate on the bench back (faces -z)
-  wifinotice: [-0.62, 1.14, -1.32, 'lobby'], // Siobhan Kelly, note on the front desk
+  wifinotice: [-4.02, 1.14 - 3.4, -0.02, 'b23f1'], // Siobhan Kelly, note on the B23 lobby front desk
   techjar: [-8.9, 1.2, 1.6, 'office'], // Anjali Deshmukh, jar on the whiteboard tray + note on the wall
   swimbook: [5.4, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
   printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)

@@ -7,6 +7,7 @@ import { eggLines, gotLine, takeEgg, EGG_ART, eggStyle } from './names.js'
 export { sleep } from './events.js'
 import { sleep } from './events.js'
 import { L } from './i18n.js'
+import { inStair, STAIR_FOOT, STAIR_TOP } from './b23.js'
 
 // ---- interactables -------------------------------------------------------
 // The world registers what can be looked at; the story decides what's active.
@@ -109,8 +110,8 @@ export function clearTarget(m) {
   if (G().target?.n === m.n) G().set({ target: marks[marks.length - 1] || null })
 }
 // the outside door of each interior, and the way out from inside
-export const ROOM_DOOR = { rv: 'rvdoor', lobby: 'b21door', office: 'b23door', basement: 'b23stairs', roof: 'ladder' }
-export const ROOM_EXIT = { rv: 'rvexit', lobby: 'lobbyexit', office: 'officeexit', basement: 'basementexit', roof: 'ladderdown' }
+export const ROOM_DOOR = { rv: 'rvdoor', b23f1: 'b23door', office: 'b23door', basement: 'b23stairs', roof: 'ladder' }
+export const ROOM_EXIT = { rv: 'rvexit', b23f1: 'b23exit', basement: 'basementexit', roof: 'ladderdown' }
 
 // Where the compass should point for a target that may be in another place than the player:
 // out of the room first, then to the door of the room the target is in.
@@ -118,6 +119,9 @@ const RV_FRONT = [-42.6, 26.6] // a step out from the RV door, east side
 export function compassAim(t, where) {
   const tw = t.where || 'outside'
   if (tw === where) return { x: t.x, z: t.z }
+  // B23's two floors (user 12-14): the office is up the stair from the lobby, everything else down it
+  if (where === 'office') return STAIR_TOP
+  if (where === 'b23f1' && tw === 'office') return STAIR_FOOT
   if (where !== 'outside') {
     const ex = things.get(ROOM_EXIT[where])
     return ex ? { x: ex.pos[0], z: ex.pos[2] } : null
@@ -297,6 +301,12 @@ export async function reach(x, z, r = 3) {
 }
 
 export async function arrive(where) {
+  // the office is reached on foot through the lobby and up the stair: aim at its top, done once off it
+  if (where === 'office') {
+    const m = G().where !== 'office' ? setTarget(STAIR_TOP.x, STAIR_TOP.z, 'go', 'office') : null
+    while (G().where !== 'office' || inStair(player.x, player.z)) await waitFor('tick')
+    return clearTarget(m)
+  }
   const door = things.get(ROOM_DOOR[where])
   const ex = where === 'rv' ? RV_FRONT : null
   const m = door && G().where !== where ? setTarget(ex ? ex[0] : door.pos[0], ex ? ex[1] : door.pos[2], 'go', 'outside') : null

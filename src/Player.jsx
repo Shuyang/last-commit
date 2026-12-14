@@ -12,6 +12,7 @@ import { sightBlocked } from './game/nav.js'
 import { ROOM_COLLIDERS } from './world/Rooms.jsx'
 import { step } from './game/audio.js'
 import { IS_TOUCH, touch } from './game/touch.js'
+import { B23_FLOORS, floorAt, inStair, stairBlocked, stairY } from './game/b23.js'
 
 const euler = new THREE.Euler(0, 0, 0, 'YXZ')
 
@@ -97,6 +98,8 @@ export function Player() {
     if (where !== 'outside') {
       const r = ROOMS[where]
       if (!r) return false
+      // B23's stair between the two floors: only its own width, whichever floor's colliders
+      if (B23_FLOORS[where] && inStair(x, z)) return stairBlocked(x)
       // r.south: the room runs on that far past its south wall line (the B23 office's hall of cleared desks)
       if (Math.abs(x - r.x) > r.w / 2 - RADIUS || z - r.z < -(r.d / 2 - RADIUS) || z - r.z > r.d / 2 + (r.south || 0) - RADIUS) return true
       return [...(ROOM_COLLIDERS[where] || []), ...((G().roomBlockers || {})[where] || [])].some(
@@ -318,6 +321,13 @@ export function Player() {
       bob.current += dt * (run ? 13 : 9)
       // a footstep each time the head bob bottoms out
       if (jump.y === 0 && before < 0 !== Math.sin(bob.current) < 0) step(p.x, p.z, s.where, run)
+    }
+    // B23: walking the stair moves the floor height, and past half way the player is on the other floor
+    if (B23_FLOORS[s.where] && !s.teleport) {
+      const p = camera.position
+      const fy = inStair(p.x, p.z) ? stairY(p.z) : s.where === 'b23f1' ? ROOMS.b23f1.y : 0
+      const w = inStair(p.x, p.z) ? floorAt(fy) : s.where
+      if (Math.abs(fy - (s.floorY || 0)) > 0.002 || w !== s.where) G().set({ floorY: fy, where: w })
     }
     const bobY = moving ? Math.sin(bob.current) * 0.045 : 0
     const ground = s.where === 'outside' ? heightAt(camera.position.x, camera.position.z) : 0

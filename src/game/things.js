@@ -5,7 +5,8 @@ import { thing, things, teleport, popup, fade, closeUp } from './director.js'
 import { player, waitFor, sleep } from './events.js'
 import { PET_KEYS } from '../world/feTextures.js'
 import { block, examine, examineAfter, examineNarr, miniGame } from '../story/script.js'
-import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { B23_F1, FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { SLIDE_LAND, slidePath } from './b23.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
@@ -19,12 +20,25 @@ import { boxHere, boxLabel, boxOpen, deliveryKey, openedLabel } from './supply.j
 import { heightAt } from '../world/terrain.js'
 
 // which kind of door sits between outside and each interior
-const DOOR_KIND = { rv: 'rv', lobby: 'glass', office: 'glass', basement: 'metal' }
+const DOOR_KIND = { rv: 'rv', b23f1: 'glass', office: 'glass', basement: 'metal' }
+
+// the slide ride (3-lobby): Prismbook shut, ~4 s down the open spiral on a keyed camera path, then
+// standing on the lobby mat. flags.slid = when (Dimitri's a-slide line waits for it)
+export async function slideDown() {
+  const s = G()
+  if (s.lid) s.set({ lid: false })
+  sfx('pickup')
+  const path = slidePath()
+  G().set({ frozen: true, shot: { pos: null, look: null, path } })
+  await sleep(path[path.length - 1][0] * 1000 + 150)
+  G().set({ where: 'b23f1', floorY: ROOMS.b23f1.y, shot: null, frozen: false, teleport: { pos: [SLIDE_LAND.x, SLIDE_LAND.z], yaw: SLIDE_LAND.yaw } })
+  G().set({ flags: { ...G().flags, slid: Date.now() } })
+}
 
 export async function enterRoom(where, pos, yaw) {
   sfx('door', DOOR_KIND[where === 'outside' ? G().where : where])
   await fade(1, 350)
-  G().set({ floorY: 0, sitting: false, lying: false })
+  G().set({ floorY: ROOMS[where]?.y || 0, sitting: false, lying: false })
   teleport(where, pos, yaw)
   await new Promise((r) => setTimeout(r, 80))
   // first time in the RV: look at the Prismbook on the table
@@ -71,19 +85,10 @@ export function registerThings() {
   })
   thing({ id: 'tree', pos: [0, 2.2, 0], range: 4.5, prompt: '看树', text: () => examine('1-6', '看树') })
   thing({ id: 'coins', pos: [0.8, 0.3, 1.6], range: 3.5, prompt: '看硬币', text: () => examine('1-6', '看硬币') })
+  // B21 stays shut all game (user 12-14): its lobby moved into B23's ground floor
   thing({
-    id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: (s) => (s.flags.lobbyOpen ? '进大厅' : '推门'),
-    onUse: async () => {
-      const s = G()
-      if (s.flags.lobbyOpen) return enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90)
-      // user 12-07: from chapter 3 on, Yao Xu shoulders the door and shoves the fallen racks aside
-      if (s.chapter >= 3) {
-        sfx('door')
-        const md = examine('3-b21', 'B21 正门')
-        await popup(md.length ? md : ['许遥用肩膀顶住门，一点一点往里推。', '门后的展示架在地上刮出一道白印，挪开了一个人能过的缝。'])
-        G().flag('lobbyOpen')
-        return enterRoom('lobby', [ROOMS.lobby.x + 6.5, ROOMS.lobby.z], 90)
-      }
+    id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: '推门',
+    onUse: () => {
       sfx('locked')
       return popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。'])
     },
@@ -422,14 +427,39 @@ export function registerThings() {
     },
   })
   thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去', onUse: () => enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180) })
+  // B23's front door: locked in ch1-2; from ch3 its reader is offline and fails open (3-1, 3-lobby).
+  // Inside is the ground-floor lobby; the office is up the stair (user 12-14)
   thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: '推门',
-    onUse: () => G().flags.b23Open ? enterRoom('office', [ROOMS.office.x + 8.3, ROOMS.office.z + 4.5], 90) : (sfx('locked'), popup(['门锁着。门边的读卡器是黑的。'])) })
+    onUse: async () => {
+      const s = G()
+      if (!s.flags.b23Open) return sfx('locked'), popup(['门锁着。门边的读卡器是黑的。'])
+      if (!s.flags.b23Released) {
+        const narr = examineNarr('3-lobby', 'B23 正门')
+        await closeUp('failSafe', { lead: narr.slice(0, 1), after: narr.slice(1) })
+        G().flag('b23Released')
+      }
+      return enterRoom('b23f1', [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1]], 0)
+    } })
+  const f1 = (x, y, z) => rp('b23f1', x, y + ROOMS.b23f1.y, z) // lobby-local, y from the lobby floor
+  thing({ id: 'b23exit', where: 'b23f1', pos: f1(0, 1.2, 5.95), range: 2.2, normal: [0, -1], prompt: '出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
+  thing({ id: 'guestbook', where: 'b23f1', pos: f1(-4.2, 1.19, 2.5), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
+  thing({ id: 'breaker', where: 'b23f1', pos: f1(3, 1.5, -5.93), range: 2.2, normal: [0, 1], prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
+  thing({ id: 'screen', where: 'b23f1', pos: f1(-8.88, 2.0, 1.3), range: 6, normal: [1, 0], prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
+  // the slide (3-lobby): one way, 2F → lobby. First E reads the sign, later E just goes
+  thing({ id: 'slide', where: 'office', pos: rp('office', -7.63, 1.0, -2.61), stand: [ROOMS.office.x - 8.55, ROOMS.office.z - 2.2], lookAt: [ROOMS.office.x - 8.55, 0.4, ROOMS.office.z - 3.6], range: 2.4, prompt: (s) => (s.flags.slideRead ? '滑下去' : '看滑梯'),
+    onUse: async () => {
+      if (!G().flags.slideRead) {
+        const narr = examineNarr('3-lobby', '滑梯')
+        await closeUp('slideSign', { lead: narr.slice(0, 1), after: narr.slice(1) })
+        G().flag('slideRead')
+      }
+      await slideDown()
+    } })
 
   // ---- B23 2F: Dimitri's old team (chapter 3) ----
   const o = (x, y, z) => rp('office', x, y, z)
   thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
-  thing({ id: 'officeexit', where: 'office', pos: o(8.5, 0.8, 3.6), range: 1.8, prompt: '下楼出去', onUse: () => enterRoom('outside', [0, -29.6], 180) })
   thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
@@ -475,13 +505,6 @@ export function registerThings() {
   thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
   thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', art: 'mug', after: ['杯底有一圈干掉的咖啡渍。'] })
 
-  // ---- B21 lobby (open from chapter 3, user 12-07). The old lobby-screen ending moved outdoors:
-  // the lobby is just a dead lobby now (no plug, cable or names on its screen) ----
-  const lb = (x, y, z) => rp('lobby', x, y, z)
-  thing({ id: 'lobbyexit', where: 'lobby', pos: lb(7.9, 1.2, 0), range: 2.2, prompt: '出去', onUse: () => enterRoom('outside', [-10.8, -8], -90) })
-  thing({ id: 'guestbook', where: 'lobby', pos: lb(-0.8, 1.2, 1.2), range: 2.2, prompt: '看前台', art: 'guestbook', lead: () => { const md = examineNarr('5-3c', '前台'); return md.length ? md : ['前台上摊着一本访客登记簿，落了一层灰。'] } })
-  thing({ id: 'breaker', where: 'lobby', pos: lb(3, 1.5, -5.85), range: 2.2, prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
-  thing({ id: 'screen', where: 'lobby', pos: lb(-7.9, 3.4, 0), range: 9, prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 
   // ---- the pine with names on it ----

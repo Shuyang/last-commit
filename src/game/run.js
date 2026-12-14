@@ -1,7 +1,7 @@
 import { G, INITIAL, useGame } from './store.js'
 import { ABORT, abortRun } from './events.js'
 import { stopCreditsMusic } from './music.js'
-import { DEFAULT_APS, RV_AP } from '../world/layout.js'
+import { B23_F1, DEFAULT_APS, ROOMS, RV_AP } from '../world/layout.js'
 import { registerThings } from './things.js'
 import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
@@ -28,6 +28,12 @@ export function loadSave() {
     }
     // saves from before 12-11 kept the RV's AP yellow through the ch3 smoke (no signal in the RV on Continue)
     if (s?.snap?.aps?.[RV_AP] === 'yellow') s.snap.aps[RV_AP] = 'on'
+    // saves from inside the old B21 lobby (gone 12-14): stand in B23's ground-floor lobby instead
+    if (s?.snap?.where === 'lobby') {
+      s.snap.where = 'b23f1'
+      s.snap.floorY = ROOMS.b23f1.y
+      if (s.pos) s.pos = [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1], 0]
+    }
     // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
     // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
     if (s && (s.v || 2) < 3 && s.chapter === 5 && s.section > 0) {
@@ -56,7 +62,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce', 'pineSeen', 'cafeTalk', 'boardRead', 'tableSeen', 'cardRead', 'talkBoard', 'talkTable', 'talkCard', 'photoFound', 'cafeDone', 'petPin_adobo', 'petPin_latency', 'petPin_panic', 'petPin_echo', 'petPin_mop', 'petPin_dimitri', 'petVote', 'petVoted'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce', 'pineSeen', 'cafeTalk', 'boardRead', 'tableSeen', 'cardRead', 'talkBoard', 'talkTable', 'talkCard', 'photoFound', 'cafeDone', 'petPin_adobo', 'petPin_latency', 'petPin_panic', 'petPin_echo', 'petPin_mop', 'petPin_dimitri', 'petVote', 'petVoted', 'b23Released', 'slideRead', 'slid'])
 
 let resume = null // the save being continued, until its section is reached
 

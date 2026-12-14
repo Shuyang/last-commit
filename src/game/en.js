@@ -533,6 +533,8 @@ export const EN = {
   "胶带缠得很结实。": "The tape's holding well.",
   "大屏后面的线被老鼠咬过。": "Something's chewed through the cable behind the screen. Rats.",
   "看大屏": "Look at the big screen",
+  "看滑梯": "Look at the slide",
+  "滑下去": "Slide down",
   "黑底，手写体的名字，慢慢地、慢慢地往上移。": "Names in a handwritten font on black, moving up, very slowly.",
   "看台座最底下": "Look at the bottom of the plinth",
   "台座最底下被土埋住了一截。": "The bottom of the plinth is partly buried in dirt.",

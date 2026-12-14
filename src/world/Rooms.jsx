@@ -31,13 +31,14 @@ const box = (where, x, z, w, d) => {
 
 export const ROOM_COLLIDERS = {
   rv: [box('rv', -0.65, -2.3, 0.9, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
-  lobby: [box('lobby', -1, 0, 1.4, 4.2), box('lobby', 3, -3.5, 3.5, 1.2)],
   basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62)],
   office: [
     ...[-5, 0, 5].flatMap((x) => [box('office', x, -2, 2.4, 1.2), box('office', x, 2.2, 2.4, 1.2)]),
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition
     box('office', 6.95, -5.3, 0.9, 0.7), // printer
-    box('office', 8.3, 1.45, 1.4, 4.0), // stair opening and its rail (RoomsFable OFFICE_STAIR)
+    // the stair opening (OFFICE_STAIR): its rail on the west side and across the north end; the flight
+    // itself is walked as a ramp (game/b23.js), entered from the south at the top
+    box('office', 8.0, 1.9, 0.1, 3.2), box('office', 8.5, 0.25, 0.95, 0.1),
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
     box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
@@ -50,7 +51,8 @@ export const ROOM_COLLIDERS = {
     box('b23f1', B23_DESK.dx - 1, B23_DESK.dz, 1.4, 4.2), // front desk
     box('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
     box('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
-    box('b23f1', 8.5, 1.9, 1.0, 3.2), // under the stair where the head room runs out
+    box('b23f1', 8.0, 1.0, 0.1, 5.0), // the flight's west side (walked from its foot, game/b23.js)
+    box('b23f1', 8.5, 3.55, 0.95, 0.1), // under the top of the flight
     box('b23f1', 4.6, 5.3, 1.9, 0.8), box('b23f1', 6.9, 3.9, 0.8, 1.9), box('b23f1', 4.8, 3.8, 0.9, 0.9), // sofas, table
     box('b23f1', 3, -5.85, 0.7, 0.3), // breaker box
   ],
@@ -598,7 +600,6 @@ export function Rooms() {
   return (
     <>
       <RVInterior />
-      <Lobby />
       <B23Lobby />
       <Basement />
       <Office />

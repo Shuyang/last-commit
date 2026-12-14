@@ -50,8 +50,10 @@ const WHEN = {
   // before going up to 2F (the office visit marks it done, see tick)
   'a-friday': (s, ap) => s.chapter === 3 && s.date === '2046-07-04' && ap === 'b23',
   'a-coin': (s, ap) => s.chapter === 5 && s.date === '2046-08-02' && plaza(ap),
-  // first time inside the B21 lobby (opened from chapter 3 on, user 12-07)
-  'a-lobby': (s) => s.chapter >= 3 && s.where === 'lobby',
+  // first time inside B23's ground-floor lobby (from chapter 3, the front door fails open; user 12-14)
+  'a-lobby': (s) => s.chapter >= 3 && s.where === 'b23f1',
+  // landed off the slide: 2F's AP to the lobby's in four seconds (3 s wait as usual after landing)
+  'a-slide': (s) => s.chapter >= 3 && s.where === 'b23f1' && !!s.flags.slid && Date.now() - s.flags.slid < 60000,
   'a-curry': (s, ap) => s.chapter === 5 && s.flags['amb_a-cafe'] && ap === 'b22' && b22Front(player.x, player.z),
 }
 const MOVING_OUT = { 'a-roof': true }
@@ -69,7 +71,7 @@ function season(s) {
 }
 
 function quiet(s) {
-  return s.phase === 'play' && s.where === 'outside' && s.signal >= 1 &&
+  return s.phase === 'play' && (s.where === 'outside' || s.where === 'b23f1') && s.signal >= 1 &&
     s.dimitriHere !== false && !s.away?.dimitri &&
     !ircBusy() && !s.suggest && !s.choice && !s.pick && !s.popup && !s.card && !s.shot &&
     !s.montage && !s.cinema && !s.frozen && !(s.fade > 0.05) && !s.teleport && !s.lidCue &&
