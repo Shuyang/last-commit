@@ -328,7 +328,7 @@ users: ranger-bot, dimitri (away)
 | `Lemon chicken` | A tub of blueberries | Lemon Chicken |
 | `A chicken burrito` | An apple | Chicken Burrito |
 | `Kung pao chicken` | Two peaches | Kung Pao Chicken |
-| `Fried chicken` | A wedge of watermelon | Fried Chicken |
+| `Fried chicken` | A few plums | Fried Chicken |
 
 ## 1-10 Night
 

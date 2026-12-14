@@ -465,7 +465,7 @@ users: ranger-bot, dimitri (away)
 | `柠檬鸡` | 一盒蓝莓 | Lemon Chicken |
 | `鸡肉 burrito` | 一个苹果 | Chicken Burrito |
 | `宫保鸡丁` | 两个桃子 | Kung Pao Chicken |
-| `炸鸡块` | 一块西瓜 | Fried Chicken |
+| `炸鸡块` | 几颗李子 | Fried Chicken |
 
 ## 1-10 夜
 
