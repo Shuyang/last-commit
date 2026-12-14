@@ -861,6 +861,30 @@ const ART = {
   },
 
   // 3-2: Olu's book
+  // the same book lying open: a spread from the middle, the left page a diagram, the right page text
+  swimBookOpen() {
+    const [c, g] = make(600, 372)
+    const rnd = mulberry32(62)
+    fill(g, '#efe7d2', 0, 0, 600, 372)
+    const gr = g.createLinearGradient(250, 0, 350, 0)
+    gr.addColorStop(0, 'rgba(90,70,40,0)'); gr.addColorStop(0.5, 'rgba(90,70,40,0.35)'); gr.addColorStop(1, 'rgba(90,70,40,0)')
+    g.fillStyle = gr; g.fillRect(250, 0, 100, 372)
+    text(g, 'LESSON 4', 40, 50, { size: 16, weight: '800', color: '#2f6ea8' })
+    text(g, 'Floating', 40, 86, { size: 34, weight: '800', color: INK })
+    fill(g, '#cfe0ee', 40, 110, 220, 120)
+    for (let i = 0; i < 3; i++) stroke(g, [[40, 190 + i * 14], [110, 184 + i * 14], [190, 194 + i * 14], [260, 188 + i * 14]], '#5a9fd0', 3, rnd, 0)
+    disc(g, 100, 168, 10, '#8a5f42')
+    stroke(g, [[110, 172], [160, 176], [204, 172]], '#8a5f42', 9, rnd, 0)
+    text(g, 'Fig. 4.1  Let the water hold you.', 40, 254, { size: 13, color: '#6a6458' })
+    for (let i = 0; i < 5; i++) fill(g, 'rgba(60,54,44,0.5)', 40, 276 + i * 16, i === 4 ? 120 : 220, 4)
+    text(g, 'You will not sink.', 330, 60, { size: 24, weight: '800', color: INK })
+    for (let i = 0; i < 15; i++) fill(g, 'rgba(60,54,44,0.5)', 330, 84 + i * 17, i % 5 === 4 ? 130 : 230, 4)
+    text(g, '42', 40, 356, { size: 13, color: '#6a6458' })
+    text(g, '43', 548, 356, { size: 13, color: '#6a6458' })
+    age(g, 600, 372, rnd, { specks: 60, edge: 0.15 })
+    return tex(c)
+  },
+
   swimBook() {
     const [c, g] = make(300, 384)
     const rnd = mulberry32(61)

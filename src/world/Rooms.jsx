@@ -151,6 +151,7 @@ function RVInterior() {
   const has = useGame((s) => s.hasPrism)
   const charging = useGame((s) => s.charging)
   const time = useGame((s) => s.time)
+  const calArt = useGame((s) => 'rvCalendar' + Math.min(9, Math.max(6, Number(String(s.date || '').slice(5, 7)) || 6)))
   return (
     <Shell room={room} wall="#ddc9a7" floor="#877052" ceil="#eadbc0" light="#ffcf91" li={time === 'night' ? 2.3 : 4.4}>
       {/* windows with check curtains */}
@@ -210,7 +211,7 @@ function RVInterior() {
         <>
           <Decal art="rvBoard" p={[0, 1.5, room.d / 2 - 0.04]} s={[1.46, 0.75]} rot={[0, Math.PI, 0]} glow={0.14} />
           <Decal art="rvRules" p={[-1.086, 1.5, -0.47]} s={[0.33, 0.458]} rot={[0, Math.PI / 2, 0.02]} glow={0.12} />
-          <Decal art="rvCalendar" p={[-1.086, 1.56, 0.75]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
+          <Decal art={calArt} p={[-1.086, 1.56, 0.75]} s={[0.3, 0.42]} rot={[0, Math.PI / 2, -0.02]} glow={0.12} />
           <Decal art="rvStars" p={[-1.086, 1.52, 1.38]} s={[0.5, 0.7]} rot={[0, Math.PI / 2, 0.012]} glow={0.12} />
           <Decal art="rvBirds" p={[-1.086, 1.5, 2.86]} s={[0.34, 0.49]} rot={[0, Math.PI / 2, -0.025]} glow={0.12} />
           <Decal art="rvPostcards" p={[1.086, 1.5, 2.72]} s={[0.56, 0.43]} rot={[0, -Math.PI / 2, 0]} glow={0.12} transparent />
@@ -573,7 +574,7 @@ function Office() {
       {/* poster-style details on the things people left (new look only) */}
       <Decal art="badge" p={[-5.2, 0.785, 2.3]} s={[0.09, 0.135]} rot={[-Math.PI / 2, 0, 0.3]} />
       <Decal art="keyboard" p={[-3.4, 0.807, 2.35]} s={[0.45, 0.15]} rot={[-Math.PI / 2, 0, 0]} />
-      <Decal art="swimBook" p={[-0.8, 0.827, 2.3]} s={[0.25, 0.32]} rot={[-Math.PI / 2, 0, 0]} />
+      <Decal art="swimBookOpen" p={[-0.8, 0.8135, 2.3]} s={[0.5, 0.31]} rot={[-Math.PI / 2, 0, 0]} />
       {/* posters, notices and stickers (new look only) */}
       <Decal art="gagMeeting" p={[7.39, 1.75, -4.4]} s={[1.0, 1.42]} rot={[0, -Math.PI / 2, 0.01]} glow={0.22} />
       <Decal art="gagPerf" p={[7.39, 1.75, -3.1]} s={[1.0, 1.42]} rot={[0, -Math.PI / 2, -0.015]} glow={0.22} />

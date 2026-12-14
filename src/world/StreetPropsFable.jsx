@@ -321,7 +321,9 @@ function patioParts() {
   p.push(xform(paint(new THREE.ConeGeometry(0.022, 0.09, 4), C.steelDark), { rot: [0, 0, 0.5], pos: [-0.012, 1.19, 0] }))
 
   // the parasol on its side: axis u from the broken end up to the crown; eight ribs open behind it
-  const u = V(0.93, 0.33, 0.16).normalize()
+  // (12-14 playtest: lying on its edge it stood 2 m tall and hid the table; it now sits crown-up like a
+  // low tent beside the table, so the table shows from every side)
+  const u = V(0.3, 0.94, 0.12).normalize()
   const e1 = V(0, 1, 0).addScaledVector(u, -u.y).normalize() // "up" across the canopy
   const e2 = new THREE.Vector3().crossVectors(u, e1)
   const R = 1.12
@@ -336,9 +338,9 @@ function patioParts() {
   })
   const low = Math.min(...tips.map((t) => t.y))
   const hub = V(0, 0, 0).addScaledVector(u, 0) // set below
-  hub.set(1.42, -low + 0.015, 0.25)
+  hub.set(1.35, -low + 0.015, -0.35)
   tips = tips.map((t) => t.add(hub))
-  const end = hub.clone().addScaledVector(u, -1.12) // the snapped end, resting on the rim of the table
+  const end = hub.clone().addScaledVector(u, -Math.min(1.12, (hub.y - 0.03) / u.y)) // the snapped end, on the paving under the canopy
   p.push(rod(end, hub, 0.021, 0.021, C.steel, 7))
   p.push(rod(hub.clone().addScaledVector(u, -0.03), hub.clone().addScaledVector(u, 0.09), 0.045, 0.018, P.canvasADark, 8)) // crown cap
   const runner = hub.clone().addScaledVector(u, -0.52)
@@ -382,10 +384,10 @@ function patioParts() {
   }
   // 3: torn off its ribs, hanging from the crown onto the paving
   {
-    const g1 = V(hub.x - 0.25, 0.45, hub.z + 0.42)
+    const g1 = V(hub.x - 0.25, hub.y * 0.6, hub.z + 0.42)
     const g2 = V(hub.x - 0.5, 0.02, hub.z + 0.75)
     const g3 = V(hub.x + 0.1, 0.02, hub.z + 0.95)
-    const g4 = V(hub.x + 0.12, 0.5, hub.z + 0.5)
+    const g4 = V(hub.x + 0.12, hub.y * 0.65, hub.z + 0.5)
     p.push(sheet([hub, g1, g4], P.canvasB), sheet([g1, g2, g3, g4], P.canvasBDark))
   }
   // a scrap of the missing canvas on the ground, and leaves blown in under the canopy
@@ -395,7 +397,7 @@ function patioParts() {
   // chairs: both standing, pushed back from the table as they were left (Shuyang 12-14: the one
   // lying on its back read wrong)
   put(p, bistroChair(), [-0.9, 0, 0.375], [0, 1.9, 0])
-  put(p, bistroChair(), [0.3, 0, -0.8], [0, -0.55, 0])
+  put(p, bistroChair(), [-0.2, 0, -0.9], [0, 0.22, 0])
   return p
 }
 export function Debris() {

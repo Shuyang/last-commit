@@ -223,8 +223,8 @@ function propColliders() {
   c.push(hop(bar(9.5, -52, Math.PI, 1.9, 0.3)), hop(bar(15.4, -3.35, Math.PI, 1.9, 0.3)))
   // the patio set by the B22 entrance (StreetPropsFable PatioSet at (5.0, -20.3), yaw 1.0): the table,
   // the two chairs can be hopped; the fallen parasol cannot
-  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.83, -19.34, 0.3)), hop(post(4.49, -20.98, 0.3)))
-  c.push(seg(5.2, -20.5, 5.9, -21.3, 0.15), seg(5.05, -21.5, 6.5, -20.6, 0.35))
+  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.83, -19.34, 0.3)), hop(post(4.14, -20.62, 0.3)))
+  c.push(post(5.43, -21.62, 0.95)) // the collapsed parasol, a low tent north-east of the table
   // the four upturned milk crates round that table (FeKitchenFable, ch2 2-2b)
   for (const [x, z] of FE_KITCHEN.crates) c.push(hop(post(x, z, 0.24)))
   // chain-link fences (Props.jsx Fence): only the panels still standing (3 m each)

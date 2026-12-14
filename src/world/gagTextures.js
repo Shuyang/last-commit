@@ -303,27 +303,13 @@ export const GAGS = {
   },
 
   // Ian's wall calendar, stopped on the month he left
-  rvCalendar() {
-    const [c, g] = sheet(300, 420, '#f6f0e0')
-    g.fillStyle = '#f0c27a'; g.fillRect(0, 0, 300, 130)
-    g.fillStyle = '#f6dca0'; g.beginPath(); g.arc(210, 62, 30, 0, 6.3); g.fill()
-    g.fillStyle = '#d99a5a'; g.beginPath(); g.moveTo(0, 96); g.bezierCurveTo(80, 60, 180, 110, 300, 78); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
-    g.fillStyle = '#2f5e5a'; g.beginPath(); g.moveTo(0, 116); g.bezierCurveTo(100, 98, 200, 126, 300, 108); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
-    g.fillStyle = '#c9503c'; g.fillRect(0, 130, 300, 44)
-    T(g, 'MAY 2046', 150, 162, 30, '#f6f0e0', { weight: '800' })
-    'SMTWTFS'.split('').forEach((d, i) => T(g, d, 36 + i * 38, 200, 16, '#8a8474', { weight: '800' }))
-    for (let d = 1; d <= 31; d++) {
-      const k = d + 1 // May 1, 2046 is a Tuesday
-      const x = 36 + (k % 7) * 38
-      const y = 232 + Math.floor(k / 7) * 36
-      T(g, String(d), x, y, 18, '#2a241c', { weight: '600' })
-      if (d < 29) { g.strokeStyle = '#2a4a8a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 11, y - 18); g.lineTo(x + 11, y + 4); g.stroke() }
-      if (d === 29) { g.strokeStyle = '#c9503c'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y - 7, 17, 15, 0, 0, 6.3); g.stroke() }
-    }
-    T(g, 'last day. →  shuttle 12:10', 150, 408, 19, '#c9503c', { font: HAND })
-    g.fillStyle = '#8a8474'; g.beginPath(); g.arc(150, 12, 6, 0, 6.3); g.fill()
-    return done(c, g, { seed: 303 })
-  },
+  // the wall calendar: Yao turns the page, so it shows the month the game is in (12-14 playtest: it
+  // said MAY all summer). Rooms.jsx picks rvCalendar6..9 from store.date; arrival day 06/14 is ringed.
+  rvCalendar() { return calPage(6) },
+  rvCalendar6() { return calPage(6) },
+  rvCalendar7() { return calPage(7) },
+  rvCalendar8() { return calPage(8) },
+  rvCalendar9() { return calPage(9) },
 
   // star chart
   rvStars() {
@@ -1538,3 +1524,27 @@ GAGS.eggParking = () => {
 })
 
 export { sheet, T, done, rng, SANS, SERIF, HAND, MONO }
+
+function calPage(m) {
+  const [c, g] = sheet(300, 420, '#f6f0e0')
+  const sky = { 6: ['#f0c27a', '#f6dca0', '#d99a5a', '#2f5e5a'], 7: ['#e9a36a', '#f6d08a', '#c97a4a', '#3a5a4a'], 8: ['#d9a07a', '#f0c890', '#b9704a', '#4a5a44'], 9: ['#c9b48a', '#f1dfae', '#b98a5a', '#3f5e58'] }[m]
+  g.fillStyle = sky[0]; g.fillRect(0, 0, 300, 130)
+  g.fillStyle = sky[1]; g.beginPath(); g.arc(210 - (m - 6) * 34, 62, 30, 0, 6.3); g.fill()
+  g.fillStyle = sky[2]; g.beginPath(); g.moveTo(0, 96); g.bezierCurveTo(80, 60, 180, 110, 300, 78); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
+  g.fillStyle = sky[3]; g.beginPath(); g.moveTo(0, 116); g.bezierCurveTo(100, 98, 200, 126, 300, 108); g.lineTo(300, 130); g.lineTo(0, 130); g.fill()
+  g.fillStyle = '#c9503c'; g.fillRect(0, 130, 300, 44)
+  T(g, ['JUNE', 'JULY', 'AUGUST', 'SEPTEMBER'][m - 6] + ' 2046', 150, 162, 30, '#f6f0e0', { weight: '800' })
+  'SMTWTFS'.split('').forEach((d, i) => T(g, d, 36 + i * 38, 200, 16, '#8a8474', { weight: '800' }))
+  const first = new Date(Date.UTC(2046, m - 1, 1)).getUTCDay()
+  const days = new Date(Date.UTC(2046, m, 0)).getUTCDate()
+  for (let d = 1; d <= days; d++) {
+    const k = d + first - 1
+    const x = 36 + (k % 7) * 38
+    const y = 232 + Math.floor(k / 7) * 34
+    T(g, String(d), x, y, 18, '#2a241c', { weight: '600' })
+    if (m === 6 && d === 14) { g.strokeStyle = '#c9503c'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y - 7, 17, 15, 0, 0, 6.3); g.stroke() }
+  }
+  if (m === 6) T(g, 'day one', 222, 300, 19, '#c9503c', { font: HAND })
+  g.fillStyle = '#8a8474'; g.beginPath(); g.arc(150, 12, 6, 0, 6.3); g.fill()
+  return done(c, g, { seed: 303 + m })
+}

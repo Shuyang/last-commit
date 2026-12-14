@@ -848,8 +848,9 @@ function buildOffice(s, g, sun) {
   s.push(rod(V(0.32, 0.785, -1.78), V(0.72, 0.8, -1.95), 0.012, 0.007, P.wood, 5))
   s.push(bx(0.08, 0.012, 0.15, P.charcoal, -4.6, 0.772, 2.0, [0, 0.4, 0]))
   s.push(bx(0.46, 0.03, 0.16, P.charcoal, 0, 0.785, 2.35))
-  s.push(bx(0.25, 0.05, 0.32, P.blue, 5.4, 0.795, 2.3))
-  s.push(bx(0.23, 0.04, 0.3, P.paper, 5.405, 0.795, 2.3))
+  // Olu's swimming book, left open face up (12-14 playtest: Dimitri says "open", the model was shut)
+  s.push(bx(0.52, 0.012, 0.33, P.blue, 5.4, 0.772, 2.3))
+  for (const sx of [-1, 1]) s.push(bx(0.246, 0.03, 0.31, P.paper, 5.4 + sx * 0.126, 0.795, 2.3, [0, 0, sx * 0.03]))
   // ordinary desk life: mugs, paper trays, a desk plant, a headset. None of it on Asha's desk by the
   // window (5, -2): the script (3-1 item 5) has it cleared, only the TODO note on the monitor (Rooms.jsx);
   // user 12-11: no glass and no pale second-monitor mark either
