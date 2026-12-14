@@ -111,7 +111,8 @@ export function registerThings() {
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
   // the custodial closet (script 42ad699): a narrow key-locked door next to the on-call sheet. Locked from
   // ch2 on; on 8/2 Dimitri says the key is on the frame (flags.closetKey), and the schedule is inside the door
-  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, 0.6, B23_STAIRS.z + 1.55], range: 1.8, aim: 0.85, normal: [1, 0], door: true,
+  // the door is in the stairwell's end wall beside the basement door (visuals b576d77, StairwellFable CLOSET)
+  thing({ id: 'custodial', pos: [20.1, -0.75, -47.2], size: [0.9, 1.7, 0.6], range: 1.8, normal: [0, 1], door: true,
     prompt: (s) => (s.flags.closetOpen ? '看保洁排班表' : s.flags.closetKey ? '打开保洁间' : '看那扇小门'), when: (s) => s.chapter >= 2,
     onUse: () => (G().flags.closetKey || G().flags.closetOpen ? openCloset() : (sfx('locked'), popup(['锁着。是钥匙锁，不刷卡。']))) })
   thing({

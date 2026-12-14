@@ -17,7 +17,7 @@ export const CATALOG = [
   ['Marisol Vega', 'under the dinosaur', 2003], ['T. Hughes', 'under the dinosaur', 2003],
   // eggs, first batch
   ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
-  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'a kick plate off the sky bridge', 2027], ['Noor', 'a kick plate off the sky bridge', 2027],
+  ['Rosa Delgado', 'the front desk'], ['Hana Kobayashi', 'a bicycle bell'], ['Ravi', 'the sky bridge stair rail', 2027], ['Noor', 'the sky bridge stair rail', 2027],
   ['Stan Nowicki', 'the cornerstone of B24'], ['Felicidad Santos', 'the sign at B22', 2008], ['Bao Tran', 'the ladder under the big screen'], ['Camille Moreau', 'a mug'], ['Sven Lindqvist', 'rack 7'],
   // second batch
   ['Marguerite Dubois', 'a poster in the RV', 2043],
@@ -85,7 +85,7 @@ export const EGGS = {
   myrtleplaque: { lines: ['喷泉里那棵树下，一块小铜牌：', 'Planted by Bea Lindholm, grounds crew, 1999.', "Water it or she'll know."], names: ['Bea Lindholm'] },
   frontdesk: { lines: ['前台的桌牌：', 'FRONT DESK', 'You were greeted by: Rosa Delgado'], names: ['Rosa Delgado'] },
   bikebell: { lines: ['车铃上贴着一张贴纸：', "this one is Hana Kobayashi's.", 'yes, I can tell them apart.'], names: ['Hana Kobayashi'] },
-  bridgeglass: { lines: ['从天桥上掉下来的一块红色踢脚板，上面刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },
+  bridgeglass: { lines: ['天桥楼梯的红色扶手上刻着：', 'Ravi + Noor were here 2027'], names: ['Ravi', 'Noor'] },
   b24stone: { lines: ['废墟里露出一块奠基石：', 'B24 · 1996', 'site foreman: Stan Nowicki'], names: ['Stan Nowicki'] },
   screenladder: { lines: ['检修梯上贴着一张贴纸：', 'GEEK SQUARE AV', "if it's too loud, tell Bao Tran. he won't fix it."], names: ['Bao Tran'] },
   officemug: { lines: ['咖啡台上一只马克杯：', '#coffee-incident SURVIVOR', '(it was me) —Camille Moreau'], names: ['Camille Moreau'] },
@@ -133,7 +133,7 @@ export const eggStyle = (id) => (EGG_HAND.has(id) ? 'note' : 'print')
 
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
-  hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看那块板子', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签', b22sign: '看指示牌',
+  hrbinder: '看活页夹', boothkey: '看钥匙盒', rangerlog: '看登记本', bridgeglass: '看扶手上的字', b24stone: '看那块石头', screenladder: '看检修梯', mug: '看马克杯', rack7: '看标签', b22sign: '看指示牌',
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
   fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',
