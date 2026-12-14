@@ -143,10 +143,11 @@ export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
 
 // on a charger: the RV (solar, not under heavy smoke: 3-4 the battery stays at 34%) or the wired basement
 // Under smoke the panel still trickles up to 10%, so a flat Prismbook can always be revived (no soft-lock).
-export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!s.flags.basementWired))
+export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!(s.flags.basementWired || s.flags.basementSeen)))
 // flat and away from a charger: the HUD sends the player back (objective + compass)
 export const needsCharge = (s) => !!s.flat && !plugged(s)
 // user 12-14: name the ONE right place. The RV can't really charge in heavy smoke, so then it's the
 // basement once it's wired; inside B23 the basement is the near one; otherwise the RV.
-export const chargeSpot = (s) => (s.flags?.basementWired && (s.smoke >= 3 || ['office', 'b23f1', 'basement'].includes(s.where)) ? 'basement' : 'rv')
+// basementSeen: the cot's socket works from the first visit (EN run 12-14: "head back to the RV" in the ch3 shelter)
+export const chargeSpot = (s) => ((s.flags?.basementWired || s.flags?.basementSeen) && (s.smoke >= 3 || ['office', 'b23f1', 'basement'].includes(s.where)) ? 'basement' : 'rv')
 export const chargeWhere = (s) => (chargeSpot(s) === 'basement' ? '去 B23 地下室充电' : '回 RV 充电')

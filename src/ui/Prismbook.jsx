@@ -79,7 +79,8 @@ function Irc() {
       return
     }
     if (s.inputLocked || s.choice) return
-    const v = text
+    // EN run 12-14: Enter on the grey ghost ('/whois dimitri') sends it, like Tab
+    const v = !text.trim() && s.ircGhost ? s.ircGhost : text
     if (!v.trim()) return hurry()
     setText('')
     freeLine(v)

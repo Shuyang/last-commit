@@ -301,8 +301,10 @@ function Status() {
 function Prompt() {
   const focus = useGame((s) => s.focus)
   const hold = useGame((s) => s.hold)
+  // EN run 12-14: the E prompt sat over menus, close-ups and cards; nothing to press E on then
+  const covered = useGame((s) => !!(s.popup || s.pick || s.card || s.lid || s.shot || s.cinema || s.montage))
   useT()
-  const th = focus && things.get(focus)
+  const th = !covered && focus && things.get(focus)
   if (!th) return null
   const text = promptFor(th)
   return (

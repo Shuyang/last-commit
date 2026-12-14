@@ -188,7 +188,9 @@ export default async function chapter2() {
     }
     check(G().checklist.length > 1 ? 1 : 0)
     // "太阳偏西了" in 2-3: mid-afternoon, not noon (EN blind run: 12:10 on the clock)
-    G().set({ clock: '16:30', time: 'day' })
+    // EN run 12-14: the clock jumped 11:28 → 16:31 with no transition; a short fade covers the afternoon
+    if (G().clock < '16:30') { await fade(1, 600); G().set({ clock: '16:30', time: 'day' }); await sleep(500); await fade(0, 700) }
+    else G().set({ time: 'day' })
     objective('跟老季说说那具恐龙骨架')
     await openLid()
     objective('')
