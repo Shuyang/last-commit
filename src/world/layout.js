@@ -118,7 +118,8 @@ export const ROOMS = {
 // slide: the centre line of the open steel slide, top to bottom (B23_SLIDE.path, built below).
 export const B23_F1 = {
   y: -3.4,
-  door: [0, 5.75], // inside the front door (south wall), looking north (-z) as you come in
+  front: 3.6, // the glass front is on this z line: the lobby is the room north of it, not the whole footprint
+  door: [0, 3.2], // just inside the front door, looking north (-z) as you come in
   stair: { x0: 8.05, x1: 8.95, top: [8.5, 0, 3.5], foot: [8.5, -3.4, -1.72], steps: 18 },
   well: { x0: -8.97, x1: -6.0, z0: -5.7, z1: -2.7 }, // the opening in the 2F floor the slide drops through
 }

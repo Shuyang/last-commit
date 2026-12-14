@@ -11,7 +11,7 @@ import { OfficeLight } from './OfficeLightFable.jsx'
 import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from './OfficePropsFable.jsx'
 import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { RVWindows } from './RVWindowsFable.jsx'
-import { B23_DESK, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
+import { B23_CHAIRS, B23_DESK, B23_TABLES, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
 import { B23_F1, OFFICE_HALL } from './layout.js'
 import { MartianBook, OfficeHall } from './OfficeHallFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
@@ -48,13 +48,15 @@ export const ROOM_COLLIDERS = {
   ],
   // the lobby under it (B23LobbyFable.jsx). The stair itself (x 8.05–8.95, z -1.72–3.5) is left open.
   b23f1: [
-    box('b23f1', B23_DESK.dx - 1, B23_DESK.dz, 1.4, 4.2), // front desk
+    box('b23f1', 0, (B23_F1.front + 6) / 2, 18, 6 - B23_F1.front), // nothing south of the glass front
+    box('b23f1', B23_DESK.x, B23_DESK.z, 4.2, 1.4), // front desk
+    box('b23f1', 0.6, -5.7, 9.6, 0.6), // planter along the brick wall
     box('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
     box('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
     box('b23f1', 8.0, 1.0, 0.1, 5.0), // the flight's west side (walked from its foot, game/b23.js)
     box('b23f1', 8.5, 3.55, 0.95, 0.1), // under the top of the flight
-    box('b23f1', 4.6, 5.3, 1.9, 0.8), box('b23f1', 6.9, 3.9, 0.8, 1.9), box('b23f1', 4.8, 3.8, 0.9, 0.9), // sofas, table
-    box('b23f1', 3, -5.85, 0.7, 0.3), // breaker box
+    ...B23_CHAIRS.map(([x, z]) => box('b23f1', x, z, 0.8, 0.8)), ...B23_TABLES.map(([x, z]) => box('b23f1', x, z, 0.6, 0.6)),
+    box('b23f1', 8.3, -5.85, 0.7, 0.3), // breaker box
   ],
 }
 
@@ -320,44 +322,57 @@ function Lobby() {
 }
 
 // B23's ground floor, under the office: what was the B21 lobby's dressing (front desk, guest book,
-// breaker box, Wi-Fi card, the dead wall screen, the posters) stands here now. Lobby-local coordinates,
-// floor at ROOMS.b23f1.y. Front door in the south wall, stair on the east wall, the slide at the back.
+// breaker box, Wi-Fi card, the dead wall screen, the posters) stands here now. Coordinates are the
+// office's own x/z (floor at ROOMS.b23f1.y); the room is only the part north of the glass front
+// (B23_F1.front), so the shell is that deep and its children sit in a group shifted back to match.
 function B23Lobby() {
-  const room = ROOMS.b23f1
-  const Z = room.d / 2
-  const S = Z - 0.105 // face of the front wall either side of the glass
+  const full = ROOMS.b23f1
+  const cut = full.d / 2 - B23_F1.front
+  const room = useMemo(() => ({ ...full, d: full.d - cut, z: full.z - cut / 2 }), [])
+  const holes = useMemo(() => [OFFICE_STAIR, B23_F1.well].map((o) => ({ ...o, z0: o.z0 + cut / 2, z1: o.z1 + cut / 2 })), [])
+  const N = -full.d / 2
+  const F = B23_F1.front
+  const W = full.w / 2
+  const night = useGame((s) => s.time === 'night')
   if (OLD) return null
   return (
-    <Shell room={room} wall="#d9d4c8" floor="#a49a8a" ceil="#bdb6a4" li={4.5} lightAt={[-1, room.h - 0.4, 1.5]} ceilHoles={[OFFICE_STAIR, B23_F1.well]}>
-      {/* the glass bay round the doors, Geek Square's light behind it */}
-      <Window p={[0, room.h / 2, Z - 0.03]} s={[5, room.h - 0.1]} rot={[0, Math.PI, 0]} />
-      <B23LobbyDecor />
-      {/* the wall screen behind the desk: dead since the names moved to the screen outside */}
-      <group rotation={[0, Math.PI / 2, 0]} position={[-room.w / 2 + 0.12, 2.0, B23_DESK.dz]}>
-        <BigScreen p={[0, 0, 0]} w={3.3} h={1.86} dead />
+    <Shell room={room} wall="#e4ddcd" floor="#94643f" ceil="#3a2e25" light="#ffe2b4" li={night ? 2.5 : 7} lightAt={[0.5, room.h - 0.9, 1.4]} ceilHoles={holes}>
+      <group position={[0, 0, cut / 2]}>
+        {/* the glass front, Geek Square's light behind it */}
+        <Window p={[0, room.h / 2, F - 0.02]} s={[14.1, room.h]} rot={[0, Math.PI, 0]} />
+        <B23LobbyDecor />
+        <Decal art="brickLogo" p={[1.6, room.h / 2, N + 0.065]} s={[11.2, room.h]} glow={0.1} />
+        {/* everything that sits on the desk keeps its place on it */}
+        <group position={[B23_DESK.x, 0, B23_DESK.z]} rotation={[0, -Math.PI / 2, 0]}>
+          <group position={[1, 0, 0]}>
+            <LobbyNameplate />
+            <LobbyNames />
+            <B p={[-0.8, 1.17, 1.2]} s={[0.4, 0.04, 0.3]} c="#7a2e2a" />
+            <Decal art="guestbook" p={[-0.8, 1.193, 1.2]} s={[0.4, 0.3]} rot={[-Math.PI / 2, 0, -Math.PI / 2]} />
+            <Decal art="gagWifi" p={[-0.78, 1.28, -1.7]} s={[0.36, 0.27]} rot={[-0.25, Math.PI / 2, 0, 'YXZ']} glow={0.2} />
+          </group>
+        </group>
+        {/* the wall screen over the lounge chairs: dead since the names moved to the screen outside */}
+        <group rotation={[0, Math.PI / 2, 0]} position={[-W + 0.12, 2.0, 1.9]}>
+          <BigScreen p={[0, 0, 0]} w={2.7} h={1.52} dead />
+        </group>
+        {/* breaker box and the cleaning roster in the corner beyond the stair's foot */}
+        <group position={[5, 0, 0]}>
+          <BreakerBox z={N} />
+          <Panel p={[3, 1.5, N + 0.072]} s={[0.5, 0.65]} art="roster" lines={['CLEANING', 'Julian Morales  M W F', '…']} opts={{ w: 256, h: 320, bg: '#e8e2d0', fg: '#333', size: 24 }} glow={0.15} />
+        </group>
+        {/* what the walls still say */}
+        <Decal art="gagPaged" p={[-5.0, 1.95, N + 0.02]} s={[1.75, 0.97]} glow={0.25} />
+        <Decal art="gagExtinct" p={[-W + 0.02, 1.55, -1.35]} s={[0.9, 1.28]} rot={[0, Math.PI / 2, 0.015]} glow={0.25} />
+        <Decal art="sloganTokens" p={[-W + 0.02, 2.62, -1.2]} s={[2.6, 0.55]} rot={[0, Math.PI / 2, 0]} glow={0.25} />
+        <Decal art="sloganConnect" p={[W - 0.02, 2.62, -3.9]} s={[3.6, 0.765]} rot={[0, -Math.PI / 2, 0]} glow={0.25} />
+        <Decal art="gagMission" p={[W - 0.02, 1.42, -4.75]} s={[1.0, 1.43]} rot={[0, -Math.PI / 2, -0.01]} glow={0.25} />
+        <Decal art="gagAllHands" p={[W - 0.02, 1.4, -3.35]} s={[1.0, 1.43]} rot={[0, -Math.PI / 2, 0.02]} glow={0.25} />
+        <Decal art="slogan80" p={[W - 0.02, 1.75, -2.3]} s={[0.8, 1.14]} rot={[0, -Math.PI / 2, 0.015]} glow={0.25} />
+        <Decal art="posterCampus" p={[-8.03, 1.55, F - 0.145]} s={[1.0, 1.43]} rot={[0, Math.PI, 0]} glow={0.25} />
+        <Decal art="posterBike" p={[8.03, 1.55, F - 0.145]} s={[1.0, 1.43]} rot={[0, Math.PI, 0.03]} glow={0.25} />
+        <Decal art="tailgate" p={[0.48, 1.5, F - 0.05]} s={[0.3, 0.3]} rot={[0, Math.PI, 0]} glow={0.2} />
       </group>
-      {/* everything that sits on the desk keeps its place on it */}
-      <group position={[B23_DESK.dx, 0, B23_DESK.dz]}>
-        <LobbyNameplate />
-        <LobbyNames />
-        <B p={[-0.8, 1.17, 1.2]} s={[0.4, 0.04, 0.3]} c="#7a2e2a" />
-        <Decal art="guestbook" p={[-0.8, 1.193, 1.2]} s={[0.4, 0.3]} rot={[-Math.PI / 2, 0, -Math.PI / 2]} />
-        <Decal art="gagWifi" p={[-0.78, 1.28, -1.7]} s={[0.36, 0.27]} rot={[-0.25, Math.PI / 2, 0, 'YXZ']} glow={0.2} />
-      </group>
-      {/* breaker box and the cleaning roster on the back wall */}
-      <BreakerBox z={-Z} />
-      <Panel p={[3, 1.5, -Z + 0.072]} s={[0.5, 0.65]} art="roster" lines={['CLEANING', 'Julian Morales  M W F', '…']} opts={{ w: 256, h: 320, bg: '#e8e2d0', fg: '#333', size: 24 }} glow={0.15} />
-      {/* what the walls still say */}
-      <Decal art="gagExtinct" p={[-3.0, 1.65, -Z + 0.02]} s={[1.1, 1.57]} rot={[0, 0, 0.015]} glow={0.25} />
-      <Decal art="gagPaged" p={[-0.6, 1.75, -Z + 0.02]} s={[2.1, 1.17]} glow={0.25} />
-      <Decal art="sloganConnect" p={[6.1, 2.0, -Z + 0.02]} s={[3.6, 0.765]} glow={0.25} />
-      <Decal art="posterCampus" p={[-7.4, 1.5, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0]} glow={0.25} />
-      <Decal art="posterBike" p={[-5.9, 1.47, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.03]} glow={0.25} />
-      <Decal art="slogan80" p={[-4.4, 1.5, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.015]} glow={0.25} />
-      <Decal art="sloganTokens" p={[-5.9, 2.72, S]} s={[3.4, 0.72]} rot={[0, Math.PI, 0]} glow={0.25} />
-      <Decal art="gagMission" p={[3.75, 1.8, S]} s={[1.1, 1.57]} rot={[0, Math.PI, -0.01]} glow={0.25} />
-      <Decal art="gagAllHands" p={[5.3, 1.77, S]} s={[1.1, 1.57]} rot={[0, Math.PI, 0.02]} glow={0.25} />
-      <Decal art="tailgate" p={[0.48, 1.5, Z - 0.07]} s={[0.3, 0.3]} rot={[0, Math.PI, 0]} glow={0.2} />
     </Shell>
   )
 }

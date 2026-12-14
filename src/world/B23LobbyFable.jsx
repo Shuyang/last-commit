@@ -13,74 +13,114 @@ import { Decal } from './PosterArt.jsx'
 // Coordinates: B23LobbyDecor is lobby-local (y 0 = the lobby floor, x/z shared with the office above);
 // B23Slide and its well are office-local (y 0 = the 2F floor, the lobby floor is B23_F1.y below).
 
-// where the front desk stands: receptionDesk() is drawn round (-1, 0), this moves it
-export const B23_DESK = { dx: -3.4, dz: 1.3 }
+// Second look (12-14, Shuyang: "大厅有点丑和空，可以让它小一点。可以让玻璃窗的光线透进来", two reference
+// photos): the room stops at a glass front at z = B23_F1.front, the floor is warm timber with the sun
+// lying on it, the back wall is bare brick with the name painted on it, the desk stands in front of that
+// on a round green rug, the ceiling is timber slats under an exposed duct, bright lounge chairs, bright pots.
+// No curves in the plan: B23 is a box, the rug, the lamps and the slide do the rounding.
 
-function buildLobby(s, g) {
-  const { w, d, h } = ROOMS.b23f1
+// The front desk: receptionDesk() is drawn round (-1, 0) with visitors on its +x side; here it is turned
+// so visitors stand south of it. deskAt() maps an old B21-lobby-local point to where it is now.
+export const B23_DESK = { x: 0.6, z: -3.5 }
+export const deskAt = (x, y, z) => [B23_DESK.x - z, y, B23_DESK.z + x + 1]
+const onDesk = (parts) => parts.map((p) => xform(xform(p, { pos: [1, 0, 0] }), { rot: [0, -Math.PI / 2, 0], pos: [B23_DESK.x, 0, B23_DESK.z] }))
+
+// lounge chairs: [x, z, yaw, colour]; little cone tables: [x, z]
+export const B23_CHAIRS = [[-8.25, -1.5, Math.PI / 2, '#b8402f'], [-8.25, -0.45, Math.PI / 2, '#2f5f9a'], [-8.25, 0.6, Math.PI / 2, '#5f9a3c'], [5.2, 2.3, Math.PI * 0.86, '#b8402f'], [6.5, 2.2, Math.PI * 1.12, '#b8402f']]
+export const B23_TABLES = [[-7.45, 1.55], [5.9, 1.25]]
+
+function clubChair(c) {
+  const dark = new THREE.Color(c).multiplyScalar(0.72).getStyle()
+  const p = [bx(0.78, 0.2, 0.74, c, 0, 0.36, 0.02), bx(0.7, 0.1, 0.62, dark, 0, 0.5, 0.06, [0.04, 0, 0]), bx(0.78, 0.52, 0.16, c, 0, 0.7, -0.3, [-0.1, 0, 0]), bx(0.64, 0.36, 0.08, dark, 0, 0.74, -0.2, [-0.12, 0, 0])]
+  for (const sx of [-1, 1]) p.push(bx(0.12, 0.3, 0.7, c, sx * 0.39, 0.55, 0.0), bx(0.13, 0.03, 0.72, dark, sx * 0.39, 0.71, 0.0))
+  for (const [x, z] of [[-0.33, -0.3], [0.33, -0.3], [-0.33, 0.32], [0.33, 0.32]]) p.push(cy(0.018, 0.26, '#d9dcd6', x, 0.13, z, 6))
+  return p
+}
+
+function buildLobby(s, g, sun) {
+  const { w, h } = ROOMS.b23f1
   const X = w / 2
-  const Z = d / 2
-  // terrazzo: a pale field, a grid of brass strips and the four company dots inlaid inside the door
-  s.push(quad(w - 1.2, d - 1.2, P.sand, 0, 0.004, 0))
-  for (let i = -4; i <= 4; i++) s.push(quad(0.04, d - 1.2, P.grey, i * 2, 0.008, 0))
-  for (let j = -2; j <= 2; j++) s.push(quad(w - 1.2, 0.04, P.grey, 0, 0.008, j * 2))
-  ;[P.blue, P.rust, P.ochre, P.leaf].forEach((c, i) => {
-    s.push(xform(paint(new THREE.CircleGeometry(0.5, 20), c), { rot: [-Math.PI / 2, 0, 0], pos: [-1.8 + i * 1.2, 0.012, 3.3] }))
-  })
-  // door mat, daylight lying on the floor inside the glass
-  s.push(quad(2.2, 1.3, P.tealDeep, 0, 0.014, Z - 0.9))
-  for (const x of [-1.5, 0, 1.5]) g.push(xform(paint(new THREE.PlaneGeometry(1.1, 2.6), '#e9d2a2'), { rot: [-Math.PI / 2, 0, 0.1], pos: [x + 0.25, 0.016, Z - 2.0] }))
+  const N = -ROOMS.b23f1.d / 2 // back wall
+  const F = B23_F1.front // the glass front
+  const zm = (N + F) / 2
+  // timber floor: long boards running to the door, a few gone dark, a few bleached by the window
+  const boards = ['#9a6a44', '#8c5e3c', '#a57550', '#7e5436', '#b08058']
+  let k = 7
+  const rnd = () => ((k = (k * 16807) % 2147483647) / 2147483647)
+  s.push(quad(w, F - N, '#94643f', 0, 0.004, zm))
+  for (let x = -X + 0.11; x < X; x += 0.22) {
+    let z = N + rnd() * 1.5
+    while (z < F) {
+      const len = 1.2 + rnd() * 1.8
+      const z1 = Math.min(F, z + len)
+      if (rnd() < 0.62) s.push(quad(0.2, z1 - z - 0.02, boards[Math.floor(rnd() * 5)], x, 0.007, (z + z1) / 2))
+      z = z1
+    }
+  }
+  // the sun through the glass, in bars between the mullions (hidden at night)
+  for (let x = -6.1; x <= 6.2; x += 1.75) sun.push(xform(paint(new THREE.PlaneGeometry(1.35, 3.3), '#f2c98c'), { rot: [-Math.PI / 2, 0, 0.16], pos: [x + 0.45, 0.012, F - 2.0] }))
+  // the round green rug the desk stands on, worn pale where people stood
+  s.push(xform(paint(new THREE.CircleGeometry(2.7, 36), '#4f8a45'), { rot: [-Math.PI / 2, 0, 0], scale: [1.25, 1, 1], pos: [B23_DESK.x, 0.014, B23_DESK.z + 0.9] }))
+  s.push(xform(paint(new THREE.CircleGeometry(0.8, 20), '#6c9c5a'), { rot: [-Math.PI / 2, 0, 0], scale: [1.9, 0.6, 1], pos: [B23_DESK.x, 0.016, B23_DESK.z + 1.75] }))
+  s.push(quad(2.2, 1.2, P.tealDeep, 0, 0.014, F - 0.85)) // door mat
 
-  // the front (south): a glass bay round the doors, white steel grid, solid wall either side
-  for (const x of [-2.5, -1.75, 1.75, 2.5]) s.push(bx(0.12, h - 0.1, 0.14, P.steel, x, h / 2, Z - 0.1))
-  for (const y of [0.1, 2.3, h - 0.12]) s.push(bx(5.1, 0.12, 0.12, P.steel, 0, y, Z - 0.1))
-  for (const x of [-0.95, 0.95]) s.push(bx(0.14, 2.3, 0.2, P.greyPale, x, 1.15, Z - 0.12))
-  s.push(bx(0.05, 2.2, 0.08, P.greyPale, 0, 1.15, Z - 0.1))
-  for (const x of [-0.45, 0.45]) s.push(bx(0.8, 0.06, 0.06, P.greyDark, x, 1.05, Z - 0.2)) // push bars
-  for (const sx of [-1, 1]) s.push(bx(X - 2.56, h, 0.1, P.cream, sx * (X + 2.56) / 2, h / 2, Z - 0.05))
+  // the glass front: slim white steel, a transom, the doors in the middle, a short solid return at each end
+  for (let x = -7; x <= 7.01; x += 1.75) if (Math.abs(x) > 0.1) s.push(bx(0.1, h, 0.14, P.steel, x, h / 2, F - 0.07))
+  for (const y of [0.08, 2.35, h - 0.08]) s.push(bx(14.1, 0.1, 0.12, P.steel, 0, y, F - 0.07))
+  for (const x of [-0.95, 0.95]) s.push(bx(0.14, 2.35, 0.18, P.greyPale, x, 1.175, F - 0.09))
+  s.push(bx(0.05, 2.3, 0.08, P.greyPale, 0, 1.15, F - 0.07))
+  for (const x of [-0.45, 0.45]) s.push(bx(0.8, 0.06, 0.06, P.greyDark, x, 1.05, F - 0.17))
+  for (const sx of [-1, 1]) s.push(bx(X - 7.05, h, 0.14, P.cream, sx * (X + 7.05) / 2, h / 2, F - 0.07))
 
-  // base boards, a coloured band behind the desk, the ceiling's beams and light panels (most are dead)
-  s.push(bx(0.06, 0.16, d, P.greyDark, -X + 0.04, 0.08, 0))
-  s.push(bx(0.06, 0.16, 7.6, P.greyDark, X - 0.04, 0.08, -2.2))
-  s.push(bx(w - 6, 0.16, 0.06, P.greyDark, 3, 0.08, -Z + 0.04))
-  s.push(bx(0.04, h, 4.6, P.tealDeep, -X + 0.03, h / 2, B23_DESK.dz))
-  for (const x of [-3, 0, 3, 6]) s.push(bx(0.2, 0.22, d, P.steel, x, h - 0.11, 0))
-  for (const [x, z, on] of [[-4.5, 3, 0], [-1.5, 3, 1], [1.5, 3, 0], [4.5, 3, 0], [-4.5, -1, 1], [-1.5, -1, 0], [1.5, -1, 0], [4.5, -1, 1], [1.5, -4.6, 0], [4.5, -4.6, 0]]) {
-    s.push(bx(1.3, 0.04, 0.7, P.greyPale, x, h - 0.03, z))
-    ;(on ? g : s).push(bx(1.2, 0.01, 0.6, on ? '#ffeccb' : P.grey, x, h - 0.055, z))
+  // back wall: brick from the slide's corner to the stair (the painted name is a Decal, Rooms.jsx), a
+  // timber plinth along its foot with planting that has mostly died
+  s.push(bx(11.2, h, 0.06, '#8a4a36', 1.6, h / 2, N + 0.03))
+  s.push(bx(9.5, 0.4, 0.45, P.steel, 0.6, 0.2, N + 0.3))
+  for (let i = 0; i < 12; i++) plant(s, -3.7 + i * 0.78, N + 0.3, { h: 0.5 + (i % 3) * 0.16, r: 0.14, pot: P.steel, dry: i % 4 !== 1, y: 0.3 })
+  // base boards on the plain walls
+  s.push(bx(0.06, 0.16, 6.3, P.greyDark, -X + 0.04, 0.08, 0.45))
+  s.push(bx(0.06, 0.16, 4.2, P.greyDark, X - 0.04, 0.08, -3.9))
+
+  // ceiling: timber slats over a dark void, one fat duct with its hangers, a spray of globe lamps over the desk
+  for (let z = N + 0.16; z < F; z += 0.32) {
+    // (the slats stop short of the slide's well and the stair's opening)
+    const xa = z < B23_F1.well.z1 + 0.1 ? B23_F1.well.x1 + 0.1 : -X
+    const xb = z > -0.2 && z < 3.6 ? 7.95 : X
+    s.push(bx(xb - xa, 0.05, 0.2, '#a9794f', (xa + xb) / 2, h - 0.06, z))
+  }
+  s.push(cy(0.24, 12.6, '#c9cdc8', 0.9, h - 0.52, 1.8, 12, 0.24, [0, 0, Math.PI / 2]))
+  for (let x = -5.4; x <= 7.2; x += 1.4) {
+    s.push(cy(0.25, 0.05, '#a9aeaa', x, h - 0.52, 1.8, 12, 0.25, [0, 0, Math.PI / 2]))
+    for (const dz of [-0.2, 0.2]) s.push(rod(V(x, h - 0.3, 1.8 + dz), V(x, h - 0.04, 1.8 + dz), 0.008, 0.008, P.greyDark, 4))
+  }
+  for (const [dx, dz, drop, r, on] of [[0, 0.3, 0.55, 0.2, 1], [-0.7, 0.9, 0.4, 0.16, 0], [0.75, 0.75, 0.68, 0.17, 0], [-0.3, 1.5, 0.7, 0.2, 1], [0.5, 1.7, 0.45, 0.15, 0], [-1.1, 0.1, 0.62, 0.17, 0], [1.3, 0.0, 0.35, 0.19, 1], [0.1, 1.0, 0.25, 0.14, 0]]) {
+    const x = B23_DESK.x + dx
+    const z = B23_DESK.z + 1.1 + dz
+    s.push(rod(V(x, h - 0.04, z), V(x, h - drop, z), 0.006, 0.006, P.charcoal, 4))
+    ;(on ? g : s).push(xform(paint(new THREE.SphereGeometry(r, 12, 9), on ? '#fff3d6' : '#e9e4d6'), { scale: [1, 1.18, 1], pos: [x, h - drop - r * 1.1, z] }))
   }
 
-  // front desk on the left as you come in, with its stanchions
+  // the desk, turned to face the door, and one stanchion still standing
   {
     const parts = []
     receptionDesk(parts)
-    for (const [x, z] of [[0.6, -1.6], [0.6, 1.6]]) {
-      parts.push(cy(0.16, 0.03, P.greyDark, x, 0.015, z, 10))
-      parts.push(cy(0.025, 0.95, P.ochre, x, 0.5, z, 6))
-      parts.push(bl(0.05, P.ochre, x, 0.99, z))
-    }
-    parts.push(cy(0.025, 0.95, P.ochre, 0.9, 0.04, 0.2, 6, 0.025, [Math.PI / 2, 0, 0.3]))
-    parts.push(rod(V(0.6, 0.9, -1.6), V(0.7, 0.05, -0.4), 0.012, 0.012, P.rust, 4))
-    for (const p of parts) s.push(xform(p, { pos: [B23_DESK.dx, 0, B23_DESK.dz] }))
+    parts.push(cy(0.16, 0.03, P.greyDark, 1.9, 0.015, -2.6, 10), cy(0.025, 0.95, P.ochre, 1.9, 0.5, -2.6, 6), bl(0.05, P.ochre, 1.9, 0.99, -2.6))
+    parts.push(cy(0.16, 0.03, P.greyDark, 1.9, 0.015, 2.6, 10), cy(0.025, 0.95, P.ochre, 2.1, 0.04, 2.3, 6, 0.025, [Math.PI / 2, 0, 0.3]))
+    s.push(...onDesk(parts))
   }
 
-  // waiting corner by the door on the right: two low sofas, a table, magazines
-  const sofa = (x, z, ry, c) => {
-    const parts = [bx(1.9, 0.36, 0.8, c, 0, 0.3, 0), bx(1.9, 0.5, 0.2, c, 0, 0.62, -0.32), bx(0.2, 0.3, 0.8, c, -0.86, 0.6, 0), bx(0.2, 0.3, 0.8, c, 0.86, 0.6, 0), bx(1.8, 0.1, 0.7, P.charcoal, 0, 0.08, 0)]
-    for (const p of parts) s.push(xform(p, { rot: [0, ry, 0], pos: [x, 0, z] }))
+  // lounge chairs: three in a row under the west wall, two by the glass; cone tables; bright pots
+  for (const [x, z, ry, c] of B23_CHAIRS) for (const p of clubChair(c)) s.push(xform(p, { rot: [0, ry, 0], pos: [x, 0, z] }))
+  for (const [x, z] of B23_TABLES) {
+    s.push(cy(0.2, 0.5, P.paper, x, 0.25, z, 14, 0.11))
+    s.push(cy(0.36, 0.04, P.paper, x, 0.52, z, 18))
+    s.push(bx(0.2, 0.012, 0.27, P.rust, x + 0.05, 0.546, z - 0.04, [0, 0.5, 0]))
   }
-  s.push(quad(4.0, 3.0, P.tealPale, 5.0, 0.01, 4.0))
-  s.push(quad(3.6, 2.6, P.cream, 5.0, 0.012, 4.0))
-  sofa(4.6, 5.3, Math.PI, P.teal)
-  sofa(6.9, 3.9, -Math.PI / 2, P.orange)
-  s.push(cy(0.5, 0.05, P.woodDark, 4.8, 0.4, 3.8, 14))
-  s.push(cy(0.05, 0.4, P.greyDark, 4.8, 0.2, 3.8, 6))
-  s.push(bx(0.3, 0.015, 0.4, P.rust, 4.7, 0.435, 3.75, [0, 0.4, 0]))
-  s.push(bx(0.3, 0.015, 0.4, P.cream, 4.95, 0.44, 3.9, [0, -0.3, 0]))
-  // planters either side of the glass, one still alive
-  plant(s, -3.1, 5.3, { h: 1.9, r: 0.36, pot: P.steel })
-  plant(s, 3.0, 5.35, { h: 1.6, r: 0.36, pot: P.steel, dry: true })
-  plant(s, -8.3, 5.3, { h: 1.3, r: 0.3, pot: P.rust, dry: true })
+  s.push(xform(paint(new THREE.CircleGeometry(1.5, 24), '#b9ad8f'), { rot: [-Math.PI / 2, 0, 0], pos: [5.85, 0.013, 1.9] }))
+  plant(s, -6.3, F - 0.75, { h: 1.9, r: 0.34, pot: '#d8b02c' })
+  plant(s, -5.3, F - 0.6, { h: 1.2, r: 0.26, pot: '#2f5f9a', dry: true })
+  plant(s, 3.6, F - 0.7, { h: 1.6, r: 0.32, pot: '#b8402f', dry: true })
+  plant(s, -8.4, 2.6, { h: 2.1, r: 0.36, pot: '#d8b02c', dry: true })
 
   // under the stair, where the head room runs out: Julian's mop bucket and a stack of moving totes
   for (const [x, z, n, c] of [[8.5, 1.5, 3, P.blue], [8.45, 2.35, 2, P.blue], [8.5, 0.5, 1, P.greyPale]]) {
@@ -100,8 +140,8 @@ function buildLobby(s, g) {
   s.push(bx(0.7, 0.054, 0.55, '#a9c0b6', mx - 0.25, 0.033, mz, [0, 0.1, 0]))
 
   // leaves blown in under the door over eleven autumns
-  leaves(s, 0.4, 4.4, 22, 3.2, 31)
-  leaves(s, -2.6, 2.6, 8, 3, 32)
+  leaves(s, 0.4, F - 1.6, 24, 3.2, 31)
+  leaves(s, -2.4, F - 3.2, 9, 3, 32)
 }
 
 export const B23LobbyDecor = () => <Decor build={buildLobby} seed={23} />

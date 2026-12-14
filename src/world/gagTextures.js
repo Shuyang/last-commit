@@ -204,6 +204,32 @@ export const GAGS = {
     T(g, 'A NOVEL', 150, 456, 18, '#f3c98a', { weight: '700' })
     return done(c, g, { seed: 12, specks: 30, edge: 0.1, bleach: 0.06 })
   },
+  // the lobby's back wall: old brick, the company name painted on it in white, flaking (reference 12-14)
+  brickLogo() {
+    const W = 2080, H = 512
+    const [c, g] = sheet(W, H, '#6b4a3c')
+    const rnd = rng(1998)
+    const bh = 26, bw = 80
+    for (let r = 0; r * bh < H; r++) {
+      for (let x = (r % 2 ? -bw / 2 : 0); x < W; x += bw) {
+        const k = rnd()
+        g.fillStyle = k < 0.12 ? '#7d3d2c' : k < 0.3 ? '#a2573c' : k < 0.55 ? '#935039' : k < 0.8 ? '#8a4a36' : k < 0.93 ? '#a9654a' : '#5f3a30'
+        g.fillRect(x + 2, r * bh + 2, bw - 4, bh - 4)
+      }
+    }
+    // the name, rolled on in white a long time ago
+    T(g, 'Logoog', W / 2, 236, 250, 'rgba(244,240,228,0.95)', { font: SERIF, weight: '700' })
+    // paint lost off brick faces and worn thin along the courses
+    for (let i = 0; i < 230; i++) {
+      const x = 560 + rnd() * 960, r = Math.floor(rnd() * (H / bh)), k = rnd()
+      const bx0 = Math.floor((x + (r % 2 ? bw / 2 : 0)) / bw) * bw - (r % 2 ? bw / 2 : 0)
+      g.fillStyle = k < 0.5 ? 'rgba(147,80,57,0.55)' : 'rgba(138,74,54,0.85)'
+      if (k < 0.22) g.fillRect(bx0 + 2, r * bh + 2, bw - 4, bh - 4)
+      else g.fillRect(x, r * bh + 2 + rnd() * 14, 10 + rnd() * 40, 3 + rnd() * 7)
+    }
+    for (let r = 0; r * bh < H; r++) { g.fillStyle = 'rgba(107,74,60,0.8)'; g.fillRect(0, r * bh - 1, W, 3) }
+    return done(c, g, { seed: 98, specks: 500, edge: 0.05, bleach: 0.05 })
+  },
   failSafe() {
     const [c, g] = sheet(640, 240, '#1c1608')
     g.fillStyle = '#2a2009'; g.fillRect(10, 10, 620, 220)
