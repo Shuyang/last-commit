@@ -587,7 +587,7 @@ function B23Reader() {
         <meshStandardMaterial color="#343b3d" roughness={0.4} />
       </mesh>
       {lit ? (
-        <Decal art="failSafe" p={[0, 0.075, 0.028]} s={[0.15, 0.056]} glow={1.6} />
+        <Decal art="failSafe" p={[0, 0.075, 0.028]} s={[0.15, 0.056]} glow={1.1} />
       ) : (
         <mesh position={[0, 0.075, 0.027]}>
           <planeGeometry args={[0.15, 0.056]} />

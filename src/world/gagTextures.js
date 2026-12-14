@@ -230,14 +230,15 @@ export const GAGS = {
     for (let r = 0; r * bh < H; r++) { g.fillStyle = 'rgba(107,74,60,0.8)'; g.fillRect(0, r * bh - 1, W, 3) }
     return done(c, g, { seed: 98, specks: 500, edge: 0.05, bleach: 0.05 })
   },
+  // plain reader display: white characters on black, nothing else (Shuyang 12-14)
   failSafe() {
-    const [c, g] = sheet(640, 240, '#1c1608')
-    g.fillStyle = '#2a2009'; g.fillRect(10, 10, 620, 220)
-    for (let y = 12; y < 228; y += 4) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(10, y, 620, 1) }
-    T(g, 'DIRECTORY UNREACHABLE', 320, 72, 40, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
-    T(g, 'RETRY LIMIT REACHED', 320, 116, 34, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
-    T(g, 'FAIL-SAFE MODE · DOOR RELEASED', 320, 186, 34, '#ffd27a', { font: MONO, weight: '700', maxW: 590 })
-    return done(c, g, { seed: 5, specks: 0, edge: 0, bleach: 0 })
+    const [c, g] = sheet(640, 240, '#000')
+    T(g, 'READER OFFLINE · 03:12', 320, 100, 40, '#f2f2f2', { font: MONO, weight: '700', maxW: 600 })
+    T(g, 'FAIL-SAFE MODE · DOOR RELEASED', 320, 166, 40, '#f2f2f2', { font: MONO, weight: '700', maxW: 600 })
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
   },
   // ---- RV interior (12-07): what two rangers taped to the walls of a trailer -------------------
   // the corkboard over the work shelf: a hand-drawn campus map, notes, a snapshot, a timetable
