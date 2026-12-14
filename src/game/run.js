@@ -62,7 +62,7 @@ function snapshot() {
   return JSON.parse(JSON.stringify(snap))
 }
 
-const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce', 'pineSeen', 'cafeTalk', 'boardRead', 'tableSeen', 'cardRead', 'talkBoard', 'talkTable', 'talkCard', 'photoFound', 'cafeDone', 'petPin_adobo', 'petPin_latency', 'petPin_panic', 'petPin_echo', 'petPin_mop', 'petPin_dimitri', 'petVote', 'petVoted', 'b23Released', 'slideRead', 'slid', 'martianTaken'])
+const ITEM_FLAGS = new Set(['panelClean', 'wireSeen', 'tapeTaken', 'cableFixed', 'fuseTaken', 'ap22Opened', 'dimitriIntro', 'basementSeen', 'badgedOnce', 'pineSeen', 'cafeTalk', 'boardRead', 'tableSeen', 'cardRead', 'talkBoard', 'talkTable', 'talkCard', 'photoFound', 'cafeDone', 'petPin_adobo', 'petPin_latency', 'petPin_panic', 'petPin_echo', 'petPin_mop', 'petPin_dimitri', 'petVote', 'petVoted', 'b23Released', 'slideRead', 'slid', 'martianTaken', 'closetOpen'])
 
 let resume = null // the save being continued, until its section is reached
 

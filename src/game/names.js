@@ -1,6 +1,6 @@
-// The name hunt (docs/script/names.md, Shuyang 12-06): 63 names to copy around the campus.
+// The name hunt (docs/script/names.md, Shuyang 12-06): 66 names to copy around the campus.
 // 12 on the main path, the rest are eggs with no hints. Each name found counts in the notebook
-// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 63), and on the title
+// ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 66), and on the title
 // screen's Names page, which keeps every name ever found across playthroughs (localStorage,
 // never cleared by New Game).
 import { G, samePerson, useGame } from './store.js'
@@ -12,6 +12,8 @@ export const CATALOG = [
   ['Yiming Chen', 'the back of the dinosaur'], ['Fatima Al-Sayed', 'the back of the dinosaur'], ['Tom "Tommy" Brandt', 'the back of the dinosaur'],
   ['Asha R.', 'the on-call sheet'], ['Dimitri V.', 'the on-call sheet'],
   ['Julian Morales', 'the custodial sheet', 2004],
+  // script c91a347: the rest of the custodial schedule (contractors, no username; no year given: after Yiming)
+  ['Esperanza Ruiz', 'the custodial sheet'], ['Min-jun Oh', 'the custodial sheet'], ['Deshawn Carter', 'the custodial sheet'],
   ['Marisol Vega', 'under the dinosaur', 2003], ['T. Hughes', 'under the dinosaur', 2003],
   // eggs, first batch
   ['Mehmet Yilmaz', 'the shuttle stop'], ['Desmond Clarke', 'the guard booth'], ['Bea Lindholm', 'the fountain tree', 1999],
@@ -33,7 +35,7 @@ export const CATALOG = [
   ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
   ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
 ]
-export const TOTAL = CATALOG.length // 63
+export const TOTAL = CATALOG.length // 66
 export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
 
 // years for hand-found names (blank: they go after Yiming)

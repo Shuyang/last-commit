@@ -10,7 +10,6 @@ import { SLIDE_LAND, slidePath } from './b23.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
-import { PINE_CARVED } from '../world/vegetation.js'
 import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
@@ -54,14 +53,13 @@ export function exitRoom(where) {
   return enterRoom('outside', [x, z], yaw)
 }
 
-// the team's carving on the pine (5-14a 【可交互：树干】, script 12-06)
-export function pineText() {
-  return ['树干上刻着字：', ...block('5-14a', 1).split('\n'), '', ...examine('5-14a', '树干')]
-}
-// the pine is Kenji + Julian, The 502s (script 12-12): first name only, so no name is recorded here;
-// Julian's family name is on the custodial sheet
-export function readPine() {
-  G().flag('pineSeen')
+// 5-14a: the key on the frame, the closet door, the schedule on its back (Julian Morales)
+export async function openCloset() {
+  const first = !G().flags.closetOpen
+  G().flag('closetOpen')
+  const got = gain(['Julian Morales', 'Esperanza Ruiz', 'Min-jun Oh', 'Deshawn Carter'], '保洁间门背面的排班表')
+  const lead = first ? examineNarr('5-14a', '保洁间的门（第五章）') : []
+  await closeUp('custodial', { title: '保洁排班表', lead, after: got ? [gotLine(got)] : [] })
 }
 
 export function registerThings() {
@@ -111,8 +109,11 @@ export function registerThings() {
   thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', art: 'foxCrossing', after: () => examineNarr('2-6f', '小牌子') })
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
   thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
-  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 1.55], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看值班表旁边那张', when: (s) => s.chapter >= 2, // readable from ch2 on (r26); ch5 counts it
-    onUse: async () => { const got = gain(['Julian Morales'], '楼梯间的保洁排班表'); await closeUp('custodial', { title: '保洁排班表', after: got ? [gotLine(got)] : [] }) } })
+  // the custodial closet (script 42ad699): a narrow key-locked door next to the on-call sheet. Locked from
+  // ch2 on; on 8/2 Dimitri says the key is on the frame (flags.closetKey), and the schedule is inside the door
+  thing({ id: 'custodial', pos: [B23_STAIRS.x + 0.4, 0.6, B23_STAIRS.z + 1.55], range: 1.8, aim: 0.85, normal: [1, 0], door: true,
+    prompt: (s) => (s.flags.closetOpen ? '看保洁排班表' : s.flags.closetKey ? '打开保洁间' : '看那扇小门'), when: (s) => s.chapter >= 2,
+    onUse: () => (G().flags.closetKey || G().flags.closetOpen ? openCloset() : (sfx('locked'), popup(['锁着。是钥匙锁，不刷卡。']))) })
   thing({
     id: 'plantsign', pos: [PLANT_SIGN.x, PLANT_SIGN.y ?? 0.32, PLANT_SIGN.z], range: 2.4, prompt: '看植物导览牌',
     text: (s) => (s.flags.vinesCleared ? block('4-2', 0).split('\n') : examine('1-6', '喷泉边的植物导览牌')),
@@ -514,12 +515,6 @@ export function registerThings() {
 
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 
-  // ---- the pine with names on it ----
-  if (PINE_CARVED) thing({ id: 'pine', pos: [PINE_CARVED.x, 1.4, PINE_CARVED.z], range: 2.2, prompt: '看树干', onUse: async () => {
-    if (G().chapter < 5) return popup(['一棵老松树。树皮一片一片的，像鱼鳞。'])
-    await popup(pineText())
-    readPine()
-  } })
   // ---- the name hunt: small things with a name on them (NameSpotsFable.jsx, names.md) ----
   // no hints, no compass; the first E copies the names (director.use → names.js EGGS)
   // runs last: a spot that is an existing thing (rvvest, northbench, swimbook, printer) keeps it

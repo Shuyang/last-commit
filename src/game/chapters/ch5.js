@@ -4,7 +4,7 @@ import { emit, player } from '../events.js'
 import { cp, setupChapter, carryBattery } from '../run.js'
 import { arrive, caption, card, clearTarget, closeUp, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
-import { pineText, readPine } from '../things.js'
+import { openCloset } from '../things.js'
 import { MANY, TOTAL, foundCount, gain, gotLine, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
@@ -198,13 +198,14 @@ export default async function chapter5() {
     G().set({ fox: null, timeEase: null, flags: { ...G().flags, foxScripted: false } })
   }
   if (cp(3, { dark: true })) {
-    // 5-14a names on the way, any order: the custodial sheet, the dino plinth, the carved pine
+    // 5-14a names on the way, any order: the custodial closet (key on the frame) and the dino plinth (script 42ad699)
     await newDay({ date: '2046-08-02', label: '8 月 2 日 · 上午', clock: '10:00', time: 'morning', where: 'basement', pos: BASEMENT_COT, yaw: 160 })
     await openLid()
     G().set({ tab: 'irc' })
     const a = ircNodes('5-14a').filter((n) => n.type === 'irc')
     await play([a[0]])
-    const L = ['楼梯间：值班表旁边那张', '老丹台座背面最底下，被土埋住的签名', '南侧步道那棵刻了字的老加那利松']
+    G().flag('closetKey') // he has said where the key is
+    const L = ['楼梯间：值班表旁边那扇保洁间的门', '老丹台座背面最底下，被土埋住的签名']
     const look = todo(L)
     await closeLid()
     const dig = things.get('dinodig')
@@ -214,8 +215,8 @@ export default async function chapter5() {
     const talk = (fn) => (chat = chat.then(fn))
     // Julian's reply belongs at the sheet, even when its name was collected earlier.
     const gotSheet = (async () => {
-      hint('到楼梯间，再看一眼值班表旁边的保洁排班表。')
-      await waitUse('custodial', '看保洁排班表', { replace: true })
+      hint('到楼梯间，值班表旁边那扇小门。钥匙在门框上面。')
+      await waitUse('custodial', '打开保洁间', { replace: true })
       await talk(async () => {
         // A different conversation may have occupied the queue: return to the sheet first.
         const sheet = things.get('custodial')
@@ -227,8 +228,7 @@ export default async function chapter5() {
         const wasFrozen = G().frozen
         G().set({ frozen: true })
         try {
-          const got = gain(['Julian Morales'], '楼梯间的保洁排班表')
-          await closeUp('custodial', { title: '保洁排班表', after: got ? [gotLine(got)] : [] })
+          await openCloset()
           await openLid('把排班表上的名字告诉 Dimitri。')
           G().set({ tab: 'irc' })
           await play([a[1]])
@@ -254,15 +254,7 @@ export default async function chapter5() {
       await play(ircNodes('5-14d'))
       G().flag('chat514d')
     }))
-    const gotPine = (async () => {
-      // Kenji + Julian, The 502s (script 12-12): the carving gives no name; done once it has been read
-      if (G().flags.pineSeen) return look.done(L[2])
-      await waitUse('pine', '看树干上刻的字', { replace: true })
-      await popup(pineText())
-      readPine()
-      look.done(L[2])
-    })()
-    await Promise.all([gotSheet, gotDino, gotPine])
+    await Promise.all([gotSheet, gotDino])
     await chat
     G().flag('vimReady')
     // noon: he changes the subject (chicken)
