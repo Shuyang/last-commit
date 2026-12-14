@@ -438,7 +438,7 @@ export const GAGS = {
     g.fillStyle = RED
     g.fillRect(0, 0, 520, 210)
     T(g, 'TGIF', 260, 118, 120, CREAM, { weight: '800' })
-    T(g, 'ALL-HANDS · FRIDAYS 4:30 · ATRIUM', 260, 176, 22, '#f6d8c8', { maxW: 470 })
+    T(g, 'ALL-HANDS · FRIDAYS 4:30 · GEEK SQUARE', 260, 176, 22, '#f6d8c8', { maxW: 470 })
     T(g, 'AGENDA', 60, 280, 26, TEAL, { align: 'left', weight: '800' })
     const rows = [['1', 'Agents present the quarter', '4 sec'], ['2', 'Humans ask questions', '55 min'], ['3', 'Leadership thanks the agents', '1 min'], ['4', 'Chicken', 'until gone']]
     rows.forEach(([n, a, b], i) => {
