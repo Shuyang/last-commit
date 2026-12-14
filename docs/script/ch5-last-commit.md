@@ -383,6 +383,9 @@
 ```
 CUSTODIAL · B23 · AUG 2035
 Mon–Fri 06:00   Julian Morales
+Mon–Fri 14:00   Esperanza Ruiz
+Mon–Fri 22:00   Min-jun Oh
+Sat–Sun 07:00   Deshawn Carter
 ```
 
 - **老丹台座最底下**：扒开土（按住 E），最底下一层签名，最早的几年：`Marisol Vega 2003 · T. Hughes 2003 · Dimitri V. 2004`。拍下来。
@@ -390,7 +393,7 @@ Mon–Fri 06:00   Julian Morales
 【读完排班表后开盖】（就地开盖，许遥发送名字后他才回应；离开现场后补播。）
 
 ```
-<yaox> 这张保洁排班表上写着 Julian Morales
+<yaox> 保洁间门背面的排班表上写着 Julian Morales
 <dimitri> Julian Morales
 <dimitri> 原来他姓 Morales
 <dimitri> 我第一天来迷了路，是他把我带去会议室的。一路都在笑
@@ -412,7 +415,7 @@ Mon–Fri 06:00   Julian Morales
 
 【转场】两处拍完时如果玩家不在 B23 附近，弹出和第一章一样的选择：「直接回地下室」（默认；淡出，标题卡 `下午`）/「自己走回去」。回去的路上没有戏，不强制走。
 
-笔记本里所有名字（第二章台座、今天的两处，还有一路上抄到的）会在下一步一起插进 humans.txt。这些都是手抄的，没有用户名，只有名字和年份（例：`Julian Morales                         2004`）。笔记本只写 `名字 · 已抄下 N 个`，不显示百分比。
+笔记本里所有名字（第二章台座、今天的两处，还有一路上抄到的）会在下一步一起插进 humans.txt。这些都是手抄的，没有用户名，只有名字和年份（例：`Julian Morales                         2004`；排班表上另外三个人也是这样，Esperanza Ruiz、Min-jun Oh、Deshawn Carter）。笔记本只写 `名字 · 已抄下 N 个`，不显示百分比。
 
 ### 5-14d 台座最底下：他的名字
 
@@ -589,7 +592,7 @@ Mon–Fri 06:00   Julian Morales
 <dimitri> 够了。本来就不会全
 ```
 
-【30 到 62 个】
+【30 到 65 个】
 ```
 <dimitri> 你抄了多少个
 <yaox> （N 个）
@@ -597,7 +600,7 @@ Mon–Fri 06:00   Julian Morales
 <dimitri> 你走的路比我三十一年走的还多
 ```
 
-【63 个，全找到】
+【66 个，全找到】
 ```
 <dimitri> 你抄了多少个
 <yaox> 六十三个。能找到的都在这儿了

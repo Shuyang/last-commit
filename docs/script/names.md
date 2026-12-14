@@ -10,24 +10,24 @@
 - **没拿到 Prismbook 之前不能记名字：** 第一章在 RV 里拿到 Prismbook 之前，路上的东西照样可以看，但不记名字，也不出上面那一行；拿到以后再回来看一次才记。唯一的例外是 Ian 的便签：许遥把它带在身上，第一次开机时自动记下 `Ian C.`（提示：`得到 1 个名字，记在 Prismbook 里了。`）。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Yiming、Asha、Camille、Sven）不重复加行，只计数。值班表上的 `Dimitri V.` 也只计数：他那一行加不加回去是第五章的选择。
-- **计数：** 一共 **63 个名字**（主线 12 + 彩蛋 51）。
+- **计数：** 一共 **66 个名字**（主线 15 + 彩蛋 51）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 63`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 66`。
 - **成就 = 标题画面的「名字」页**：标题画面（封面）有一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 63`。找全时：`names found: 63 / 63 · everyone you could find`。
+  - 页眉：`names found: N / 66`。找全时：`names found: 66 / 66 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the fountain tree`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 63` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 66` 和一行 `nobody yet.`
 
-## 主线上的 12 个
+## 主线上的 15 个
 
 | 在哪 | 名字 |
 | --- | --- |
 | 门卫亭窗台上的交接便签（第一章，必看） | Ian C.（上一任巡护员，落款 `— Ian C., 2046.5.29`；年份 2046，没有用户名，排在许遥前面） |
 | 老丹台座背面（第二章） | 沈岚（= Lan Shen）、Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt |
 | 楼梯间 on-call 值班表（第二章） | Asha R.、Dimitri V.（另外三个和上面重复） |
-| 楼梯间保洁间门背面的排班表（第五章，老季说了钥匙在门框上面以后才打得开） | Julian Morales |
+| 楼梯间保洁间门背面的排班表（第五章，老季说了钥匙在门框上面以后才打得开） | Julian Morales、Esperanza Ruiz、Min-jun Oh、Deshawn Carter（都是外包，目录里没有，没有用户名） |
 | 老丹台座最底下（第五章） | Marisol Vega、T. Hughes |
 
 ## 彩蛋 · 园区各处，12 个
@@ -113,6 +113,7 @@
 | Ian C. | `a note at the south gate` |
 | Felicidad Santos | `the sign at B22` |
 | Julian Morales | `the custodial sheet` |
+| Esperanza Ruiz、Min-jun Oh、Deshawn Carter | `the custodial sheet` |
 | Marisol Vega、T. Hughes | `under the dinosaur` |
 | Mehmet Yilmaz | `the shuttle stop` |
 | Desmond Clarke | `the guard booth` |

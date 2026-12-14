@@ -328,10 +328,13 @@
 ```
 CUSTODIAL · B23 · AUG 2035
 Mon–Fri 06:00   Julian Morales
+Mon–Fri 14:00   Esperanza Ruiz
+Mon–Fri 22:00   Min-jun Oh
+Sat–Sun 07:00   Deshawn Carter
 ```
 
 ```
-<yaox> this custodial schedule says Julian Morales
+<yaox> the schedule on the closet door says Julian Morales
 <dimitri> Julian Morales
 <dimitri> so his last name was Morales
 <dimitri> my first day I got lost and he walked me to the meeting room. laughing the whole way
