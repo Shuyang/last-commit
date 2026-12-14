@@ -66,8 +66,8 @@ export default async function chapter5() {
             const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
             G().set({ tab: 'irc' })
             await play([node])
-            await sleep(3000)
-            G().set({ tab: 'term' })
+            await sleep(1200)
+            await toTab('term') // back on Alt+2, after reading
           }
         }
         // 5-3b: the cursor stops on Asha's last line
@@ -89,8 +89,10 @@ export default async function chapter5() {
             out('（切到 IRC 问问他。）')
             G().set({ tab: 'irc' })
             await play(c2.branches.B || [])
-            await sleep(3500) // let his last line be read before the terminal comes back (EN run 12-14)
-            G().set({ tab: 'term' })
+            // the player goes back to the terminal (Alt+2) when done reading (EN run 12-14: an
+            // automatic switch hid his "you decide")
+            await sleep(1200)
+            await toTab('term')
             continue
           }
           break

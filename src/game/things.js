@@ -12,6 +12,7 @@ import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
 import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { HISTORIC_SIGN } from '../world/HistoricSignFable.jsx'
+import { MARTIAN } from '../world/OfficeHallFable.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
@@ -487,7 +488,7 @@ export function registerThings() {
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
   thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：1 DAY TO SHUTDOWN', '1 是改过的，下面能看出原来写的是 12、7、5、3、2。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, normal: [0, 1], size: [0.45, 0.34, 0.1], door: true, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
-  thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
+  thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, size: [0.25, 0.22, 0.2], prompt: '看压在显示器底下的卡片',
     onUse: async () => {
       // script exception (3-1): the card is read in the game's language; the art's body is squiggles
       await popup(block('3-1', 0).split('\n'), '生日卡', 'note')
@@ -498,20 +499,24 @@ export function registerThings() {
       }
     } })
   // art: the close-up shows the thing itself (user 12-13), lines are the narration under it
-  const desk = (id, pos, prompt, lines, art) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, prompt, onUse: async () => {
+  // EN run 12-14: small boxes of their own (the 0.6 m default ones overlapped, so E picked a neighbour)
+  const desk = (id, pos, prompt, lines, art, size = [0.42, 0.25, 0.36]) => thing({ id, where: 'office', pos: o(...pos), range: 2.3, size, prompt, onUse: async () => {
     const l = typeof lines === 'function' ? lines() : lines
     await (art ? closeUp(art, { after: l }) : popup(l)); G().flag('desk_' + id) } })
   desk('strawhat', [-4.5, 0.85, -1.9], '看草帽', ['一顶草帽。帽檐压得有点变形。'])
   desk('drumsticks', [0.5, 0.8, -1.9], '看鼓槌', ['一副鼓槌，头上的漆都磨掉了。'])
   desk('swimbook', [5.4, 0.8, 2.3], '看书', ['一本游泳教材，摊开着。'], 'swimBookOpen') // open on the desk (visuals 126c506)
   // the launch cake box on Olu's desk: its own E (12-09: aiming at it offered the swimming book)
-  thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', art: 'hvCake', lead: '一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', after: ['盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
+  thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, size: [0.36, 0.26, 0.36], prompt: '看蛋糕盒', art: 'hvCake', lead: '一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', after: ['盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
   desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。'], 'badge')
-  thing({ id: 'keyboard', where: 'office', pos: o(0.2, 0.8, 2.35), range: 2.3, prompt: '看键盘', onUse: async () => {
-    // two boxes (EN run 12-14: the keyboard and the book shared one); keycaps match Yao's "好几个"
+  // two boxes (EN run 12-14: the keyboard and the book shared one); keycaps match Yao's "好几个".
+  // The paperback beside it (MartianBook) answers too, with the same pair.
+  const keyboardUse = async () => {
     await popup(['一只坏掉的机械键盘。少了好几个键帽。'])
     await popup(examine('3-1', '键盘旁边那本书'))
-    G().flag('desk_keyboard') } })
+    G().flag('desk_keyboard') }
+  thing({ id: 'keyboard', where: 'office', pos: o(0.2, 0.81, 2.35), range: 2.3, size: [0.5, 0.15, 0.22], prompt: '看键盘', onUse: keyboardUse })
+  thing({ id: 'martianbook', where: 'office', pos: rp('office', MARTIAN.desk[0], 0.78, MARTIAN.desk[2]), range: 2.3, size: [0.2, 0.12, 0.24], prompt: '看那本书', onUse: keyboardUse })
   desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', () => examine('3-1', '第六张桌子'), 'stickyTodo')
   thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {

@@ -517,6 +517,7 @@ export const EN = {
   "看鼓槌": "Look at the drumsticks",
   "一副鼓槌，头上的漆都磨掉了。": "A pair of drumsticks, the paint worn off the tips.",
   "看书": "Look at the book",
+  "看那本书": "Look at the paperback",
   "看蛋糕盒": "Look at the cake box",
   "一只蛋糕店的纸盒，棉线还系着。盒盖上印着：": "A bakery box, the twine still tied. Printed on the lid:",
   "盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。": "The box is light. Empty. A few crumbs left on the paper plate beside it.",
