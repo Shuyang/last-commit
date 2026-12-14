@@ -192,4 +192,4 @@
 | `Sven，Chidi，Ruth` | 和老季同一辆班车来的，2004 年那一段四个人挨着；老季的名字加回去时就插在他们中间（"Ruth 要说我插队了"） |
 | 手抄的名字没有用户名 | 外包的人和捡来的名字中间那一栏空着（`no username = nobody could find it`） |
 | 右下角的 commit | 名单放完后屏幕右下角出现玩家自己写的那条 commit message |
-| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `66 / 66 · everyone you could find` |
+| 名字页 | 标题画面的「名字 / Names」页就是成就：跨周目累计，没抄到的是空行；一个都没有时写着 `nobody yet.`；找全是 `68 / 68 · everyone you could find`（Shuyang Lin 和 Claude 在名单滚完时记上） |

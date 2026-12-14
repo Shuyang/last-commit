@@ -10,15 +10,15 @@
 - **没拿到 Prismbook 之前不能记名字：** 第一章在 RV 里拿到 Prismbook 之前，路上的东西照样可以看，但不记名字，也不出上面那一行；拿到以后再回来看一次才记。唯一的例外是 Ian 的便签：许遥把它带在身上，第一次开机时自动记下 `Ian C.`（提示：`得到 1 个名字，记在 Prismbook 里了。`）。
 - **彩蛋不提示：** 罗盘不标，任务清单不提，老季不催。从那个地方第一次能走到的章节起就可以抄，一直到第五章把名字敲进 humans.txt 之前。之后再抄到的仍然计数，但不上屏。
 - **上屏：** 第五章「插入笔记本里的名字」时，抄到的名字全部进 humans.txt，用户名一栏空着。有年份的按年份插进去，没有年份的排在 Yiming 后面。已经在目录导出里的人（Lan、Kenji、Olu、Yiming、Asha、Camille、Sven）不重复加行，只计数。值班表上的 `Dimitri V.` 也只计数：他那一行加不加回去是第五章的选择。
-- **计数：** 一共 **66 个名字**（主线 15 + 彩蛋 51）。
+- **计数：** 一共 **68 个名字**：结尾之前能找到的 66 个（主线 15 + 彩蛋 51），加上名单滚完以后才记上的 2 个（Shuyang Lin、Claude，来处 `the credits`）。5-14n 老季那三档按 66 算（不到 30 / 30–65 / 66）。
   - 笔记本「名字」页的标题：`名字 · 已抄下 N 个`。**游戏中不显示总数**（不知道还有多少，才会想再找找）。
   - 第五章敲名字时，老季按数量说一句（`5-14n`）。
-  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 66`。
+  - 结尾 `still here.` 之后、回标题画面之前，黑底上多一行小字：`names found: N / 68`（这时 Shuyang Lin 和 Claude 已经记上了）。
 - **成就 = 标题画面的「名字」页**：标题画面（封面）有一个选项 `名字 / Names`。打开是一页和 humans.txt 一样的黑底手写体名单，列出**所有周目里抄到过的名字**（跨存档累计，存在浏览器本地，重新开始游戏不清空）。
-  - 页眉：`names found: N / 66`。找全时：`names found: 66 / 66 · everyone you could find`。
+  - 页眉：`names found: N / 68`。找全时：`names found: 68 / 68 · everyone you could find`。
   - 每个抄到的名字一行：名字，和抄到它的地方（小字，如 `Bea Lindholm · the fountain tree`）。
   - 没抄到的显示成一行空的下划线 `__________`，不透露名字，也不透露地方。
-  - 一个都没抄到时，这一页只有 `names found: 0 / 66` 和一行 `nobody yet.`
+  - 一个都没抄到时，这一页只有 `names found: 0 / 68` 和一行 `nobody yet.`
 
 ## 主线上的 15 个
 
@@ -73,7 +73,7 @@
 | 26 | B23 二楼东侧书架上那排活页夹，其中一本的书脊标签（`hrbinder`） | `HR · do not open · Gwen Achebe` | Gwen Achebe | 无 |
 | 27 | B23 二楼打印机上的贴纸（`printer`） | `PAPER JAM? call Dmitry. no, the other one.` / `Dmitry Sokolov, IT` | Dmitry Sokolov | 无 |
 | 28 | B23 楼梯间的消防责任牌 | `FLOOR WARDEN: Yusuf Aydin` | Yusuf Aydin | 无 |
-| 29 | B23 楼梯转角墙上的铅笔身高线 | `Anzhi 2019` / `Anzhi 2021` / `Anzhi 2024 (bring your kid to work day)` | Anzhi | 2019 |
+| 29 | B23 楼梯转角墙上的铅笔身高线 | `Anzhi 2019` / `Anzhi 2021` / `Anzhi 2024 (bring your kid to work day)` | Anzhi | 2019 | 带孩子上班日来的小孩，不是员工：算找到的名字，但不写进 humans.txt，也不上大屏；5-14 "其中 M 个不在名单上" 不算她 |
 | 30 | 地下室折叠床毯子上缝的布标（`cot`） | `NIGHT SHIFT · Emeka Obi` | Emeka Obi | 无 |
 | 31 | 地下室机柜的网线标签 | `do not unplug. seriously. — Giulia Romano, netops` | Giulia Romano | 无 |
 | 32 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
@@ -144,6 +144,7 @@
 | Dmitry Sokolov | `the printer` |
 | Yusuf Aydin | `the stairwell` |
 | Anzhi | `a pencil mark on the wall` |
+| Shuyang Lin、Claude | `the credits`（名单滚完才记上） |
 | Emeka Obi | `a blanket` |
 | Giulia Romano | `a cable tag` |
 | Lorenzo Ricci | `a parking space` |
