@@ -123,6 +123,8 @@ export const EN = {
   "蜗牛壳上有一道白，很显眼。": "There's a white streak across the shell. Hard to miss.",
   "正好身上有一根，刚从倒掉的那根路灯上拆的。": "Good thing you've got one, from the lamp post that fell over.",
   "身上没有保险丝。": "You don't have a fuse.",
+  "门口露台上还有一张桌子，看看": "There's a table out on the patio too. Take a look",
+  "玻璃门里面好像立着一张卡片，凑近看看": "Something like a card stands behind the glass door. Get closer",
   "旁边倒在地上的那根路灯，杆子底部的检修口里也有保险丝": "The fallen lamp post nearby has a fuse too, in a hatch at the base of the pole",
   "旁边有一根倒掉的路灯": "There's a fallen lamp post nearby",
   "拆下保险丝": "Take the fuse",

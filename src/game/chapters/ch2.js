@@ -19,6 +19,8 @@ import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openL
 const SNAIL_GOAL = '食堂门口的板子。是不是那只蜗牛？'
 const PHOTO_Q = 'D. 的照片去哪了？'
 const PHOTO_GOAL = 'D. 的照片去哪了？在食堂附近找找'
+const CAFE_TABLE_GOAL = '门口露台上还有一张桌子，看看'
+const CAFE_CARD_GOAL = '玻璃门里面好像立着一张卡片，凑近看看'
 function cafeDue() {
   const f = G().flags
   if (f.cafeDone || f.cafeTalk) return [] // cafeTalk: a save from the one-chat version
@@ -37,22 +39,29 @@ async function cafeTalk() {
   const n = ircNodes('2-2b')
   for (const k of cafeDue()) {
     const f = G().flags
+    // order (user 12-14): whichever talk comes first introduces Asha ("我们组的 Asha"); a board talk after
+    // the card was read says the photo was seen inside. Variants are appended blocks: ircNodes 5 board
+    // with the photo already seen (replaces 0 + 2), 6 table and 7 reservation before Asha was named.
+    const named = f.talkBoard || f.talkTable || f.talkCard
     if (k === 'board') {
-      await play([n[0]])
+      if (f.cardRead && n[5]) {
+        await play([n[5]])
+        G().flag('photoFound')
+      } else await play([n[0]])
       // the leftover sticker (补投一票): Dimitri's line for whoever got it, after "tell me"
       const v = miniGame('2-2b', '【小游戏 · 补投一票】').rows.find((r) => r.key.replace(/\W/g, '').toLowerCase() === f.petVote)
       if (v) await play([{ type: 'irc', lines: v.cells[0].map(parseLine) }])
       G().flag('talkBoard')
-      G().note(PHOTO_Q)
+      if (!G().flags.photoFound) G().note(PHOTO_Q)
     } else if (k === 'table') {
-      await play([n[1]])
+      await play([!named && n[6] ? n[6] : n[1]])
       G().flag('talkTable')
-    } else if (k === 'photo' && f.talkBoard) {
+    } else if (k === 'photo' && f.talkBoard && !f.photoFound) {
       await play([n[2]])
       G().flag('photoFound')
       G().set({ notes: G().notes.filter((x) => x !== PHOTO_Q) })
     } else if (k === 'card') {
-      await play([n[3]])
+      await play([!named && n[7] ? n[7] : n[3]])
       G().flag('talkCard')
     }
   }
@@ -132,26 +141,30 @@ export default async function chapter2() {
 
   }
   if (cp(2)) {
-    // 2-2b: Dimitri sent Yao to the board by the cafeteria door. Going straight to the dinosaur is fine too.
+    // 2-2b: Dimitri sent Yao to the board by the cafeteria door. The three spots (board, card behind the
+    // glass, patio table) go in any order, but all three come before the dinosaur (user 12-14: the
+    // objective jumped to the dinosaur with the table not looked at). Whatever is left is pointed at.
     await closeLid()
-    const seenDino = () => usedSince('signatures', 'dino') || usedSince('plaque', 'dino')
-    if (!G().flags.talkBoard && !G().flags.cafeDone && !G().flags.cafeTalk && !seenDino()) {
-      objective(SNAIL_GOAL)
-      const m = setTarget(CAFE.board[0], CAFE.board[2], 'use')
-      await withCafe(waitFor('tick', () => G().flags.talkBoard || near(DINO.x, DINO.z, 12) || seenDino()))
-      clearTarget(m)
-      await closeLid()
-    }
-    // the board asked where D.'s photo went (user 12-13: the objective jumped to the dinosaur before the
-    // photo behind the glass was found): look around the cafe first. Walking on to the yard still ends it.
     const f2 = () => G().flags
-    if (f2().talkBoard && !f2().photoFound && !f2().cafeDone && !seenDino() && !near(DINO.x, DINO.z, 12)) {
-      objective(PHOTO_GOAL)
-      const m = setTarget(CAFE.door[0], CAFE.door[2], 'use')
-      await withCafe(waitFor('tick', () => f2().photoFound || f2().cafeDone || near(DINO.x, DINO.z, 12) || seenDino()))
+    const next = () => {
+      const f = f2()
+      if (f.cafeDone || f.cafeTalk) return null
+      if (!f.boardRead) return 'board'
+      if (!f.cardRead) return 'card'
+      if (!f.tableSeen) return 'table'
+      return null // all three seen: withCafe has told Dimitri (the closing follows the last talk)
+    }
+    for (let k = next(); k; k = next()) {
+      const photoQ = f2().talkBoard && !f2().photoFound
+      objective(k === 'board' ? SNAIL_GOAL : k === 'card' ? (photoQ ? PHOTO_GOAL : CAFE_CARD_GOAL) : CAFE_TABLE_GOAL)
+      const at = k === 'board' ? CAFE.board : k === 'card' ? CAFE.door : CAFE.table
+      const m = setTarget(at[0], at[2], 'use')
+      await withCafe(waitFor('tick', () => next() !== k || (k === 'card' && photoQ !== (f2().talkBoard && !f2().photoFound))))
       clearTarget(m)
       await closeLid()
     }
+    // the last spot's talk (and the closing) may still be due
+    while (cafeDue().length) { await cafeTalk(); await closeLid() }
     // 2-3 the dinosaur
     // looked at the dinosaur already today (user 12-07: went there before the lamp, then was sent
     // back): what's been read counts, and with both read there's no walk back at all
