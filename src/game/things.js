@@ -455,14 +455,8 @@ export function registerThings() {
   // the slide (3-lobby): one way, 2F → lobby. First E reads the sign, later E just goes
   // user 12-14: always 滑下去, and a big target round the gate (the sign alone was hard to hit)
   thing({ id: 'slide', where: 'office', pos: rp('office', -8.3, 0.8, -2.8), size: [1.8, 1.8, 1.4], stand: [ROOMS.office.x - 8.55, ROOMS.office.z - 2.2], lookAt: [ROOMS.office.x - 8.55, 0.4, ROOMS.office.z - 3.6], range: 2.8, prompt: '滑下去',
-    onUse: async () => {
-      if (!G().flags.slideRead) {
-        const narr = examineNarr('3-lobby', '滑梯')
-        await closeUp('slideSign', { lead: narr.slice(0, 1), after: narr.slice(1) })
-        G().flag('slideRead')
-      }
-      await slideDown()
-    } })
+    // user 12-14: no close-up of the sign (it is readable on the wall): E just goes down
+    onUse: () => slideDown() })
 
   // ---- B23 2F: Dimitri's old team (chapter 3) ----
   const o = (x, y, z) => rp('office', x, y, z)
