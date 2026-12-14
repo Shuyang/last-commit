@@ -147,5 +147,5 @@ async function show(a) {
 }
 
 if (!globalThis.__lcAmbient) globalThis.__lcAmbient = setInterval(() => tick(), 250)
-export const ambientDebug = { tick, reset: () => { last = -Infinity; cand = null }, show: (id) => show(ambientList().find((a) => a.id === id)) }
+export const ambientDebug = { tick, reset: () => { last = -Infinity; cand = null }, show: (id) => show(ambientList().find((a) => a.id === id)), list: () => ambientList() }
 globalThis.__lcAmbientDebug = ambientDebug

@@ -123,13 +123,15 @@ export default async function chapter3() {
     // 3-3a six evenings (script 12-14: the book night is gone, the fourth is the night of Asha's dinner): a shot, the chat typed over it, the bot's
     // air report as the first line; smoke 0 → 3.5; APs go yellow on the fourth night
     const n = ircNodes('3-3a')
+    G().flag('supplyOpenKey', '2046-07-17') // 07/17's box opened and left (the dinner night's shot)
     const yellow = (ids) => Object.fromEntries(Object.entries(G().aps).map(([k, v]) => [k, ids.includes(k) ? 'yellow' : v]))
     await montage([
       { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
       { nodes: [n[1]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
       { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
-      // the night of Asha's dinner (07/17): the RV door in the smoke, same camera as the first night
-      { nodes: [n[3]], date: '2046-07-17', clock: '20:40', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'dusk', smoke: 2.5 } },
+      // the night of Asha's dinner (07/17): the RV door in the smoke, that day's supply box open on the step,
+      // the meal in it untouched (flags.supplyOpenKey = 07/17, set below)
+      { nodes: [n[3]], date: '2046-07-17', clock: '20:40', shot: { pos: [-40.0, 1.25, 27.9], look: [-41.1, 0.4, 26.0], drift: [-0.006, 0.003, -0.008] }, patch: { time: 'dusk', smoke: 2.5 } },
       { nodes: [n[4]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south']) } }, // never 'lot': see RV_AP
       { nodes: [n[5]], date: '2046-07-22', clock: '19:20', shot: { pos: [DINO.x - 9, 1.4, DINO.z + 7], look: [DINO.x, 4, DINO.z], drift: [0.1, 0, 0] }, patch: { time: 'dusk', smoke: 3.5 } },
     ], { title: '之后的三个星期' })

@@ -245,7 +245,7 @@ export function registerThings() {
   // and flags.petVote ('d' or a key: the sticker dot); petVoted = the vote was cast or skipped.
   const choose = (question, options) => new Promise((resolve) => G().set({ pick: { question, options, resolve: (k) => { G().set({ pick: null }); resolve(k) } } }))
   const boardCards = () => {
-    // from the board block: '1  "D." · dinosaur (backend) · …  214' then the tagline on the next line
+    // from the board block: '1  "D." · dinosaur (infra) · …  214' then the tagline on the next line
     const rows = block('2-2b', 1).split('\n')
     const out = []
     rows.forEach((l, i) => {
