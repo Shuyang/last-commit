@@ -117,6 +117,9 @@
 <dimitri> it didn't tell anyone. at that hour there was nobody to tell
 <dimitri> next morning none of our six badges worked
 <dimitri> we could get onto the campus. we couldn't get into a building
+<dimitri> Kenji said it was on him. access was his job and he didn't catch it
+<dimitri> I said it was on me. we argued about it outside the door for a while
+<dimitri> after that there wasn't much left to argue about
 <dimitri> we stood outside the cafeteria for a while. the table she'd booked was right there behind the glass
 <dimitri> then a drone came down and left six boxes
 <dimitri> chicken
@@ -224,6 +227,8 @@
 ```
 <dimitri> at handover there was a form. one line said "retain existing power"
 <dimitri> I listed it as historic equipment. so it never lost power
+<dimitri> Kenji always wanted it shut down. every quarterly postmortem he wrote the same line: this machine should not exist
+<dimitri> it never went through review. and I never gave up root
 <dimitri> three years ago the ranger program wanted someone to keep the rangers company, and a chat channel. I signed up and said use this one. the minute the network came back I connected
 <dimitri> I never forgot the password. I just couldn't make myself open that folder
 <dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
