@@ -80,7 +80,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 
 【可交互：玻璃门】
 > Locked. Dark inside. Every chair is upside down on a table.
-> Except one table by the window. Six chairs on the floor, set out properly. One of them has a cushion on it.
+> Except one table by the window. Six chairs on the floor, set out properly.
 > There's a card standing in the middle of the table. Next to it, a photo, its back to the window.
 
 【可交互：凑近玻璃看卡片】
