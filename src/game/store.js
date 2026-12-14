@@ -146,4 +146,7 @@ export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
 export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!s.flags.basementWired))
 // flat and away from a charger: the HUD sends the player back (objective + compass)
 export const needsCharge = (s) => !!s.flat && !plugged(s)
-export const chargeWhere = (s) => (s.flags?.basementWired ? '回 RV 或 B23 地下室充电' : '回 RV 充电')
+// user 12-14: name the ONE right place. The RV can't really charge in heavy smoke, so then it's the
+// basement once it's wired; inside B23 the basement is the near one; otherwise the RV.
+export const chargeSpot = (s) => (s.flags?.basementWired && (s.smoke >= 3 || ['office', 'b23f1', 'basement'].includes(s.where)) ? 'basement' : 'rv')
+export const chargeWhere = (s) => (chargeSpot(s) === 'basement' ? '去 B23 地下室充电' : '回 RV 充电')

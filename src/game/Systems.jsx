@@ -3,6 +3,7 @@ import { chargeWhere, plugged } from './store.js'
 import { G } from './store.js'
 import { emit, player } from './events.js'
 import { APS, ROOMS } from '../world/layout.js'
+import { setLid } from '../ui/GameUI.jsx'
 
 // Ticks the game clock: Wi-Fi signal from where the player stands, battery drain and
 // charge, and a 'tick' event ten times a second that the story awaits on.
@@ -73,16 +74,15 @@ export function Systems() {
     // laptop loses charge in standby too (a day of walking used to end at 100%)
     // user 12-09: charging three times slower again (1%/3 s); ch1's first boot only needs 5%
     if (plugged(s)) drain -= step * ff / 3.0
-    // EN run 12-14: a story chat no longer drains it (61% → 0% just from reading felt like a punishment for reading);
-    // open with nothing playing (terminal, free chat, idle) still does
+    // user 12-14: story chats drain it too, just a little slower overall (open 1%/9 s, standby 1%/36 s)
     else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 9 : 36)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d
-      // user 12-09: it really runs flat. Never while it's open, though: a scene could be waiting on
-      // the chat or the terminal, so it holds at 1% until it's closed, then dies in standby.
+      // user 12-09: it really runs flat; user 12-14: open too (no 1% hold). At 0% it shuts: the lid
+      // closes and a chat in progress waits (irc.online waits for the lid) until it's charged to 5%.
       // ch1 is the tutorial day and boots at 5%: it can't go flat there (it would die on the first walk)
-      const low = s.chapter === 1 ? 3 : s.lid ? 1 : 0
+      const low = s.chapter === 1 ? 3 : 0
       const b = d > 0 ? Math.max(Math.min(s.battery, low), s.battery - d) : Math.min(100, s.battery - d)
       if (b !== s.battery) {
         patch.battery = b
@@ -109,6 +109,7 @@ export function Systems() {
       }
     }
     if (Object.keys(patch).length) s.set(patch)
+    if (patch.flat && s.lid && !s.lidLocked) setLid(false)
     if (patch.toast) setTimeout(() => G().toast === patch.toast && G().set({ toast: null }), 4500)
     emit('tick')
   })

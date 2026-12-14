@@ -571,7 +571,7 @@ const DAYS = { 日: 'Sunday', 一: 'Monday', 二: 'Tuesday', 三: 'Wednesday', �
 
 // strings with numbers or names in them: [regex on the Chinese, English (or a function of the groups)]
 // battery (user 12-09): where to charge, inside the low / flat lines built in Systems.jsx and GameUI
-const CHARGE_EN = { '回 RV 充电': 'head back to the RV to charge it', '回 RV 或 B23 地下室充电': 'charge it in the RV or the B23 basement' }
+const CHARGE_EN = { '回 RV 充电': 'head back to the RV to charge it', '回 RV 或 B23 地下室充电': 'charge it in the RV or the B23 basement', '去 B23 地下室充电': 'charge it in the B23 basement' }
 export const EN_PATTERNS = [
   [/^电量 (\d+)%：记得(.+)$/, (n, w) => `Battery at ${n}%. Time to ${CHARGE_EN[w] || w}`],
   [/^Prismbook 没电了：(.+)$/, (w) => `The Prismbook is flat: ${CHARGE_EN[w] || w}`],

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
+import { chargeSpot, chargeWhere, G, needsCharge, plugged, useGame } from '../game/store.js'
 import { ROOMS } from '../world/layout.js'
 import { CG, cgSrc, artSrc } from '../game/cg.js'
 import { PET_KEYS, PET_SLOTS } from '../world/feTextures.js'
@@ -206,8 +206,15 @@ export function Battery({ v, charging }) {
 // Compass strip at the top: cardinal directions (north = -z, the way you first look
 // into campus), with a marker for where the current objective is.
 // flat Prismbook away from a charger: the mark points home to the RV instead of the story's target
-const CHARGE_AT = { x: ROOMS.rv.x, z: ROOMS.rv.z, where: 'rv', kind: 'go' }
-const aimAt = (s) => (s.prismOn && needsCharge(s) && s.where !== 'rv' ? CHARGE_AT : s.target)
+const CHARGE_AT = {
+  rv: { x: ROOMS.rv.x, z: ROOMS.rv.z, where: 'rv', kind: 'go' },
+  basement: { x: ROOMS.basement.x, z: ROOMS.basement.z, where: 'basement', kind: 'go' },
+}
+const aimAt = (s) => {
+  if (!(s.prismOn && needsCharge(s))) return s.target
+  const at = CHARGE_AT[chargeSpot(s)]
+  return s.where === at.where ? s.target : at
+}
 const DIRS8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 const TICKS = Array.from({ length: 24 }, (_, i) => i * 15)
 const SPAN = 75 // degrees visible either side of centre
