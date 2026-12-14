@@ -65,7 +65,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> does the shell have a white streak on it
 <yaox> yeah. one white streak. hard to miss
 <dimitri> somebody on my team had one. Latency. it went missing one year
-<dimitri> the cafeteria's at the end of the path. the pet contest board by the door should still have its photo. go check
+<dimitri> the cafeteria door is on B22's side facing the square, a little north of the fountain. the pet contest board by the door should still have its photo. go check
 ```
 
 ---
