@@ -431,7 +431,7 @@ export function registerThings() {
   })
   // the shelter night (7/24, ch3 3-5 into ch4 4-1): no going back out into the smoke (user 12-14)
   thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去',
-    onUse: () => (G().date === '2046-07-24' ? popup([SHELTER_STAY]) : enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180)) })
+    onUse: () => (G().date === '2046-07-24' ? popup(examine('3-5', '地下室的门（当晚）').length ? examine('3-5', '地下室的门（当晚）') : [SHELTER_STAY]) : enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180)) })
   // B23's front door: locked in ch1-2; from ch3 its reader is offline and fails open (3-1, 3-lobby).
   // Inside is the ground-floor lobby; the office is up the stair (user 12-14)
   thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: (st) => (st.flags.b23Released ? '进去' : '推门'),
