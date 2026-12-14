@@ -166,7 +166,7 @@ export const EN = {
   "睡前看一眼：/whois dimitri": "One look before bed: /whois dimitri",
   "睡吧。合上 Prismbook（Esc）": "Get some sleep. Close the Prismbook (Esc)",
   "第二章 完": "End of Chapter 2",
-  "第三章 · 山火": "Chapter 3 · Smoke Season",
+  "第三章 · 山火": "Chapter 3 · Smoke",
   "去 B23 二楼，靠窗那一角（B23 正门）": "Go to the window corner on B23's second floor (B23 main entrance)",
   "（推开正门，大堂里一片昏暗。顺着楼梯爬上二楼。）": "(You push the main door open. The lobby is dim. You take the stairs up to the second floor.)",
   "楼梯口横着一个倒下的文件柜，把路堵住了。": "A toppled filing cabinet lies across the top of the stairs, blocking the way.",
