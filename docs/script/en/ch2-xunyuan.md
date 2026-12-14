@@ -196,6 +196,54 @@ one sticker = one vote. no agents.
 <dimitri> then the table's still reserved. go see the dinosaur, the courtyard's right there
 ```
 
+```
+<yaox> it's a match. white streak on the shell
+<dimitri> that's him. Kenji's. he always figured it just left
+<yaox> first place is D. species: dinosaur (infra). who's that
+<dimitri> ...
+<dimitri> me
+<dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
+<yaox> is D. a nickname too?
+<dimitri> ...
+<dimitri> she was the only one who called me that
+<dimitri> nobody does now
+<yaox> your photo's gone from the board. I saw one inside, standing on that reserved table
+<yaox> the back says D sits here. no excuses.
+<yaox> so that was you
+<dimitri> ...
+<dimitri> team lunches, nine times out of ten I said next time
+<dimitri> she said fine, she'd pin me to the chair
+<dimitri> I thought she was joking
+<dimitri> ...
+<dimitri> she really did it
+<yaox> the turtle in last place is also named Dimitri
+<dimitri> that one's real. I'm bad at names
+<dimitri> it'll outlive me
+```
+
+```
+<yaox> six meal boxes stacked on the table out front. same as my supply crate
+<dimitri> my team's. six of us
+<dimitri> the last morning. we ate out here. never got inside
+<yaox> why not
+<dimitri> ...
+<dimitri> the door didn't open
+<dimitri> a drone came down, left six boxes and flew off. chicken, of course
+<dimitri> Asha, on my team, ate mine. she said I wasn't going to get it down anyway
+```
+
+```
+<yaox> the table's reserved for Human Compatibility Engineering, noon, august 29
+<dimitri> my team. we kept things compatible with humans
+<dimitri> by the end the only humans left to be compatible with were us
+<yaox> the sign at the gate says the last workday was the 28th
+<dimitri> when she booked it, it was still the 29th
+<dimitri> never happened
+<yaox> nobody cancelled it?
+<dimitri> Asha booked it. she was on my team
+<dimitri> she never cancelled
+```
+
 ---
 
 ## 2-3 The dinosaur · Old Dan
