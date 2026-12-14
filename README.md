@@ -8,7 +8,7 @@ By the end of the summer Yao finishes the small thing Dimitri left unfinished el
 **Play in your browser:** [English](https://shuyangl.com/last-commit/en/) · [中文](https://shuyangl.com/last-commit/zh/)  
 Desktop keyboard and mouse recommended. Each link opens the game in that language; you can switch on the title screen.
 
-[Why I Made Last Commit](https://shuyangl.com/link/2026/12/13/why-i-made-last-commit.html)
+[Why I Made This Game](https://shuyangl.com/link/2026/12/13/why-i-made-last-commit.html)
 
 ## Chapters
 
