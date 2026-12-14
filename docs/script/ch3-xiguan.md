@@ -26,13 +26,16 @@
 ```
 <dimitri> 你去过 B23 二楼吗
 <yaox> 没有。B23 不是锁着吗
-<dimitri> 正门现在应该推得开了
-<dimitri> 门口那根 AP 修好，门禁也跟着来了电
-<dimitri> 它开门之前要先问目录：这个人是谁
-<dimitri> 目录十一年前就删了。它问不到，就一遍一遍地问
-<dimitri> 问到上限，就当自己坏了。门禁坏了按规定得放行，不能把人关在里面
-<dimitri> 算日子，也该放了
-<yaox> 地下室那扇也会开？
+<dimitri> 现在不锁了。正门的读卡器昨晚掉线了
+<dimitri> 门口那根 AP 修好以后，它一直挂在网上。我这边看得到
+<dimitri> 夜里 3:12，没了
+<dimitri> 门禁掉了线，按规定得放行，不能把人关在里面
+<yaox> 怎么掉的
+<dimitri> 不知道
+<dimitri> 昨晚没风，也没下雨
+<yaox> ……你别吓我
+<dimitri> 十一年了。东西会坏
+<yaox> 地下室那扇也开了？
 <dimitri> 那扇不归它管
 <dimitri> 进门右手边是楼梯。上面倒着个文件柜，推开就行。是空的
 <dimitri> 靠窗那一角是我以前的组
@@ -432,9 +435,11 @@ still here.
 
 【可交互：B23 正门】
 > 门边的读卡器亮着，琥珀色：
-> `DIRECTORY UNREACHABLE · RETRY LIMIT REACHED`
+> `READER OFFLINE · 03:12`
 > `FAIL-SAFE MODE · DOOR RELEASED`
 > 一推，门就开了。
+
+（掉线的原因不交代，之后也不解释。）
 
 【可交互：滑梯】（在二楼，楼板开口边上。第一次按 E 读牌子并坐下去，之后按 E 直接滑下去。）
 > 滑梯入口边上钉着一块牌子：

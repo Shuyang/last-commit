@@ -54,7 +54,7 @@
 | `DON'T BE EXTINCT.` / `Reskilling workshops · Thursdays · B22` | B23 一楼大厅 |
 | `GUEST WI-FI` · password `ask-an-agent-nicely` / `Humans: 2 devices. Agents: please stop joining.` | B23 一楼大厅 |
 | `EXPRESS · 2F → LOBBY` / `Feet first. Close your laptop.`（滑梯入口的牌子；老季一次都没坐过，"总想着下次"，和 2-2b 聚餐"十次有九次说下次"是同一件事） | B23 二楼滑梯口（3-lobby） |
-| `DIRECTORY UNREACHABLE · RETRY LIMIT REACHED` / `FAIL-SAFE MODE · DOOR RELEASED`（目录删了，门禁问不到人是谁，问到上限就放所有人进去） | B23 正门读卡器（3-lobby） |
+| `READER OFFLINE · 03:12` / `FAIL-SAFE MODE · DOOR RELEASED`（7/4 凌晨 3:12 读卡器掉线，老季在网上看到；没风没雨，原因永远不交代，伪悬疑） | B23 正门读卡器（3-lobby） |
 | `YOUR AGENT IS IN A MEETING so you don't have to be.` / `Go outside. This is not optional. (It is optional.)` | B23 二楼 |
 | `Q3 2035 OKRs` · `final quarter` · `stretch goal!` | B23 二楼 |
 | `DAILY STAND-UP` / `Updates are generated. Please look interested.` | B23 二楼 |

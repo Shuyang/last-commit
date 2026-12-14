@@ -14,13 +14,16 @@
 ```
 <dimitri> you been up to the second floor of B23?
 <yaox> no. isn't B23 locked?
-<dimitri> the front door should open now
-<dimitri> once the AP by the entrance came back, the door controller got power too
-<dimitri> before it opens, it asks the directory who you are
-<dimitri> the directory was deleted eleven years ago. it can't get an answer, so it keeps asking
-<dimitri> after enough tries it decides it's broken. a broken door controller has to fail open. can't lock people in
-<dimitri> by my count it's about time
-<yaox> will the basement door open too?
+<dimitri> not anymore. the front door reader dropped off the network last night
+<dimitri> it's been online ever since the AP out front got fixed. I can see it from here
+<dimitri> 3:12 AM, gone
+<dimitri> a door reader that goes offline has to fail open. can't lock people in
+<yaox> how did it drop
+<dimitri> no idea
+<dimitri> no wind last night. no rain either
+<yaox> ...don't do that
+<dimitri> it's eleven years old. things break
+<yaox> did the basement door open too?
 <dimitri> that one isn't on its system
 <dimitri> stairs are on your right as you walk in. there's a filing cabinet lying across them. just shove it. it's empty
 <dimitri> the corner by the windows was my old team
@@ -308,7 +311,7 @@ still here.
 
 【可交互：B23 正门】
 > The reader by the door is lit, amber:
-> `DIRECTORY UNREACHABLE · RETRY LIMIT REACHED`
+> `READER OFFLINE · 03:12`
 > `FAIL-SAFE MODE · DOOR RELEASED`
 > One push and the door swings open.
 
