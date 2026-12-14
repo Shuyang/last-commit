@@ -371,7 +371,7 @@ THE 502s · 2019
 ### 5-14b The basement: names and scroll.js
 
 ```
-# TODO: me  —A
+# TODO: me  —Asha
 ```
 
 > [A] Write a line
@@ -380,7 +380,7 @@ THE 502s · 2019
 
 **[A]**
 ```
--# TODO: me  —A
+-# TODO: me  —Asha
 +# Asha's already up there. she always was
 ```
 
@@ -391,7 +391,7 @@ THE 502s · 2019
 
 **[C]**
 ```
--# TODO: me  —A
+-# TODO: me  —Asha
 ```
 
 **（回到主线）**
@@ -597,14 +597,14 @@ a7c04d6 today
 ## 5-17 East leg: fixing the screen
 
 ```
-DON'T UNPLUG —A
+DON'T UNPLUG —Asha
 ```
 
 【可交互：插头】
 
 ```
 <yaox> there's a note on the plug
-<yaox> DON'T UNPLUG —A
+<yaox> DON'T UNPLUG —Asha
 <dimitri> ...
 <dimitri> she stuck those everywhere
 <dimitri> there was one on the coffee machine too. that one said PLEASE UNPLUG

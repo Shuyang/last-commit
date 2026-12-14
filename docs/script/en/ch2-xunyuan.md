@@ -95,7 +95,7 @@ no chicken. please.
 ```
 
 > The sign at the south gate says the last workday was August 28.
-> You can only see the back of the photo next to it. Pinholes in all four corners. On the back: `D sits here. no excuses. —A`
+> You can only see the back of the photo next to it. Pinholes in all four corners. On the back: `D sits here. no excuses. —Asha`
 
 【可交互：门边的公告栏】
 

@@ -191,7 +191,7 @@ No agents. We write this one ourselves.
 ```
 $ cat ../.xscreensaver
 # screensaver for gw-credits-01
-# if anyone ever walks into this room, at least let them know it's not dead. —A
+# if anyone ever walks into this room, at least let them know it's not dead. —Asha
 text: still here.
 ```
 
@@ -226,9 +226,9 @@ Asha Raman               asha       2016
 ...
 # TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find
 #       badge wall, signatures, mugs, lockers. people leave their names behind
-#       -- A, 08/28 22:10
+#       -- Asha, 08/28 22:10
 
-# TODO: me  —A
+# TODO: me  —Asha
 ```
 
 【可交互：笔记本自动比对】
@@ -307,7 +307,7 @@ $ cat scroll.js
 ```js
 // scroll.js — end credits
 // written for a screen nobody will watch. so, no need to care about performance.
-// (first time in my life writing code that doesn't have to be fast. feels great.) —A
+// (first time in my life writing code that doesn't have to be fast. feels great.) —Asha
 
 const SPEED = 0.2  // px per frame. I know it's slow. it's supposed to be.
 
@@ -525,9 +525,9 @@ $ cat campus-watch.log
 | --- | --- | --- |
 | 植物导览牌 → 紫薇 | 第一章喷泉、导览牌 | — |
 | Asha 的 commit `add yiming. three days counts` | 第三章 Yiming | 第五章许遥引用："她 commit 里写了，三天也算" |
-| `—A` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
+| `—Asha` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
 | `-Dimitri Volkov` | 第二章"我的名字在最底下" | 第五章是否加回；名单里 `Dimitri Volkov` 那一行 |
-| `# TODO: me —A` | — | 第五章那一行怎么办 |
+| `# TODO: me —Asha` | — | 第五章那一行怎么办 |
 | scroll.js 的"明天再想" | — | 第五章：明天不是老季一个人说的 |
 | 日志里的"明天见"和 `* asha has quit (好吧。明天见)` | 第一章起老季的口头禅 | 第五章"待会儿见"；告别时两个人互道"明天见"；`today` |
 | 沉默时 AP 自己变绿（只有画面，不出字） | 第三章"等一等就好了" | 第五章老季"那件事等了十一年，没有好" |

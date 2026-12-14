@@ -108,7 +108,7 @@ No agents. We write this one ourselves.
 ```
 $ cat ../.xscreensaver
 # screensaver for gw-credits-01
-# if anyone ever walks into this room, at least let them know it's not dead. —A
+# if anyone ever walks into this room, at least let them know it's not dead. —Asha
 text: still here.
 ```
 
@@ -141,9 +141,9 @@ Asha Raman               asha       2016
 ...
 # TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find
 #       badge wall, signatures, mugs, lockers. people leave their names behind
-#       -- A, 08/28 22:10
+#       -- Asha, 08/28 22:10
 
-# TODO: me  —A
+# TODO: me  —Asha
 ```
 
 【可交互：笔记本自动比对】
@@ -212,7 +212,7 @@ $ cat scroll.js
 ```js
 // scroll.js — end credits
 // written for a screen nobody will watch. so, no need to care about performance.
-// (first time in my life writing code that doesn't have to be fast. feels great.) —A
+// (first time in my life writing code that doesn't have to be fast. feels great.) —Asha
 
 const SPEED = 0.2  // px per frame. I know it's slow. it's supposed to be.
 

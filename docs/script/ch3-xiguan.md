@@ -49,7 +49,7 @@ Dimitri，57 岁生日快乐！
 — 生日快乐。下次冰淇淋你请。Kenji
 — 愿你的 server 永不打架！Olu
 — 生日快乐！（我昨天才入职，还不认识你）Yiming Chen
-— 生日快乐，你这只恐龙。—A
+— 生日快乐，你这只恐龙。—Asha
 ```
 
 <!-- EN:
@@ -59,10 +59,10 @@ Happy 57th, Dimitri!
 — Happy birthday. Ice cream's on you next time. Kenji
 — May your servers never fight! Olu
 — Happy birthday! (I started yesterday, I don't know you yet) Yiming Chen
-— Happy birthday, you dinosaur. —A
+— Happy birthday, you dinosaur. —Asha
 -->
 
-【名字收集】这里不出"得到名字"的提示：Lan、Kenji、Olu、Yiming 第二章已经从恐龙台座和值班表上记过，重复的只记一次（`Lan` 和台座上的"沈岚"此时还没对上；`—A` 不算名字）。
+【名字收集】这里不出"得到名字"的提示：Lan、Kenji、Olu、Yiming 第二章已经从恐龙台座和值班表上记过，重复的只记一次（`Lan` 和台座上的"沈岚"此时还没对上；`—Asha` 不算名字）。
 
 3. **合影**（贴在隔板上）：六个人站在恐龙老丹前面，老丹戴着派对帽。照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。
 4. **五张桌子**：每张桌子上有一样"这个人"的东西（见 3-2a）。
@@ -97,7 +97,7 @@ Camila Silva             csilva     2016
 
 > "Credits"。电影最后滚的那种？
 
-（玩家此时第一次读到全名 **Asha Raman**（第二章食堂门口的板子上只写了 `Asha R.`），生日卡上的 `—A` 可以对上。这一页上她和 Kenji 挨着，前后都是不认识的人。）
+（玩家此时第一次读到全名 **Asha Raman**（第二章食堂门口的板子上只写了 `Asha R.`），生日卡上的 `—Asha` 可以对上。这一页上她和 Kenji 挨着，前后都是不认识的人。）
 
 【转场】看完打印机，不用走回 RV：淡出，标题卡 `那天晚上`，直接切到 RV 里（约 20:10）。
 
@@ -211,7 +211,7 @@ Camila Silva             csilva     2016
 <yaox> 写着 Credits，是一串名字
 <dimitri> ……
 <yaox> 里面有 Asha Raman
-<yaox> 生日卡上那个 A 是她吗
+<yaox> 生日卡上签名的那个 Asha 就是她吧
 <dimitri> 是
 <dimitri> 她做前端
 <yaox> 她现在呢
@@ -432,7 +432,7 @@ still here.
 | 埋点 | 在哪 | 之后 |
 | --- | --- | --- |
 | 白板上的 `credits` 和恐龙 | 3-1 | 第四章 `~/credits` |
-| 生日卡"你这只恐龙。—A" | 3-1 | 第五章 Asha 叫老季"恐龙" |
+| 生日卡"你这只恐龙。—Asha" | 3-1 | 第五章 Asha 叫老季"恐龙" |
 | Yiming：三天的同事 | 3-2 | 第五章许遥："三天也算"；名单里 Yiming 那一行 |
 | 山羊、鼓槌、游泳教材 | 3-2a | 第五章名单里 Lan、Kenji、Olu 那几行 |
 | "最后是保洁的 Julian 把我带过去的" | 3-3a 晚上 1 | 第五章 Julian Morales |

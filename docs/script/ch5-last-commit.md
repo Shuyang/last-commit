@@ -443,7 +443,7 @@ THE 502s · 2019
 【场景】`vim humans.txt`，选「插入笔记本里的名字」，一次全部插进去：有年份的按年份插到那一年的人中间，没有年份的排在 Yiming 后面。屏幕下方一行字：`许遥一个一个敲进去，对了三遍。`（终端右上角的时钟从 13:10 跳到 18:05。地下室里看不到天。）光标停在文件末尾：
 
 ```
-# TODO: me  —A
+# TODO: me  —Asha
 ```
 
 【选择 1】这一行怎么办？
@@ -456,7 +456,7 @@ THE 502s · 2019
 
 **[A]**
 ```
--# TODO: me  —A
+-# TODO: me  —Asha
 +# Asha's already up there. she always was
 ```
 
@@ -467,7 +467,7 @@ THE 502s · 2019
 
 **[C]**
 ```
--# TODO: me  —A
+-# TODO: me  —Asha
 ```
 
 **（回到主线）**
@@ -733,7 +733,7 @@ a7c04d6 today
 2. **电缆**：立柱脚下的地砖上盘着一圈粗电缆，插头拔出来了。插头上贴着一张便利贴，字迹被晒得发白：
 
 ```
-DON'T UNPLUG —A
+DON'T UNPLUG —Asha
 ```
 
 （关园那天拆东西的人大概没看见，或者看见了也没办法。）
@@ -744,7 +744,7 @@ DON'T UNPLUG —A
 
 ```
 <yaox> 插头上贴着一张条子
-<yaox> DON'T UNPLUG —A
+<yaox> DON'T UNPLUG —Asha
 <dimitri> ……
 <dimitri> 她到处贴
 <dimitri> 咖啡机上也有一张。那张写的是 PLEASE UNPLUG
@@ -912,5 +912,5 @@ still here.
 | "待会儿见" → "明天见" | 第一章起的口头禅；第四章日志 `* asha has quit (好吧。明天见)`；5-13；5-18 告别 |
 | `a7c04d6 <message>` | 5-15；第四章 `wip: finish tomorrow` |
 | 屏上映出的天 | 第一章 1-7 |
-| `DON'T UNPLUG —A` | 第四章 README（"放在 Geek Square 那块大屏上"） |
+| `DON'T UNPLUG —Asha` | 第四章 README（"放在 Geek Square 那块大屏上"） |
 | `still here.` | 第三章屏保，第四章 .xscreensaver |

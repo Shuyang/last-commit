@@ -26,7 +26,7 @@ Happy 57th, Dimitri!
 — Happy birthday. Ice cream's on you next time. Kenji
 — May your servers never fight! Olu
 — Happy birthday! (I started yesterday, I don't know you yet) Yiming Chen
-— Happy birthday, you dinosaur. —A
+— Happy birthday, you dinosaur. —Asha
 ```
 
 ```
@@ -145,7 +145,7 @@ Camila Silva             csilva     2016
 <yaox> it says Credits. it's a list of names
 <dimitri> ...
 <yaox> Asha Raman is on it
-<yaox> is she the A on the birthday card
+<yaox> the Asha who signed the birthday card. that's her?
 <dimitri> yes
 <dimitri> she did frontend
 <yaox> where is she now
