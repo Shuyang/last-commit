@@ -187,7 +187,9 @@ export function objective(text) {
 }
 
 export function hint(text) {
-  G().set({ hints: [...G().hints.slice(-4), text] })
+  // a hint belongs to the Prismbook state it was given in (user 12-14: "合上 Prismbook" stayed on screen
+  // after it was closed): Guide only shows it while the lid is still that way
+  G().set({ hints: [...G().hints.slice(-4), text], hintLid: !!G().lid })
 }
 
 // A close-up of a thing: its in-world art big, a narration line above (lead) and below (lines).

@@ -307,6 +307,7 @@ export default async function chapter6() {
       G().set({ lidCue: 'close' })
       const t2 = Date.now()
       while (G().lid && Date.now() - t2 < 20000) await waitFor('tick')
+      G().set({ lidCue: null })
     }
     // cinema: no HUD at all while the names roll (Shuyang 12-06: an Esc hint sat on screen the
     // whole time). Say once that there's nothing to do, as a caption, then nothing.

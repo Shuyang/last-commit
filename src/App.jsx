@@ -122,7 +122,7 @@ export default function App() {
           <Systems />
           {IS_TOUCH && <FrameCap fps={30} />}
         </Suspense>
-        <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => G().set({ locked: true, afterLid: false, paused: false })} onUnlock={onUnlock} />
+        <PointerLockControls minPolarAngle={0.35} maxPolarAngle={Math.PI - 0.35} selector="#no-auto-lock" onLock={() => { if (G().lid) return void document.exitPointerLock?.(); G().set({ locked: true, afterLid: false, paused: false }) }} onUnlock={onUnlock} />
       </Canvas>
       <UiScale>
         <GameUI />

@@ -77,7 +77,8 @@ function useKeys() {
       // the Prismbook was closed with Esc, and Esc never counts as a user gesture, so the mouse
       // couldn't be locked again then. Any other key does count: lock it now, no click needed
       // (Shuyang 12-07: "合上 prismbook 之后经常会出现点击继续")
-      if (!s.lid && !s.locked && !s.paused && e.code !== 'Escape' && !s.popup) lockPointer()
+      // (not for B: it opens the Prismbook, and a lock granted after the lid opened kept the mouse captured)
+      if (!s.lid && !s.locked && !s.paused && e.code !== 'Escape' && e.code !== 'KeyB' && !s.popup) lockPointer()
       // B opens the Prismbook, Esc closes it. Esc during play releases the mouse
       // (the browser does that) and shows the pause / quit menu.
       if (e.code === 'Tab') {
@@ -107,6 +108,16 @@ function useKeys() {
       }
       if (s.lid) {
         if (e.code === 'Escape' && !e.repeat) setLid(false)
+        // Enter with the chat / terminal input not focused (user 12-14: after Esc and B mid-chat Enter
+        // did nothing): focus it and send, as if it had been focused all along
+        else if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !/^(INPUT|TEXTAREA|BUTTON)$/.test(document.activeElement?.tagName || '')) {
+          const inp = document.querySelector('.irc-form input, .term-form input')
+          if (inp) {
+            e.preventDefault()
+            inp.focus()
+            inp.form?.requestSubmit?.()
+          }
+        }
         return
       }
       if (e.code === 'KeyB') {
@@ -363,6 +374,7 @@ function Guide() {
   const last = hints[hints.length - 1]
   useEffect(() => {
     if (!last) return
+    if (G().hintLid !== undefined && G().hintLid !== !!G().lid) return setShown(null) // given with the lid the other way
     setShown(last)
     const id = setTimeout(() => setShown(null), 6000)
     return () => clearTimeout(id)
@@ -385,7 +397,9 @@ function Guide() {
   if (cue && lid !== (cue === 'close' || cue === 'signal' || cue === 'tab' || cue === 'termtab')) cue = null
   const cueText = cue && { msg: t('cueMsg'), open: t('cueOpen'), close: t('cueClose'), signal: t('cueSignal'), tab: t('cueTab'), termtab: t('cueTerm') }[cue]
   const same = (a, b) => a && b && a.replace(/[。.\s]/g, '') === b.replace(/[。.\s]/g, '')
-  const tip = shown && !same(shown, o) ? shown : null
+  // "合上 Prismbook…" never stays up once it is closed, whoever set it and when
+  const stale = shown && !lid && /合上 ?Prismbook/.test(shown)
+  const tip = shown && !stale && !same(shown, o) ? shown : null
   if (lid) {
     const text = cueText || toast || tip || o
     if (!text || busy) return null
