@@ -329,7 +329,7 @@ const ART = {
     const red = '#b8432f'
     const green = '#3f7a4a'
     // the pipeline
-    const boxes = [[90, 210, 220, 96, 'directory'], [450, 190, 250, 130, 'credits'], [850, 210, 260, 96, 'B21 screen']]
+    const boxes = [[90, 210, 220, 96, 'directory'], [450, 190, 250, 130, 'credits'], [850, 210, 260, 96, 'big screen']]
     for (const [x, y, w, h, label] of boxes) {
       markerBox(g, x, y, w, h, blue, 10, rnd)
       text(g, label, x + w / 2, y + h / 2 + 14, { font: MARKER, size: label === 'credits' ? 60 : 46, color: blue, align: 'center', weight: '700' })

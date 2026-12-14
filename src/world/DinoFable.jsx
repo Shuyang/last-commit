@@ -418,13 +418,14 @@ function PartyHat() {
   const hat = useMemo(() => stripesTexture(), [])
   return (
     <group>
-      <group position={[-0.2, 0.62, 0.03]} rotation={[0.22, 0, 0.28]}>
+      <group position={[-0.2, 0.74, 0.03]} rotation={[0.22, 0, 0.28]}>
         <mesh castShadow>
-          <coneGeometry args={[0.25, 0.62, 14, 1, true]} />
-          <meshStandardMaterial map={hat} side={THREE.DoubleSide} roughness={0.8} />
+          {/* a size up and lit a little from within (12-14 playtest: from the ground it could not be told from the skull) */}
+          <coneGeometry args={[0.36, 0.92, 14, 1, true]} />
+          <meshStandardMaterial map={hat} emissiveMap={hat} emissive="#ffffff" emissiveIntensity={0.28} side={THREE.DoubleSide} roughness={0.8} />
         </mesh>
-        <mesh position={[0, 0.33, 0]} castShadow>
-          <icosahedronGeometry args={[0.07, 0]} />
+        <mesh position={[0, 0.49, 0]} castShadow>
+          <icosahedronGeometry args={[0.1, 0]} />
           <meshStandardMaterial color="#e6d9b8" roughness={1} flatShading />
         </mesh>
       </group>
