@@ -177,7 +177,7 @@ export default async function chapter5() {
     // down to the fox, and close in a little (narrower fov)
     G().set({ zoom: 46, face: { at: [fx, heightAt(fx, fz) + 0.35, fz], dur: 2.2, n: Math.random() } })
     await sleep(2400)
-    await caption('台阶下面的步道上，坐着一只狐狸。它也在看你。', 4000) // the script's wording (5-12)
+    await caption('台阶下面，坐着一只狐狸。它也在看你。', 4000) // the script's wording (5-12)
     G().set({ zoom: null, frozen: false })
     objective('')
   }

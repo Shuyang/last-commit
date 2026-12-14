@@ -252,7 +252,7 @@ export const EN = {
   "抬头": "Look up",
   "星星。很多。": "Stars. Lots of them.",
   "烟散了以后，这是第一次看见。": "The first you've seen since the smoke cleared.",
-  "台阶下面的步道上，坐着一只狐狸。它也在看你。": "On the walk below the steps sits a fox. It's watching you too.",
+  "台阶下面，坐着一只狐狸。它也在看你。": "A few steps down, a fox is sitting. It's watching you too.",
   "（他没再打字。你可以说点什么，也可以就这么等着。）": "(He's stopped typing. You can say something, or just wait.)",
   "嗯": "mm",
   "楼梯间：值班表旁边那张": "Stairwell: the sheet next to the roster",
