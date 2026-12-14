@@ -140,10 +140,14 @@ kbd {
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
 
 .status { position: fixed; right: 20px; top: 16px; display: flex; gap: 12px; align-items: center; font-size: 13px; text-shadow: 0 1px 3px #000; pointer-events: none; }
-.bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 15px; }
-.bars i { width: 4px; background: rgba(255,255,255,0.25); }
-.bars i.on { background: #f4ecd8; }
-.bars.none i { background: rgba(255,120,100,0.35); }
+.wifi { display: inline-block; vertical-align: -3px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)); }
+.wifi path { fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 2.4; stroke-linecap: round; }
+.wifi circle { fill: rgba(255,255,255,0.25); }
+.wifi path.on { stroke: #f4ecd8; }
+.wifi circle.on { fill: #f4ecd8; }
+.wifi.none path, .wifi.none circle { stroke: rgba(255,120,100,0.35); fill: none; }
+.wifi.none circle { fill: rgba(255,120,100,0.35); }
+.wifi path.x { stroke: #ff8a70; stroke-width: 2; }
 .batt { display: inline-flex; gap: 5px; align-items: center; }
 .batt .cell { display: inline-block; width: 24px; height: 11px; border: 1px solid currentColor; padding: 1px; }
 .batt .cell span { display: block; height: 100%; background: currentColor; }

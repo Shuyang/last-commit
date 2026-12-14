@@ -170,13 +170,17 @@ function useKeys() {
   }, [])
 }
 
+// Wi-Fi strength (user 12-13: a fan of arcs, not phone bars): the dot is 1 bar, each arc one more
 function Bars({ n }) {
+  const on = (i) => (i <= n ? 'on' : '')
   return (
-    <span className={`bars ${n ? '' : 'none'}`}>
-      {[1, 2, 3, 4].map((i) => (
-        <i key={i} className={i <= n ? 'on' : ''} style={{ height: 3 + i * 3 }} />
-      ))}
-    </span>
+    <svg className={`wifi ${n ? '' : 'none'}`} viewBox="0 0 24 18" width="22" height="16" aria-label={`Wi-Fi ${n}/4`}>
+      <path className={on(4)} d="M1.5 6.2 A15 15 0 0 1 22.5 6.2" />
+      <path className={on(3)} d="M5 9.6 A10 10 0 0 1 19 9.6" />
+      <path className={on(2)} d="M8.5 13 A5 5 0 0 1 15.5 13" />
+      <circle className={on(1)} cx="12" cy="16" r="1.7" />
+      {!n && <path className="x" d="M17 12.5 L22 17.5 M22 12.5 L17 17.5" />}
+    </svg>
   )
 }
 
@@ -271,7 +275,7 @@ function Status() {
   if (!s.hasPrism || s.lid) return null
   return (
     <div className="status">
-      <span className="wifi-label">Wi-Fi</span> <Bars n={s.signal} /> {s.prismOn && <Battery v={s.battery} charging={plugged(s)} />}
+      <Bars n={s.signal} /> {s.prismOn && <Battery v={s.battery} charging={plugged(s)} />}
     </div>
   )
 }
