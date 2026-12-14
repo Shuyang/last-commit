@@ -354,7 +354,7 @@ THE 502s · 2019
 <dimitri> got them all?
 <yaox> got them all
 <dimitri> eat first. what's in the supply box today
-<yaox> chicken
+<yaox> chicken Caesar salad
 <dimitri> mm. just asking
 ```
 

@@ -304,17 +304,31 @@ users: ranger-bot, dimitri (away)
 ```
 
 【可交互：打开补给箱】
-> Chicken, still warm. A bottle of water. An apple.
-> Printed inside the lid: `Meal 1 of 1 · Chicken`
+> Teriyaki chicken over rice, still warm. A bottle of water. An apple.
+> Printed inside the lid: `Meal 1 of 1 · Teriyaki Chicken`
 
 【可交互：打开补给箱（之后每天）】
-> Chicken. A bottle of water. An apple.
+> {菜}. A bottle of water. {水果}.
+> Printed inside the lid: `Meal 1 of 1 · {盒盖}`
 
 【可交互：打开补给箱（有烟的日子）】
-> Chicken. A bottle of water. And a box of N95 masks.
+> {菜}. A bottle of water. And a box of N95 masks.
 
 【可交互：看补给箱（无人机停飞的日子）】
 > Empty. The smoke's too thick; the supply drones aren't flying.
+
+【每天的菜单】
+
+| 菜 | 水果 | 盒盖 |
+| --- | --- | --- |
+| `Chicken Caesar salad` | An orange | Chicken Caesar Salad |
+| `Chicken curry over rice` | A bunch of grapes | Chicken Curry Rice |
+| `A chicken sandwich` | A banana | Chicken Sandwich |
+| `Chicken noodle soup` | A pear | Chicken Noodle Soup |
+| `Lemon chicken` | A tub of blueberries | Lemon Chicken |
+| `A chicken burrito` | An apple | Chicken Burrito |
+| `Kung pao chicken` | Two peaches | Kung Pao Chicken |
+| `Fried chicken` | A wedge of watermelon | Fried Chicken |
 
 ## 1-10 Night
 

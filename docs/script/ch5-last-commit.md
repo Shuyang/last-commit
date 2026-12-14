@@ -418,7 +418,7 @@ THE 502s · 2019
 <dimitri> 齐了？
 <yaox> 齐了
 <dimitri> 先吃饭。今天补给箱是什么
-<yaox> 鸡肉
+<yaox> 鸡肉凯撒沙拉
 <dimitri> 嗯。我就是问问
 ```
 

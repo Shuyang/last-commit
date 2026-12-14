@@ -337,9 +337,12 @@ Tom "Tommy" Brandt
 <dimitri> what'd you have for lunch
 <yaox> supply box
 <dimitri> what was it today
-<yaox> chicken
+<yaox> kung pao chicken
 <dimitri> and yesterday
-<yaox> chicken
+<yaox> chicken burrito
+<dimitri> day before?
+<yaox> lemon chicken
+<dimitri> the dish changes every day. the bird never does
 <dimitri> any good?
 <yaox> it was just right
 <dimitri> they get everything just right

@@ -445,9 +445,12 @@ Tom "Tommy" Brandt
 <dimitri> 午饭吃什么了
 <yaox> 补给箱
 <dimitri> 今天是什么
-<yaox> 鸡肉
+<yaox> 宫保鸡丁
 <dimitri> 昨天呢
-<yaox> 鸡肉
+<yaox> 鸡肉 burrito
+<dimitri> 前天呢
+<yaox> 柠檬鸡
+<dimitri> 菜天天换。鸡不换
 <dimitri> 好吃吗
 <yaox> 刚好
 <dimitri> 它们什么都做得刚好
@@ -648,7 +651,7 @@ primary: oncall-agent · humans paged only if it gives up
 | "别变成恐龙" | 2-3 | 第五章老季："Asha 说我是恐龙" |
 | 值班表 Dimitri V. / Asha R. | 2-7 | 第三章生日卡、第四章 README |
 | 签名要请大家吃冰淇淋 | 2-3 | 第五章名单里老季对 Kenji 和许遥那两行说的话 |
-| 补给箱永远是鸡肉 | 2-5a | 第五章中午；告别时"明天午饭吃什么" |
+| 补给箱天天换菜，永远是鸡 | 2-5a | 第五章中午；告别时"明天午饭吃什么" |
 | "同一片天"；七楼、窗户朝西、浇花 | 2-4、2-5a | 第五章告别："花还没浇。西晒，得等天黑" |
 | `/whois` 内网地址 | 2-9 | 第三章老季承认"我说谎了"的伏笔 |
 | "我看到了" | 2-2 | 同上 |
