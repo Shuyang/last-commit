@@ -52,7 +52,15 @@ I just like fixing old things.
 
 【场景】接 1-0 的空镜。镜头落到地面，玩家获得控制。许遥站在南门外的路上，是走过来的：没有车，路上也没有别人。只有风和虫鸣。
 
-南门的闸机全部抬起，没有电。门卫亭的窗玻璃上贴着一张褪色的 A4 纸：`VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.`
+南门的闸机全部抬起，没有电。路边立着一块棕色的木牌，公园里那种。门卫亭的窗玻璃上贴着一张褪色的 A4 纸：`VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.`
+
+【可交互：看遗址牌】
+> 一块棕色的木牌，立在路边，公园里那种。
+> LOGOOG BAYSIDE CAMPUS · HISTORIC SITE · A-0291
+> Built 1994–2004 · last workday August 28, 2035.
+> Preserved as its people left it. Please do the same.
+
+（可看可不看。第二章订位卡“比南门牌子晚一天”靠的是这上面的日期。）
 
 【场景】沿南侧步道往北走。路两边的草被修剪得很整齐，但只修到路边一米，再往外就疯长。（AI 维护的边界感，不解释。）
 
@@ -224,7 +232,7 @@ users: ranger-bot, dimitri (away)
 
 （这是全游戏 AI 的样子：有礼貌，有边界，什么都帮不上。）
 
-【教学提示】`合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。`
+【教学提示】`合上 Prismbook，去完成清单。Prismbook 合着的时候收得到消息，回不了话。`
 
 【老季的第一句】bot 的清单出完几秒钟后（玩家还开着 Prismbook），成员列表里那个灰色的名字亮了：
 
@@ -411,7 +419,7 @@ users: ranger-bot, dimitri (away)
 
 ## 1-9 傍晚
 
-【场景】黄昏，太阳落到 B25 后面，天还亮着一层蓝。路灯不亮。远处停车场那辆 RV 的窗户里，Prismbook 侧面的充电灯是橙色的。
+【场景】黄昏，太阳落到 B25 后面，天还亮着一层蓝。路灯不亮。远处停车场那辆 RV 只剩一个轮廓，门口那盏太阳能小灯刚亮。
 
 【教学提示】`回 RV 休息`。弹出两个选项：「直接回去」（淡出，切到 RV 门外的步道上，接 1-9a）/「自己走回去」（沿太阳能小灯走，约 1 分钟；下面 Wi-Fi 边缘的可选对话只在这条路上触发）。默认高亮「直接回去」。两条路都会看到 1-9a 的补给无人机。
 
@@ -435,7 +443,7 @@ users: ranger-bot, dimitri (away)
 
 （这是玩家第一次看见"外面那个世界"：准时，安静，什么都做得刚好，放下就走，不在遗址里停留。补给箱从此每天上午落在 RV 门口（第一天这一箱是傍晚到的，之后都是上午十点半前后）：第二章 2-5a 许遥把箱子拿到喷泉池沿上吃，第三章箱子里多了口罩，烟最大的那几天无人机停飞。没有饥饿系统，开箱只是每天的一个小仪式。）
 
-无人机升起来的时候，口袋里的 Prismbook 响了一声（合着也收得到，是 ranger-bot 的通知，屏幕下方显示第一行）：
+无人机升起来的时候，包里的 Prismbook 响了一声（合着也收得到，是 ranger-bot 的通知，屏幕下方显示第一行）：
 
 ```
 <ranger-bot> 您的补给已送达：RV 门口。

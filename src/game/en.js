@@ -62,7 +62,7 @@ export const EN = {
   "B21：确认正门是否关闭": "B21: check the main door is shut",
   "回到本频道打卡": "Check in on this channel",
   "门卫亭的便签": "Note from the guard booth",
-  "可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。": "You can type in the input box. Close the Prismbook and work through the checklist. While it's closed, you're offline.",
+  "可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候收得到消息，回不了话。": "You can type in the input box. Close the Prismbook and work through the checklist. While it's closed, messages still reach you, but you can't reply.",
   "合上 Prismbook（Esc），去完成清单": "Close the Prismbook (Esc) and do the checklist",
   "检查广场喷泉": "Check the fountain in the square",
   "检查 B21 正门": "Check B21's main door",

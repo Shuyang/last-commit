@@ -144,14 +144,14 @@
 | 会议室 | `Works On My Machine` / `Seats 6 humans or ∞ agents` / `BOOKED · sync-agent-41 · recurring · forever` |
 | 走廊上的会议室门牌 | 办公室后墙外的走廊上三间会议室：`HALTING PROBLEM`（B23-2-01，`Next: never (probably)`）、`REPLY ALL`（B23-2-02，seats 8，`Booked by 412 people`）、`404 · ROOM NOT FOUND`（B23-2-03，`You are here anyway`）；每块都写着 `AVAILABLE since 08/28/2035` / `Tap to book. Humans welcome.` |
 | 茶水间 | `MICROKITCHEN HOUSE RULES` · `— Facilities (an agent)`；食堂菜单 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉）；Camille 的马克杯 |
-| 白板 | 架构图中间一个方块写着 `credits`，旁边画了一只恐龙；`3 DAYS TO SHUTDOWN`（下面看得出改过的 12、7、5）；`humans 40 → 22 → 11 → 5 → 6 ☺`（最后的 6 是 Yiming 来那天加的），`agents 4,000+`；三种笔迹：`tabs.` / `spaces.` / `the agents don't care. — the agents` |
+| 白板 | 架构图中间一个方块写着 `credits`，旁边画了一只恐龙；`1 DAY TO SHUTDOWN`（下面看得出改过的 12、7、5、3、2；停在 1，没人来得及改成 0）；`humans 40 → 22 → 11 → 5 → 6 ☺`（最后的 6 是 Yiming 来那天加的），`agents 4,000+`；三种笔迹：`tabs.` / `spaces.` / `the agents don't care. — the agents` |
 | 六张桌子 | 草帽、鼓槌、游泳教材、坏键盘和生日卡、没撕塑封的工牌、一张收干净的桌子（见"人"）。隔板上的合影：六个人站在戴着派对帽的老丹前面，脸晒得看不清，只看得出谁高谁矮 |
 | The Martian | 老季桌上坏键盘旁边的一本平装小说，Asha 送的，书脊没有折痕，书签在第 12 页，扉页 `D — he fixes everything himself. you'll like him. —Asha`。只能看，老季整个第三章不提。第五章说出火星以后他自己提起："结局是后来查的。他回来了。她买的是单程" |
 | 打印机 | 卡着半张 `Credits — draft v3 · page 17`，Asha 和 Kenji 挨着；贴纸 `PAPER JAM? call Dmitry. no, the other one.` |
 | Human Voices | 老季的组最后上线的产品：`Human Voices — Search for perspective from humans.`，搜索结果里专门找"真人说过的话"，2035 年 6 月 12 日上线，两个半月后园区关门；老季叫它"一个没人用的东西"。上线海报 `NEW IN LOGOOG SEARCH`，示例搜索 `is it worth learning to cook`，结果 `Mei T. · forum post · 2029 · 14 humans found this useful`，`built by 5 humans and 4,000 agents (the agents had notes)`，右下角 `poster by Kalani Akana`。白板上的 roadmap：`who asks: agents 99.7%`；`who answers: us, mostly`；`need more humans first`；`DO NOT ERASE`。老季打印的 dashboard `new human posts per day`，旁边手写 `they're asking about us. nobody's answering. —D`。T 恤和贴纸 `LAUNCH CREW '35 · I asked a human`；`ASK A HUMAN` |
 | 蛋糕盒 | Olu 桌上系着棉线的蛋糕店纸盒 `CONGRATS ON LAUNCH! Human Voices 1.0`，有自己的 E：盒子是空的，纸盘上剩一点碎屑 |
 | 书脊上的书名 | 两个书架共 72 个，全是英文，清单在 `src/world/OfficePropsFable.jsx` 的 `OFFICE_TITLES`。例：`The Mythical Agent-Month`、`Designing Data-Intensive Apologies`、`Working Effectively with Legacy Humans`、`SRE for the Last Six Humans`、`Compilers: The Dragon Was Laid Off`、`YAML: A Tragedy in Two Spaces`、`Moon OS 9 Administrator's Guide`、`How Logoog Worked`。和人对得上的几本：`Goat Husbandry, Vol. 1` / `Kubernetes Is a Goat`（Lan）、`Jazz Drumming After Hours`（Kenji）、`Cooking for Engineers`（Asha 的 TODO）、`Crape Myrtles of California`（密码） |
-| 搬家纸箱 | 没人来取的白纸箱印着 `carryovan · moving humans out since 2031`，标签 `MOVE TO: TBD`，橙色贴纸 `0831` |
+| 搬家纸箱 | 没人来取的白纸箱印着 `carryovan · moving humans out since 2031`，标签 `MOVE TO: TBD`，橙色贴纸 `0829`（搬家公司按原计划的最后一天贴的） |
 | 备用工牌 | 门边挂钩上 Minseo Kwon 的 SPARE BADGE 和 Yiming 的工牌同款，照片的位置是老丹 |
 
 ### B23 楼梯间和地下室

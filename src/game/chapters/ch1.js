@@ -312,7 +312,7 @@ export default async function chapter1() {
     // Dimitri wakes up for the new name in the channel (only if the lid is still open)
     await sleep(3500)
     if (G().lid) await dimitriIntro()
-    hint('可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候你是离线的。')
+    hint('可以在输入框里打字。合上 Prismbook，去完成清单。Prismbook 合着的时候收得到消息，回不了话。')
     objective('合上 Prismbook（Esc），去完成清单')
     await closeLid()
 

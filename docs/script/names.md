@@ -2,7 +2,7 @@
 
 > 园区里可以抄到名字的地方（主线之外的都是彩蛋，不要求找全），和"找了多少名字"的成就。可以抄到的名字以这份文件为准。
 > 这份文件是给美术线程（实物上的字）和游戏线程（收集、存档、计数）的清单。**不被 parse.js 读取**；要进游戏的对白在 `ch5-last-commit.md` 的 `5-14n` 和【名单间隙】里。
-> 所有实物上的字都是英文。手抄来的名字没有用户名。
+> 所有实物上的字都是英文。手抄来的名字没有用户名（例外：Ian C. 和 Marguerite Dubois，名单上带 `ianc`、`mdubois`，是第四章 campus-watch.log 里他们的昵称）。
 
 ## 规则
 
@@ -24,7 +24,7 @@
 
 | 在哪 | 名字 |
 | --- | --- |
-| 门卫亭窗台上的交接便签（第一章，必看） | Ian C.（上一任巡护员，落款 `— Ian C., 2046.5.29`；年份 2046，没有用户名，排在许遥前面） |
+| 门卫亭窗台上的交接便签（第一章，必看） | Ian C.（上一任巡护员，落款 `— Ian C., 2046.5.29`；年份 2046；用户名 `ianc`，是第四章 campus-watch.log 里他的昵称，排在许遥前面） |
 | 老丹台座背面（第二章） | 沈岚（= Lan Shen）、Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt |
 | 楼梯间 on-call 值班表（第二章） | Asha R.、Dimitri V.（另外三个和上面重复） |
 | 楼梯间保洁间门背面的排班表（第五章，老季说了钥匙在门框上面以后才打得开） | Julian Morales、Esperanza Ruiz、Min-jun Oh、Deshawn Carter（都是外包，目录里没有，没有用户名） |

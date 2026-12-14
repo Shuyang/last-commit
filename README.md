@@ -3,7 +3,7 @@
 Twenty years from now, AI does all productive work, and Earth has become a human reserve. Former workplaces are preserved as historic sites.
 In the summer of 2046, volunteer ranger Yao Xu arrives at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
 and spends the summer chatting over IRC, on a 2013 Prismbook laptop, with Dimitri Volkov, a former Logoog engineer who was the last person to leave.
-By the end of the summer Yao finishes the small thing Dimitri left unfinished eleven years ago. Five chapters, approximately 75 minutes.
+By the end of the summer Yao finishes the small thing Dimitri left unfinished eleven years ago. Five chapters, approximately 80 minutes.
 
 **Play in your browser:** [English](https://shuyangl.com/last-commit/en/) · [中文](https://shuyangl.com/last-commit/zh/)  
 Desktop keyboard and mouse recommended. Each link opens the game in that language; you can switch on the title screen.

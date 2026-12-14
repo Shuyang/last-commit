@@ -59,12 +59,15 @@
 ### 第一节 · 她
 
 ```
+<dimitri> that June we launched our last thing. it helped people find what real people had said
+<dimitri> everything that came to search it was an agent
+<dimitri> so she wanted to make one thing nobody would ever search
 <dimitri> that summer everybody finally relaxed. except me. I didn't know how
 <dimitri> you'd tell me to take the afternoon off and I'd ask who's watching the servers
 <dimitri> Asha said I was a dinosaur
 <yaox> what was she like
 <dimitri> hm
-<dimitri> she was a terrible cook. so bad "learn to cook" was in her TODOs
+<dimitri> she couldn't cook. so badly that "learn to cook" was in her TODOs
 <dimitri> every launch she climbed up on Old Dan's head to put the hat on. I held the ladder
 <dimitri> she called me D. nobody else in the whole company did
 <dimitri> she was from Mumbai. said winter here isn't winter and the curry here isn't curry
@@ -200,9 +203,15 @@
 <dimitri> I did infra. infra doesn't go in the credits
 <dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
 <dimitri> not for the guy holding the ladder
-<yaox> did she agree?
-<dimitri> she didn't see. she was packing up
+<yaox> the README says everyone
+<dimitri> ...I know
+<dimitri> the second she said "fine" I knew what she thought of me
+<dimitri> I didn't want her opening the file the next day and finding me in it
+<yaox> did she see?
+<dimitri> no. she was packing up
 <dimitri> she'd have chewed me out
+<dimitri> after she left I logged back in and sat there a while
+<dimitri> didn't change anything
 <dimitri> and after that I never put it back
 <dimitri> at first because I couldn't get in
 <dimitri> later because the guy who said "tomorrow" shouldn't be on it
@@ -364,7 +373,9 @@ Sat–Sun 07:00   Deshawn Carter
 <dimitri> got them all?
 <yaox> got them all
 <dimitri> eat first. what's in the supply box today
-<yaox> chicken Caesar salad
+<yaox> still on the RV step. haven't picked it up
+<dimitri> then I'll guess for you
+<yaox> chicken
 <dimitri> mm. just asking
 ```
 
@@ -619,6 +630,7 @@ DON'T UNPLUG
 <dimitri> campus electrician
 <dimitri> the note in that lamp post box you fixed, that was his too
 <dimitri> an agent pulled the plug. agents don't read notes
+<dimitri> the night the site closed it cut all non-essential power off a checklist. the screen was first on it
 ```
 
 ---

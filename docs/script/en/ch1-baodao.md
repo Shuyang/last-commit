@@ -30,6 +30,12 @@ I just like fixing old things.
 
 (No dialogue. The guard booth sign is in-world English: `VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.`)
 
+【可交互：看遗址牌】
+> A brown wooden sign by the road, the kind parks have.
+> LOGOOG BAYSIDE CAMPUS · HISTORIC SITE · A-0291
+> Built 1994–2004 · last workday August 28, 2035.
+> Preserved as its people left it. Please do the same.
+
 ## 1-2 Campus sign
 
 【可交互：看立牌】

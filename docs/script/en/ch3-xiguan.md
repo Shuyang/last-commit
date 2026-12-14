@@ -36,7 +36,7 @@ Happy 57th, Dimitri!
 — 2 years without a single page. Congrats, dinosaur. Lan
 — Happy birthday. Ice cream's on you next time. Kenji
 — May your servers never fight! Olu
-— Happy birthday! (I started yesterday, I don't know you yet) Yiming Chen
+— Happy birthday! (I started today, I don't know you yet) Yiming Chen
 — Happy birthday, you dinosaur. —Asha
 ```
 
@@ -155,7 +155,7 @@ Camila Silva             csilva     2016
 <yaox> six desks and you've told me about five. that one's Asha's, isn't it
 <dimitri> mm
 <yaox> everyone else left something. she left nothing
-<dimitri> she spent a whole afternoon clearing it
+<dimitri> she spent her whole last afternoon clearing it. a day ahead of everyone
 <dimitri> she said people who leave things behind are planning to come back
 <yaox> she left one sticky note. TODO: learn to cook
 <dimitri> she said once she learned she'd cook for the whole team
@@ -285,7 +285,9 @@ battery: 34%
 <ranger-bot> Please stay safe.
 <yaox> dimitri
 <yaox> the bot says go to the B23 basement
+<yaox> it can open that door
 <dimitri> ...
+<dimitri> it always could. nobody ever asked it
 <dimitri> go. safety first
 <yaox> you said it floods down there
 <dimitri> I lied
@@ -326,7 +328,7 @@ battery: 34%
 【可交互：读卡器】
 
 【可交互：床边的台式机】
-> An old desktop tower. The green light on its side blinks: one second on, one second off. That's the light you saw through the vent.
+> An old desktop. The green light on its side blinks: one second on, one second off. That's the light you saw through the vent.
 > The monitor is on. A screensaver drifts slowly across it, one line:
 
 ```

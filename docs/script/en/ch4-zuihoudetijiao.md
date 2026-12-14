@@ -147,7 +147,7 @@ Asha Raman               asha       2016
 ```
 
 【可交互：笔记本自动比对】
-> N of the names you've found around the campus aren't on this list.
+> You've found N names around the campus. M of them aren't on this list.
 
 ---
 
@@ -194,7 +194,7 @@ $ git show a77e01b
 ```
 commit a77e01b...
 Author: Asha Raman <asha@logoog.com>
-Date:   Tue Aug 28 21:03:55 2035 -0700
+Date:   Tue Aug 28 23:12:55 2035 -0700
 
     add Yiming. three days counts
 
@@ -328,7 +328,9 @@ $ cat hce.log
 [2035-08-26 01:19] <asha> there isn't one
 [2035-08-26 01:19] <asha> that's the point
 [2035-08-26 01:21] <dimitri> ok
-[2035-08-26 01:21] <dimitri> I'll set up a machine
+[2035-08-26 01:21] <dimitri> put it on the one in the basement
+[2035-08-26 01:22] <asha> the one Kenji says shouldn't exist?
+[2035-08-26 01:22] <dimitri> that one
 ```
 
 ```
