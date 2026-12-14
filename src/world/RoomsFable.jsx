@@ -794,7 +794,7 @@ function buildOffice(s, g, sun) {
   for (const [x, z, c] of team) for (const p of deskParts(c, x === 5 && z === -2)) s.push(xform(p, { pos: [x, 0, z] }))
   chair(s, -5.2, -1.1, 0.3, P.ochre)
   chair(s, 0.3, -1.05, -0.5, P.rust)
-  chair(s, 4.6, -0.6, 2.6, P.teal, true)
+  chair(s, 5.0, -1.42, 0, P.teal) // Asha's: pushed in square under the desk she wiped clean (Shuyang 12-14)
   chair(s, -4.7, 3.1, 0.1, P.blue)
   chair(s, 0.1, 3.15, 3.0, P.purple)
   chair(s, 5.3, 3.3, -0.8, P.sage)

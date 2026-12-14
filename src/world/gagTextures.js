@@ -1080,13 +1080,12 @@ export const GAGS = {
     const [c, g] = sheet(600, 600, '#f6f1e6')
     g.strokeStyle = '#d9cfba'; g.lineWidth = 6
     g.strokeRect(14, 14, 572, 572)
-    // window in the lid: one slice left
-    g.fillStyle = '#3a342a'
-    g.beginPath(); g.roundRect(170, 250, 260, 190, 16); g.fill()
-    g.fillStyle = '#f2d7b0'
-    g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(390, 410); g.closePath(); g.fill()
-    g.fillStyle = G4[0]
-    g.beginPath(); g.moveTo(230, 410); g.lineTo(380, 300); g.lineTo(382, 322); g.lineTo(262, 410); g.closePath(); g.fill()
+    // a plain closed lid (Shuyang 12-14: no window): a printed scalloped ring and the baker's mark
+    g.strokeStyle = '#e7a3b8'; g.lineWidth = 5
+    for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.2832; g.beginPath(); g.arc(300 + Math.cos(a) * 112, 350 + Math.sin(a) * 112, 18, a - 1.6, a + 1.6); g.stroke() }
+    g.beginPath(); g.arc(300, 350, 96, 0, 6.3); g.stroke()
+    T(g, "Fe's", 300, 345, 60, '#c9788f', { font: SERIF, weight: 'italic 700' })
+    T(g, 'KITCHEN · B22', 300, 386, 20, '#c9788f', { weight: '800' })
     T(g, 'CONGRATS ON LAUNCH!', 300, 110, 46, RED, { weight: '800', maxW: 540 })
     T(g, 'Human Voices 1.0', 300, 176, 44, INK, { weight: '800' })
     dots(g, 262, 556, 7)
