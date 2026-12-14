@@ -95,7 +95,7 @@ kbd {
 .art-box h3 { margin: 0; font-size: 15px; letter-spacing: 0.1em; opacity: 0.8; }
 .art-box .art-lead, .art-box .art-after { margin: 0; font-size: 15px; max-width: 640px; text-align: center; line-height: 1.6; }
 .art-box .art-lead { opacity: 0.75; font-size: 14px; }
-.art-img { display: block; background: #e9e4d8; width: auto; height: auto; min-width: min(420px, 70vw); max-width: min(760px, 88vw); max-height: min(66vh, calc(100vh - 240px)); /* room for title, lead, after and the close hint (EN run 12-14: hint clipped) */ object-fit: contain; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); }
+.art-img { display: block; background: transparent; width: auto; height: min(56vh, calc(100vh - 240px)); max-width: min(760px, 88vw); max-height: min(66vh, calc(100vh - 240px)); /* height-led (EN run 12-14: a min-width padded portrait art like the badge with beige bars, reading as off-centre) */ /* room for title, lead, after and the close hint (EN run 12-14: hint clipped) */ object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.55)); /* follows the picture, not the letterboxed box */ }
 .art-board { position: relative; width: min(88vw, calc(70vh * 1280 / 920)); }
 .art-board .petboard { position: relative; left: 0; top: 0; transform: none; width: 100%; }
 .art-box .close-hint { color: #f2e6cc; opacity: 0.6; }
