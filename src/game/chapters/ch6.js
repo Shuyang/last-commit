@@ -21,7 +21,8 @@ const SCREEN_AT = [SC.x, 7.2, SC.z]
 // its foot (and the fox, Shuyang 12-07: never saw it) is in frame
 const VIEW_AT = [SC.x, 4.6, SC.z]
 const VIEW_ZOOM = 60
-const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0]]
+// user 12-14: it went black right as it cleared the tree; it now keeps pulling back and up for ~8 s more
+const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0], [20.5, 0, 9.4, 14.5], [24.5, 0, 10.8, 21.5]]
 const VIEW = [0, SC.z + 10.8] // on the SQUARE row of the paving letters, facing the screen (Shuyang 12-06; repaved 12-09)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
@@ -356,8 +357,8 @@ export default async function chapter6() {
       await sleep(4500)
       for (let a = 1; a >= 0; a -= 0.05) { G().set({ screenCornerA: a }); await sleep(60) }
       G().set({ screenCorner: null })
-      await sleep(6000)
-      await fade(1, 2000)
+      await sleep(14500) // the black starts ~20 s into the pass, well past the tree
+      await fade(1, 3000)
     }
 
     // Shuyang 12-06: no separate game credits (Claude is the last row of the list)
