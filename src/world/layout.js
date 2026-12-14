@@ -162,8 +162,11 @@ export const B23_SLIDE = (() => {
 // Axis-aligned boxes the player cannot walk into: { minX, maxX, minZ, maxZ }.
 export function buildColliders(trees) {
   const c = []
+  // a little off the walls: the vines and trims stand out from them (EN run 12-14: the camera went into
+  // the leaves on B21 / B22)
+  const WALL = 0.25
   for (const b of footprints()) {
-    c.push({ minX: b.x - b.w / 2, maxX: b.x + b.w / 2, minZ: b.z - b.d / 2, maxZ: b.z + b.d / 2 })
+    c.push({ minX: b.x - b.w / 2 - WALL, maxX: b.x + b.w / 2 + WALL, minZ: b.z - b.d / 2 - WALL, maxZ: b.z + b.d / 2 + WALL })
   }
   for (const t of trees) {
     // trunks are thicker than they look from a distance (redwoods flare at the base)

@@ -223,7 +223,7 @@ export default async function chapter5() {
       await talk(async () => {
         // A different conversation may have occupied the queue: return to the sheet first.
         const sheet = things.get('custodial')
-        const atSheet = () => G().where === sheet.where && near(sheet.pos[0], sheet.pos[2], sheet.range)
+        const atSheet = () => G().where === sheet.where && near(sheet.pos[0], sheet.pos[2], sheet.range + 1.5) // EN run 12-14: E reaches 2.6 m, range is 1.8, so it asked for a second E
         if (!atSheet()) {
           hint('回到保洁排班表旁，把上面的名字告诉 Dimitri。')
           await waitUse('custodial', '再看保洁排班表', { replace: true })
@@ -262,7 +262,11 @@ export default async function chapter5() {
     G().flag('vimReady')
     // noon: he changes the subject (chicken)
     if (G().lid) await closeLid()
+    // EN run 12-14: 10:36 → 12:23 with no transition; a short fade covers the late morning
+    await fade(1, 600)
     G().set({ clock: '12:20', time: 'day' })
+    await sleep(400)
+    await fade(0, 800)
     await openLid()
     G().set({ tab: 'irc' })
     await play([a[2]])

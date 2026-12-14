@@ -26,7 +26,7 @@ export default async function chapter4() {
     await fade(0, 1400)
 
     // 4-1 the login
-    await popup(['Prismbook 插上墙上的插座。', `charging · ${Math.round(G().battery)}%`]) // the HUD's number (EN blind run: 34% vs 59%)
+    await popup(['Prismbook 插上墙上的插座。', 'charging ⚡']) // no number: the HUD has the live one (EN runs: 34% vs 59%, 38% vs 49%)
     objective('看看折叠床边那台台式机') // user 12-14: "那台机器" said which machine?
     await waitUse('tower', '晃一下鼠标', { replace: true })
     // Shuyang 12-07: turn to face the monitor and see the login screen and the sticky note on it
@@ -41,7 +41,8 @@ export default async function chapter4() {
     G().set({ frozen: false, zoom: null })
     objective('在 Prismbook 的终端里连过去：ssh dimitri@10.0.3.1')
     hint('打开 Prismbook（B），切到终端（Alt+2）。输入时按 Tab 可以补全')
-    await openLid()
+    G().set({ tab: 'term' }) // opens straight on the terminal (EN run 12-14: the "new message" cue opened it)
+    await openLid(null, 'open')
     G().set({ tab: 'term' })
     G().termPrint(`Prismbook terminal · type help`)
     const first = await Promise.race([term('badpw').then(() => 'bad'), term('login').then(() => 'ok')])
@@ -73,6 +74,7 @@ export default async function chapter4() {
       }
       if (!inNow()) {
         await Promise.race([closeLid(), loggedIn()])
+        if (G().lidCue === 'close') G().set({ lidCue: null }) // logged in first: no stale "Esc closes" (EN run 12-14)
         // in the objective itself, top left (Shuyang 12-07: as a caption it was hard to see)
         if (!inNow()) objective('很晚了。明天再出去找找，先躺下睡吧。')
         const slept = await Promise.race([waitUse('cot', '躺下', { replace: true }).then(() => true), loggedIn().then(() => false)])
@@ -90,6 +92,7 @@ export default async function chapter4() {
           await irc('4-2')
           objective('哪里会写树的名字？')
           await Promise.race([closeLid(), loggedIn()])
+        if (G().lidCue === 'close') G().set({ lidCue: null }) // logged in first: no stale "Esc closes" (EN run 12-14)
           let found = false
           ;(async () => {
             const tips = ['那棵树开着粉紫色的花。', '园区里有没有介绍植物的东西？', '喷泉那棵树旁边好像有一块小牌子，被落叶盖住了。']

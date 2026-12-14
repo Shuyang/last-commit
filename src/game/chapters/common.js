@@ -88,7 +88,8 @@ export function todo(items, prefix = '') {
 export async function openLid(text, cue = 'msg') {
   if (G().lid) return
   if (text) hint(text)
-  G().set({ lidCue: cue })
+  // the tab is set before it opens (EN run 12-14: "press B" for a message opened on the terminal for a frame)
+  G().set({ lidCue: cue, ...(cue === 'msg' ? { tab: 'irc' } : {}) })
   await waitFor('lid', (v) => v)
   // "new message" opens on the chat, not whatever tab was left open (playtest: notes tab)
   G().set({ lidCue: null, ...(cue === 'msg' ? { tab: 'irc' } : {}) })

@@ -67,7 +67,8 @@ function runHint(moving, run, d) {
 }
 
 export function Player() {
-  const { camera } = useThree()
+  const { camera, scene } = useThree()
+  globalThis.__lcScene = scene // debugging handle (tester clipping reports)
   const [, get] = useKeyboardControls()
   const colliders = useMemo(() => buildColliders(TREES), [])
   // small props (posts, railings, benches) block walking but never hide an E prompt

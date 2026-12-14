@@ -168,7 +168,8 @@ function Term() {
     // still printing (cat humans.txt): Enter skips to the end, and what was typed waits for the
     // prompt, like typeahead in a real shell (EN blind run: new input interleaved with the output)
     if (G().term.busy) return G().termSet({ stop: true })
-    const v = text
+    // EN run 12-14: Enter on the grey ghost (`git commit`, `today`) takes it, as Tab does
+    const v = !text && hint && !G().term.secret ? hint : text
     setText('')
     if (G().term.raw) return G().term.raw(v)
     termLine(v)

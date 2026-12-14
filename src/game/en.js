@@ -524,7 +524,7 @@ export const EN = {
   "一本游泳教材，摊开着。": "A swimming manual, left open.",
   "一张还没撕掉塑封的工牌。": "A badge still in its plastic wrap.",
   "看键盘": "Look at the keyboard",
-  "一只坏掉的机械键盘。少了几个键帽。": "A broken mechanical keyboard, a few keycaps missing.",
+  "一只坏掉的机械键盘。少了好几个键帽。": "A broken mechanical keyboard, a bunch of keycaps missing.",
   "看第六张桌子": "Look at the sixth desk",
   "第六张桌子": "The sixth desk",
   "出纸口卡着一张纸": "A page stuck in the output tray",
