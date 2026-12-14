@@ -4,8 +4,8 @@ import { G } from '../store.js'
 import { cp, setupChapter } from '../run.js'
 import { caption, card, clearTarget, closeUp, fade, hint, objective, play, popup, setTarget, sleep, things, waitFor, waitUse } from '../director.js'
 import { player } from '../events.js'
-import { HAND_YEARS, humanRow, humansBody } from '../shell.js'
-import { TOTAL, YEARS as NAME_YEARS, foundCount } from '../names.js'
+import { HAND_USERS, HAND_YEARS, humanRow, humansBody } from '../shell.js'
+import { CREDITS_NAMES, NOT_STAFF, TOTAL, YEARS as NAME_YEARS, foundCount } from '../names.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { PLAZA_SCREEN as SC } from '../../world/PlazaScreenFable.jsx'
 import { openLid } from './common.js'
@@ -53,7 +53,7 @@ function creditsList() {
   let ian = null
   for (const n of (r.added || []).filter((x) => !/Dimitri/.test(x))) {
     // the last ranger goes right before Yao Xu (script 12-06)
-    if (n === 'Ian C.') { ian = humanRow(n, '', 2046); continue }
+    if (n === 'Ian C.') { ian = humanRow(n, HAND_USERS[n], 2046); continue }
     const y = YEARS[n]
     if (!y) {
       later.push(n)
@@ -61,7 +61,7 @@ function creditsList() {
     }
     let i = out.length - 1
     while (i > 0 && !(Number(out[i].slice(-4)) <= y)) i--
-    out.splice(i + 1, 0, humanRow(n, '', y)) // found by hand: no username
+    out.splice(i + 1, 0, humanRow(n, HAND_USERS[n] || '', y)) // found by hand: no username (but the IRC rangers)
   }
   // names without a year follow Yiming; Yao Xu is last
   for (const n of later) out.push(humanRow(n, '', '')) // found by hand: no username, no year known
@@ -227,7 +227,7 @@ export default async function chapter6() {
     flags: { ...G().flags, basementOpen: true, basementWired: true, b23Open: true, loggedIn: true, screenOn: false },
     credits: null, creditsSpeed: 40, creditsOnce: false, screenCorner: null, timeEase: null,
   })
-  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name), scroll: 'loop', todo: 'asha', dimitri: true, self: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
+  if (!G().repo?.committed) G().set({ repo: { added: G().names.map((n) => n.name).filter((n) => !NOT_STAFF.has(n)), scroll: 'loop', todo: 'asha', dimitri: true, self: true, ...(G().repo || {}), committed: true, msg: G().repo?.msg || 'today' } })
 
   if (cp(0)) {
     if (G().fade > 0) await fade(0, 1400)
@@ -366,6 +366,7 @@ export default async function chapter6() {
     stopCreditsMusic(9) // fades out over the last cards
     await card('still here.', '', G().fastForward ? 1500 : 6000)
     try { localStorage.setItem('lastcommit.cleared', '1') } catch {} // the title's Names page opens up
+    for (const n of CREDITS_NAMES) G().addName(n, 'credits') // user 12-14: the last two names are found on the roll
     await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 3500)
     // a clear end before the title menu (playtest)
     await card('完', 'Last Commit', 4000)

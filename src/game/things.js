@@ -11,6 +11,7 @@ import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
 import { SSH_NOTE } from './shell.js'
 import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
+import { HISTORIC_SIGN } from '../world/HistoricSignFable.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
@@ -64,6 +65,10 @@ export async function openCloset() {
 
 export function registerThings() {
   // ---- chapter 1 route ----
+  // the brown historic-site sign inside the south gate (script 13f572c 1-1, optional, no name): its art up close
+  thing({ id: 'historicsign', pos: [HISTORIC_SIGN.x + Math.sin(HISTORIC_SIGN.yaw) * 0.05, 1.35, HISTORIC_SIGN.z + Math.cos(HISTORIC_SIGN.yaw) * 0.05],
+    normal: [Math.sin(HISTORIC_SIGN.yaw), Math.cos(HISTORIC_SIGN.yaw)], yaw: HISTORIC_SIGN.yaw, size: [2.5, 1.5, 0.15], range: 3, prompt: '看遗址牌',
+    art: 'historicSign', lead: () => examineNarr('1-1', '看遗址牌') })
   thing({ id: 'booth', pos: [GATE.x + 3.28, 1.75, GATE.z + 1.05], range: 2.5, stand: [GATE.x + 2.05, GATE.z + 1.05], prompt: '看门卫亭', art: 'boothNotice', lead: '窗玻璃上贴着一张褪色的 A4 纸：' })
   thing({ id: 'graffiti', pos: [GATE.x + 4.4, 1.25, GATE.z + 1.7], range: 4, prompt: '看涂鸦', text: ['门卫亭侧面喷着橙色的漆：RV，一个往西的箭头。', '漆还挺新。大概是上一任看护人喷的。'] })
   // each face is its own thing (user 12-09: E at the back read the front): the front faces the gate (+z),
@@ -441,8 +446,8 @@ export function registerThings() {
       const s = G()
       if (!s.flags.b23Open) return sfx('locked'), popup(['门锁着。门边的读卡器是黑的。'])
       if (!s.flags.b23Released) {
-        const narr = examineNarr('3-lobby', 'B23 正门')
-        await closeUp('failSafe', { lead: narr.slice(0, 1), after: narr.slice(1) })
+        // plain lines, no close-up (user 12-14: the reader's words as ordinary text)
+        await popup(examine('3-lobby', 'B23 正门'))
         G().flag('b23Released')
       }
       return enterRoom('b23f1', [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1]], 0)
@@ -463,7 +468,7 @@ export function registerThings() {
   const o = (x, y, z) => rp('office', x + deskShift(x, z), y, z)
   thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
-  thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
+  thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：1 DAY TO SHUTDOWN', '1 是改过的，下面能看出原来写的是 12、7、5、3、2。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
   thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, normal: [0, 1], size: [0.45, 0.34, 0.1], door: true, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
     onUse: async () => {
@@ -507,7 +512,7 @@ export function registerThings() {
     onUse: async () => { await closeUp('sshNote', { lead: '显示器边上贴着一张便利贴：' }); G().note(SSH_NOTE) } })
   thing({ id: 'cot', where: 'basement', pos: bm(4.6, 0.5, -3.4), range: 2, prompt: '坐在折叠床上', text: ['一张折叠床，床上叠着一条毯子。'] })
   thing({ id: 'chair', where: 'basement', pos: bm(2.5, 0.7, -3.67), range: 1.8, prompt: '看那把椅子', text: () => examine('5-11/第二节', '那把椅子') })
-  thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', art: 'mug', after: ['杯底有一圈干掉的咖啡渍。'] })
+  thing({ id: 'mug', where: 'basement', pos: bm(3.2, 0.79, -4.42), range: 1.6, prompt: '看马克杯', text: ['一只白色的马克杯。杯底一圈干掉的咖啡渍。'] }) // script 13f572c: plain, no print (the #coffee-incident mug is upstairs)
 
   thing({ id: 'dinodig', pos: [DINO.x + 3.3, 0.2, DINO.z + 0.6], stand: [DINO.x + 4.9, DINO.z + 0.6], range: 3, prompt: '看台座最底下', when: (s) => s.chapter === 5 && !s.flags.dinoDig, text: ['台座最底下被土埋住了一截。'] })
 

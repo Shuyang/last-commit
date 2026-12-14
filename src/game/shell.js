@@ -64,7 +64,9 @@ const FIXED = [
 // people found by hand around the campus who are NOT in the directory export: no generated row
 // may look like them (a generated "Tina Hughes" would swallow "T. Hughes")
 export const HAND_YEARS = { 'Julian Morales': 2004, 'Marisol Vega': 2003, 'T. Hughes': 2003, 'Ian C.': 2046 }
-export const handRow = (n) => humanRow(n, '', HAND_YEARS[n] ?? '')
+// script X5 (12-14): the two rangers who were on IRC keep their nicks from campus-watch.log
+export const HAND_USERS = { 'Ian C.': 'ianc', 'Marguerite Dubois': 'mdubois' }
+export const handRow = (n) => humanRow(n, HAND_USERS[n] || '', HAND_YEARS[n] ?? '')
 const HAND_FAMILIES = new Set(['Morales', 'Vega', 'Hughes', 'Al-Sayed', 'Brandt', 'Rivera'])
 let humansCache = null
 // One line of humans.txt: name, LDAP username (blank when nobody could recover it), start year.
@@ -83,7 +85,7 @@ const KNOWN_USERS = {
   'Lan Shen': 'lans', 'Olu Adeyemi': 'olu', 'Kenji Watanabe': 'kwatanabe', Claude: 'claude',
 }
 // usernames the player can't register: the people in the story, and the bot (script 12-06)
-export const RESERVED = new Set([...Object.values(KNOWN_USERS), 'ranger-bot', 'rangerbot', 'ranger'])
+export const RESERVED = new Set([...Object.values(KNOWN_USERS), 'ianc', 'mdubois', 'ranger-bot', 'rangerbot', 'ranger'])
 const NICKS = ['moose', 'pixel', 'bear', 'sparky', 'noodle', 'otter', 'kiwi', 'ziggy', 'mango', 'dash', 'tank', 'fuzz', 'patch', 'bits', 'zed',
   'moss', 'kite', 'rook', 'juno', 'bowtie', 'nacho', 'quokka', 'sprout', 'tofu', 'biscuit', 'lark', 'comet', 'wren', 'yeti', 'fern',
   'echo', 'rusty', 'sable', 'pip', 'orca', 'tango', 'gizmo', 'banjo', 'pickle', 'blink', 'zork', 'spud', 'mochi', 'boba', 'gecko', 'jinx',

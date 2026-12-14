@@ -1,4 +1,4 @@
-// The name hunt (docs/script/names.md, Shuyang 12-06): 66 names to copy around the campus.
+// The name hunt (docs/script/names.md, Shuyang 12-06): 66 names to copy around the campus, plus 2 on the credits roll.
 // 12 on the main path, the rest are eggs with no hints. Each name found counts in the notebook
 // ("已抄下 N 个"), in Dimitri's line at 5-14n, after "still here." (N / 66), and on the title
 // screen's Names page, which keeps every name ever found across playthroughs (localStorage,
@@ -34,8 +34,14 @@ export const CATALOG = [
   ['Haruka Nishimura', 'the fridge'], ['Karthik Subramanian', 'the snack rota'], ['Wenjing Zhao', 'the snack rota'], ['Linh Pham', 'the snack rota'],
   ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
   ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
+  // user 12-14: found on the credits roll itself, so only after the first clear (they're rows in humans.txt already)
+  ['Shuyang Lin', 'the credits'], ['Claude', 'the credits'],
 ]
-export const TOTAL = CATALOG.length // 66
+export const CREDITS_NAMES = ['Shuyang Lin', 'Claude']
+export const TOTAL = CATALOG.length // 68
+export const HUNT_TOTAL = TOTAL - CREDITS_NAMES.length // 66: what can be found before the ending (5-14n)
+// found but never on staff, so not typed into humans.txt (user 12-14: Anzhi was a kid on bring-your-kid-to-work day)
+export const NOT_STAFF = new Set(['Anzhi'])
 export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
 
 // years for hand-found names (blank: they go after Yiming)

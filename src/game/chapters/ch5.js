@@ -5,7 +5,7 @@ import { cp, setupChapter, carryBattery } from '../run.js'
 import { arrive, caption, card, clearTarget, closeUp, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
 import { openCloset } from '../things.js'
-import { MANY, TOTAL, foundCount, gain, gotLine, zhNum } from '../names.js'
+import { HUNT_TOTAL, MANY, NOT_STAFF, foundCount, gain, gotLine, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
 import { heightAt } from '../../world/terrain.js'
@@ -46,7 +46,7 @@ export default async function chapter5() {
         out('"humans.txt" 2,013L')
         out('  # TODO: everyone else. directory gets wiped tomorrow at midnight. write down whoever we can find')
         if (didNames || G().repo?.edited) return out('（已经改过了。）')
-        const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name)).map((n) => n.name)
+        const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name) && !NOT_STAFF.has(n.name)).map((n) => n.name)
         const k = await termChoose(null, [`插入笔记本里的名字（找到 ${foundCount()} 个，其中 ${names.length} 个不在名单上；Dimitri 另外说）`, ':q'])
         if (k !== 0) return
         G().set({ repo: { ...(G().repo || {}), added: [...names] } })
@@ -58,7 +58,7 @@ export default async function chapter5() {
         // 5-14n: how many names she copied, one of three lines from Dimitri (names.md)
         {
           const n = foundCount()
-          const pickN = ircNodes('5-14n').filter((x) => x.type === 'irc')[n >= TOTAL ? 2 : n >= MANY ? 1 : 0]
+          const pickN = ircNodes('5-14n').filter((x) => x.type === 'irc')[n >= HUNT_TOTAL ? 2 : n >= MANY ? 1 : 0]
           if (pickN) {
             const num = G().lang === 'en' ? `${n}` : `${zhNum(n)}个`
             const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
@@ -151,7 +151,7 @@ export default async function chapter5() {
       clearTarget(m)
     }
     // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
-    G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
+    G().set({ time: 'night', clock: '02:40', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')
     G().flag('skyCue', true)
     await waitUse('lookup', '抬头', { replace: true })
@@ -172,7 +172,7 @@ export default async function chapter5() {
   }
   if (cp(2)) {
     // 5-12 he's back; 第三节 后来; 第四节 the names and the machine
-    G().set({ time: 'night', clock: '03:20', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
+    G().set({ time: 'night', clock: '02:40', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     await openLid()
     G().set({ tab: 'irc' })
     await listen('5-12', { auto: true })

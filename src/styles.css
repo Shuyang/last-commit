@@ -1,6 +1,6 @@
-/* handwriting for notes read with E (user 12-06). Caveat + ZCOOL KuaiLe, SIL OFL 1.1 (Long Cang dropped: 己 and 已 looked the same), subset by tools/fonts/subset.sh */
-@font-face { font-family: 'LC Hand Latin'; src: url('./assets/fonts/Caveat-subset.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'LC Hand CJK'; src: url('./assets/fonts/ZcoolKuaile-subset.woff2') format('woff2'); font-display: swap; }
+/* handwriting for notes read with E (user 12-06). Patrick Hand (user 12-14: Caveat was too fancy) + ZCOOL KuaiLe, SIL OFL 1.1 (Long Cang dropped: 己 and 已 looked the same), subset by tools/fonts/subset.sh */
+@font-face { font-family: 'LC Hand Latin'; src: url('./assets/fonts/PatrickHand-subset.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'LC Hand CJK'; src: url('./assets/fonts/ZcoolKuaile-subset.woff2') format('woff2'); font-display: block; } /* block + preloaded at boot (main.jsx): no fallback flash */
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #c7b494; }
 body { font-family: 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; color: #f4ecd8; }
@@ -111,7 +111,7 @@ kbd {
 .photo-box { background: #f4efe4; padding: 14px 14px 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); max-width: 86vw; }
 .photo-box img { display: block; max-width: min(720px, 80vw); max-height: 70vh; }
 .photo-ph { width: min(560px, 78vw); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 30px; box-sizing: border-box; background: #c9c2b2; color: #4a443a; font-size: 15px; text-align: center; border: 1px dashed #8a8270; }
-.photo-cap { margin-top: 8px; font-family: 'Caveat', cursive; font-size: 20px; color: #3a342c; }
+.photo-cap { margin-top: 8px; font-family: 'LC Hand Latin', 'LC Hand CJK', cursive; font-size: 20px; color: #3a342c; }
 .close-hint { font-size: 11px; opacity: 0.5; text-align: center; margin-top: 14px; font-family: 'Helvetica Neue', 'PingFang SC', sans-serif; }
 
 .objective { position: fixed; left: 22px; top: 18px; z-index: 12; font-size: 14px; max-width: 360px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); opacity: 0.9; pointer-events: none; }
