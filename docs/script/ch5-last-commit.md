@@ -252,7 +252,7 @@
 <dimitri> 她走了以后我又登进去坐了一会儿
 <dimitri> 什么都没改
 <dimitri> 后来我一直没加回去
-<dimitri> 一开始是进不去
+<dimitri> 头八年是进不去。第二天园就关了
 <dimitri> 后来是因为，说明天的那个人不该在上面
 ```
 
@@ -436,7 +436,8 @@ Sat–Sun 07:00   Deshawn Carter
 <dimitri> 先吃饭。今天补给箱是什么
 <yaox> 还在 RV 门口。没去拿
 <dimitri> 那我替你猜
-<yaox> 鸡
+<dimitri> 鸡
+<yaox> 不用猜
 <dimitri> 嗯。我就是问问
 ```
 

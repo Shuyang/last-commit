@@ -213,7 +213,7 @@
 <dimitri> after she left I logged back in and sat there a while
 <dimitri> didn't change anything
 <dimitri> and after that I never put it back
-<dimitri> at first because I couldn't get in
+<dimitri> the first eight years I couldn't get in. the site closed the next day
 <dimitri> later because the guy who said "tomorrow" shouldn't be on it
 ```
 
@@ -375,7 +375,8 @@ Sat–Sun 07:00   Deshawn Carter
 <dimitri> eat first. what's in the supply box today
 <yaox> still on the RV step. haven't picked it up
 <dimitri> then I'll guess for you
-<yaox> chicken
+<dimitri> chicken
+<yaox> no guessing needed
 <dimitri> mm. just asking
 ```
 
