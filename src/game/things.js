@@ -112,12 +112,22 @@ export function registerThings() {
 
   // ---- the RV ----
   thing({ id: 'rvdoor', pos: DOORS.rv, range: 3, size: [0.6, 2.2, 1.3], door: true, face: false, /* the whole door (EN blind run: needed ~1 m and an angle) */ prompt: '进 RV', onUse: () => enterRoom('rv', [ROOMS.rv.x + 0.5, ROOMS.rv.z + 0.6], 90) })
-  // ch1 1-9a: the day's supply box the drone left by the RV door (always chicken)
+  // ch1 1-9a: the day's supply box the drone left by the RV door. After day one the dish rotates
+  // through the md 【每天的菜单】 table: row = days since 6/15 mod 8 (6/21 kung pao, 8/2 Caesar)
+  const menuFill = (lines, s) => {
+    const rows = miniGame('1-9a', '【每天的菜单】').rows
+    if (!rows.length || !lines.some((l) => l.includes('{'))) return lines
+    const d = deliveryKey(s) || s.date || '2046-06-15'
+    const n = Math.round((Date.parse(d + 'T12:00:00Z') - Date.parse('2046-06-15T12:00:00Z')) / 864e5)
+    const r = rows[((n % rows.length) + rows.length) % rows.length]
+    const v = { 菜: r.key, 水果: r.cells[0]?.[0] ?? '', 盒盖: r.cells[1]?.[0] ?? '' }
+    return lines.map((l) => l.replace(/\{(菜|水果|盒盖)\}/g, (_, k) => v[k]))
+  }
   {
     const p = [SUPPLY_BOX[0], heightAt(SUPPLY_BOX[0], SUPPLY_BOX[1]) + 0.25, SUPPLY_BOX[1]]
     const box = { pos: p, range: 2.2, size: [0.7, 0.5, 0.7] }
-    thing({ id: 'supplybox', ...box, prompt: '打开补给箱', when: (s) => boxHere(s) && !boxOpen(s), onUse: async () => { sfx('pickup'); G().set({ flags: { ...G().flags, supplyOpen: true, supplyOpenKey: deliveryKey(G()) } }); await popup(examine('1-9a', boxLabel(G()))) } })
-    thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => boxHere(s) && boxOpen(s), text: (s) => examine('1-9a', openedLabel(s)) })
+    thing({ id: 'supplybox', ...box, prompt: '打开补给箱', when: (s) => boxHere(s) && !boxOpen(s), onUse: async () => { sfx('pickup'); G().set({ flags: { ...G().flags, supplyOpen: true, supplyOpenKey: deliveryKey(G()) } }); await popup(menuFill(examine('1-9a', boxLabel(G())), G())) } })
+    thing({ id: 'supplyboxopen', ...box, prompt: '看补给箱', when: (s) => boxHere(s) && boxOpen(s), text: (s) => menuFill(examine('1-9a', openedLabel(s)), s) })
   }
   thing({ id: 'rvexit', where: 'rv', pos: rp('rv', 1.05, 1.0, 0), range: 1.8, size: [0.4, 2.0, 1.0], /* door height: no looking down to leave */ prompt: '出去', onUse: () => exitRoom('rv') })
   thing({ id: 'rvbed', where: 'rv', pos: rp('rv', -0.65, 0.6, -2.3), range: 3, prompt: '坐下', text: ['一张单人床，叠着一条条纹毯子。'] })
