@@ -73,7 +73,7 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 ## 2-2b Outside Fe's Kitchen
 
 【可交互：露台桌】
-> Six hard-shell meal boxes, stacked neatly, with a rock on top. Bleached white by the sun.
+> Six hard-shell meal boxes, stacked neatly, with a rock on top. Faded by the sun.
 > Same boxes as the supply crate that lands outside the RV every day. A drone takes those back the next morning. Nobody took these.
 > You can still read the letters pressed into the top lid: `DEPARTURE MEAL · 1 of 1 · Chicken`
 > The photo isn't here.
@@ -183,7 +183,7 @@ one sticker = one vote. no agents.
 <dimitri> my team. we kept things compatible with humans
 <dimitri> by the end the only humans left to be compatible with were us
 <yaox> the sign at the gate says the last workday was the 28th
-<dimitri> when she booked it, it was still the 29th
+<dimitri> when she booked it, the last day was still the 29th
 <dimitri> never happened
 <yaox> nobody cancelled it?
 <dimitri> it was her booking
@@ -237,7 +237,7 @@ one sticker = one vote. no agents.
 <dimitri> my team. we kept things compatible with humans
 <dimitri> by the end the only humans left to be compatible with were us
 <yaox> the sign at the gate says the last workday was the 28th
-<dimitri> when she booked it, it was still the 29th
+<dimitri> when she booked it, the last day was still the 29th
 <dimitri> never happened
 <yaox> nobody cancelled it?
 <dimitri> Asha booked it. she was on my team
@@ -413,7 +413,7 @@ Tom "Tommy" Brandt
 ```
 <ranger-bot> Today's patrol checklist:
 <ranger-bot>   [ ] B23 north side: record exterior wall crack
-<ranger-bot> Weather: cloudy, high 75°F. Have a pleasant day.
+<ranger-bot> Weather: sunny, high 75°F. Have a pleasant day.
 ```
 
 【可交互：走近通风窗】

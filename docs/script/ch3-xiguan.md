@@ -177,7 +177,7 @@ Camila Silva             csilva     2016
 
 **[D]**
 ```
-<yaox> 有一张桌上的键盘，键帽掉了一半
+<yaox> 有一张桌上的键盘，键帽掉了好几个
 <dimitri> 我的。别碰，键帽会掉
 <yaox> 怎么坏的
 <dimitri> 摔的。2033 年，on-call 最后一次半夜叫我

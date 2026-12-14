@@ -113,7 +113,7 @@
 | --- | --- |
 | 订了没吃成的午饭 | 靠窗那张桌子上 Asha 手写的订位卡：`RESERVED / for Human Compatibility Engineering Team / Wed Aug 29 · 12:00 / Launch Celebration Lunch · table for 6 / no chicken. please. —Asha`。日期比南门牌子上的 last workday 晚一天：所有人都以为 29 号才关园，agent 提前一天做完交接，零点就关了，没有通知谁。许遥进不去，隔着玻璃看。第四章日志和第五章 5-11 才解开 |
 | 座位牌 | 订位卡旁边立着一张照片，只看得到背面：`D sits here. no excuses. —Asha`。就是评选板上不见了的那张第一名的照片。老季长什么样仍然没人知道 |
-| 离园餐 | 露台桌上摞着六个晒白的硬壳餐盒，`DEPARTURE MEAL · 1 of 1 · Chicken`，和许遥的补给箱同一种（回收餐盒，本来第二天会被无人机收走；园区关了就再没有无人机来收，所以十一年没烂）。日志 2035-08-29 07:31：`检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）` |
+| 离园餐 | 露台桌上摞着六个晒褪了色的硬壳餐盒，`DEPARTURE MEAL · 1 of 1 · Chicken`，和许遥的补给箱同一种（回收餐盒，本来第二天会被无人机收走；园区关了就再没有无人机来收，所以十一年没烂）。日志 2035-08-29 07:31：`检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）` |
 | 宠物评选板 | 门边公告栏 `FE'S KITCHEN · PET OF THE YEAR 2031`（Mama Fe 办的最后一届）。第一名 `"D."` · dinosaur (infra) · entered by Asha，214 票，照片不见了；Fe 的猫 Adobo 61（`official taster. unpaid.`）；Kenji 的蜗牛 Latency 58（`still arriving.`）；Lan 的羊驼 Panic 47（`lives in Half Moon Bay. does not commute.`）；Mehmet 的鹦鹉 Echo 38（`repeats everything. loudly.`）；Julian 的狗 Mop 22（`knows everyone's name.`）；老季的乌龟 Dimitri 11 票，照片无聊，没有一句话。板上主人只写名，不算可以抄的名字。两个小游戏：把掉在柜底的六张照片按卡片上那句话钉回去；用剩下的贴纸补投一票，投给谁老季各有一句 |
 
 ### 老丹的院子

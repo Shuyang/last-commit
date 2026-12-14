@@ -113,7 +113,7 @@ Camila Silva             csilva     2016
 
 **[D]**
 ```
-<yaox> one of the keyboards is missing half its keycaps
+<yaox> one of the keyboards is missing a bunch of keycaps
 <dimitri> mine. don't touch it, the keys fall off
 <yaox> how'd it break
 <dimitri> dropped it. 2033, the last time on-call woke me up in the middle of the night
