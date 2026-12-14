@@ -2,14 +2,14 @@
 import { G } from '../store.js'
 import { emit, player } from '../events.js'
 import { cp, setupChapter, carryBattery } from '../run.js'
-import { arrive, caption, card, clearTarget, closeUp, fade, hint, irc, near, objective, on, play, popup, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
+import { arrive, caption, card, clearTarget, closeUp, fade, hint, irc, near, objective, on, play, popup, reach, setTarget, sleep, teleport, things, waitFor, waitUse } from '../director.js'
 import { choose, freeText, say } from '../irc.js'
 import { openCloset } from '../things.js'
 import { HUNT_TOTAL, MANY, NOT_STAFF, foundCount, gain, gotLine, zhNum } from '../names.js'
 import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
 import { heightAt } from '../../world/terrain.js'
-import { handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
+import { SSH_NOTE, handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
 import { closeLid, newDay, openLid, pick, termStep, toTab, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 import { BASEMENT_COT } from './ch4.js'
@@ -17,8 +17,10 @@ import { BASEMENT_COT } from './ch4.js'
 const term = termStep
 // 5-12: the fox sits on the walk below the B23 stair exit, facing it (the exit's top is near (20.25, -42))
 // Shuyang 12-07: the fox sits right at the edge of the steps (top right corner of the stairwell), close enough to see
-const STAIR_FOX = { pos: [21.45, -43.0], yaw: Math.PI + 0.45, pose: 'sit', y: 0.02 }
-const STAIR_SPOT = [20.25, -45.7] // on the landing, looking up the steps
+const STAIR_FOX = { pos: [20.3, -43.1], yaw: Math.PI + 0.45, pose: 'sit', y: 0.02 }
+// the top of the outdoor stairwell, back on the ground (script 5-12: 上半层楼梯，到 B23 东侧的楼梯口; the EN run
+// had "top of the stairs" said down on the landing)
+const STAIR_SPOT = [19.8, -41.5] // west of the blade sign, which hid the fox
 const ALL_ON = { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' }
 
 async function listen(id, opts) {
@@ -64,7 +66,7 @@ export default async function chapter5() {
             const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
             G().set({ tab: 'irc' })
             await play([node])
-            await sleep(1500)
+            await sleep(3000)
             G().set({ tab: 'term' })
           }
         }
@@ -87,7 +89,7 @@ export default async function chapter5() {
             out('（切到 IRC 问问他。）')
             G().set({ tab: 'irc' })
             await play(c2.branches.B || [])
-            await sleep(1200)
+            await sleep(3500) // let his last line be read before the terminal comes back (EN run 12-14)
             G().set({ tab: 'term' })
             continue
           }
@@ -150,6 +152,7 @@ export default async function chapter5() {
       await arrive('outside')
       clearTarget(m)
     }
+    if (!near(STAIR_SPOT[0], STAIR_SPOT[1], 1.6)) await reach(STAIR_SPOT[0], STAIR_SPOT[1], 1.6)
     // first night sky since the smoke: lights off (they're on a timer), stars; the fox on the walk
     G().set({ time: 'night', clock: '02:40', fox: STAIR_FOX, flags: { ...G().flags, foxScripted: true } })
     objective('抬头')
@@ -265,8 +268,7 @@ export default async function chapter5() {
     await play([a[2]])
     await sleep(1200)
     await closeLid()
-    const found = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name))
-    G().note(`名字 · 已抄下 ${found.length} 个`)
+    // (no count note here: the Notes header counts live; a snapshot line went stale, EN run 12-14)
     // far from B23: no walk back needed (same choice as ch1)
     if (G().where !== 'basement' && !near(B23_STAIRS.x, B23_STAIRS.z, 18)) {
       const k = await pick('回地下室', ['直接回地下室', '自己走回去'])
@@ -278,7 +280,8 @@ export default async function chapter5() {
         await fade(0, 1200)
       }
     }
-    objective('回地下室。终端里 ssh 连上那台机器，cd credits，vim humans.txt')
+    G().note(SSH_NOTE) // a chapter-select start never saw the sticky note (EN run 12-14)
+    objective('回地下室。终端里 ssh dimitri@10.0.3.1，cd credits，vim humans.txt')
     if (G().where !== 'basement') await Promise.race([arrive('basement'), waitFor('tick', () => G().repo?.edited || G().repo?.scroll)])
     G().set({ clock: '13:10' })
   }

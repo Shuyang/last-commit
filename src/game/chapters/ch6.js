@@ -234,9 +234,10 @@ export default async function chapter6() {
 
     // 6-1 out of the B23 door, right under the back of the screen
     G().set({ face: { at: [SC.x + 3, 1.9, SC.z], stand: null, n: 1 } }) // up at the gantry, not straight overhead (playtest)
-    hint('抬头。')
+    hint('抬头看看门口头顶上的大屏。')
     objective('门口头顶上的大屏')
     await waitUse('screenback', '看大屏', { replace: true })
+    G().flag('screenBack') // the panel and the plug answer only from here (EN run 12-14: their texts read as the next step)
     await popup(examine('5-16', '大屏背面 / 那格空位'))
     // then down to the cabinet leaning on the east leg (playtest: never saw it)
     const pp = things.get('screenpanel').pos
@@ -367,7 +368,7 @@ export default async function chapter6() {
     await card('still here.', '', G().fastForward ? 1500 : 6000)
     try { localStorage.setItem('lastcommit.cleared', '1') } catch {} // the title's Names page opens up
     for (const n of CREDITS_NAMES) G().addName(n, 'credits') // user 12-14: the last two names are found on the roll
-    await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 3500)
+    await card('', `names found: ${foundCount()} / ${TOTAL}`, G().fastForward ? 1500 : 6000) // EN run: 3.5 s went by unseen
     // a clear end before the title menu (playtest)
     await card('完', 'Last Commit', 4000)
     G().set({ shot: null, credits: null, lidLocked: false, timeEase: null, frozen: false, insectsInDark: false, cinema: false })
