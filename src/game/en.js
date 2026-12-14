@@ -504,7 +504,7 @@ export const EN = {
   "看书": "Look at the book",
   "看蛋糕盒": "Look at the cake box",
   "一只蛋糕店的纸盒，棉线还系着。盒盖上印着：": "A bakery box, the twine still tied. Printed on the lid:",
-  "透过盒盖的小窗看进去，里面是空的。旁边的纸盘上剩了一点碎屑。": "Through the little window in the lid: empty. A few crumbs left on the paper plate beside it.",
+  "盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。": "The box is light. Empty. A few crumbs left on the paper plate beside it.",
   "一本游泳教材。": "A swimming manual.",
   "一张还没撕掉塑封的工牌。": "A badge still in its plastic wrap.",
   "看键盘": "Look at the keyboard",
