@@ -27,7 +27,7 @@ export default async function chapter4() {
 
     // 4-1 the login
     await popup(['Prismbook 插上墙上的插座。', `charging · ${Math.round(G().battery)}%`]) // the HUD's number (EN blind run: 34% vs 59%)
-    objective('看看那台机器')
+    objective('看看折叠床边那台台式机') // user 12-14: "那台机器" said which machine?
     await waitUse('tower', '晃一下鼠标', { replace: true })
     // Shuyang 12-07: turn to face the monitor and see the login screen and the sticky note on it
     const b = ROOMS.basement
