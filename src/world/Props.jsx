@@ -340,7 +340,7 @@ export function Props({ noteHighlighted }) {
       <RVTrailer />
       <Dino />
       {OLD_MODELS ? <BikeRack x={-15} z={9} r={0.2} /> : <BikeRackFable x={-15} z={9} r={0.2} />}
-      {OLD_MODELS ? <BikeRack x={11.5} z={-2.5} r={Math.PI / 2} /> : <BikeRackFable x={11.5} z={-2.5} r={Math.PI / 2} />}
+      {OLD_MODELS ? <BikeRack x={12.8} z={-1.4} r={Math.PI / 2} /> : <BikeRackFable x={12.8} z={-1.4} r={Math.PI / 2} />}
       {OLD_MODELS ? <PicnicTable x={8} z={22} r={0.3} /> : <PicnicTableFable x={8} z={22} r={0.3} seed={1} />}
       {OLD_MODELS ? <PicnicTable x={-9} z={18} r={-0.2} /> : <PicnicTableFable x={-9} z={18} r={-0.2} seed={2} />}
       {OLD_MODELS ? <PicnicTable x={9} z={29} r={1.2} /> : <PicnicTableFable x={9} z={29} r={1.2} seed={3} />}

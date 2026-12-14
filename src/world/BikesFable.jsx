@@ -216,7 +216,7 @@ export function BikeRackFable({ x, z, r, variant }) {
         <>
           <BikeFable position={[-0.6, 0, 0.1]} yaw={Math.PI} lean={0.13} livery={3} flat />
           <BikeFable position={[0.6, 0, 0.0]} lean={0.12} livery={0} noFront basket={false} />
-          <BikeFable position={[-2.0, 0, -0.9]} yaw={-2.2} lean={-1} fallen livery={1} />
+          <BikeFable position={[-2.0, 0, -0.5]} yaw={-2.2} lean={-1} fallen livery={1} />
           {/* someone locked just the front wheel, and that is all that is left */}
           <mesh geometry={lone} material={paintMat} position={[1.27, 0, 0.12]} rotation={[0, 0, -0.1]} castShadow />
         </>

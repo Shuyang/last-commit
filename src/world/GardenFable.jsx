@@ -114,8 +114,11 @@ export function Flamingo({ position, rotation = 0, tipped = false, faded = false
     return FL[faded ? 1 : 0]
   }, [faded])
   return (
-    <group position={position} rotation={tipped ? [Math.PI / 2 - 0.12, rotation, 0] : [0, rotation, 0]}>
-      <mesh geometry={geo} material={gloss} position={[0, tipped ? 0.07 : 0, 0]} castShadow />
+    // tipped: turned to its heading first, then laid over on its side about its own long axis, so the
+    // whole bird rests on the ground whichever way it points (it used to tip about the world x axis:
+    // tail or head went into the ground, Shuyang 12-14)
+    <group position={[position[0], position[1] + (tipped ? 0.022 : 0), position[2]]} rotation={[0, rotation, 0]}>
+      <mesh geometry={geo} material={gloss} rotation={[tipped ? Math.PI / 2 - 0.12 : 0, 0, 0]} castShadow />
     </group>
   )
 }

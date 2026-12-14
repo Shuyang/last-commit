@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { LAMPS } from './layout.js'
-import { heightAt } from './terrain.js'
+import { heightAt, restAt } from './terrain.js'
 import { mulberry32 } from './random.js'
 import { draft } from './MealBoxFable.js'
 
@@ -256,7 +256,7 @@ function sheet(pts, color) {
 // ---- the patio set outside Fe's Kitchen ----------------------------------------------------
 // One of the cafeteria's terrace tables, left where it stood beside the B22 entrance: a round
 // steel bistro table on a cast foot, its parasol snapped off above the table top and lying on
-// its side with half the canvas gone, one chair still pulled out, one on its back.
+// its side with half the canvas gone, both chairs pushed back from it.
 // Local space: table centre at the origin on the ground, the parasol fell towards +x.
 export const PATIO = { x: 5.0, z: -20.3, yaw: 1.0 }
 const P = {
@@ -392,9 +392,10 @@ function patioParts() {
   p.push(sheet([V(0.5, 0.02, 0.95), V(0.95, 0.02, 1.1), V(0.85, 0.07, 1.4), V(0.45, 0.02, 1.25)], P.canvasA))
   for (let i = 0; i < 7; i++) p.push(quad(0.08, 0.04, i % 2 ? P.leaf : C.rust, 0.9 + rnd() * 0.9, 0.02, -0.3 + rnd() * 0.9, rnd() * 3))
 
-  // chairs: one still pulled out from the table, one on its back
-  put(p, bistroChair(), [-0.72, 0, 0.3], [0, 1.9, 0])
-  put(p, bistroChair(), [0.25, 0.2, -1.05], [-Math.PI / 2 - 0.08, 0.5, 0])
+  // chairs: both standing, pushed back from the table as they were left (Shuyang 12-14: the one
+  // lying on its back read wrong)
+  put(p, bistroChair(), [-0.9, 0, 0.375], [0, 1.9, 0])
+  put(p, bistroChair(), [0.3, 0, -0.8], [0, -0.55, 0])
   return p
 }
 export function Debris() {
@@ -402,14 +403,14 @@ export function Debris() {
     const out = []
     const rnd = mulberry32(77)
     // moving totes dropped by B22: a low heap on the paving, clear of the wall
-    const spots = [[11.6, -5.2, 0], [12.25, -5.0, 0], [11.9, -5.15, 1], [13.0, -5.3, 0], [13.6, -4.7, 0], [12.9, -4.5, 0], [11.2, -4.4, 0], [13.25, -5.2, 1], [14.3, -5.2, 0]]
+    const spots = [[11.6, -5.2, 0], [12.25, -5.0, 0], [11.9, -5.15, 1], [12.75, -5.35, 0], [13.6, -4.6, 0], [12.9, -4.5, 0], [11.2, -4.4, 0], [13.0, -5.25, 1], [10.55, -5.1, 0]]
     const top = {}
     spots.forEach(([x, z, up], i) => {
       const s = 0.38 + rnd() * 0.22
       const w = s * 1.3
       const y = up ? top[i - 1] || s : 0
       top[i] = s
-      put(out, movingBox(w, s, s, { open: i === 4 || i === 6, soft: i % 3 === 1 ? 0.3 : 0, tone: i }), [x, heightAt(x, z) + y + (up ? 0.03 : 0), z], [0, rnd() * 3, i === 5 ? 0.12 : 0])
+      put(out, movingBox(w, s, s, { open: i === 4 || i === 6, soft: i % 3 === 1 ? 0.3 : 0, tone: i }), [x, restAt(x, z) + y + (up ? 0.03 : 0), z], [0, rnd() * 3, i === 5 ? 0.12 : 0])
     })
     // monitors in the long grass west of the plaza: some face down, one propped on its stand
     for (let i = 0; i < 5; i++) {
@@ -426,5 +427,5 @@ export function Debris() {
 
 export function PatioSet() {
   const geo = useMemo(() => fuse(patioParts(), { jitter: 0.03, seed: 22 }), [])
-  return <mesh geometry={geo} material={mat} position={[PATIO.x, heightAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]} castShadow receiveShadow />
+  return <mesh geometry={geo} material={mat} position={[PATIO.x, restAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]} castShadow receiveShadow />
 }

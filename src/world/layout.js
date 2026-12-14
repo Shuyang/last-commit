@@ -214,12 +214,12 @@ function propColliders() {
   // bins (Props.jsx Bin); the tipped one lies on its side
   c.push(hop(post(-2.8, 10, 0.3)), hop(post(2.8, -10, 0.45)), hop(post(-12, -1.2, 0.3)))
   // bike racks with their bikes (BikesFable.jsx, rack along local x)
-  c.push(hop(bar(-15, 9, 0.2, 3.2, 0.35)), hop(bar(11.5, -2.5, Math.PI / 2, 3.2, 0.35)))
+  c.push(hop(bar(-15, 9, 0.2, 3.2, 0.35)), hop(bar(12.8, -1.4, Math.PI / 2, 3.2, 0.35)))
   // benches that aren't in BENCHES: north of B23 (StoryProps NorthBench) and on the walk to B22 (NameSpots2)
   c.push(hop(bar(9.5, -52, Math.PI, 1.9, 0.3)), hop(bar(15.4, -3.35, Math.PI, 1.9, 0.3)))
   // the patio set by the B22 entrance (StreetPropsFable PatioSet at (5.0, -20.3), yaw 1.0): the table,
-  // the chair still standing and the one on its back can be hopped; the fallen parasol cannot
-  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.86, -19.53, 0.3)), hop(post(4.1, -21.15, 0.35)))
+  // the two chairs can be hopped; the fallen parasol cannot
+  c.push(hop(post(5.0, -20.3, 0.5)), hop(post(4.83, -19.34, 0.3)), hop(post(4.49, -20.98, 0.3)))
   c.push(seg(5.2, -20.5, 5.9, -21.3, 0.15), seg(5.05, -21.5, 6.5, -20.6, 0.35))
   // the four upturned milk crates round that table (FeKitchenFable, ch2 2-2b)
   for (const [x, z] of FE_KITCHEN.crates) c.push(hop(post(x, z, 0.24)))
@@ -380,7 +380,7 @@ export const EGG_SPOTS = {
   tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
   hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
-  hotpotnote: [0.88, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
+  hotpotnote: [1.08, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
   bookedplate: [7.39, 1.33, 2.25, 'office'], // Divya Menon, under the meeting-room sign
   mahjong: [3.75, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
   sparebadge: [7.38, 1.45, 2.82, 'office'], // Minseo Kwon, on a hook by the door frame

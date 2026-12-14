@@ -46,7 +46,7 @@ for (const [x, z] of SOLAR_PATH) disc(x, z, 1.5, 4)
 // props that are placed at y = 0 outside the lists above (Props.jsx, StoryProps.jsx, things.js)
 for (const [x, z, r] of [
   [8, 22, 2.2], [-9, 18, 2.2], [9, 29, 2.2], // picnic tables
-  [-15, 9, 3], [11.5, -2.5, 3], // bike racks
+  [-15, 9, 3], [12.8, -1.4, 3], // bike racks
   [-2.8, 10, 1], [2.8, -10, 1], [-12, -1.2, 1], // bins
   [20.5, -46, 2.5], [5.3, 34.5, 2.2], // basement stairs exit, the carved pine
   [-11.2, -3.6, 1.5], [15.5, 0.05, 2.5], [12.5, -49, 2.5], [9.5, -52, 2.5], [0, 14.5, 2], [2.4, 16.2, 1.5], [15.4, -3.35, 1.6], // …, the bench on the walk to B22
@@ -120,6 +120,12 @@ export function heightAt(x, z) {
 }
 
 // The lawn surface itself (what the ground mesh, trees and grass follow).
+// Paving stands 0.12 proud of the ground (Nature.jsx path slabs): what lies on a path rests on that.
+export function slabAt(x, z) {
+  for (const p of PATHS) if (Math.abs(x - p.x) <= p.w / 2 && Math.abs(z - p.z) <= p.d / 2) return 0.12
+  return 0
+}
+export const restAt = (x, z) => heightAt(x, z) + slabAt(x, z)
 export function groundAt(x, z) {
   if (x > 200) return 0 // interiors live at x = 300
   const d = flatDist(x, z)

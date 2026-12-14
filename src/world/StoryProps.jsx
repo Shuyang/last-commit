@@ -238,7 +238,8 @@ function ApBoxes() {
 
 // A lamp post that fell over long ago, lying across the paved B22 path (easy to spot,
 // no grass on it): the fuse donor in chapter 2. Its fuse box is painted safety yellow.
-export const FALLEN_LAMP = { x: 13.2, z: -7.6, rot: 0.5 }
+// (12-14: its foot used to be inside B22's wall; it now lies on the path along the wall)
+export const FALLEN_LAMP = { x: 13.9, z: -5.35, rot: 1.3 }
 function FallenLamp() {
   return (
     <group position={[FALLEN_LAMP.x, 0.12, FALLEN_LAMP.z]} rotation={[0, FALLEN_LAMP.rot, 0]}>

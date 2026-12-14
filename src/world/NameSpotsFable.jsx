@@ -322,7 +322,7 @@ export function OfficeNames() {
       <Egg art="eggHeight" p={[8.985, 1.12, 4.75]} rot={[0, -HALF, 0]} glow={0.1} />
       <Egg art="eggPlant" p={[-0.1, 0.96, -2.132]} rot={[0, 0, 0.06]} />
       <Egg art="eggTrophy" p={[-2.6, 1.945, 5.648]} rot={[0, Math.PI, 0]} glow={0.15} />
-      <Egg art="eggHotpot" p={[0.88, 1.05, 1.826]} rot={[0, 0, -0.04]} />
+      <Egg art="eggHotpot" p={[1.08, 1.05, 1.826]} rot={[0, 0, -0.04]} />
       <Egg art="eggBooked" p={[7.39, 1.33, 2.25]} rot={[0, -HALF, 0]} />
       <Egg art="eggMahjong" p={[3.75, 0.113, -1.22]} rot={[-HALF, 0, 0.3]} />
       <Egg art="eggBadge" p={[7.385, 1.45, 2.82]} rot={[0, -HALF, 0.05]} />

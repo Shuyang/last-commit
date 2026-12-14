@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { FE_KITCHEN } from './layout.js'
-import { heightAt } from './terrain.js'
+import { heightAt, restAt } from './terrain.js'
 import { Decal } from './PosterArt.jsx'
 import { PATIO } from './StreetPropsFable.jsx'
 import { BD, BH, BW, mealBox, SUN, TUB } from './MealBoxFable.js'
@@ -85,14 +85,14 @@ const LX = BW / 2 + 0.026
 export function FeKitchenPatio() {
   const crates = useMemo(() => {
     const p = []
-    FE_KITCHEN.crates.forEach(([x, z], i) => put(p, milkCrate(...CRATE_COL[i]), [x, heightAt(x, z) + (i === 1 ? 0.012 : 0), z], [i === 1 ? 0.06 : 0, 0.4 + i * 1.1, 0]))
+    FE_KITCHEN.crates.forEach(([x, z], i) => put(p, milkCrate(...CRATE_COL[i]), [x, restAt(x, z) + (i === 1 ? 0.012 : 0), z], [i === 1 ? 0.06 : 0, 0.4 + i * 1.1, 0]))
     return fuse(p, { jitter: 0.05, seed: 31 })
   }, [])
   const boxes = useMemo(() => fuse(mealBoxes(), { jitter: 0.035, seed: 29 }), [])
   return (
     <group>
       <mesh geometry={crates} material={mat} castShadow receiveShadow />
-      <group position={[PATIO.x, heightAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]}>
+      <group position={[PATIO.x, restAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]}>
         <mesh geometry={boxes} material={mat} castShadow receiveShadow />
         {/* DEPARTURE MEAL · 1 of 1 · Chicken is on the boxes themselves: pressed into the two top
             lids, and on the return tag on the end of each box */}
@@ -149,15 +149,11 @@ function dining() {
   p.push(rod(V(-1.95, 0.95, -Dp + 0.72), V(3.15, 0.95, -Dp + 0.72), 0.014, 0.014, IN.steelC, 5), rod(V(-1.95, 0.9, -Dp + 0.82), V(3.15, 0.9, -Dp + 0.82), 0.014, 0.014, IN.steelC, 5))
   p.push(bx(5.0, 0.3, 0.012, '#4a5a5c', 0.6, 1.36, -Dp + 0.6, [0.35, 0, 0]))
   for (const x of [-2.6, -0.55, 1.6]) p.push(rod(V(x, 3.0, -1.5), V(x, 2.42, -1.5), 0.006, 0.006, IN.leg, 4), xform(paint(new THREE.ConeGeometry(0.2, 0.2, 10, 1, true), IN.lamp), { pos: [x, 2.34, -1.5] }))
-  // the one table still laid, by the glass: six chairs on the floor, a cushion on one, the card
+  // the one table still laid, by the glass: six chairs on the floor, the card
   const T = { x: -0.55, z: -1.45 }
   put(p, cafeTable(1.7, 0.8), [T.x, 0.14, T.z])
   const seats = [[-0.45, 0.62, Math.PI], [0.45, 0.62, Math.PI], [-0.45, -0.62, 0], [0.45, -0.62, 0], [-1.12, 0, Math.PI / 2], [1.12, 0, -Math.PI / 2]]
   seats.forEach(([x, z, r], i) => put(p, chair(), [T.x + x + (i === 4 ? -0.05 : 0), 0.14, T.z + z], [0, r + [0.1, -0.06, 0.05, -0.12, 0.08, -0.04][i], 0]))
-  // the cushion: on the near chair on the right, the one seat somebody made softer
-  const cu = new THREE.SphereGeometry(0.2, 10, 6)
-  p.push(xform(paint(cu.toNonIndexed(), IN.cushion), { scale: [0.95, 0.24, 0.95], pos: [T.x + 0.45, 0.14 + 0.5, T.z + 0.62] }))
-  p.push(bx(0.36, 0.012, 0.36, IN.cushionB, T.x + 0.45, 0.14 + 0.476, T.z + 0.62, [0, -0.06, 0]))
   // nothing else on the table (Shuyang 12-13): the card, and near the window edge a water glass
   // with a photo print leaning on it, its back to the window
   p.push(bx(0.22, 0.004, 0.16, IN.card, T.x - 0.2, 0.14 + 0.823, T.z - 0.03, [0.32, 0, 0]))
