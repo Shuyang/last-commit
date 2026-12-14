@@ -336,6 +336,10 @@ battery: 34%
 
 【可交互：读卡器】
 
+【可交互：床边的台式机】
+> An old desktop tower. The green light on its side blinks: one second on, one second off. That's the light you saw through the vent.
+> The monitor is on. A screensaver drifts slowly across it, one line:
+
 ```
 still here.
 ```
