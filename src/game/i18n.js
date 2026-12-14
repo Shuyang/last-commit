@@ -31,7 +31,7 @@ const S = {
     noPower: 'The Prismbook is dead.', lowBattery: 'low battery', charging: 'charging',
     close: 'E / click to close', lite: 'If it runs slowly, add ?lite to the URL',
     langNote: '', lang: '中文',
-    ch: ['', 'Chapter 1 · The Next Ranger', 'Chapter 2 · Signal', 'Chapter 3 · Smoke Season', 'Chapter 4 · Silence', 'Chapter 5 · Last Commit', 'Chapter 5 · Last Commit'],
+    ch: ['', 'Chapter 1 · Noob', 'Chapter 2 · Signal', 'Chapter 3 · Smoke Season', 'Chapter 4 · Silence', 'Chapter 5 · Last Commit', 'Chapter 5 · Last Commit'],
     choose: 'Pick one (number keys)', inputLocked: '…',
     sound: 'sound on / off', soundOn: 'Sound on', soundOff: 'Sound off',
   },

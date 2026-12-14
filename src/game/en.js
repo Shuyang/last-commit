@@ -15,7 +15,7 @@ export const EN = {
   "回到车顶，把线接上": "Back up on the roof, splice the cable",
   "先下车顶：梯子在车尾那头，走过去按 E。充到 5% 就能开机，可以坐到车里的床上等": "Climb down first: the ladder's at the back end, walk over and press E. It boots at 5%. You can wait on the bed inside",
   "看看车顶。梯子在车尾，罗盘会指过去": "Check the roof. The ladder's at the back; follow the compass",
-  "第一章 · 新人": "Chapter 1 · The Next Ranger",
+  "第一章 · 新人": "Chapter 1 · Noob",
   "门卫亭的窗台上好像压着一张纸": "There's a sheet of paper on the guard booth ledge",
   "去 RV（园区西边的旧停车场，B25 旁边）": "Find the RV (old lot on the west side, next to B25)",
   "桌上是 Prismbook": "The Prismbook is on the table",
