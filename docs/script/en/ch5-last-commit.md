@@ -159,8 +159,12 @@
 ### 第三节 · 后来
 
 ```
-<yaox> and after that?
-<dimitri> after that she moved away. up north, somewhere with a real winter
+<yaox> dimitri
+<yaox> is she gone
+<dimitri> ...
+<dimitri> you've been wondering all summer, huh
+<dimitri> she's not gone. she's just farther than anywhere
+<dimitri> after the campus closed she moved away. up north, somewhere with a real winter
 <dimitri> now and then we'd like each other's photos
 <dimitri> neither of us ever brought it up
 <dimitri> I thought there was plenty of time
@@ -170,11 +174,18 @@
 <dimitri> goat on the front, like always
 <dimitri> on the back it said, Asha shipped out. did you know?
 <dimitri> I didn't
+<dimitri> I stood out on the balcony all afternoon
+<dimitri> watered the plants till they drowned
 <yaox> can't you message her?
 <dimitri> there's no civilian line between Mars and Earth
 <dimitri> she always said winter here didn't count. I guess theirs does
-<dimitri> I stood out on the balcony all afternoon
-<dimitri> watered the plants till they drowned
+<dimitri> I looked up what they eat out there
+<dimitri> no chicken
+<dimitri> she finally got a meal that isn't chicken
+<dimitri> there's a book on my desk, you probably saw it. she gave it to me. guy gets left behind on Mars
+<dimitri> I got to page twelve. looked up the ending later
+<dimitri> he makes it back. everybody comes to meet him
+<dimitri> hers was one-way
 ```
 
 ### 第四节 · 名字，和这台机器
@@ -508,7 +519,7 @@ Sat–Sun 07:00   Deshawn Carter
 
 ```
 <dimitri> how many'd you get
-<yaox> sixty-three. every one there was to find
+<yaox> sixty-six. every one there was to find
 <dimitri> ...
 <dimitri> Asha looked for three days and didn't find as many as you
 <dimitri> don't tell her
@@ -646,7 +657,7 @@ Gordon Hartley           gordon     1999
 | `Shuyang Lin` | `<dimitri> Shuyang Lin. don't remember this one` / `<dimitri> grabbed a good username early though` |
 | `Olu Adeyemi` | `<dimitri> Olu said he'd teach me to swim. I said next year` |
 | `Kenji Watanabe` | `<dimitri> Kenji. drummer, The 502s` / `<dimitri> I still owe him an ice cream` |
-| `Asha Raman` | `<dimitri> ...Asha` / `<yaox> the font's handwritten. a little crooked` / `<dimitri> she spent a whole night pikcing that font` / `<dimitri> *picking` |
+| `Asha Raman` | `<dimitri> ...Asha` / `<yaox> the font's handwritten. a little crooked` / `<dimitri> she spent a whole night pikcing that font` / `<dimitri> *picking` / `<dimitri> it's on her now. no way to tell her` / `<dimitri> she probably doesn't need me to` |
 | `Yiming Chen` | `<dimitri> Yiming. I told Asha interns don't count` / `<dimitri> she committed him right in front of me` |
 | `Mehmet Yilmaz` | `<dimitri> Mehmet. drove the shuttle` / `<dimitri> he waited for me. a lot` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki. this one I really don't know` / `<dimitri> here before the company was. fine. the people who built the place count too` |

@@ -242,6 +242,12 @@ users: ranger-bot, dimitri (away)
 <yaox> yeah. the tree in the middle is blooming
 <dimitri> still alive, huh
 <dimitri> that tree got here before I did
+<dimitri> are the coins still in the basin
+<yaox> yeah. the newest one's from 2035
+<dimitri> that's Asha's
+<dimitri> she threw one in before every launch
+<yaox> Asha?
+<dimitri> a coworker
 <dimitri> we used to sit on the edge of that fountain and eat lunch
 <yaox> who's we
 <dimitri> the people who worked here

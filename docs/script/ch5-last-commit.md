@@ -198,8 +198,12 @@
 ### 第三节 · 后来
 
 ```
-<yaox> 后来呢
-<dimitri> 后来她搬走了。北边，一个有真正冬天的地方
+<yaox> 老季
+<yaox> 她是不是不在了
+<dimitri> ……
+<dimitri> 你想了一个夏天了吧
+<dimitri> 在。比哪儿都远
+<dimitri> 关园以后她搬走了。北边，一个有真正冬天的地方
 <dimitri> 我们偶尔给对方的照片点个赞
 <dimitri> 谁也没提过这件事
 <dimitri> 我以为有的是时间
@@ -209,11 +213,18 @@
 <dimitri> 正面照例是一只山羊
 <dimitri> 背面写着，Asha 上船了，你知道吗
 <dimitri> 我不知道
+<dimitri> 我在阳台上站了一下午
+<dimitri> 把花浇死了
 <yaox> 不能给她发消息吗
 <dimitri> 火星和地球之间没有民用的线路
 <dimitri> 她嫌这里的冬天不算冬天。那边的应该算
-<dimitri> 我在阳台上站了一下午
-<dimitri> 把花浇死了
+<dimitri> 那边吃什么我查过
+<dimitri> 没有鸡
+<dimitri> 她总算吃上一顿不是鸡肉的
+<dimitri> 我桌上有本书，你大概看到了。她送的，讲一个人被落在火星上
+<dimitri> 我看到第十二页。结局是后来查的
+<dimitri> 他回来了。所有人都去接他
+<dimitri> 她买的是单程
 ```
 
 ### 第四节 · 名字，和这台机器
@@ -603,7 +614,7 @@ Sat–Sun 07:00   Deshawn Carter
 【66 个，全找到】
 ```
 <dimitri> 你抄了多少个
-<yaox> 六十三个。能找到的都在这儿了
+<yaox> 六十六个。能找到的都在这儿了
 <dimitri> ……
 <dimitri> Asha 找了三天，没你找得多
 <dimitri> 别告诉她
@@ -806,7 +817,7 @@ Gordon Hartley           gordon     1999
 | `Shuyang Lin` | `<dimitri> Shuyang Lin。这个我没印象` / `<dimitri> 用户名倒是抢得早` |
 | `Olu Adeyemi` | `<dimitri> Olu 说要教我游泳。我说明年` |
 | `Kenji Watanabe` | `<dimitri> Kenji。The 502s 的鼓手` / `<dimitri> 我还欠他一个冰淇淋` |
-| `Asha Raman` | `<dimitri> ……Asha` / `<yaox> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` |
+| `Asha Raman` | `<dimitri> ……Asha` / `<yaox> 字是手写的。有点歪` / `<dimitri> 她条了一个晚上的字体` / `<dimitri> *挑` / `<dimitri> 放到她了。没法告诉她` / `<dimitri> 她大概也不用我告诉` |
 | `Yiming Chen` | `<dimitri> Yiming。我跟 Asha 说实习生不算` / `<dimitri> 她当着我的面 commit 的` |
 | `Mehmet Yilmaz` | `<dimitri> Mehmet。开班车的` / `<dimitri> 他等过我。很多次` |
 | `Stan Nowicki` | `<dimitri> Stan Nowicki。这个我真不认识` / `<dimitri> 比公司来得还早。行，盖楼的也算` |
@@ -892,6 +903,10 @@ still here.
 | 那把调得很低的椅子 | 第三章合影："看得出谁高谁矮" |
 | 楼梯口的星星 | 第三、四章的烟；第二章 2-8 同一个位置 |
 | "等了十一年，没有好" | 第三章"大部分时候，等一等就好了" |
+| "她是不是不在了 / 在。比哪儿都远" | 第二章"现在没人这么叫了""她没取消"；第三章"想起来也没处寄""在很远的地方""没机会了……那边"；`/whois asha` |
+| "那边没有鸡。她总算吃上一顿不是鸡肉的" | 第二章订位卡 `no chicken. please.`；第三章"不知道她在那边还吃不吃饭" |
+| "我桌上有本书……她买的是单程" | 第三章 3-1 `The Martian`，书签在第 12 页 |
+| `a-coin`"那次没上成。今天补上" | 第一章 1-8"那是 Asha 的。她每次上线前往里扔一枚" |
 | Julian Morales | 第三章时间跳跃："最后是保洁的 Julian 把我带过去的" |
 | 午饭是鸡肉 → "明天午饭吃什么" | 第一章 topic、第二章补给箱、第四章日志 |
 | "同一辆班车"；"我说明年" | 第一章南门外的班车站牌；老季的"明天" |

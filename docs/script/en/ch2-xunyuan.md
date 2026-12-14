@@ -147,6 +147,7 @@ one sticker = one vote. no agents.
 <yaox> is D. a nickname too?
 <dimitri> ...
 <dimitri> she was the only one who called me that
+<dimitri> nobody does now
 <yaox> your photo's gone. just four pinholes
 <dimitri> she put it up, so she probably took it down too
 <dimitri> she never took anything far. look around the door
@@ -184,6 +185,9 @@ one sticker = one vote. no agents.
 <yaox> the sign at the gate says the last workday was the 28th
 <dimitri> when she booked it, it was still the 29th
 <dimitri> never happened
+<yaox> nobody cancelled it?
+<dimitri> it was her booking
+<dimitri> she never cancelled
 ```
 
 ```
@@ -408,6 +412,11 @@ primary: oncall-agent · humans paged only if it gives up
 ```
 <ranger-bot> Congratulations! Network coverage at site #A-0291 is back up to 94%.
 <dimitri> 94. not bad
+<yaox> your team's on-call sheet is up in the stairwell. the last week is you and Asha
+<dimitri> it wasn't supposed to be her
+<dimitri> she crossed someone out and wrote herself in. said I shouldn't take the last shift alone
+<dimitri> ...
+<dimitri> I've taken every one since alone
 <yaox> where's the other 6%
 <dimitri> some places never had signal
 <yaox> like the basement
@@ -480,6 +489,12 @@ primary: oncall-agent · humans paged only if it gives up
 * [yaox] (yaox@10.0.7.22): yaox
 * [yaox] #campus-watch
 * [yaox] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
+```
+
+```
+* [asha] No such nick/channel
+* [asha] was (asha@10.0.4.12): Asha Raman
+* [asha] last seen: Tue Aug 28 2035 23:43 · #hce
 ```
 
 **End of Chapter 2**

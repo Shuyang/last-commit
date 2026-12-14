@@ -73,7 +73,7 @@ function slash(text) {
     case 'whois': {
       const who = (rest[0] || '').toLowerCase()
       const ws = ircNodes('2-9')
-      const pick = who === 'dimitri' ? ws[0] : who === s.nick ? ws[1] : null
+      const pick = who === 'dimitri' ? ws[0] : who === s.nick ? ws[1] : who === 'asha' ? ws[2] : null // asha: last seen 2035-08-28 23:43 (script 2-9, any time)
       if (pick) for (const l of pick.lines) sys(`${l.nick} ${l.text}`.replace(/\byaox\b/g, s.nick))
       else if (who === 'ranger-bot') sys('[ranger-bot] (bot@reserve-gw): Historic Site Ranger Assistant · rule-based · no agent')
       else sys(`${who}: No such nick/channel`)

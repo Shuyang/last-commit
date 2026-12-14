@@ -216,6 +216,7 @@ one sticker = one vote. no agents.
 <yaox> D. 也是外号？
 <dimitri> ……
 <dimitri> 只有她这么叫我
+<dimitri> 现在没人这么叫了
 <yaox> 你的照片没了。只剩四个图钉孔
 <dimitri> 照片是她交的，八成也是她拿走的
 <dimitri> 她拿东西从来不拿远。你在门口找找
@@ -261,6 +262,9 @@ one sticker = one vote. no agents.
 <yaox> 南门牌子上写最后一个工作日是 28 号
 <dimitri> 订位的时候还是 29 号
 <dimitri> 没吃成
+<yaox> 订位没人取消吗
+<dimitri> 她订的
+<dimitri> 她没取消
 ```
 
 【三处都看过后】（接在最后一段对话后面，不用再开一次盖。）
@@ -533,7 +537,7 @@ primary: oncall-agent · humans paged only if it gives up
                 + shadow: Yiming ☺
 ```
 
-（最后一周的 `Asha R.` 被划掉又重写过。最下面那行 `+ shadow: Yiming ☺` 是铅笔写的，字很小：实习生才来三天，不能独立 on-call，但他自己把名字加在了最后一周下面，"跟着看看"。第三章老季讲 Yiming 时可以对上。）
+（最后一周的 `Asha R.` 被划掉又重写过：原来排的不是她，她自己换进来的，2-8 开头老季说。最下面那行 `+ shadow: Yiming ☺` 是铅笔写的，字很小：实习生才来三天，不能独立 on-call，但他自己把名字加在了最后一周下面，"跟着看看"。第三章老季讲 Yiming 时可以对上。）
 （"Asha" 第一次以文字形式出现是 2-2b 的评选板和订位卡；这张表上是第二次，在两周里各出现一次。抬头那行 `HUMAN COMPATIBILITY ENGINEERING` 是老季他们组的名字，火烈鸟脖子上的 `HCE` 是它的缩写。）
 
 【场景】看完值班表，笔记本提示：`问问老季。`玩家就在楼梯口开盖，不用走回去。
@@ -547,6 +551,11 @@ primary: oncall-agent · humans paged only if it gives up
 ```
 <ranger-bot> 恭喜！遗址 #A-0291 网络覆盖率已恢复至 94%。
 <dimitri> 94。不错
+<yaox> 楼梯间贴着你们组的值班表。最后一周是你和 Asha
+<dimitri> 本来不是她
+<dimitri> 她自己划了换进来的。说最后一班不能让我一个人值
+<dimitri> ……
+<dimitri> 后来都是我一个人值
 <yaox> 剩下 6% 是哪
 <dimitri> 有些地方本来就没有信号
 <yaox> 比如地下室
@@ -632,6 +641,15 @@ primary: oncall-agent · humans paged only if it gives up
 * [yaox] irc.campus.logoog.internal :Logoog Campus IRC (est. 2009)
 ```
 
+【可选：`/whois asha`】（整个游戏里随时可以试，从第一章听到这个名字起就行；剧本从不提示。）
+```
+* [asha] No such nick/channel
+* [asha] was (asha@10.0.4.12): Asha Raman
+* [asha] last seen: Tue Aug 28 2035 23:43 · #hce
+```
+
+（她不在线，server 只记得她最后一次在线是什么时候：2035 年 8 月 28 日 23:43，园区内网的地址。那晚之后她再没上过这个 server。这只是 IRC 的记录，不说明她后来怎样；玩家会往坏处想。）
+
 （细心的玩家会发现：两人连的是同一个 server，地址都是 10.0 开头的园区内网；而老季说他住在四十公里外。他在三年前登录后就没断过。剧本不让许遥说出来，也没有人回答。）
 
 【章末】看过 `/whois dimitri` 之后，玩家合上盖子（或 60 秒后自动提示 `睡吧`）。RV 的灯灭。画面停在窗外：远处 B23 的方向，什么都看不见。
@@ -646,10 +664,11 @@ primary: oncall-agent · humans paged only if it gives up
 | --- | --- | --- |
 | 六个餐盒 `DEPARTURE MEAL` | 2-2b | 第四章日志 08-29 07:31 那一行；第五章老季讲第二天早上 |
 | 订位卡 `Wed Aug 29`，比南门牌子晚一天 | 2-2b | 第四章日志零点那几行；第五章"我们以为是倒数第二天" |
-| 评选板：`"D."`、乌龟、"在很远的地方" | 2-2b | 第三章生日卡；第五章 Asha 和火星 |
+| 评选板：`"D."`、乌龟；"现在没人这么叫了"；"她订的。她没取消" | 2-2b | 第三章生日卡、打印机"在很远的地方"；第五章 Asha 和火星 |
 | 恐龙老丹 / 台座背面签名 | 2-3 | 第三章烟雾里的老丹；第五章扒开土，老季的名字在"最底下" |
 | "别变成恐龙" | 2-3 | 第五章老季："Asha 说我是恐龙" |
-| 值班表 Dimitri V. / Asha R. | 2-7 | 第三章生日卡、第四章 README |
+| `/whois asha`：`last seen: Tue Aug 28 2035 23:43` | 2-9（随时可试） | 第四章 `hce.log` 她最后一行 `明天见` |
+| 值班表 Dimitri V. / Asha R.；"她自己换进来的……后来都是我一个人值" | 2-7、2-8 | 第三章生日卡、第四章 README；地下室那台机器他一个人守了十一年 |
 | 签名要请大家吃冰淇淋 | 2-3 | 第五章名单里老季对 Kenji 和许遥那两行说的话 |
 | 补给箱天天换菜，永远是鸡 | 2-5a | 第五章中午；告别时"明天午饭吃什么" |
 | "同一片天"；七楼、窗户朝西、浇花 | 2-4、2-5a | 第五章告别："花还没浇。西晒，得等天黑" |
