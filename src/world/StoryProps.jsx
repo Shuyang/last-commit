@@ -381,11 +381,11 @@ function PlantSign() {
 // a green light that never goes off (playtest: the old LED faced into the wall, nobody saw it).
 function Vent() {
   const led = useRef()
-  const glow = useRef()
   useFrame(({ clock }) => {
     const on = Math.sin(clock.elapsedTime * 2.2) > 0.2
-    if (led.current) led.current.material.emissiveIntensity = on ? 6 : 1.2
-    if (glow.current) glow.current.intensity = on ? 1.6 : 0.35
+    // a small pilot light, not a beacon (Shuyang 12-14: it drew the eye before the crack did):
+    // you find it once the crack has led you down to the well
+    if (led.current) led.current.material.emissiveIntensity = on ? 3 : 1
   })
   return (
     <group position={[12, 0, -49]}>
@@ -401,18 +401,19 @@ function Vent() {
         <B key={y} p={[0, y, -0.07]} s={[1.32, 0.025, 0.04]} m={metal} />
       ))}
       {/* the green light inside, seen between the slats */}
-      <mesh ref={led} position={[0.35, 0.5, 0.05]}>
-        <sphereGeometry args={[0.045, 12, 8]} />
+      <mesh ref={led} position={[0.35, 0.49, -0.045]}>
+        <sphereGeometry args={[0.022, 10, 8]} />
         <meshStandardMaterial color="#3f6" emissive="#3f6" emissiveIntensity={5} toneMapped={false} />
       </mesh>
-      <pointLight ref={glow} position={[0.35, 0.5, -0.25]} color="#5f8" intensity={1.2} distance={2.2} decay={2} />
     </group>
   )
 }
 
-// B23 north wall: a crack running down from a 2F window sill (2-6 "记录外墙裂缝"): one piece on
-// the solid band under the 2F windows, one on the plinth under the ground-floor windows.
-function crackTexture(w, h, seed0) {
+// B23 north wall: a crack running down from a 2F window sill (2-6 "记录外墙裂缝"), the first thing to
+// catch the eye on this side (Shuyang 12-14): a wide fissure with pale spalled edges across the band
+// under the 2F windows, on through a ground-floor pane (white fractures in the dark glass), and
+// down the plinth to end beside the basement window well. Rubble lies where the pieces fell.
+function crackTexture(w, h, seed0, glass = false) {
   const c = document.createElement('canvas')
   c.width = w
   c.height = h
@@ -423,47 +424,79 @@ function crackTexture(w, h, seed0) {
   const n = 22
   for (let i = 0; i <= n; i++) {
     const t = i / n
-    pts.push([w * (0.88 - 0.76 * t) + (rnd() - 0.5) * w * 0.06, h * (0.02 + 0.96 * t) + (rnd() - 0.5) * h * 0.05])
+    const end = i === 0 || i === n ? 0 : 1 // both ends land exactly, so the three pieces join up
+    pts.push([w * (0.88 - 0.76 * t) + (rnd() - 0.5) * w * 0.1 * end, h * t + (rnd() - 0.5) * h * 0.04 * end])
   }
-  const stroke = (lw, col) => {
+  const stroke = (lw, col, list = pts) => {
     g.strokeStyle = col
     g.lineWidth = lw
     g.lineJoin = 'miter'
     g.beginPath()
-    pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)))
+    list.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)))
     g.stroke()
   }
-  stroke(18, 'rgba(70,60,45,0.22)') // damp stain along it
-  stroke(8, 'rgba(25,22,18,0.9)')
-  stroke(3, 'rgba(5,5,5,1)')
-  for (const k of [6, 14]) {
+  const branch = (k, dir, len) => {
     const [bx, by] = pts[k]
-    g.lineWidth = 3
-    g.strokeStyle = 'rgba(20,18,15,0.85)'
-    g.beginPath()
-    g.moveTo(bx, by)
-    g.lineTo(bx - w * 0.08, by + h * 0.12)
-    g.lineTo(bx - w * 0.1, by + h * 0.25)
-    g.stroke()
+    return [[bx, by], [bx + dir * w * 0.1 * len, by + h * 0.07 * len], [bx + dir * w * 0.13 * len, by + h * 0.17 * len], [bx + dir * w * 0.22 * len, by + h * 0.22 * len]]
+  }
+  if (glass) {
+    // a broken pane: bright fracture lines, a fan of them from the worst point
+    stroke(14, 'rgba(210,225,220,0.35)')
+    stroke(5.5, 'rgba(240,248,244,0.95)')
+    for (const [k, dir, len] of [[4, -1, 1.6], [9, 1, 1.3], [12, -1, 2.2], [12, 1, 1.0], [17, 1, 1.5], [7, -1, 0.8]]) stroke(3, 'rgba(235,245,240,0.8)', branch(k, dir, len))
+    const [hx, hy] = pts[12]
+    g.fillStyle = 'rgba(4,6,6,0.95)'
+    g.beginPath(); g.moveTo(hx - 16, hy - 20); g.lineTo(hx + 14, hy - 8); g.lineTo(hx + 8, hy + 22); g.lineTo(hx - 18, hy + 10); g.closePath(); g.fill()
+  } else {
+    stroke(100, 'rgba(60,50,38,0.16)') // damp stain along it
+    stroke(52, 'rgba(232,226,210,0.7)') // spalled edge: fresh pale concrete where the face broke away
+    stroke(28, 'rgba(22,19,16,0.95)')
+    stroke(14, 'rgba(0,0,0,1)')
+    for (const [k, dir, len] of [[5, -1, 1.2], [10, 1, 1], [15, -1, 1.4], [18, 1, 0.8]]) {
+      const b = branch(k, dir, len)
+      stroke(22, 'rgba(232,226,210,0.6)', b)
+      stroke(10, 'rgba(12,10,8,0.95)', b)
+    }
+    // chips gone from the face beside it
+    for (const k of [3, 8, 13, 19]) {
+      const [bx, by] = pts[k]
+      const r = w * (0.02 + rnd() * 0.02)
+      g.fillStyle = 'rgba(232,226,210,0.7)'
+      g.beginPath(); g.moveTo(bx - r * 1.6, by - r); g.lineTo(bx + r * 1.3, by - r * 0.6); g.lineTo(bx + r, by + r * 1.2); g.lineTo(bx - r * 1.2, by + r * 0.8); g.closePath(); g.fill()
+      g.fillStyle = 'rgba(18,15,12,0.95)'
+      g.beginPath(); g.moveTo(bx - r, by - r * 0.5); g.lineTo(bx + r * 0.8, by - r * 0.3); g.lineTo(bx + r * 0.5, by + r * 0.7); g.lineTo(bx - r * 0.7, by + r * 0.4); g.closePath(); g.fill()
+    }
   }
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
   return t
 }
+// the three pieces, top to bottom, each [width, y0, y1]; x runs on from one to the next
+const CRACK = [[1.2, 3.97, 3.2], [0.5, 3.2, 1.0]] // it ends on the sill of the basement window well, right over the green light
 function Crack() {
-  const up = useMemo(() => crackTexture(512, 320, 11), [])
-  const low = useMemo(() => crackTexture(512, 320, 29), [])
-  const mat = (map) => <meshStandardMaterial map={map} transparent depthWrite={false} roughness={1} polygonOffset polygonOffsetFactor={-4} />
+  const maps = useMemo(() => [crackTexture(640, 400, 11), crackTexture(256, 720, 7, true)], [])
+  let x = 0.6 // local x of the crack's top end (the group is turned round: local +x is world -x)
   return (
-    <group position={[9.6, 0, -49.08]} rotation={[0, Math.PI, 0]}>
-      <mesh position={[0, 3.75, 0]}>
-        <planeGeometry args={[1.9, 1.15]} />
-        {mat(up)}
-      </mesh>
-      <mesh position={[0.9, 0.5, 0]}>
-        <planeGeometry args={[1.5, 0.9]} />
-        {mat(low)}
-      </mesh>
+    <group position={[11.6, 0, -49.08]} rotation={[0, Math.PI, 0]}>
+      {CRACK.map(([w, y0, y1], i) => {
+        const cx = x - 0.38 * w
+        x -= 0.76 * w
+        return (
+          <mesh key={i} position={[cx, (y0 + y1) / 2, i === 1 ? 0.13 : 0]}>
+            <planeGeometry args={[w, y0 - y1]} />
+            <meshStandardMaterial map={maps[i]} transparent depthWrite={false} roughness={1} emissive="#fff" emissiveMap={maps[i]} emissiveIntensity={i === 1 ? 0.35 : 0.12} polygonOffset polygonOffsetFactor={-4} />
+          </mesh>
+        )
+      })}
+      <mesh position={[-0.66, 0.95, 0.075]} rotation={[0, 0, 0.3]}><boxGeometry args={[0.035, 0.1, 0.02]} /><meshStandardMaterial color="#0a0a09" roughness={1} /></mesh>
+      {/* what fell: lumps of the facing at the foot of the wall */}
+      {[[0.35, 0.07, 0.3, 0.16, 0.4], [0.75, 0.05, 0.5, 0.1, 1.2], [0.1, 0.04, 0.95, 0.09, 2.1], [0.55, 0.035, 0.85, 0.07, 0.7], [-0.9, 0.16, 0.5, 0.06, 2.8]].map(([px, py, pz, r, ry], i) => (
+        <mesh key={i} position={[px, py, pz]} rotation={[0.3, ry, 0.2]} scale={[1.5, 0.6, 1]} castShadow>
+          <icosahedronGeometry args={[r, 0]} />
+          <meshStandardMaterial color={i % 2 ? '#c9c4b4' : '#a8a498'} roughness={1} flatShading />
+        </mesh>
+      ))}
     </group>
   )
 }
