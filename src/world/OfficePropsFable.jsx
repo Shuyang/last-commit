@@ -75,7 +75,7 @@ export function CakeBox() {
 // ---- the birthday card (Dimitri's desk) ------------------------------------------------
 // A folded card: the back leaf lies on the desk with a corner pinned under the monitor's foot,
 // the front leaf has sprung half open over the years, so you see the cover and the signed inside.
-export const CARD = { x: -0.2, z: 1.955, yaw: 0.16 }
+export const CARD = { x: 2.6, z: 1.955, yaw: 0.16 }
 export function BirthdayCard() {
   const W = 0.15 // one leaf
   const L = 0.21
@@ -249,9 +249,9 @@ const CARTONS = [
   [-0.5, 0, 5.7, 0.12, { open: true }, -1],
   [0.02, 0, 5.72, -0.05, {}, -1], [0.0, 0.3, 5.73, 0.5, { w: 0.36 }, 0],
   // on and under the desks
-  [-4.25, DESK_TOP, 1.95, 0.2, {}, 1], [-4.27, DESK_TOP + 0.3, 1.96, 0.02, { w: 0.38 }, 1],
-  [0.75, DESK_TOP, -2.22, -0.15, { open: true }, 1],
-  [-5.75, 0, -2.15, 0.1, {}, 1], [-0.7, 0, 2.05, -0.2, {}, 1],
+  [1.35, DESK_TOP, 1.95, 0.2, {}, 1], [1.33, DESK_TOP + 0.3, 1.96, 0.02, { w: 0.38 }, 1],
+  [3.55, DESK_TOP, -2.22, -0.15, { open: true }, 1],
+  [-0.15, 0, -2.15, 0.1, {}, 1], [2.1, 0, 2.05, -0.2, {}, 1],
   [4.05, 0, 2.5, 0.3, {}, 1],
   // by the printer and the paper boxes
   [6.3, 0.65, -5.5, -0.1, { w: 0.38, h: 0.26 }, 1],
@@ -268,7 +268,7 @@ function cartonGeo() {
   // loose paper that slid off the desks, a dropped lanyard, a dead ceiling tile's crumbs
   const rnd = mulberry32(19)
   for (let i = 0; i < 8; i++) {
-    const [x, z] = [[-5, -2], [0, -2], [-5, 2.2], [0, 2.2], [5, 2.2]][i % 5]
+    const [x, z] = [[0.6, -2], [2.8, -2], [0.6, 2.2], [2.8, 2.2], [5, 2.2]][i % 5]
     p.push(quad(0.21, 0.297, i % 4 === 0 ? '#e9dfc4' : '#f3ecda', x + (rnd() - 0.5) * 2.6, 0.012 + i * 0.0006, z + 0.75 + rnd() * 0.5, rnd() * 3))
   }
   for (let i = 0; i < 9; i++) p.push(bx(0.05 + rnd() * 0.08, 0.012, 0.04 + rnd() * 0.06, '#e6dfcc', 2.2 + rnd() * 1.6, 0.012, 4.1 + rnd() * 1.2, [0, rnd() * 3, 0]))
@@ -290,7 +290,7 @@ function dustGeo(room) {
   const X = room.w / 2
   const Z = room.d / 2
   // desks: a film over the whole top, thicker drifts at the back, clean prints where things were lifted
-  for (const [x, z] of [[-5, -2], [0, -2], [5, -2], [-5, 2.2], [0, 2.2], [5, 2.2]]) {
+  for (const [x, z] of [[0.6, -2], [2.8, -2], [5, -2], [0.6, 2.2], [2.8, 2.2], [5, 2.2]]) {
     p.push(quad(2.16, 0.96, DUST, x, DESK_TOP + 0.0015, z))
     // Asha's desk (5, -2) was cleared and wiped before she left (script 3-1 item 5): an even film, no prints
     if (x === 5 && z === -2) { rnd(); rnd(); rnd(); rnd(); rnd(); rnd() }

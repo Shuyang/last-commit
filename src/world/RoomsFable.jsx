@@ -1,9 +1,9 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { B23_F1, OFFICE_HALL, ROOMS } from './layout.js'
+import { B23_F1, deskShift, OFFICE_EMPTY, OFFICE_HALL, ROOMS } from './layout.js'
 import { useGame } from '../game/store.js'
-import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
+import { ball, box, fuse, paint, pipe, rod, V, xform } from './fableGeo.js'
 import { strawHat } from './RoomPropsFable.jsx'
 import { Decal } from './PosterArt.jsx'
 
@@ -759,6 +759,41 @@ function deskParts(item, cleared = false) {
   return p
 }
 
+// A cleared desk: no monitor, no chair (the movers took them), cable stubs, clean prints in the dust.
+const FADED = ['#b9ad8c', '#a9b3a6', '#b7a79a', '#a3adb3', '#b3ab9d', '#aeb0a0']
+
+export function emptyDesk(k) {
+  const p = []
+  p.push(bx(2.2, 0.05, 1, '#dccba6', 0, 0.74, 0))
+  p.push(bx(2.21, 0.052, 0.02, P.wood, 0, 0.74, 0.5))
+  for (const x of [-1.1, 1.1]) p.push(bx(0.02, 0.052, 1, P.wood, x, 0.74, 0))
+  for (const x of [-1.04, 1.04]) {
+    p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, -0.42))
+    p.push(bx(0.05, 0.72, 0.06, P.greyDark, x, 0.36, 0.42))
+    p.push(bx(0.05, 0.05, 0.9, P.greyDark, x, 0.05, 0))
+  }
+  // pedestal: the drawers were emptied, on some desks one was left pulled out
+  p.push(bx(0.42, 0.56, 0.6, P.greyPale, 0.76, 0.3, 0.12))
+  for (const [i, y] of [0.16, 0.34, 0.5].entries()) p.push(bx(0.36, 0.14, 0.02, P.sand, 0.76, y, k % 5 === i ? 0.62 : 0.43))
+  if (k % 5 < 3) p.push(bx(0.36, 0.02, 0.2, P.greyDark, 0.76, [0.1, 0.28, 0.44][k % 5], 0.52))
+  // the low screen at the back, its colour gone to the same tired grey as its neighbours
+  p.push(bx(2.3, 0.55, 0.06, FADED[k % 6], 0, 1.05, -0.47))
+  p.push(bx(2.3, 0.72, 0.04, P.greyPale, 0, 0.42, -0.47))
+  p.push(bx(2.34, 0.03, 0.075, P.greyPale, 0, 1.335, -0.47))
+  for (const x of [-1.16, 1.16]) p.push(bx(0.03, 0.6, 0.075, P.greyPale, x, 1.05, -0.47))
+  // dust over the top, with the clean prints of a monitor foot and a keyboard
+  p.push(quad(2.16, 0.96, '#cdbd98', 0, 0.7665, 0))
+  p.push(quad(0.27, 0.19, '#e6d7b2', -0.05 + (k % 3) * 0.12, 0.767, -0.3))
+  p.push(quad(0.46, 0.16, '#e2d3ae', (k % 4) * 0.08 - 0.1, 0.767, 0.14, ((k % 3) - 1) * 0.06))
+  // cable grommet with the stubs of what was unplugged
+  p.push(cy(0.035, 0.004, P.charcoal, -0.7, 0.768, -0.3, 8))
+  p.push(pipe([V(-0.7, 0.75, -0.3), V(-0.69, 0.81, -0.29), V(-0.62, 0.79, -0.24 + (k % 3) * 0.04), V(-0.52, 0.772, -0.2)], 0.006, P.charcoal, 8, 4))
+  if (k % 2) p.push(pipe([V(-0.71, 0.75, -0.31), V(-0.74, 0.8, -0.3), V(-0.82, 0.775, -0.22)], 0.005, P.greyPale, 6, 4))
+  // the movers' tag: a strip of blue tape on the corner
+  if (k % 3 !== 1) p.push(quad(0.14, 0.045, '#4f78a6', 0.9, 0.7675, 0.4, 0.2))
+  return p
+}
+
 function buildOffice(s, g, sun) {
   const { w, d, h } = ROOMS.office
   const X = w / 2
@@ -905,6 +940,19 @@ function buildOffice(s, g, sun) {
     s.push(bx(x1 - x0, 0.012, 0.06, P.ochre, xm, 0.008, z1 + 0.03))
   }
   leaves(s, 6.5, 5.2, 12, 2.2, 7)
+  // 12-14: the team's desks stand butted together now (layout.js deskShift). Everything above was laid
+  // out round the old desk spots, so each small thing that stood on or by a desk moves with its desk.
+  for (const list of [s, g]) {
+    for (const part of list) {
+      part.computeBoundingBox()
+      const b = part.boundingBox
+      if (b.max.y < 0.02 || b.max.y > 2.0 || b.max.x - b.min.x > 2.6 || b.max.z - b.min.z > 2.6) continue
+      const dx = deskShift((b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2)
+      if (dx) part.translate(dx, 0, 0)
+    }
+  }
+  // the block of cleared desks beside the team's
+  OFFICE_EMPTY.forEach(([x, z], k) => { for (const p of emptyDesk(k + 2)) s.push(xform(p, { pos: [x, 0, z] })) })
 }
 
 // ------------------------------------------------------------------ B23 basement

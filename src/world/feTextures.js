@@ -166,7 +166,7 @@ function print(name, seed) {
 const pin = (g, x, y, c = '#c9503c') => { el(g, x + 2, y + 3, 7, 7, 'rgba(0,0,0,0.28)'); el(g, x, y, 7, 7, c); el(g, x - 2, y - 2, 2.4, 2.4, 'rgba(255,255,255,0.7)') }
 
 const CARDS = [
-  ['"D."', 'dinosaur (backend) · entered by Asha', 214, 'house-trained. mostly.', null],
+  ['"D."', 'dinosaur (infra) · entered by Asha', 214, 'house-trained. mostly.', null],
   ['Adobo', 'cat · Fe', 61, 'official taster. unpaid.', 'adobo'],
   ['Latency', 'snail · Kenji', 58, 'still arriving.', 'latency'],
   ['Panic', 'alpaca · Lan', 47, 'lives in Half Moon Bay. does not commute.', 'panic'],

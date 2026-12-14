@@ -1519,4 +1519,22 @@ GAGS.eggParking = () => {
 }
 
 // shared with feTextures.js
+// B23 2F meeting-room plates (OfficeHallFable MEETING): name, room number, and the booking panel
+// under it showing the last thing it knew
+;[['HALTING', 'PROBLEM', 'B23-2-01', 'Next: never (probably)'], ['REPLY', 'ALL', 'B23-2-02', 'Booked by 412 people'], ['404', 'ROOM NOT FOUND', 'B23-2-03', 'You are here anyway']].forEach(([a, b, no, note], i) => {
+  GAGS['roomPlate' + (i + 1)] = () => {
+    const [c, g] = sheet(400, 600, '#f1ede2')
+    g.fillStyle = ['#3d6f9e', '#b5533c', '#d2a03c'][i]; g.fillRect(0, 0, 400, 26)
+    T(g, a, 30, 110, a.length > 5 ? 58 : 70, '#2a2d2f', { align: 'left', weight: '900', maxW: 340 })
+    T(g, b, 30, 172, b.length > 8 ? 34 : 58, '#2a2d2f', { align: 'left', weight: '900', maxW: 340 })
+    T(g, no + ' · seats 8', 30, 226, 24, '#6a665c', { align: 'left', weight: '600' })
+    g.fillStyle = '#17191a'; g.fillRect(24, 270, 352, 300)
+    T(g, 'AVAILABLE', 44, 330, 34, '#7fe0a0', { align: 'left', weight: '800' })
+    T(g, 'since 08/28/2035', 44, 372, 22, '#9aa39c', { align: 'left', font: MONO })
+    T(g, note, 44, 440, 22, '#d9d4c8', { align: 'left', maxW: 312 })
+    T(g, 'Tap to book. Humans welcome.', 44, 540, 18, '#6f7772', { align: 'left', maxW: 312 })
+    return done(c, g, { seed: 230 + i, specks: 60, edge: 0.12, bleach: 0.1 })
+  }
+})
+
 export { sheet, T, done, rng, SANS, SERIF, HAND, MONO }
