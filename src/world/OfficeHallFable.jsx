@@ -13,7 +13,7 @@ import { useMemo } from 'react'
 export const MEETING = {
   front: 8.4, // the glass fronts stand on this z line; the corridor is north of it
   rooms: [
-    { x0: -9, x1: -3, door: -5, name: 'HALTING PROBLEM', no: 'B23-2-01', seats: 8 },
+    { x0: -9, x1: -3, door: -8, name: 'HALTING PROBLEM', no: 'B23-2-01', seats: 8 },
     { x0: -3, x1: 3, door: 1.7, name: 'REPLY ALL', no: 'B23-2-02', seats: 8 },
     { x0: 3, x1: 9, door: 6, name: '404 · ROOM NOT FOUND', no: 'B23-2-03', seats: 8 },
   ],
@@ -29,7 +29,7 @@ function buildHall(s, g) {
   const zm = (Z0 + Z1) / 2
   // carpet: the same tiles; a runner down the corridor worn pale
   for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) if ((i * 5 + j * 3) % 4 === 0) s.push(quad(2, 2, '#5e5a4e', -X + 1 + i * 2, 0.005, Z0 + 0.9 + j * 2))
-  s.push(quad(w - 1.2, 1.2, '#8a8474', 0, 0.007, (Z0 + F) / 2))
+  s.push(quad(w - 1.2, 1.0, '#8a8474', 0, 0.007, 6.9))
   // ceiling grid, panels dead but one at the far end of the corridor
   for (let x = -8; x <= 8; x += 2) s.push(bx(0.05, 0.03, Z1 - Z0, P.greyPale, x, h - 0.015, zm))
   for (let z = Z0 + 1.9; z < Z1; z += 2) s.push(bx(w, 0.03, 0.05, P.greyPale, 0, h - 0.015, z))
@@ -37,11 +37,8 @@ function buildHall(s, g) {
     s.push(bx(1.2, 0.04, 0.6, P.greyPale, x, h - 0.03, z))
     ;(on ? g : s).push(bx(1.1, 0.01, 0.5, on ? '#d9dccb' : P.grey, x, h - 0.055, z))
   }
-  // the opening in the team's back wall: jambs, head, base boards either side
-  const { x0, x1, h: oh } = OFFICE_HALL
-  for (const x of [x0, x1]) s.push(bx(0.08, oh, 0.22, P.greyDark, x, oh / 2, d / 2 + 0.05))
-  s.push(bx(x1 - x0 + 0.08, 0.08, 0.22, P.greyDark, (x0 + x1) / 2, oh + 0.04, d / 2 + 0.05))
-  for (const [xa, xb] of [[-X, x0], [x1, X]]) s.push(bx(xb - xa, 0.12, 0.04, P.greyDark, (xa + xb) / 2, 0.06, Z0 + 0.02))
+  // (12-14 later, Shuyang: no wall between the work area and the meeting rooms; the floor runs straight
+  // from the desks to the glass fronts)
   s.push(bx(w, 0.12, 0.05, P.greyDark, 0, 0.06, Z1 - 0.03))
 
   for (const [i, r] of MEETING.rooms.entries()) {
@@ -96,15 +93,15 @@ function buildHall(s, g) {
   for (const sx of [-1, 1]) s.push(bx(0.05, 0.12, Z1 - Z0, P.greyDark, sx * (X - 0.03), 0.06, zm))
 
   // in the corridor: the water cooler, a stack of the movers' totes and their flat dolly, a dead plant
-  s.push(bx(0.34, 1.0, 0.34, P.paper, 4.2, 0.5, Z0 + 0.25))
-  s.push(cy(0.14, 0.4, P.tealPale, 4.2, 1.2, Z0 + 0.25, 10))
+  s.push(bx(0.34, 1.0, 0.34, P.paper, 4.9, 0.5, F - 0.28))
+  s.push(cy(0.14, 0.4, P.tealPale, 4.9, 1.2, F - 0.28, 10))
   for (let i = 0; i < 3; i++) {
-    s.push(bx(0.62, 0.3, 0.44, P.blue, -7.9, 0.16 + i * 0.33, 6.5, [0, 0.1 * i, 0]))
-    s.push(bx(0.66, 0.035, 0.48, P.ochre, -7.9, 0.325 + i * 0.33, 6.5, [0, 0.1 * i, 0]))
+    s.push(bx(0.62, 0.3, 0.44, P.blue, 4.05, 0.16 + i * 0.33, F - 0.34, [0, 0.1 * i, 0]))
+    s.push(bx(0.66, 0.035, 0.48, P.ochre, 4.05, 0.325 + i * 0.33, F - 0.34, [0, 0.1 * i, 0]))
   }
-  s.push(bx(0.9, 0.04, 0.6, P.wood, -6.6, 0.15, 6.6, [0, 0.3, 0]))
-  for (const [dx, dz] of [[-0.35, -0.22], [0.35, -0.22], [-0.35, 0.22], [0.35, 0.22]]) s.push(cy(0.05, 0.05, P.charcoal, -6.6 + dx, 0.06, 6.6 + dz, 6, 0.05, [0, 0, Math.PI / 2]))
-  plant(s, 8.4, 6.6, { h: 1.3, r: 0.3, pot: P.rust, dry: true })
+  s.push(bx(0.9, 0.04, 0.6, P.wood, 2.8, 0.15, 7.3, [0, 0.3, 0]))
+  for (const [dx, dz] of [[-0.35, -0.22], [0.35, -0.22], [-0.35, 0.22], [0.35, 0.22]]) s.push(cy(0.05, 0.05, P.charcoal, 2.8 + dx, 0.06, 7.3 + dz, 6, 0.05, [0, 0, Math.PI / 2]))
+  plant(s, 8.4, 7.9, { h: 1.3, r: 0.3, pot: P.rust, dry: true })
   leaves(s, 1.7, 7.0, 6, 2, 9)
 }
 
@@ -119,7 +116,7 @@ export function OfficeHall() {
     <>
       <Decor build={buildHall} seed={24} />
       <pointLight position={[0, 2.7, d / 2 + OFFICE_HALL.depth / 2 + 0.5]} intensity={3.4 * dim} distance={16} decay={1.4} color="#c9d0d2" />
-      <Decal art="sloganHarness" p={[6.6, 1.5, d / 2 + 0.105]} s={[0.95, 1.35]} rot={[0, 0, 0.012]} glow={0.18} />
+      <Decal art="sloganHarness" p={[7.6, 1.6, F - 0.07]} s={[0.95, 1.35]} rot={[0, Math.PI, 0.012]} glow={0.18} />
       {MEETING.rooms.map((r, i) => {
         const a = r.door - DOOR_W / 2 - 0.07
         const b = r.door + DOOR_W / 2 + 0.07
@@ -156,7 +153,7 @@ export function OfficeHall() {
 // ---- The Martian (ch3 3-1): a paperback beside the broken keyboard on Dimitri's desk, spine uncreased,
 // bookmark near the front. It stays there the whole game (script 0af6c35: never taken to the RV).
 const bookMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true })
-export const MARTIAN = { desk: [2.25, 0.766, 2.5, 0.28] }
+export const MARTIAN = { desk: [-3.95, 0.766, 2.5, 0.28] }
 export function MartianBook() {
   const shut = useMemo(() => fuse([bx(0.108, 0.02, 0.174, '#efe6d0', 0, 0.011, 0), bx(0.112, 0.003, 0.178, '#c2552d', 0, 0.0225, 0), bx(0.112, 0.003, 0.178, '#c2552d', 0, 0.0015, 0), bx(0.004, 0.024, 0.178, '#c2552d', -0.056, 0.012, 0), bx(0.012, 0.001, 0.05, '#3f6f73', 0.02, 0.019, -0.1)], { jitter: 0.004, seed: 3 }), [])
   const [x, y, z, yaw] = MARTIAN.desk

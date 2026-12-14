@@ -127,9 +127,13 @@ export const B23_F1 = {
 // cleared desks beside it). The room was first built with the team at x -5 / 0 / 5; the block is now
 // x 0.6 / 2.8 / 5 (rows z -2 and 2.2 as before). deskShift(x, z) = how far a thing that stood at an OLD
 // spot on or by one of those desks moved in x. OFFICE_DESKS = desk centres now; OFFICE_EMPTY = the cleared block.
-export const deskShift = (x, z) => (z < -2.75 || z > 3.75 ? 0 : x > -6.35 && x < -3.65 ? 5.6 : x > -1.35 && x < 1.35 ? 2.8 : 0)
-export const OFFICE_DESKS = [[0.6, -2], [2.8, -2], [5, -2], [0.6, 2.2], [2.8, 2.2], [5, 2.2]]
-export const OFFICE_EMPTY = [[-5.6, -2], [-3.4, -2], [-5.6, 2.2], [-3.4, 2.2]]
+// 12-14 later (Shuyang): the team sits on the inner side by the slide, the cleared block east of it.
+// From the ORIGINAL spots (desk columns at x -5 / 0 / 5): -0.6, -3.4, -6.2.
+export const deskShift = (x, z) => (z < -2.75 || z > 3.75 ? 0 : x > -6.35 && x < -3.65 ? -0.6 : x > -1.35 && x < 1.35 ? -3.4 : x > 3.65 && x < 6.35 ? -6.2 : 0)
+// what stood against the old back wall (z 5.2..6: bookcases, cartons, bin) now stands against the meeting rooms' glass
+export const OFFICE_BACK = 2.25
+export const OFFICE_DESKS = [[-5.6, -2], [-3.4, -2], [-1.2, -2], [-5.6, 2.2], [-3.4, 2.2], [-1.2, 2.2]]
+export const OFFICE_EMPTY = [[2.0, -2], [4.2, -2], [2.0, 2.2], [4.2, 2.2]]
 // the opening in the office's back wall into the hall of cleared desks (OfficeHallFable.jsx), office-local
 export const OFFICE_HALL = { x0: 0.5, x1: 2.9, h: 2.25, depth: 10 }
 export const B23_SLIDE = (() => {
@@ -366,7 +370,7 @@ export const EGG_SPOTS = {
   northbench: [9.9, 0.8, -51.8, 'outside'], // Abebe Girma, brass plate on the bench back (faces -z)
   wifinotice: [1.92, 1.14 - 3.4, -3.12, 'b23f1'], // Siobhan Kelly, note on the B23 lobby front desk
   techjar: [-8.9, 1.2, 1.6, 'office'], // Anjali Deshmukh, jar on the whiteboard tray + note on the wall
-  swimbook: [5.4, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
+  swimbook: [-0.8, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
   printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
   heightmarks: [8.98, 1.12, 4.75, 'office'], // Anzhi, pencil marks on the east wall of the landing
@@ -376,13 +380,13 @@ export const EGG_SPOTS = {
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
   snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
-  planttag: [-0.1, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on the desk by the west end (moved off Asha's desk 12-11)
+  planttag: [-6.3, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on the desk by the west end (moved off Asha's desk 12-11)
   tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
-  trophy: [-2.6, 1.95, 5.65, 'office'], // Haoran Sun, on top of the bookshelf
-  hrbinder: [-3.93, 1.06, 5.62, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
-  hotpotnote: [1.08, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
+  trophy: [-2.6, 1.95, 7.9, 'office'], // Haoran Sun, on top of the bookshelf
+  hrbinder: [-3.93, 1.06, 7.87, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
+  hotpotnote: [-5.12, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
   bookedplate: [7.39, 1.33, 2.25, 'office'], // Divya Menon, under the meeting-room sign
-  mahjong: [3.75, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
+  mahjong: [-2.45, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
   sparebadge: [7.38, 1.45, 2.82, 'office'], // Minseo Kwon, on a hook by the door frame
   // on textures only: launchposter (Kalani Akana, bottom right of the HV launch poster, office (5.35, 0.82, 5.98));
   // plantguide (Soo-ah Han, last line of the myrtle plaque, PLANT_SIGN)

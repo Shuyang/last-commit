@@ -727,6 +727,7 @@ function buildLobby(s, g, sun) {
 }
 
 // ------------------------------------------------------------------ B23 2F office
+const SCREEN = '#8d9690' // the one screen fabric, a tired grey-green
 function deskParts(item, cleared = false) {
   const p = []
   p.push(bx(2.2, 0.05, 1, '#e3d2ac', 0, 0.74, 0)) // maple laminate, gone a little yellow
@@ -750,7 +751,7 @@ function deskParts(item, cleared = false) {
   p.push(bx(0.06, 0.2, 0.04, P.greyDark, 0, 0.84, -0.37))
   p.push(bx(0.26, 0.02, 0.18, P.greyDark, 0, 0.775, -0.35))
   // low screen at the back of the desk, in the team colour
-  p.push(bx(2.3, 0.55, 0.06, item, 0, 1.05, -0.47))
+  p.push(bx(2.3, 0.55, 0.06, SCREEN, 0, 1.05, -0.47)) // every desk screen is the same fabric now (Shuyang 12-14); `item` colours the team's bunting and chairs
   p.push(bx(2.3, 0.72, 0.04, P.greyPale, 0, 0.42, -0.47))
   // the screen's frame: cap rail, end posts, the seams between its three fabric panels
   p.push(bx(2.34, 0.03, 0.075, P.greyPale, 0, 1.335, -0.47))
@@ -777,7 +778,7 @@ export function emptyDesk(k) {
   for (const [i, y] of [0.16, 0.34, 0.5].entries()) p.push(bx(0.36, 0.14, 0.02, P.sand, 0.76, y, k % 5 === i ? 0.62 : 0.43))
   if (k % 5 < 3) p.push(bx(0.36, 0.02, 0.2, P.greyDark, 0.76, [0.1, 0.28, 0.44][k % 5], 0.52))
   // the low screen at the back, its colour gone to the same tired grey as its neighbours
-  p.push(bx(2.3, 0.55, 0.06, FADED[k % 6], 0, 1.05, -0.47))
+  p.push(bx(2.3, 0.55, 0.06, SCREEN, 0, 1.05, -0.47))
   p.push(bx(2.3, 0.72, 0.04, P.greyPale, 0, 0.42, -0.47))
   p.push(bx(2.34, 0.03, 0.075, P.greyPale, 0, 1.335, -0.47))
   for (const x of [-1.16, 1.16]) p.push(bx(0.03, 0.6, 0.075, P.greyPale, x, 1.05, -0.47))
@@ -829,8 +830,7 @@ function buildOffice(s, g, sun) {
   for (const x of [-6.05, -3.95]) s.push(bx(0.02, 0.98, 0.3, P.paper, x, 0.5, -Z + 0.16)) // end caps of the cladding
   // base boards and an accent stripe on the long back wall
   // (both stop at the opening into the hall of cleared desks, x OFFICE_HALL.x0..x1)
-  for (const [xa, xb] of [[-X, OFFICE_HALL.x0], [OFFICE_HALL.x1, X]]) s.push(bx(xb - xa, 0.12, 0.05, P.greyDark, (xa + xb) / 2, 0.06, Z - 0.03))
-  for (const [xa, xb] of [[-X, OFFICE_HALL.x0], [OFFICE_HALL.x1, 6]]) s.push(bx(xb - xa, 0.5, 0.03, P.ochre, (xa + xb) / 2, 2.2, Z - 0.02))
+  // (the long back wall is gone, 12-14: the floor runs on to the meeting rooms' glass, OfficeHallFable.jsx)
   s.push(bx(0.05, 0.12, d, P.greyDark, -X + 0.03, 0.06, 0))
 
   // six desks: one colour per person
@@ -838,7 +838,7 @@ function buildOffice(s, g, sun) {
   for (const [x, z, c] of team) for (const p of deskParts(c, x === 5 && z === -2)) s.push(xform(p, { pos: [x, 0, z] }))
   chair(s, -5.2, -1.1, 0.3, P.ochre)
   chair(s, 0.3, -1.05, -0.5, P.rust)
-  chair(s, 5.0, -1.42, 0, P.teal) // Asha's: pushed in square under the desk she wiped clean (Shuyang 12-14)
+  chair(s, 5.0, -1.3, Math.PI, P.teal) // Asha's: pushed in square under the desk she wiped clean, its back out to the aisle (Shuyang 12-14: it stood the wrong way round, back through the desk)
   chair(s, -4.7, 3.1, 0.1, P.blue)
   chair(s, 0.1, 3.15, 3.0, P.purple)
   chair(s, 5.3, 3.3, -0.8, P.sage)
@@ -867,13 +867,13 @@ function buildOffice(s, g, sun) {
   s.push(bx(0.03, 1.5, 3.1, P.greyPale, -X + 0.09, 1.6, 0))
   s.push(bx(0.1, 0.03, 2.6, P.greyPale, -X + 0.15, 0.86, 0))
   for (const [z, c] of [[-0.6, P.blue], [-0.4, P.rust], [0.5, P.leaf]]) s.push(bx(0.02, 0.02, 0.12, c, -X + 0.16, 0.885, z))
-  s.push(bl(0.45, P.orange, -7.3, 0.3, -1.75, [1, 0.6, 1])) // out of the slide well's corner (12-14)
+  s.push(bl(0.45, P.orange, -7.7, 0.3, 0.9, [1, 0.6, 1])) // out of the slide well's corner (12-14)
   s.push(bl(0.4, P.teal, -7.4, 0.26, 3.8, [1, 0.6, 1]))
   // shelves on the back wall with binders and boxes, a recycling bin, a water cooler
-  bookcase(s, -6, Z - 0.2, 11)
-  bookcase(s, -3.2, Z - 0.2, 29)
+  bookcase(s, -6, Z + 2.05, 11)
+  bookcase(s, -3.2, Z + 2.05, 29)
   snackRack(s, -X + 0.24, 3.55)
-  s.push(cy(0.2, 0.5, P.blue, 3.25, 0.25, Z - 0.35, 10, 0.24)) // (the water cooler stands in the hall now)
+  s.push(cy(0.2, 0.5, P.blue, 3.25, 0.25, Z + 1.9, 10, 0.24)) // (the water cooler stands in the hall now)
   // a round meeting table by the windows on the east side, chairs pushed back
   s.push(cy(0.7, 0.05, P.wood, 5.6, 0.74, -4.4, 16))
   s.push(cy(0.06, 0.72, P.greyDark, 5.6, 0.37, -4.4, 6))
@@ -949,6 +949,19 @@ function buildOffice(s, g, sun) {
       if (b.max.y < 0.02 || b.max.y > 2.0 || b.max.x - b.min.x > 2.6 || b.max.z - b.min.z > 2.6) continue
       const dx = deskShift((b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2)
       if (dx) part.translate(dx, 0, 0)
+    }
+  }
+  // colour for the team now that the screens are all one grey: a string of little flags along the top
+  // of each row's screens, in the six desk colours, a couple missing
+  {
+    const cols = [P.ochre, P.rust, P.teal, P.blue, P.purple, P.sage]
+    for (const [zf, skip] of [[-2 - 0.47 + 0.04, 99], [2.2 - 0.47 + 0.04, -5.6]]) {
+      s.push(rod(V(-6.72, 1.325, zf), V(-0.08, 1.325, zf), 0.004, 0.004, P.paper, 3))
+      for (let i = 0; i < 30; i++) {
+        const x = -6.6 + i * 0.22
+        if (i % 11 === 7 || Math.abs(x - skip) < 0.32) continue
+        s.push(xform(paint(new THREE.ConeGeometry(0.07, 0.14, 3).toNonIndexed(), cols[(i * 5 + (zf > 0 ? 2 : 0)) % 6]), { scale: [1, 1, 0.08], rot: [Math.PI, 0, ((i % 3) - 1) * 0.08], pos: [x, 1.25, zf + 0.004] }))
+      }
     }
   }
   // the block of cleared desks beside the team's

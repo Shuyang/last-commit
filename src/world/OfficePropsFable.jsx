@@ -36,7 +36,7 @@ function Pic({ art, p, s, rot = [0, 0, 0], glow = 0.12, side = THREE.FrontSide, 
 // ---- the launch cake box (Olu's desk) ------------------------------------------------
 // A bakery box: white card base, a lid that overhangs with a pink rim, the tuck flap down the
 // front, a gold seal and baker's twine tied in a bow; a paper plate and a fork beside it.
-export const CAKE = { x: 4.45, z: 2.55, yaw: 0.25 }
+export const CAKE = { x: -1.75, z: 2.55, yaw: 0.25 }
 function cakeGeo() {
   const p = []
   const W = 0.3
@@ -75,7 +75,7 @@ export function CakeBox() {
 // ---- the birthday card (Dimitri's desk) ------------------------------------------------
 // A folded card: the back leaf lies on the desk with a corner pinned under the monitor's foot,
 // the front leaf has sprung half open over the years, so you see the cover and the signed inside.
-export const CARD = { x: 2.6, z: 1.955, yaw: 0.16 }
+export const CARD = { x: -3.6, z: 1.955, yaw: 0.16 }
 export function BirthdayCard() {
   const W = 0.15 // one leaf
   const L = 0.21
@@ -244,15 +244,15 @@ const carton = (p, x, y, z, ry = 0, { w = 0.42, h = 0.3, d = 0.34, open = false,
 // [x, y, z, ry, opts, label?]  label: which face carries the movers' mark (1 = +z, -1 = -z)
 const CARTONS = [
   // against the back wall between the bookcases and the recycling bin: the stack that never left
-  [-1.55, 0, 5.72, 0.04, {}, -1], [-1.56, 0.3, 5.73, -0.06, {}, -1], [-1.5, 0.6, 5.71, 0.1, {}, -1],
-  [-1.03, 0, 5.72, -0.03, {}, -1], [-1.02, 0.3, 5.71, 0.07, {}, -1],
-  [-0.5, 0, 5.7, 0.12, { open: true }, -1],
-  [0.02, 0, 5.72, -0.05, {}, -1], [0.0, 0.3, 5.73, 0.5, { w: 0.36 }, 0],
+  [-1.55, 0, 7.97, 0.04, {}, -1], [-1.56, 0.3, 7.98, -0.06, {}, -1], [-1.5, 0.6, 7.96, 0.1, {}, -1],
+  [-1.03, 0, 7.97, -0.03, {}, -1], [-1.02, 0.3, 7.96, 0.07, {}, -1],
+  [-0.5, 0, 7.95, 0.12, { open: true }, -1],
+  [0.02, 0, 7.97, -0.05, {}, -1], [0.0, 0.3, 7.98, 0.5, { w: 0.36 }, 0],
   // on and under the desks
-  [1.42, DESK_TOP, 2.02, 0.2, {}, 1], [1.4, DESK_TOP + 0.3, 2.03, 0.02, { w: 0.38 }, 1],
-  [3.55, DESK_TOP, -2.02, -0.15, { open: true }, 1],
-  [0.0, 0, -2.1, 0.1, {}, 1], [2.15, 0, 2.1, -0.2, {}, 1],
-  [4.3, 0, 3.12, 0.3, {}, 1],
+  [-4.78, DESK_TOP, 2.02, 0.2, {}, 1], [-4.8, DESK_TOP + 0.3, 2.03, 0.02, { w: 0.38 }, 1],
+  [-2.65, DESK_TOP, -2.02, -0.15, { open: true }, 1],
+  [-6.2, 0, -2.1, 0.1, {}, 1], [-4.05, 0, 2.1, -0.2, {}, 1],
+  [-1.9, 0, 3.12, 0.3, {}, 1],
   // by the printer and the paper boxes
   [6.3, 0.65, -5.5, -0.1, { w: 0.38, h: 0.26 }, 1],
 ]
@@ -260,15 +260,15 @@ function cartonGeo() {
   const p = []
   for (const [x, y, z, ry, o] of CARTONS) carton(p, x, y, z, ry, o)
   // a flattened carton leaning on the wall, a tape gun and a marker on the stack, a hand truck
-  p.push(bx(0.9, 0.7, 0.012, '#e3dccb', 0.62, 0.36, 5.86, [-0.16, 0, 0.02]))
-  p.push(bx(0.9, 0.012, 0.012, '#c9b98f', 0.62, 0.38, 5.84, [-0.16, 0, 0.02]))
-  p.push(cy(0.04, 0.05, '#c9b98f', -1.0, 0.635, 5.68, 10, 0.04, [Math.PI / 2, 0, 0.3]))
-  p.push(bx(0.05, 0.03, 0.14, '#c9503c', -0.94, 0.625, 5.66, [0, 0.5, 0]))
-  p.push(cy(0.008, 0.13, '#22424a', 0.03, 0.62, 5.6, 6, 0.008, [Math.PI / 2, 0, 1.1]))
+  p.push(bx(0.9, 0.7, 0.012, '#e3dccb', 0.62, 0.36, 8.11, [-0.16, 0, 0.02]))
+  p.push(bx(0.9, 0.012, 0.012, '#c9b98f', 0.62, 0.38, 8.09, [-0.16, 0, 0.02]))
+  p.push(cy(0.04, 0.05, '#c9b98f', -1.0, 0.635, 7.93, 10, 0.04, [Math.PI / 2, 0, 0.3]))
+  p.push(bx(0.05, 0.03, 0.14, '#c9503c', -0.94, 0.625, 7.91, [0, 0.5, 0]))
+  p.push(cy(0.008, 0.13, '#22424a', 0.03, 0.62, 7.85, 6, 0.008, [Math.PI / 2, 0, 1.1]))
   // loose paper that slid off the desks, a dropped lanyard, a dead ceiling tile's crumbs
   const rnd = mulberry32(19)
   for (let i = 0; i < 8; i++) {
-    const [x, z] = [[0.6, -2], [2.8, -2], [0.6, 2.2], [2.8, 2.2], [5, 2.2]][i % 5]
+    const [x, z] = [[-5.6, -2], [-3.4, -2], [-5.6, 2.2], [-3.4, 2.2], [-1.2, 2.2]][i % 5]
     p.push(quad(0.21, 0.297, i % 4 === 0 ? '#e9dfc4' : '#f3ecda', x + (rnd() - 0.5) * 2.6, 0.012 + i * 0.0006, z + 0.75 + rnd() * 0.5, rnd() * 3))
   }
   for (let i = 0; i < 9; i++) p.push(bx(0.05 + rnd() * 0.08, 0.012, 0.04 + rnd() * 0.06, '#e6dfcc', 2.2 + rnd() * 1.6, 0.012, 4.1 + rnd() * 1.2, [0, rnd() * 3, 0]))
@@ -290,16 +290,16 @@ function dustGeo(room) {
   const X = room.w / 2
   const Z = room.d / 2
   // desks: a film over the whole top, thicker drifts at the back, clean prints where things were lifted
-  for (const [x, z] of [[0.6, -2], [2.8, -2], [5, -2], [0.6, 2.2], [2.8, 2.2], [5, 2.2]]) {
+  for (const [x, z] of [[-5.6, -2], [-3.4, -2], [-1.2, -2], [-5.6, 2.2], [-3.4, 2.2], [-1.2, 2.2]]) {
     p.push(quad(2.16, 0.96, DUST, x, DESK_TOP + 0.0015, z))
     // Asha's desk (5, -2) was cleared and wiped before she left (script 3-1 item 5): an even film, no prints
-    if (x === 5 && z === -2) { rnd(); rnd(); rnd(); rnd(); rnd(); rnd() }
+    if (x === -1.2 && z === -2) { rnd(); rnd(); rnd(); rnd(); rnd(); rnd() }
     else for (let i = 0; i < 2; i++) p.push(blot(0.14 + rnd() * 0.1, DUST, x - 0.95 + rnd() * 1.9, DESK_TOP + 0.002 + i * 0.0003, z - 0.38 + rnd() * 0.2, 1.8, 0.5, 0, 14))
     p.push(quad(2.3, 0.07, DUST, x, 1.352, z - 0.47)) // top of the screen
   }
   // window sill, bookcase tops, the printer, the whiteboard tray
   for (const [xa, xb] of [[-room.w / 2 + 0.9, -6.05], [-3.95, room.w / 2 - 0.9]]) p.push(quad(xb - xa, 0.3, DUST, (xa + xb) / 2, 1.012, -Z + 0.16)) // the sill stops at the bridge door (x -6..-4)
-  for (const x of [-6, -3.2]) p.push(quad(1.84, 0.38, DUST, x, 1.902, Z - 0.2))
+  for (const x of [-6, -3.2]) p.push(quad(1.84, 0.38, DUST, x, 1.902, Z + 2.05))
   p.push(quad(0.8, 0.6, DUST, 6.95, 1.002, -5.3))
   // carpet: darker where the roof let water in
   for (const [x, z, r] of [[3, 4.9, 1.3], [2.3, 4.3, 0.7], [-7.6, -4.6, 0.9], [6.3, 0.3, 0.6]]) {
@@ -313,9 +313,7 @@ function dustGeo(room) {
     p.push(blot(r * 0.72, '#b89a6c', x + 0.05, H - 0.036, z, 1.2, 0.8, r, 10, false))
     p.push(blot(r * 0.4, '#6e5238', x - 0.1, H - 0.038, z + 0.05, 1.3, 0.7, r * 2, 8, false))
   }
-  // back wall: pale ghosts where frames and a clock hung, streaks under the stripe
-  for (const [x, y, w, h] of [[-8, 1.5, 0.7, 0.9], [-1.1, 1.75, 0.5, 0.5], [6.9, 1.6, 0.6, 0.8]]) p.push(xform(paint(new THREE.PlaneGeometry(w, h), '#f3ead8'), { rot: [0, Math.PI, 0], pos: [x, y, Z - 0.012] }))
-  for (let i = 0; i < 9; i++) p.push(xform(paint(new THREE.PlaneGeometry(0.03 + rnd() * 0.04, 0.5 + rnd() * 0.9), '#6e5238'), { rot: [0, Math.PI, 0], pos: [-8 + rnd() * 14, 2.45 - 0.5, Z - 0.011] }))
+  // (the back wall is gone: the work area opens straight onto the meeting rooms' glass, 12-14)
   return fuse(p, { jitter: 0.02, seed: 5 })
 }
 

@@ -13,7 +13,7 @@ import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { RVWindows } from './RVWindowsFable.jsx'
 import { B23_CHAIRS, B23_DESK, B23_TABLES, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
 import { B23_F1, OFFICE_DESKS, OFFICE_EMPTY, OFFICE_HALL } from './layout.js'
-import { MartianBook, OfficeHall } from './OfficeHallFable.jsx'
+import { MartianBook, MEETING, OfficeHall } from './OfficeHallFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -43,10 +43,10 @@ export const ROOM_COLLIDERS = {
     box('office', 8.0, 1.7, 0.1, 2.8), box('office', 8.5, 0.25, 0.95, 0.1),
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
-    box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
-    box('office', -4.25, 6.05, 9.5, 0.3), box('office', 5.95, 6.05, 6.1, 0.3), // the back wall either side of the opening into the hall
+    box('office', -0.7, 7.97, 2.3, 0.5), // the movers' cartons against the meeting rooms' glass (OfficePropsFable.jsx)
+    box('office', -4.6, 8.05, 4.7, 0.5), // the two bookcases against the glass
     // the meeting rooms beyond the corridor (OfficeHallFable MEETING): glass fronts with door gaps, walls, tables
-    box('office', -7.3, 8.4, 3.4, 0.2), box('office', -1.65, 8.4, 5.7, 0.2), box('office', 3.85, 8.4, 3.3, 0.2), box('office', 7.75, 8.4, 2.5, 0.2),
+    box('office', -8.8, 8.4, 0.4, 0.2), box('office', -5.2, 8.4, 4.4, 0.2), box('office', -0.95, 8.4, 4.1, 0.2), box('office', 3.85, 8.4, 3.3, 0.2), box('office', 7.75, 8.4, 2.5, 0.2),
     box('office', -3, 12.2, 0.2, 7.6), box('office', 3, 12.2, 0.2, 7.6),
     box('office', -6, 12.4, 3.0, 1.3), box('office', 0, 12.4, 3.0, 1.3), box('office', 6, 12.4, 3.0, 1.3),
     box('office', -7.5, -4.2, 3.0, 3.0), // the slide well and its rail (B23LobbyFable.jsx, layout.js B23_F1.well)
@@ -537,7 +537,7 @@ function Cabinet() {
 }
 
 function OfficeBookTitles() {
-  const cases = useMemo(() => OFFICE_BOOKCASES.map((b) => ({ ...b, z: ROOMS.office.d / 2 - 0.2, spines: bookcaseSpines(b.x, ROOMS.office.d / 2 - 0.2, b.seed) })), [])
+  const cases = useMemo(() => OFFICE_BOOKCASES.map((b) => ({ ...b, z: ROOMS.office.d / 2 + 2.05, spines: bookcaseSpines(b.x, ROOMS.office.d / 2 + 2.05, b.seed) })), [])
   return cases.map((b, i) => <BookcaseTitles key={b.x} x={b.x} z={b.z} spines={b.spines} offset={i * 36} />)
 }
 
@@ -546,37 +546,34 @@ const RV_SPINES = [0, 1, 2, 3, 4, 5].map((i) => ({ u: 0.336 - i * 0.062, v: 0.02
 
 function Office() {
   const room = ROOMS.office
+  const GLASS = MEETING.front - 0.07 // posters hang on the work-area side of the meeting rooms' glass
   const light = useRef()
   return (
     <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} holes={OLD ? [] : [OFFICE_STAIR, B23_F1.well]} lightRef={light}>
       {!OLD && <B23Slide />}
-      {/* the team's back wall, with the opening into the hall of cleared desks */}
-      <B p={[(OFFICE_HALL.x0 - room.w / 2) / 2, room.h / 2, room.d / 2 + 0.05]} s={[OFFICE_HALL.x0 + room.w / 2, room.h, 0.1]} c="#e6dccb" />
-      <B p={[(OFFICE_HALL.x1 + room.w / 2) / 2, room.h / 2, room.d / 2 + 0.05]} s={[room.w / 2 - OFFICE_HALL.x1, room.h, 0.1]} c="#e6dccb" />
-      <B p={[(OFFICE_HALL.x0 + OFFICE_HALL.x1) / 2, (OFFICE_HALL.h + room.h) / 2, room.d / 2 + 0.05]} s={[OFFICE_HALL.x1 - OFFICE_HALL.x0, room.h - OFFICE_HALL.h, 0.1]} c="#e6dccb" />
       {!OLD && <OfficeHall />}
       {!OLD && <MartianBook />}
       {OLD ? <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} /> : <OfficeLight pointLight={light} />}
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}
       {!OLD && <OfficeNames />}
-      <Desk p={[0.6, 0, -2]} item={OLD && <B p={[0.5, 0.85, 0.1]} s={[0.5, 0.12, 0.5]} c="#d6b86a" />} />
-      <Desk p={[2.8, 0, -2]} item={OLD && <B p={[0.5, 0.8, 0.1]} s={[0.4, 0.03, 0.03]} c="#5a3b22" rot={[0, 0.4, 0]} />} />
-      <Desk p={[5, 0, -2]} item={<><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
-      <Desk p={[0.6, 0, 2.2]} item={OLD && <B p={[0.4, 0.78, 0.1]} s={[0.08, 0.005, 0.12]} c="#eee" />} />
-      <Desk p={[2.8, 0, 2.2]} item={OLD && <B p={[0, 0.79, 0.15]} s={[0.45, 0.03, 0.15]} c="#333" />} />
-      <Desk p={[5, 0, 2.2]} item={OLD && <B p={[0.4, 0.8, 0.1]} s={[0.25, 0.05, 0.32]} c="#3672a8" />} />
+      <Desk p={[-5.6, 0, -2]} item={OLD && <B p={[0.5, 0.85, 0.1]} s={[0.5, 0.12, 0.5]} c="#d6b86a" />} />
+      <Desk p={[-3.4, 0, -2]} item={OLD && <B p={[0.5, 0.8, 0.1]} s={[0.4, 0.03, 0.03]} c="#5a3b22" rot={[0, 0.4, 0]} />} />
+      <Desk p={[-1.2, 0, -2]} item={<><Panel p={[0.25, 1.05, -0.32]} s={[0.12, 0.08]} art="stickyTodo" lines={['// TODO:', 'learn to cook']} opts={{ w: 128, h: 90, bg: '#f3e27a', fg: '#333', size: 22, pad: 8 }} glow={0.2} /></>} />
+      <Desk p={[-5.6, 0, 2.2]} item={OLD && <B p={[0.4, 0.78, 0.1]} s={[0.08, 0.005, 0.12]} c="#eee" />} />
+      <Desk p={[-3.4, 0, 2.2]} item={OLD && <B p={[0, 0.79, 0.15]} s={[0.45, 0.03, 0.15]} c="#333" />} />
+      <Desk p={[-1.2, 0, 2.2]} item={OLD && <B p={[0.4, 0.8, 0.1]} s={[0.25, 0.05, 0.32]} c="#3672a8" />} />
       {/* photo pinned on the partition, birthday card under a monitor */}
-      <Panel p={[0.6, 1.35, 1.83]} s={[0.4, 0.28]} art="photo" lines={['']} opts={{ w: 128, h: 90, bg: '#d8cfc0' }} glow={0.15} />
-      {OLD && <B p={[-0.25, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />}
+      <Panel p={[-5.6, 1.35, 1.83]} s={[0.4, 0.28]} art="photo" lines={['']} opts={{ w: 128, h: 90, bg: '#d8cfc0' }} glow={0.15} />
+      {OLD && <B p={[-6.45, 0.775, 2.0]} s={[0.2, 0.01, 0.14]} c="#e9b4c8" />}
       {!OLD && <BirthdayCard />}
       {!OLD && <CakeBox />}
       {!OLD && <OfficeBookTitles />}
       {!OLD && <OfficeAging room={room} />}
       {/* poster-style details on the things people left (new look only) */}
-      <Decal art="badge" p={[1, 0.785, 2.3]} s={[0.09, 0.135]} rot={[-Math.PI / 2, 0, 0.3]} />
-      <Decal art="keyboard" p={[2.8, 0.807, 2.35]} s={[0.45, 0.15]} rot={[-Math.PI / 2, 0, 0]} />
-      <Decal art="swimBook" p={[5.4, 0.827, 2.3]} s={[0.25, 0.32]} rot={[-Math.PI / 2, 0, 0]} />
+      <Decal art="badge" p={[-5.2, 0.785, 2.3]} s={[0.09, 0.135]} rot={[-Math.PI / 2, 0, 0.3]} />
+      <Decal art="keyboard" p={[-3.4, 0.807, 2.35]} s={[0.45, 0.15]} rot={[-Math.PI / 2, 0, 0]} />
+      <Decal art="swimBook" p={[-0.8, 0.827, 2.3]} s={[0.25, 0.32]} rot={[-Math.PI / 2, 0, 0]} />
       {/* posters, notices and stickers (new look only) */}
       <Decal art="gagMeeting" p={[7.39, 1.75, -4.4]} s={[1.0, 1.42]} rot={[0, -Math.PI / 2, 0.01]} glow={0.22} />
       <Decal art="gagPerf" p={[7.39, 1.75, -3.1]} s={[1.0, 1.42]} rot={[0, -Math.PI / 2, -0.015]} glow={0.22} />
@@ -586,24 +583,24 @@ function Office() {
       <Decal art="gagKitchen" p={[-room.w / 2 + 0.07, 2.2, 3.55]} s={[0.66, 0.9]} rot={[0, Math.PI / 2, 0.015]} glow={0.22} />
       <Decal art="gagMenu" p={[-room.w / 2 + 0.07, 1.7, 4.7]} s={[0.66, 0.9]} rot={[0, Math.PI / 2, 0]} glow={0.22} />
       <Decal art="gagConfRoom" p={[7.39, 1.6, 2.25]} s={[0.56, 0.26]} rot={[0, -Math.PI / 2, 0]} glow={0.22} />
-      <Decal art="stickAgent" p={[0.6, 1.02, -2.375]} s={[0.2, 0.083]} rot={[0, 0, 0.06]} glow={0.2} />
-      <Decal art="stickReorg" p={[3.12, 1.0, -2.375]} s={[0.2, 0.083]} rot={[0, 0, -0.08]} glow={0.2} />
-      <Decal art="stickDebt" p={[5, 1.02, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.04]} glow={0.2} />
-      <Decal art="stickHuman" p={[0.25, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, -0.05]} glow={0.2} />
-      {/* Human Voices, the last thing this team shipped: launch poster, roadmap, dashboard printout on the back wall; cake box, crew tee and sticker on the desks */}
-      <Decal art="hvPoster" p={[5.35, 1.5, room.d / 2 - 0.02]} s={[1.0, 1.43]} rot={[0, Math.PI, 0.01]} glow={0.22} />
-      <Decal art="hvRoadmap" p={[3.75, 1.52, room.d / 2 - 0.02]} s={[1.65, 1.1]} rot={[0, Math.PI, 0]} glow={0.22} />
-      <Decal art="hvDash" p={[6.5, 1.5, room.d / 2 - 0.02]} s={[0.62, 0.85]} rot={[0, Math.PI, -0.03]} glow={0.22} />
+      <Decal art="stickAgent" p={[-5.6, 1.02, -2.375]} s={[0.2, 0.083]} rot={[0, 0, 0.06]} glow={0.2} />
+      <Decal art="stickReorg" p={[-3.08, 1.0, -2.375]} s={[0.2, 0.083]} rot={[0, 0, -0.08]} glow={0.2} />
+      <Decal art="stickDebt" p={[-1.2, 1.02, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.04]} glow={0.2} />
+      <Decal art="stickHuman" p={[-5.95, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, -0.05]} glow={0.2} />
+      {/* Human Voices, the last thing this team shipped: launch poster, roadmap, dashboard printout taped to the meeting rooms' glass (the wall that stood here is gone, Shuyang 12-14); cake box, crew tee and sticker on the desks */}
+      <Decal art="hvPoster" p={[0.35, 1.62, GLASS]} s={[1.0, 1.43]} rot={[0, Math.PI, 0.01]} glow={0.22} />
+      <Decal art="hvRoadmap" p={[-1.35, 1.75, GLASS]} s={[1.65, 1.1]} rot={[0, Math.PI, 0]} glow={0.22} />
+      <Decal art="hvDash" p={[-4.6, 1.6, GLASS]} s={[0.62, 0.85]} rot={[0, Math.PI, -0.03]} glow={0.22} />
       {!OLD && (
         <>
-          <mesh position={[3.52, 0.795, 1.98]} rotation={[0, -0.2, 0]}>
+          <mesh position={[-2.68, 0.795, 1.98]} rotation={[0, -0.2, 0]}>
             <boxGeometry args={[0.3, 0.03, 0.36]} />
             <meshStandardMaterial color="#27405e" roughness={1} />
           </mesh>
         </>
       )}
-      <Decal art="hvTee" p={[3.52, 0.812, 1.98]} s={[0.3, 0.36]} rot={[-Math.PI / 2, 0, -0.2]} />
-      <Decal art="hvSticker" p={[4.5, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.07]} glow={0.2} />
+      <Decal art="hvTee" p={[-2.68, 0.812, 1.98]} s={[0.3, 0.36]} rot={[-Math.PI / 2, 0, -0.2]} />
+      <Decal art="hvSticker" p={[-1.7, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.07]} glow={0.2} />
       {/* stairwell partition and the fallen file cabinet */}
       <B p={[7.5, room.h / 2, -1.5]} s={[0.2, room.h, 9]} c="#d4cfc4" />
       <Cabinet />
