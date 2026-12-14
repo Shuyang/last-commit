@@ -534,6 +534,6 @@ export function registerThings() {
   // the log stops being a target so the whole drawer is just the drawer (user 12-07: still couldn't close it)
   if (things.has('rangerlog')) Object.assign(things.get('rangerlog'), { pos: rp('rv', 0.0, 0.56, 0.1), size: [0.26, 0.04, 0.38], when: (s) => !!s.flags.rvDrawer && !s.flags.egg_rangerlog && !(s.names || []).some((n) => n.name === 'Kwame Mensah') })
   // on a texture only (the Human Voices launch poster in the office)
-  thing({ id: 'launchposter', where: 'office', pos: rp('office', 5.35, 1.4, 5.98), range: 2.2, prompt: EGG_PROMPTS.launchposter,
+  thing({ id: 'launchposter', where: 'office', pos: rp('office', 0.35, 1.62, 8.33), normal: [0, -1], size: [0.9, 1.2, 0.1], range: 2.2, // on meeting-room glass (visuals 8160363) prompt: EGG_PROMPTS.launchposter,
     art: 'hvPoster', after: (s) => (s.flags.egg_launchposter ? [EGGS.launchposter.lines[0]] : ['Human Voices 上线的海报。']) })
 }
