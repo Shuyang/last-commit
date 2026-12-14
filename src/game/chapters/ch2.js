@@ -110,11 +110,11 @@ export default async function chapter2() {
       await popup(['保险丝盒果然没锁。', '里面有一只干掉的蜗牛和一根烧黑的保险丝。', '蜗牛壳上有一道白，很显眼。', G().flags.fuseTaken ? '正好身上有一根，刚从倒掉的那根路灯上拆的。' : '身上没有保险丝。'])
     }
     if (!G().flags.fuseTaken) {
-      objective('旁边倒在地上的那根路灯，底部也有保险丝盒')
+      objective('旁边倒在地上的那根路灯，杆子底部的检修口里也有保险丝')
       hint('旁边有一根倒掉的路灯')
       await waitUse('fallenfuse', '拆下保险丝', { replace: true })
       G().flag('fuseTaken')
-      await popup(['倒掉的路灯，保险丝是好的。拆下来了。'])
+      await popup(['倒掉的路灯，杆子底部的检修口里，保险丝是好的。拆下来了。'])
     }
     objective('把保险丝装回第二根路灯')
     box.hold = 1.2

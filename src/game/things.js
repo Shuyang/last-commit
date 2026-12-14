@@ -354,9 +354,9 @@ export function registerThings() {
   thing({ id: 'fallenfuse', pos: [FALLEN_LAMP.x + Math.sin(FALLEN_LAMP.rot) * 2.2, 0.3, FALLEN_LAMP.z + Math.cos(FALLEN_LAMP.rot) * 2.2], yaw: FALLEN_LAMP.rot, size: [0.5, 0.55, 5.2], range: 3, prompt: (s) => (s.chapter === 2 && !s.flags.fuseTaken && s.aps.b22 !== 'on' ? '拆下保险丝' : '看倒掉的路灯'),
     onUse: async () => {
       const s = G()
-      if (s.chapter !== 2 || s.flags.fuseTaken || s.aps.b22 === 'on') return popup(['一根倒掉的路灯。底部也有一个保险丝盒。'])
+      if (s.chapter !== 2 || s.flags.fuseTaken || s.aps.b22 === 'on') return popup(['一根倒掉的路灯。杆子底部有个检修口。'])
       G().flag('fuseTaken')
-      await popup(['倒掉的路灯，底部的保险丝盒里，保险丝是好的。拆下来了。'])
+      await popup(['倒掉的路灯，杆子底部的检修口里，保险丝是好的。拆下来了。'])
     } })
 
   // ---- the dinosaur ----
