@@ -2,7 +2,6 @@ import { useFrame } from '@react-three/fiber'
 import { chargeWhere, plugged } from './store.js'
 import { G } from './store.js'
 import { emit, player } from './events.js'
-import { ircBusy } from './irc.js'
 import { APS, ROOMS } from '../world/layout.js'
 
 // Ticks the game clock: Wi-Fi signal from where the player stands, battery drain and
@@ -76,7 +75,7 @@ export function Systems() {
     if (plugged(s)) drain -= step * ff / 3.0
     // EN run 12-14: a story chat no longer drains it (61% → 0% just from reading felt like a punishment for reading);
     // open with nothing playing (terminal, free chat, idle) still does
-    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen && !(s.lid && ircBusy())) drain += step * ff / (s.lid ? 6 : 24)
+    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 6 : 24)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d
