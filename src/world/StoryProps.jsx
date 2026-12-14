@@ -472,26 +472,61 @@ function crackTexture(w, h, seed0, glass = false) {
   t.anisotropy = 8
   return t
 }
-// the three pieces, top to bottom, each [width, y0, y1]; x runs on from one to the next
-const CRACK = [[1.2, 3.97, 3.2], [0.5, 3.2, 1.0]] // it ends on the sill of the basement window well, right over the green light
+// The pane under the crack (Shuyang 12-14: glass does not crack in a zigzag, it would have fallen
+// out): a stress fracture, the way a pane goes when its frame is racked. A few long, smooth lines
+// run from the point on the head of the frame where the wall crack lands out to the pane's edges,
+// and one small shard is gone at that point. u, v from the pane's top left as seen from outside.
+function paneCrackTexture() {
+  const w = 512
+  const h = 436
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const g = c.getContext('2d')
+  const o = [0.64 * w, 0]
+  const run = (cx, cy, ex, ey, lw, a) => {
+    g.strokeStyle = `rgba(236,246,242,${a})`
+    g.lineWidth = lw
+    g.lineCap = 'round'
+    g.beginPath(); g.moveTo(o[0], o[1]); g.quadraticCurveTo(cx * w, cy * h, ex * w, ey * h); g.stroke()
+  }
+  for (const [cx, cy, ex, ey] of [[0.6, 0.55, 0.53, 1], [0.8, 0.2, 1, 0.42], [0.42, 0.14, 0, 0.3]]) {
+    run(cx, cy, ex, ey, 5, 0.22)
+    run(cx, cy, ex, ey, 1.8, 0.95)
+  }
+  run(0.7, 0.3, 0.74, 0.62, 1.4, 0.8) // one that stopped short
+  g.fillStyle = 'rgba(3,5,5,0.96)'
+  g.beginPath(); g.moveTo(o[0] - 26, 0); g.lineTo(o[0] + 30, 0); g.lineTo(o[0] + 6, 44); g.closePath(); g.fill()
+  g.strokeStyle = 'rgba(236,246,242,0.9)'; g.lineWidth = 1.6
+  g.beginPath(); g.moveTo(o[0] - 26, 0); g.lineTo(o[0] + 6, 44); g.lineTo(o[0] + 30, 0); g.stroke()
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+const CRACK_X = 11.79 // the wall crack lands on the window head at world x 12.1; the pane under it is centred on 12.375
 function Crack() {
-  const maps = useMemo(() => [crackTexture(640, 400, 11), crackTexture(256, 720, 7, true)], [])
-  let x = 0.6 // local x of the crack's top end (the group is turned round: local +x is world -x)
+  const wall = useMemo(() => crackTexture(1280, 400, 11), [])
+  const foot = useMemo(() => crackTexture(384, 440, 29), [])
+  const pane = useMemo(() => paneCrackTexture(), [])
   return (
-    <group position={[11.6, 0, -49.08]} rotation={[0, Math.PI, 0]}>
-      {CRACK.map(([w, y0, y1], i) => {
-        const cx = x - 0.38 * w
-        x -= 0.76 * w
-        return (
-          <mesh key={i} position={[cx, (y0 + y1) / 2, i === 1 ? 0.13 : 0]}>
-            <planeGeometry args={[w, y0 - y1]} />
-            <meshStandardMaterial map={maps[i]} transparent depthWrite={false} roughness={1} emissive="#fff" emissiveMap={maps[i]} emissiveIntensity={i === 1 ? 0.35 : 0.12} polygonOffset polygonOffsetFactor={-4} />
-          </mesh>
-        )
-      })}
-      <mesh position={[-0.66, 0.95, 0.075]} rotation={[0, 0, 0.3]}><boxGeometry args={[0.035, 0.1, 0.02]} /><meshStandardMaterial color="#0a0a09" roughness={1} /></mesh>
+    <group position={[CRACK_X, 0, -49.08]} rotation={[0, Math.PI, 0]}>
+      {/* a long one (Shuyang 12-14): three metres along the band, from a 2F sill down to the window head */}
+      <mesh position={[-0.31 + 0.38 * 3.6, 3.4, 0]}>
+        <planeGeometry args={[3.6, 1.14]} />
+        <meshStandardMaterial map={wall} transparent depthWrite={false} roughness={1} emissive="#fff" emissiveMap={wall} emissiveIntensity={0.12} polygonOffset polygonOffsetFactor={-4} />
+      </mesh>
+      <mesh position={[CRACK_X - 12.375, 1.9, 0.055]}>
+        <planeGeometry args={[2.0, 1.7]} />
+        <meshStandardMaterial map={pane} transparent depthWrite={false} roughness={0.4} emissive="#fff" emissiveMap={pane} emissiveIntensity={0.3} polygonOffset polygonOffsetFactor={-4} />
+      </mesh>
+      {/* ...and on below the sill, down the plinth beside the window well to the ground */}
+      <mesh position={[0.865, 0.51, 0]} scale={[-1, 1, 1]}>
+        <planeGeometry args={[0.855, 0.98]} />
+        <meshStandardMaterial map={foot} transparent depthWrite={false} roughness={1} side={THREE.DoubleSide} emissive="#fff" emissiveMap={foot} emissiveIntensity={0.12} polygonOffset polygonOffsetFactor={-4} />
+      </mesh>
       {/* what fell: lumps of the facing at the foot of the wall */}
-      {[[0.35, 0.07, 0.3, 0.16, 0.4], [0.75, 0.05, 0.5, 0.1, 1.2], [0.1, 0.04, 0.95, 0.09, 2.1], [0.55, 0.035, 0.85, 0.07, 0.7], [-0.9, 0.16, 0.5, 0.06, 2.8]].map(([px, py, pz, r, ry], i) => (
+      {[[0.7, 0.07, 0.3, 0.16, 0.4], [1.05, 0.05, 0.5, 0.1, 1.2], [0.5, 0.04, 0.9, 0.09, 2.1], [0.9, 0.035, 0.85, 0.07, 0.7], [-0.4, 0.16, 0.5, 0.06, 2.8]].map(([px, py, pz, r, ry], i) => (
         <mesh key={i} position={[px, py, pz]} rotation={[0.3, ry, 0.2]} scale={[1.5, 0.6, 1]} castShadow>
           <icosahedronGeometry args={[r, 0]} />
           <meshStandardMaterial color={i % 2 ? '#c9c4b4' : '#a8a498'} roughness={1} flatShading />
