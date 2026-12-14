@@ -164,7 +164,12 @@ one sticker = one vote. no agents.
 ```
 <yaox> found it. your photo's inside, standing on a table that's reserved
 <yaox> the back says D sits here. no excuses.
-<dimitri> I never showed up to team lunch. so she pinned me to the table
+<dimitri> ...
+<dimitri> team lunches, nine times out of ten I said next time
+<dimitri> she said fine, she'd pin me to the chair
+<dimitri> I thought she was joking
+<dimitri> ...
+<dimitri> she really did it
 ```
 
 ```

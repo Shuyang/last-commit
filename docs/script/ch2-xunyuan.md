@@ -239,7 +239,12 @@ one sticker = one vote. no agents.
 ```
 <yaox> 找到了。你的照片在里面，立在一张订了位的桌子上
 <yaox> 背面写着 D sits here. no excuses.
-<dimitri> 组里吃饭我总是不去。她就把我钉在那儿了
+<dimitri> ……
+<dimitri> 组里聚餐，我十次有九次说下次
+<dimitri> 她说那就把我钉在椅子上
+<dimitri> 我以为她在开玩笑
+<dimitri> ……
+<dimitri> 她真钉了
 ```
 
 （然后是订位。）
