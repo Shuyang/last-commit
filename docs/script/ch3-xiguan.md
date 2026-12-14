@@ -69,7 +69,7 @@ Happy 57th, Dimitri!
 — 2 years without a single page. Congrats, dinosaur. Lan
 — Happy birthday. Ice cream's on you next time. Kenji
 — May your servers never fight! Olu
-— Happy birthday! (I started yesterday, I don't know you yet) Yiming Chen
+— Happy birthday! (I started today, I don't know you yet) Yiming Chen
 — Happy birthday, you dinosaur. —Asha
 -->
 
