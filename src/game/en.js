@@ -129,7 +129,7 @@ export const EN = {
   "倒掉的路灯，保险丝是好的。拆下来了。": "The fallen lamp's fuse is still good. You pull it out.",
   "把保险丝装回第二根路灯": "Put the fuse in the second lamp post",
   "装上保险丝": "Fit the fuse",
-  "盒子上的小灯先黄后绿。路灯白天不亮，但 Wi-Fi 多了一格。": "The little light on the box goes yellow, then green. The lamp stays dark by day, but the Wi-Fi gains a bar.",
+  "盒子上的小灯先黄后绿。路灯白天不亮，但 Wi-Fi 多了一格。": "The little light on the box goes yellow, then green. The lamp stays dark by day, but the Wi-Fi icon grows an arc.",
   "告诉老季": "Tell Dimitri",
   "去 B22 和 B23 中间的院子，看看恐龙": "Go see the dinosaur in the courtyard between B22 and B23",
   "台座背面好像写满了签名，绕过去看看": "The back of the plinth seems covered in signatures. Walk around",

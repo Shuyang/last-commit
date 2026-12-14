@@ -87,7 +87,7 @@ export function liveStatus(t) {
   if (/^charging/.test(t)) return ''
   if (/^wifi:/.test(t)) {
     const n = Math.max(0, Math.min(4, G().signal | 0))
-    return `wifi: Logoog-Campus-Guest  ${'▂▄▆█'.slice(0, n)}${'_'.repeat(4 - n)}`
+    return `wifi: Logoog-Campus-Guest  ${n}/4` // drawn as the Wi-Fi arcs (Prismbook WifiLine), not phone bars
   }
   return null
 }
@@ -107,9 +107,9 @@ async function playLine(l, opts) {
     }
     if (/^charging/.test(t)) return
     if (/^wifi:/.test(t)) {
-      // same rule as the battery line: the boot screen shows the bars the status bar shows
+      // same rule as the battery line: the boot screen shows the signal the status bar shows
       const n = Math.max(0, Math.min(4, G().signal | 0))
-      sys(`wifi: Logoog-Campus-Guest  ${'▂▄▆█'.slice(0, n)}${'_'.repeat(4 - n)}`, { status: true })
+      sys(`wifi: Logoog-Campus-Guest  ${n}/4`, { status: true, wifi: n })
       return
     }
     sys(t)

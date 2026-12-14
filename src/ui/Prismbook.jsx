@@ -7,13 +7,21 @@ import { foundIn } from '../game/names.js'
 import { freeLine } from '../game/bot.js'
 import { hurry } from '../game/irc.js'
 import { termLine, termComplete } from '../game/terminal.js'
-import { Battery, setLid } from './GameUI.jsx'
+import { Bars, Battery, setLid } from './GameUI.jsx'
+
+// a "wifi: <ssid>  n/4" status line (boot screen, IRC status) draws the same Wi-Fi arcs as the HUD (user 12-14)
+const WIFI_LINE = /^(\s*wifi:\s*\S+)\s+(?:(\d)\/4|[▂▄▆█_]+)\s*$/
+function wifiLine(l, live) {
+  const m = WIFI_LINE.exec(l || '')
+  if (!m) return null
+  return <>{m[1]} <Bars n={m[2] != null ? +m[2] : live} /></>
+}
 import { highlight, promptParts, ircText } from './termHighlight.jsx'
 
 const NICK_COLORS = { dimitri: '#f0a860', 'ranger-bot': '#7fb8c8', 'warden-bot': '#7fb8c8' }
 
 function Line({ m, nick }) {
-  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{ircText(L(m.text), true)}</div>
+  if (m.kind === 'sys') return <div className={`irc-sys ${m.status ? 'batt-line' : ''}`}>{m.stamp && <span className="stamp">{m.stamp} </span>}{wifiLine(m.text, m.wifi) || ircText(L(m.text), true)}</div>
   if (m.kind === 'act') return <div className="irc-act">{m.stamp && <span className="stamp">{m.stamp} </span>}* {m.nick && !m.text.startsWith(m.nick) ? `${m.nick} ` : ''}{L(m.text)}</div>
   const col = m.mine ? '#c8e6a0' : NICK_COLORS[m.nick] || '#ddd'
   // someone says the player's nick: the line lights up a little, like a real client
@@ -225,7 +233,7 @@ function Boot() {
     <div className="pane boot">
       <div className="prism-logo">◭</div>
       {s.bootLines.map((l, i) => (
-        <div key={i}>{l || ' '}</div>
+        <div key={i}>{wifiLine(l, s.signal) || l || ' '}</div>
       ))}
     </div>
   )
@@ -303,7 +311,7 @@ export function Prismbook() {
             </div>
           )}
           <div className="right">
-            <span className="wifi">{s.signal > 0 ? 'Logoog-Campus-Guest ' + '▂▄▆█'.slice(0, s.signal) : t('noSignal')}</span>
+            <span className="prism-net">{s.signal > 0 ? 'Logoog-Campus-Guest' : t('noSignal')} <Bars n={s.signal} /></span>
             <Battery v={s.battery} charging={plugged(s)} />
             <span className="clock">{s.clock}</span>
           </div>

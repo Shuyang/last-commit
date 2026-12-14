@@ -167,6 +167,9 @@ kbd {
 .prism-wrap { grid-template-rows: auto auto; align-content: center; }
 .prism-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #1f2327; font-size: 12px; color: #aaa; }
 .prism-bar .right { display: flex; gap: 14px; align-items: center; margin-left: auto; }
+.prism-net .wifi, .boot .wifi, .irc-sys .wifi { width: 16px; height: 12px; vertical-align: -1px; filter: none; }
+.irc-sys .wifi path.on, .boot .wifi path.on { stroke: currentColor; }
+.irc-sys .wifi circle.on, .boot .wifi circle.on { fill: currentColor; }
 .tabs button { font: inherit; background: none; border: none; color: #888; padding: 2px 10px; cursor: pointer; }
 .tabs button.on { color: #f4ecd8; border-bottom: 2px solid #ffcf7a; }
 .tabs small { opacity: 0.4; }

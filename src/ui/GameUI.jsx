@@ -182,7 +182,7 @@ function useKeys() {
 }
 
 // Wi-Fi strength (user 12-13: a fan of arcs, not phone bars): the dot is 1 bar, each arc one more
-function Bars({ n }) {
+export function Bars({ n }) {
   const on = (i) => (i <= n ? 'on' : '')
   return (
     <svg className={`wifi ${n ? '' : 'none'}`} viewBox="0 0 24 18" width="22" height="16" aria-label={`Wi-Fi ${n}/4`}>
