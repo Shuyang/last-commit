@@ -414,8 +414,31 @@ function buildGreenery() {
 
 // ---------------------------------------------------------------- pieces kept from the first version
 
+// The hat's print (script 2-3: HAPPY LAUNCH DAY): faded stripes, the words twice round the brim band.
+function hatTexture() {
+  const c = document.createElement('canvas')
+  c.width = 1024
+  c.height = 512
+  const g = c.getContext('2d')
+  const cols = ['#d9a640', '#4e8fa0', '#c9567a']
+  for (let i = 0; i < 6; i++) { g.fillStyle = cols[i % 3]; g.fillRect(0, i * 64, 1024, 64) }
+  for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(240,230,210,0.85)'; g.beginPath(); g.arc((i * 197) % 1024, (i * 89) % 380, 7, 0, 6.3); g.fill() }
+  g.fillStyle = '#efe6d0'
+  g.fillRect(0, 384, 1024, 128)
+  g.fillStyle = '#7a3f4a'
+  g.font = '800 64px Inter, Arial, sans-serif'
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  for (const x of [256, 768]) g.fillText('HAPPY LAUNCH DAY', x, 450, 470)
+  g.fillStyle = 'rgba(240,232,214,0.22)' // twenty years of sun
+  g.fillRect(0, 0, 1024, 512)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
 function PartyHat() {
-  const hat = useMemo(() => stripesTexture(), [])
+  const hat = useMemo(hatTexture, [])
   return (
     <group>
       <group position={[-0.2, 0.74, 0.03]} rotation={[0.22, 0, 0.28]}>
