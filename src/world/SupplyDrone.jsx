@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { box, fuse, xform } from './fableGeo.js'
+import { ball, box, fuse, pipe, rod, V, xform } from './fableGeo.js'
 import { DRONE_HOOK, DRONE_SPAN, DroneModel } from './DroneFable.jsx'
 import { heightAt } from './terrain.js'
 import { textTexture } from './textures.js'
@@ -95,13 +95,34 @@ const C = { parcel: '#e8742c', tape: '#f4e6cf', inside: '#7a3f1c', tray: '#c98a4
 function crateGeo() {
   return fuse(supplyBox(false), { jitter: 0.04, seed: 5 })
 }
-function openCrateGeo() {
+// The day's fruit (script 1-9a 【每天的菜单】): an apple on the first day (6/14), then one row a day
+// from 6/15, eight rows round and round.
+const FRUITS = ['orange', 'grapes', 'banana', 'pear', 'blueberries', 'apple', 'peaches', 'plums']
+export function fruitOf(date) {
+  const days = Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse('2046-06-15T00:00:00Z')) / 864e5)
+  return days < 0 || Number.isNaN(days) ? 'apple' : FRUITS[days % 8]
+}
+function fruitParts(kind, x, y, z) {
+  const b = (r, c, dx = 0, dy = 0, dz = 0, sc) => xform(ball(r, c, 1), { scale: sc, pos: [x + dx, y + r * (sc ? sc[1] : 1) + dy, z + dz] })
+  const stem = (dx = 0, top = 0.075, dz = 0) => rod(V(x + dx, y + top - 0.012, z + dz), V(x + dx + 0.008, y + top + 0.012, z + dz), 0.004, 0.003, '#5a4028', 4)
+  switch (kind) {
+    case 'orange': return [b(0.04, '#e8922c'), xform(ball(0.006, '#5e7a3a', 0), { pos: [x, y + 0.08, z] })]
+    case 'grapes': return [...[[0, 0, 0], [0.028, 0, 0.01], [-0.026, 0, 0.012], [0.012, 0, -0.026], [-0.012, 0, 0.034], [0.04, 0, -0.02], [0.004, 0.024, 0.004], [0.026, 0.022, -0.012], [-0.016, 0.022, 0.02]].map(([dx, dy, dz]) => b(0.017, '#5f3f7d', dx, dy, dz)), rod(V(x + 0.03, y + 0.045, z - 0.01), V(x + 0.075, y + 0.03, z - 0.04), 0.004, 0.003, '#6b5236', 4)]
+    case 'banana': return [pipe([V(x - 0.075, y + 0.03, z + 0.01), V(x - 0.04, y + 0.016, z - 0.012), V(x + 0.01, y + 0.014, z - 0.02), V(x + 0.055, y + 0.02, z - 0.008), V(x + 0.078, y + 0.036, z + 0.012)], 0.016, '#e6c443', 8, 5), xform(ball(0.008, '#5a4028', 0), { pos: [x + 0.08, y + 0.038, z + 0.014] })]
+    case 'pear': return [b(0.036, '#b9c05a'), b(0.022, '#c3c768', 0, 0.045), stem(0, 0.1)]
+    case 'blueberries': return [box(0.1, 0.035, 0.1, '#cfe0dc').translate(x, y + 0.0175, z), ...[[-0.025, -0.025], [0.02, -0.03], [-0.03, 0.02], [0.025, 0.022], [0, 0], [0.03, -0.002], [-0.004, 0.032]].map(([dx, dz]) => b(0.013, '#33447a', dx, 0.026, dz))]
+    case 'peaches': return [b(0.036, '#e9a070', -0.036, 0, 0), b(0.034, '#e58f6a', 0.038, 0, 0.012), xform(ball(0.012, '#c9584a', 0), { pos: [x - 0.03, y + 0.06, z + 0.012] })]
+    case 'plums': return [b(0.024, '#5a2f52', -0.03, 0, 0.006), b(0.024, '#6b3358', 0.024, 0, -0.016), b(0.023, '#55294c', 0.012, 0, 0.034)]
+    default: return [b(0.036, '#b8442e'), stem()]
+  }
+}
+function openCrateGeo(fruit = 'apple') {
   // lid swung back, the meal in the liner's wells
   const [w, , d] = BOX
   const y = SUPPLY_TOP
   const p = supplyBox(true)
   p.push(box(w * 0.5, 0.05, d * 0.36, C.tray).translate(0, y + 0.03, d * 0.2))
-  p.push(box(0.07, 0.07, 0.07, C.apple).translate(w * 0.2, y + 0.04, -d * 0.22))
+  p.push(...fruitParts(fruit, w * 0.2, y + 0.006, -d * 0.22))
   p.push(paintIt(xform(new THREE.CylinderGeometry(0.03, 0.03, 0.18, 6).toNonIndexed(), { rot: [Math.PI / 2, 0, 0], pos: [-w * 0.2, y + 0.035, -d * 0.22] }), C.bottle))
   return fuse(p, { jitter: 0.04, seed: 6 })
 }
@@ -115,7 +136,8 @@ function paintIt(g, color) {
 }
 
 function Crate({ open }) {
-  const geo = useMemo(() => (open ? openCrateGeo() : crateGeo()), [open])
+  const fruit = useGame((s) => fruitOf(s.date))
+  const geo = useMemo(() => (open ? openCrateGeo(fruit) : crateGeo()), [open, fruit])
   const label = useMemo(() => textTexture(['SUPPLY', 'Site A-0291 · Ranger'], { w: 256, h: 96, bg: '#f4e6cf', fg: '#2f3a3c', size: 26, pad: 14 }), [])
   return (
     <group>

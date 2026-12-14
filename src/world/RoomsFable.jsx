@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { B23_F1, ROOMS } from './layout.js'
+import { B23_F1, OFFICE_HALL, ROOMS } from './layout.js'
 import { useGame } from '../game/store.js'
 import { ball, box, fuse, paint, rod, V, xform } from './fableGeo.js'
 import { strawHat } from './RoomPropsFable.jsx'
@@ -793,8 +793,9 @@ function buildOffice(s, g, sun) {
   for (const x of [-6, -4]) s.push(bx(0.1, 0.95, 0.1, P.steel, x, 0.475, -Z + 0.06))
   for (const x of [-6.05, -3.95]) s.push(bx(0.02, 0.98, 0.3, P.paper, x, 0.5, -Z + 0.16)) // end caps of the cladding
   // base boards and an accent stripe on the long back wall
-  s.push(bx(w, 0.12, 0.05, P.greyDark, 0, 0.06, Z - 0.03))
-  s.push(bx(w - 3, 0.5, 0.03, P.ochre, -1.5, 2.2, Z - 0.02))
+  // (both stop at the opening into the hall of cleared desks, x OFFICE_HALL.x0..x1)
+  for (const [xa, xb] of [[-X, OFFICE_HALL.x0], [OFFICE_HALL.x1, X]]) s.push(bx(xb - xa, 0.12, 0.05, P.greyDark, (xa + xb) / 2, 0.06, Z - 0.03))
+  for (const [xa, xb] of [[-X, OFFICE_HALL.x0], [OFFICE_HALL.x1, 6]]) s.push(bx(xb - xa, 0.5, 0.03, P.ochre, (xa + xb) / 2, 2.2, Z - 0.02))
   s.push(bx(0.05, 0.12, d, P.greyDark, -X + 0.03, 0.06, 0))
 
   // six desks: one colour per person
@@ -837,9 +838,7 @@ function buildOffice(s, g, sun) {
   bookcase(s, -6, Z - 0.2, 11)
   bookcase(s, -3.2, Z - 0.2, 29)
   snackRack(s, -X + 0.24, 3.55)
-  s.push(cy(0.2, 0.5, P.blue, 1.2, 0.25, Z - 0.35, 10, 0.24))
-  s.push(bx(0.34, 1.0, 0.34, P.paper, 2.3, 0.5, Z - 0.3))
-  s.push(cy(0.14, 0.4, P.tealPale, 2.3, 1.2, Z - 0.3, 10))
+  s.push(cy(0.2, 0.5, P.blue, 3.25, 0.25, Z - 0.35, 10, 0.24)) // (the water cooler stands in the hall now)
   // a round meeting table by the windows on the east side, chairs pushed back
   s.push(cy(0.7, 0.05, P.wood, 5.6, 0.74, -4.4, 16))
   s.push(cy(0.06, 0.72, P.greyDark, 5.6, 0.37, -4.4, 6))

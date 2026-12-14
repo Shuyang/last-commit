@@ -12,7 +12,8 @@ import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from 
 import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { RVWindows } from './RVWindowsFable.jsx'
 import { B23_DESK, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
-import { B23_F1 } from './layout.js'
+import { B23_F1, OFFICE_HALL } from './layout.js'
+import { MartianBook, OfficeHall } from './OfficeHallFable.jsx'
 import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
@@ -40,6 +41,8 @@ export const ROOM_COLLIDERS = {
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
     box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
+    box('office', -4.25, 6.05, 9.5, 0.3), box('office', 5.95, 6.05, 6.1, 0.3), // the back wall either side of the opening into the hall
+    box('office', -0.85, 8.8, 13.7, 2.1), box('office', -0.85, 12.8, 13.7, 2.1), // the hall's two blocks of cleared desks (OfficeHallFable.jsx)
     box('office', -7.5, -4.2, 3.0, 3.0), // the slide well and its rail (B23LobbyFable.jsx, layout.js B23_F1.well)
   ],
   // the lobby under it (B23LobbyFable.jsx). The stair itself (x 8.05–8.95, z -1.72–3.5) is left open.
@@ -95,9 +98,10 @@ function holedGeo(xa, xb, za, zb, holes) {
 // holes: openings in the floor (room-local { x0, x1, z0, z1 }); ceilHoles: the same in the ceiling, which
 // is then a thin sheet (the room above is the lid); y: the floor's height (ROOMS[room].y).
 function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', light = '#ffd9a8', li = 6, hole = null, holes = hole ? [hole] : [], ceilHoles = null, lightRef, lightAt, children }) {
-  const { x, z, w, d, h, y = 0 } = room
+  const { x, z, w, d, h, y = 0, south = 0 } = room
+  const zs = d / 2 + south // the south wall; with `south` the caller builds whatever stands on the d / 2 line
   const key = JSON.stringify([holes, ceilHoles])
-  const floorGeo = useMemo(() => holedGeo(-w / 2, w / 2, -d / 2, d / 2, holes), [w, d, key])
+  const floorGeo = useMemo(() => holedGeo(-w / 2, w / 2, -d / 2, zs, holes), [w, d, zs, key])
   const ceilGeo = useMemo(() => ceilHoles && holedGeo(-w / 2, w / 2, -d / 2, d / 2, ceilHoles), [w, d, key])
   return (
     <group position={[x, y, z]}>
@@ -109,11 +113,11 @@ function Shell({ room, wall = '#cfc6b4', floor = '#6e665c', ceil = '#d8d2c6', li
           <meshBasicMaterial color={ceil} side={THREE.BackSide} />
         </mesh>
       ) : (
-        <B p={[0, h + 0.05, 0]} s={[w + 0.4, 0.1, d + 0.4]} c={ceil} />
+        <B p={[0, h + 0.05, south / 2]} s={[w + 0.4, 0.1, d + south + 0.4]} c={ceil} />
       )}
-      <B p={[w / 2 + 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
-      <B p={[-w / 2 - 0.05, h / 2, 0]} s={[0.1, h, d + 0.2]} c={wall} />
-      <B p={[0, h / 2, d / 2 + 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
+      <B p={[w / 2 + 0.05, h / 2, south / 2]} s={[0.1, h, d + south + 0.2]} c={wall} />
+      <B p={[-w / 2 - 0.05, h / 2, south / 2]} s={[0.1, h, d + south + 0.2]} c={wall} />
+      <B p={[0, h / 2, zs + 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
       <B p={[0, h / 2, -d / 2 - 0.05]} s={[w + 0.2, h, 0.1]} c={wall} />
       <pointLight ref={lightRef} position={lightAt || [0, h - 0.3, 0]} intensity={li} distance={Math.max(w, d) * 1.6} decay={1.4} color={light} />
       {children}
@@ -151,6 +155,7 @@ function RVInterior() {
         </>
       ) : <RVWindows />}
       {!OLD && <RVDecor />}
+      {!OLD && <MartianBook where="rv" />}
       {OLD && (
         <>
           <B p={[-1.0, 1.55, -2.3]} s={[0.04, 0.8, 0.4]} c="#b5533c" />
@@ -524,6 +529,12 @@ function Office() {
   return (
     <Shell room={room} wall="#e6dccb" floor="#7c7668" li={6} holes={OLD ? [] : [OFFICE_STAIR, B23_F1.well]} lightRef={light}>
       {!OLD && <B23Slide />}
+      {/* the team's back wall, with the opening into the hall of cleared desks */}
+      <B p={[(OFFICE_HALL.x0 - room.w / 2) / 2, room.h / 2, room.d / 2 + 0.05]} s={[OFFICE_HALL.x0 + room.w / 2, room.h, 0.1]} c="#e6dccb" />
+      <B p={[(OFFICE_HALL.x1 + room.w / 2) / 2, room.h / 2, room.d / 2 + 0.05]} s={[room.w / 2 - OFFICE_HALL.x1, room.h, 0.1]} c="#e6dccb" />
+      <B p={[(OFFICE_HALL.x0 + OFFICE_HALL.x1) / 2, (OFFICE_HALL.h + room.h) / 2, room.d / 2 + 0.05]} s={[OFFICE_HALL.x1 - OFFICE_HALL.x0, room.h - OFFICE_HALL.h, 0.1]} c="#e6dccb" />
+      {!OLD && <OfficeHall />}
+      {!OLD && <MartianBook where="office" />}
       {OLD ? <Window p={[0, 1.8, -room.d / 2 + 0.02]} s={[room.w - 2, 1.6]} /> : <OfficeLight pointLight={light} />}
       {!OLD && <OfficeDecor />}
       {!OLD && <OfficeCoffee />}
@@ -561,8 +572,7 @@ function Office() {
       {/* Human Voices, the last thing this team shipped: launch poster, roadmap, dashboard printout on the back wall; cake box, crew tee and sticker on the desks */}
       <Decal art="hvPoster" p={[5.35, 1.5, room.d / 2 - 0.02]} s={[1.0, 1.43]} rot={[0, Math.PI, 0.01]} glow={0.22} />
       <Decal art="hvRoadmap" p={[3.75, 1.52, room.d / 2 - 0.02]} s={[1.65, 1.1]} rot={[0, Math.PI, 0]} glow={0.22} />
-      <Decal art="hvDash" p={[2.45, 1.5, room.d / 2 - 0.02]} s={[0.62, 0.85]} rot={[0, Math.PI, -0.03]} glow={0.22} />
-      <Decal art="sloganHarness" p={[1.35, 1.5, room.d / 2 - 0.02]} s={[0.95, 1.35]} rot={[0, Math.PI, 0.012]} glow={0.22} />
+      <Decal art="hvDash" p={[6.5, 1.5, room.d / 2 - 0.02]} s={[0.62, 0.85]} rot={[0, Math.PI, -0.03]} glow={0.22} />
       {!OLD && (
         <>
           <mesh position={[0.72, 0.795, 1.98]} rotation={[0, -0.2, 0]}>

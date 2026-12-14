@@ -9,6 +9,7 @@ import { seamTexture, vineTexture } from './textures.js'
 import { BuildingVines } from './VinesFable.jsx'
 import { Buildings as BuildingsOld } from './Buildings.jsx'
 import { Decal } from './PosterArt.jsx'
+import { useGame } from '../game/store.js'
 // ?oldmodels brings back the enclosed glass sky bridges
 const OLD_BRIDGES = typeof location !== 'undefined' && new URLSearchParams(location.search).has('oldmodels')
 
@@ -570,6 +571,37 @@ function Signage({ b, h, accent }) {
 // with tie rods back to the lobby, the number in free-standing letters on its
 // edge, glass doors in pale frames, and a white monument sign on the walk.
 // Local space: origin on the atrium's front face at ground level, +z = outward.
+// The badge reader on B23's door frame (script 3-lobby): dark in chapters 1 and 2; from chapter 3 its
+// little display is lit amber: it asked the deleted directory who you are until it hit its retry limit,
+// then failed safe and released the door.
+const readerMat = new THREE.MeshStandardMaterial({ color: '#23282a', roughness: 0.6 })
+function B23Reader() {
+  const lit = useGame((s) => s.chapter >= 3)
+  return (
+    <group position={[2.3, 1.28, 0.19]}>
+      <mesh material={readerMat} castShadow>
+        <boxGeometry args={[0.17, 0.3, 0.05]} />
+      </mesh>
+      <mesh position={[0, -0.07, 0.027]}>
+        <planeGeometry args={[0.09, 0.09]} />
+        <meshStandardMaterial color="#343b3d" roughness={0.4} />
+      </mesh>
+      {lit ? (
+        <Decal art="failSafe" p={[0, 0.075, 0.028]} s={[0.15, 0.056]} glow={1.6} />
+      ) : (
+        <mesh position={[0, 0.075, 0.027]}>
+          <planeGeometry args={[0.15, 0.056]} />
+          <meshStandardMaterial color="#0c0e0f" roughness={0.3} />
+        </mesh>
+      )}
+      <mesh position={[0.06, 0.125, 0.027]}>
+        <circleGeometry args={[0.007, 8]} />
+        <meshBasicMaterial color={lit ? '#ffb43a' : '#2a1d1a'} toneMapped={false} />
+      </mesh>
+    </group>
+  )
+}
+
 function Entrance({ b, accent, width }) {
   const letters = useMemo(() => lettersTexture(b.label, accent), [b.label, accent])
   const monument = useMemo(() => monumentTexture(b.label), [b.label])
@@ -687,6 +719,7 @@ function Entrance({ b, accent, width }) {
           </group>
         </group>
       ))}
+      {b.id === 'B23' && !OLD_FE && <B23Reader />}
       {/* monument sign beside the walk, clear of everything */}
       <group position={[side * (W / 2 + 1.5), 0, D + 0.4]} rotation={[0, -side * 0.18, 0]}>
         <mesh position={[0, 0.14, 0]} material={plinthMat} castShadow>

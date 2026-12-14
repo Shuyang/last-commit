@@ -106,7 +106,8 @@ export const ROOMS = {
   rv: { x: 300, z: 0, w: 2.2, d: 7.4, h: 2.3, outside: [-45, 26], exit: [-42.9, 26.6, -90] },
   lobby: { x: 300, z: 60, w: 16, d: 12, h: 6, outside: [-24, -8], exit: [-10.8, -8, -90] },
   basement: { x: 300, z: 120, w: 14, d: 10, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
-  office: { x: 300, z: 180, w: 18, d: 12, h: 3.2, outside: [0, -42], exit: [0, -29.6, 180] },
+  // south: the floor runs on this far beyond the team's back wall (z = d / 2), the hall of cleared desks
+  office: { x: 300, z: 180, w: 18, d: 12, h: 3.2, south: 10, outside: [0, -42], exit: [0, -29.6, 180] },
   // B23 ground floor: the lobby right under the 2F office, same footprint, its floor B23_F1.y below the
   // office floor (the stair and the slide join the two; Rooms.jsx B23Lobby, B23LobbyFable.jsx)
   b23f1: { x: 300, z: 180, w: 18, d: 12, h: 3.2, y: -3.4, outside: [0, -34], exit: [0, -29.6, 180] },
@@ -121,6 +122,8 @@ export const B23_F1 = {
   stair: { x0: 8.05, x1: 8.95, top: [8.5, 0, 3.5], foot: [8.5, -3.4, -1.72], steps: 18 },
   well: { x0: -8.97, x1: -6.0, z0: -5.7, z1: -2.7 }, // the opening in the 2F floor the slide drops through
 }
+// the opening in the office's back wall into the hall of cleared desks (OfficeHallFable.jsx), office-local
+export const OFFICE_HALL = { x0: 0.5, x1: 2.9, h: 2.25, depth: 10 }
 export const B23_SLIDE = (() => {
   const C = [-7.5, -4.2]
   const R = 1.05

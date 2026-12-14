@@ -190,6 +190,20 @@ export const GAGS = {
     for (const [x, y] of [[44, 44], [676, 44], [44, 356], [676, 356]]) { g.fillStyle = '#7d3626'; g.beginPath(); g.arc(x, y, 9, 0, 6.3); g.fill(); g.fillStyle = '#d9d4c8'; g.beginPath(); g.arc(x - 1, y - 1, 6, 0, 6.3); g.fill() }
     return done(c, g, { seed: 2323, specks: 90, edge: 0.14, bleach: 0.12 })
   },
+  // a paperback's cover, own drawing: the title only (ch3 3-1, the book by Dimitri's keyboard)
+  martianCover() {
+    const [c, g] = sheet(300, 480, '#c2552d')
+    const sky = g.createLinearGradient(0, 0, 0, 480); sky.addColorStop(0, '#e9a05a'); sky.addColorStop(0.55, '#c2552d'); sky.addColorStop(1, '#7d2f1c')
+    g.fillStyle = sky; g.fillRect(0, 0, 300, 480)
+    g.fillStyle = '#f3c98a'; g.beginPath(); g.arc(214, 120, 34, 0, 6.3); g.fill()
+    g.fillStyle = '#8f3a22'; g.beginPath(); g.moveTo(0, 360); g.quadraticCurveTo(90, 300, 180, 340); g.quadraticCurveTo(250, 366, 300, 330); g.lineTo(300, 480); g.lineTo(0, 480); g.fill()
+    g.fillStyle = '#5e2416'; g.beginPath(); g.moveTo(0, 420); g.quadraticCurveTo(140, 372, 300, 410); g.lineTo(300, 480); g.lineTo(0, 480); g.fill()
+    g.fillStyle = '#f6f0e0'; g.fillRect(146, 318, 8, 20); g.beginPath(); g.arc(150, 312, 7, 0, 6.3); g.fill()
+    T(g, 'THE', 150, 190, 40, '#f6f0e0', { weight: '800' })
+    T(g, 'MARTIAN', 150, 250, 62, '#f6f0e0', { weight: '900', maxW: 264 })
+    T(g, 'A NOVEL', 150, 456, 18, '#f3c98a', { weight: '700' })
+    return done(c, g, { seed: 12, specks: 30, edge: 0.1, bleach: 0.06 })
+  },
   failSafe() {
     const [c, g] = sheet(640, 240, '#1c1608')
     g.fillStyle = '#2a2009'; g.fillRect(10, 10, 620, 220)
@@ -197,7 +211,7 @@ export const GAGS = {
     T(g, 'DIRECTORY UNREACHABLE', 320, 72, 40, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
     T(g, 'RETRY LIMIT REACHED', 320, 116, 34, '#ffb43a', { font: MONO, weight: '700', maxW: 590 })
     T(g, 'FAIL-SAFE MODE · DOOR RELEASED', 320, 186, 34, '#ffd27a', { font: MONO, weight: '700', maxW: 590 })
-    return c
+    return done(c, g, { seed: 5, specks: 0, edge: 0, bleach: 0 })
   },
   // ---- RV interior (12-07): what two rangers taped to the walls of a trailer -------------------
   // the corkboard over the work shelf: a hand-drawn campus map, notes, a snapshot, a timetable

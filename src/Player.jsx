@@ -97,7 +97,8 @@ export function Player() {
     if (where !== 'outside') {
       const r = ROOMS[where]
       if (!r) return false
-      if (Math.abs(x - r.x) > r.w / 2 - RADIUS || Math.abs(z - r.z) > r.d / 2 - RADIUS) return true
+      // r.south: the room runs on that far past its south wall line (the B23 office's hall of cleared desks)
+      if (Math.abs(x - r.x) > r.w / 2 - RADIUS || z - r.z < -(r.d / 2 - RADIUS) || z - r.z > r.d / 2 + (r.south || 0) - RADIUS) return true
       return [...(ROOM_COLLIDERS[where] || []), ...((G().roomBlockers || {})[where] || [])].some(
         (c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS,
       )
