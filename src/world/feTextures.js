@@ -322,7 +322,7 @@ export const FE_ARTS = {
     const ink = '#22306a'
     T(g, 'D sits here.', 300, 200, 78, ink, { font: HAND, weight: '700', rot: -0.03 })
     T(g, 'no excuses.', 320, 290, 70, ink, { font: HAND, weight: '700', rot: -0.02 })
-    T(g, '—A', 560, 390, 60, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
+    T(g, '—Asha', 590, 392, 56, ink, { font: HAND, weight: '700', align: 'right', rot: -0.05 })
     return done(c, g, { seed: 830, specks: 120, edge: 0.14, bleach: 0.06 })
   },
 

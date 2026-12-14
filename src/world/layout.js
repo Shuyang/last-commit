@@ -10,7 +10,7 @@ export const FE_KITCHEN = {
   crates: [[5.79, -20.09], [5.47, -19.63], [4.33, -19.83], [4.18, -20.37]], // upturned milk crates: with the two chairs, six seats
   door: [6.75, 1.3, -14.0], // the locked glass doors
   card: [8.45, 0.84, -14.75], // the RESERVED card on the window table, seen through the glass (art 'feReserved')
-  photo: [8.17, 0.96, -14.43], // the print leaning on a glass beside the card, back to the window (art 'fePhotoBack': D sits here. no excuses. —A)
+  photo: [8.17, 0.96, -14.43], // the print leaning on a glass beside the card, back to the window (art 'fePhotoBack': D sits here. no excuses. —Asha)
   board: [6.8, 1.5, -17.05], // the notice case with the pet board (art 'fePetBoard' = cards only, 'fePetBoardFull' = with photos; prints 'fePetAdobo' 'fePetLatency' 'fePetPanic' 'fePetEcho' 'fePetMop' 'fePetDimitri' lie in the case until flags.petPin_<key>; flags.petVote = d|adobo|latency|panic|echo|mop|dimitri)
   sign: [6.8, 1.75, -10.95], // the Fe's Kitchen sign by the door
   reader: [6.78, 1.15, -16.3], // the dark card reader

@@ -396,9 +396,9 @@ const ART = {
     return tex(c)
   },
 
-  // 2-x: "DON'T UNPLUG —A" on the big screen's plug, bleached
+  // 2-x: "DON'T UNPLUG —Asha" on the big screen's plug, bleached
   stickyPlug() {
-    return sticky(["DON'T", 'UNPLUG', '—A'], { seed: 3, bleach: 0.35, size: 58 })
+    return sticky(["DON'T", 'UNPLUG', '—Asha'], { seed: 3, bleach: 0.35, size: 58 })
   },
   // 3-1: the sixth desk
   stickyTodo() {
@@ -712,7 +712,7 @@ const ART = {
       text(g, n, 380, y, { font: HAND, size: 20, color: inks[i], align: 'right', rot: (rnd() - 0.5) * 0.08 })
     })
     scribble(g, 36, 256, 250, '#2a4a8a', rnd, 8, 1.8)
-    text(g, '—A', 380, 268, { font: HAND, size: 28, color: '#2a4a8a', align: 'right', weight: '700' })
+    text(g, '—Asha', 380, 268, { font: HAND, size: 28, color: '#2a4a8a', align: 'right', weight: '700' })
     age(g, 400, 280, rnd, { specks: 60, edge: 0.1 })
     return tex(c)
   },
