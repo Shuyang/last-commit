@@ -121,7 +121,7 @@ one sticker = one vote. no agents.
 > Only the cards are left on the board. The photos have dropped to the bottom of the case. Six of them.
 
 【小游戏 · 对号入座】
-> Won't hold. Not this one.
+> Nope, not this one.
 > All six are back up. The first-place photo isn't in the case. Just four pinholes on the card, and a square of paler cork.
 
 【小游戏 · 补投一票】

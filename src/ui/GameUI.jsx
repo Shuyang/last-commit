@@ -420,7 +420,7 @@ function Pick() {
       <div className="pick-q">{L(p.question)}</div>
       {p.options.map((o, i) => (
         <button key={i} onClick={() => { p.resolve(i); lockPointer() }}>
-          <kbd>{i + 1}</kbd> {L(o)}
+          <kbd>{i + 1}</kbd><span>{L(o)}</span>
         </button>
       ))}
     </>
@@ -431,8 +431,8 @@ function Pick() {
     return (
       <div className="pick with-board">
         <PetBoardView />
-        {p.cg && <div className="pick-side">
-          {(
+        {(p.cg || p.options.length > 0) && <div className="pick-side">
+          {p.cg && (
             <div className="photo-box small">
               {src ? <img src={src} alt="" /> : <div className="photo-ph">{L(CG[p.cg]?.alt || '')}</div>}
               {p.caption && <div className="photo-cap">{L(p.caption)}</div>}
@@ -466,9 +466,30 @@ const PHOTO_H = 178 / 920
 function PetBoardView() {
   const flags = useGame((s) => s.flags)
   const fresh = useGame((s) => s.petPinned)
+  const fail = useGame((s) => s.petFail)
+  const vote = PET_KEYS.indexOf(flags.petVote)
+  const voteFresh = useGame((s) => s.petVoteFresh)
+  // four pins per print, at the board's PET_SLOTS[i].pins (fractions of the board), placed inside the print box
+  const pinsOf = (i) => {
+    const [fx, fy] = PET_SLOTS[i].photo
+    const x0 = fx - PHOTO_W / 2
+    const y0 = fy - PHOTO_H / 2
+    return (PET_SLOTS[i].pins || []).map(([px, py], n) => <i key={n} style={{ left: `${((px - x0) / PHOTO_W) * 100}%`, top: `${((py - y0) / PHOTO_H) * 100}%`, animationDelay: `${n * 0.06}s` }} />)
+  }
+  const slotStyle = (i) => {
+    const [fx, fy] = PET_SLOTS[i].photo
+    return { left: `${(fx - PHOTO_W / 2) * 100}%`, top: `${(fy - PHOTO_H / 2) * 100}%`, width: `${PHOTO_W * 100}%`, height: `${PHOTO_H * 100}%` }
+  }
   return (
     <div className="petboard">
       <img src={artSrc('fePetBoard') || ''} alt="" />
+      {fail && fail.slot >= 0 && (
+        <div key={'fail' + fail.slot} className="petboard-print fail" style={slotStyle(fail.slot)}>
+          <img src={cgSrc('pet-' + fail.key) || ''} alt="" />
+          {pinsOf(fail.slot)}
+        </div>
+      )}
+      {fail && <div className="petboard-msg">{L(fail.msg)}</div>}
       {PET_KEYS.map((k, i) => {
         if (!i || !flags['petPin_' + k]) return null
         const [fx, fy] = PET_SLOTS[i].photo
@@ -476,10 +497,12 @@ function PetBoardView() {
         return (
           <div key={k} className={'petboard-print' + (fresh === k ? ' fresh' : '')} style={st}>
             <img src={cgSrc('pet-' + k) || ''} alt="" />
-            <i />
+            {pinsOf(i)}
           </div>
         )
       })}
+      {fresh && PET_KEYS.indexOf(fresh) > 0 && <div key={'glow' + fresh} className="petboard-glow" style={slotStyle(PET_KEYS.indexOf(fresh))} />}
+      {vote >= 0 && <div key={'dot' + vote} className={'petboard-dot' + (voteFresh ? ' fresh' : '')} style={{ left: `${PET_SLOTS[vote].dot[0] * 100}%`, top: `${PET_SLOTS[vote].dot[1] * 100}%` }} />}
     </div>
   )
 }

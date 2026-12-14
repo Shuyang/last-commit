@@ -3,6 +3,7 @@
 import { G } from './store.js'
 import { thing, things, teleport, popup, fade, closeUp } from './director.js'
 import { player, waitFor, sleep } from './events.js'
+import { PET_KEYS } from '../world/feTextures.js'
 import { block, examine, examineAfter, examineNarr, miniGame } from '../story/script.js'
 import { FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { rp } from '../world/Rooms.jsx'
@@ -234,6 +235,14 @@ export function registerThings() {
       const tag = /^\s{2,}\S/.test(next) && !/^\d/.test(next.trim()) ? next.trim() : ''
       out.push({ key: m[1].trim(), label: tag ? `${m[1].trim()} · ${tag}` : m[1].trim() })
     })
+    // zh game: the options in Chinese, from the script's 【卡片的中文选项】 table (the cards stay English)
+    if (G().lang !== 'en') {
+      const zhRows = miniGame('2-2b', '【卡片的中文选项】', { zh: true }).rows
+      for (const c of out) {
+        const r = zhRows.find((x) => x.key === c.key)
+        if (r?.cells[0]?.[0]) c.label = r.cells[0][0]
+      }
+    }
     return out
   }
   // photo labels from the zh table (the en file has no table; en.js translates the labels)
@@ -251,7 +260,7 @@ export function registerThings() {
     // user 12-13: each photo comes up with its text, then "which one?" with the cards; a wrong card
     // says so and asks again for the same photo
     const mg = miniGame('2-2b', '【小游戏 · 对号入座】')
-    const wrong = (mg.text.match(/一行字：`([^`]+)`/) || [])[1] || (mg.quotes.length > 1 ? mg.quotes[0] : '钉不住。不是这张。')
+    const wrong = (mg.text.match(/一行字：`([^`]+)`/) || [])[1] || (mg.quotes.length > 1 ? mg.quotes[0] : '不是这张喔')
     const cards = boardCards()
     const queue = petPhotos().filter((p) => !G().flags[pinKey(p.key)])
     let note = null
@@ -266,10 +275,19 @@ export function registerThings() {
         // user 12-13: the whole board stays up; the print drops onto its card before the next one
         G().flag(pinKey(ph.key))
         G().set({ petPinned: ph.key.toLowerCase(), pick: { ...G().pick, cg: null, caption: null, note: null, question: '', options: [], resolve: () => {} } })
-        await sleep(queue.length ? 900 : 1400)
+        await sleep(queue.length ? 1300 : 1700)
         G().set({ petPinned: null })
         note = null
-      } else { queue.unshift(ph); note = wrong } // user 12-13: a wrong card means pick again for the same photo
+      } else {
+        // user 12-13: the photo is pressed onto the wrong card, the pin doesn't take, it drops off;
+        // then "不是这张喔" and the same photo again
+        const slot = PET_KEYS.indexOf(petKey(open[j].key))
+        G().set({ petFail: { key: ph.key.toLowerCase(), slot, msg: wrong }, pick: { ...G().pick, cg: null, caption: null, note: null, question: '', options: [], resolve: () => {} } })
+        await sleep(1500)
+        G().set({ petFail: null })
+        queue.unshift(ph)
+        note = wrong
+      }
     }
     G().set({ pick: null })
     const done = mg.quotes[mg.quotes.length - 1]
@@ -280,8 +298,15 @@ export function registerThings() {
     const mg = miniGame('2-2b', '【小游戏 · 补投一票】')
     const hint = (mg.text.match(/提示：`([^`]+)`/) || [])[1] || mg.quotes[0] || '还剩一张贴纸。'
     const keys = mg.rows.map((r) => r.key)
-    const i = await choose(hint, [...keys, '不投'])
-    if (i < keys.length) G().flag('petVote', petKey(keys[i]))
+    // the board stays behind the vote too; the sticker flies onto the chosen card (user 12-13)
+    const i = await new Promise((resolve) => G().set({ pick: { board: true, question: hint, options: [...keys, '不投'], resolve } }))
+    if (i < keys.length) {
+      G().flag('petVote', petKey(keys[i]))
+      G().set({ petVoteFresh: true, pick: { board: true, question: '', options: [], resolve: () => {} } })
+      await sleep(1600)
+      G().set({ petVoteFresh: false })
+    }
+    G().set({ pick: null })
     G().flag('petVoted')
   }
   thing({

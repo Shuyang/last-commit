@@ -31,7 +31,7 @@ export const EN = {
   "是哪个呢？": "Which one is it?",
   "先不弄了": "Leave it for now",
   "不投": "Don't vote",
-  "钉不住。不是这张。": "Won't hold. Not this one.",
+  "不是这张喔": "Nope, not this one.",
   "边上还有剩余的贴纸，要不要也投票呢？": "There are still a few stickers left on the sheet. Want to cast a vote too?",
   "壳上有一道白的蜗牛，趴在空格键上": "A snail with a white streak on its shell, on a space bar",
   "站在海边雾里的羊驼": "An alpaca standing in the fog by the sea",
