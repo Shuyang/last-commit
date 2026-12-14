@@ -42,7 +42,7 @@ export default async function chapter3() {
     const DESK_IDS = ['strawhat', 'drumsticks', 'swimbook', 'badge', 'keyboard', 'desk6']
     const seen = () => DESK_IDS.filter((d) => G().flags['desk_' + d]).length
     objective('看看靠窗那一组桌子')
-    const dm = setTarget(ROOMS.office.x + 0.5, ROOMS.office.z + 0.2, 'use', 'office')
+    const dm = setTarget(ROOMS.office.x + 2.8, ROOMS.office.z + 0.1, 'use', 'office') // the team's desk block (visuals 2fcf285)
     await waitFor('tick', () => seen() > 0)
     clearTarget(dm)
     objective('再看看别的桌子。会议桌后面的打印机里好像卡着一张纸')

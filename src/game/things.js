@@ -5,7 +5,7 @@ import { thing, things, teleport, popup, fade, closeUp } from './director.js'
 import { player, waitFor, sleep } from './events.js'
 import { PET_KEYS } from '../world/feTextures.js'
 import { block, examine, examineAfter, examineNarr, miniGame } from '../story/script.js'
-import { B23_F1, FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
+import { B23_F1, deskShift, FE_KITCHEN as CAFE, DINO, DOORS, GATE, NOTE, ROOMS, RV } from '../world/layout.js'
 import { SLIDE_LAND, slidePath } from './b23.js'
 import { rp } from '../world/Rooms.jsx'
 import { sfx } from './audio.js'
@@ -459,11 +459,12 @@ export function registerThings() {
     onUse: () => slideDown() })
 
   // ---- B23 2F: Dimitri's old team (chapter 3) ----
-  const o = (x, y, z) => rp('office', x, y, z)
+  // office-local spots as laid out before the desks were butted together (visuals 2fcf285): deskShift moves them with their desk
+  const o = (x, y, z) => rp('office', x + deskShift(x, z), y, z)
   thing({ id: 'cabinet', where: 'office', pos: o(7.5, 0.6, 4.5), range: 2.2, prompt: '推开文件柜', hold: 1.6, when: (s) => !s.flags.cabinetMoved,
     onUse: () => { G().flag('cabinetMoved'); G().set({ roomBlockers: {} }) } })
   thing({ id: 'whiteboard', where: 'office', pos: o(-8.9, 1.6, 0), range: 3.5, normal: [1, 0], size: [1.6, 1, 0.1], prompt: '看白板', art: 'whiteboard', after: ['一张架构图，方块和箭头。中间一个方块写着 credits，旁边画了一只恐龙。', '白板角落：3 DAYS TO SHUTDOWN', '3 是改过的，下面能看出原来写的是 12、7、5。', '另一角，一行字被反复擦掉重写，最后是 6 ☺。'] })
-  thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
+  thing({ id: 'photo', where: 'office', pos: o(-5, 1.35, 1.83), range: 2, normal: [0, 1], size: [0.45, 0.34, 0.1], door: true, prompt: '看合影', art: 'photo', after: ['六个人站在恐龙老丹前面，老丹戴着派对帽。', '照片被阳光漂白，脸都看不清了，只看得出谁高谁矮。最右边那个人比了个 V。'] })
   thing({ id: 'bdaycard', where: 'office', pos: o(-0.12, 0.82, 1.99), range: 2.3, prompt: '看压在显示器底下的卡片',
     onUse: async () => {
       // script exception (3-1): the card is read in the game's language; the art's body is squiggles

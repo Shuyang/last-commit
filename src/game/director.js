@@ -44,7 +44,7 @@ const wanted = (globalThis.__lcWanted ||= new Map()) // id -> { prompt, replace 
 export function isActive(t) {
   if (wanted.has(t.id)) return true
   if (t.when && !t.when(G())) return false
-  return !!(t.text || t.onUse)
+  return !!(t.text || t.onUse || t.art) // art: close-up things (aec0295) have no text of their own
 }
 
 export function isWanted(id) {
