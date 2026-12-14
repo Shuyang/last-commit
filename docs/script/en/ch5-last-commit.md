@@ -597,17 +597,18 @@ a7c04d6 today
 ## 5-17 East leg: fixing the screen
 
 ```
-DON'T UNPLUG —Asha
+DON'T UNPLUG
+— Rustam, electrical
 ```
 
 【可交互：插头】
 
 ```
 <yaox> there's a note on the plug
-<yaox> DON'T UNPLUG —Asha
-<dimitri> ...
-<dimitri> she stuck those everywhere
-<dimitri> there was one on the coffee machine too. that one said PLEASE UNPLUG
+<yaox> DON'T UNPLUG. signed Rustam
+<dimitri> campus electrician
+<dimitri> the note in that lamp post box you fixed, that was his too
+<dimitri> an agent pulled the plug. agents don't read notes
 ```
 
 ---

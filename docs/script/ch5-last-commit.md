@@ -733,10 +733,11 @@ a7c04d6 today
 2. **电缆**：立柱脚下的地砖上盘着一圈粗电缆，插头拔出来了。插头上贴着一张便利贴，字迹被晒得发白：
 
 ```
-DON'T UNPLUG —Asha
+DON'T UNPLUG
+— Rustam, electrical
 ```
 
-（关园那天拆东西的人大概没看见，或者看见了也没办法。）
+（Rustam Karimov，园区电工，这块屏的电是他接的。关园那天来拆东西的是 agent，没看条子。）
 
 【可交互：插头】按 E 插回立柱上的接口。
 
@@ -744,10 +745,10 @@ DON'T UNPLUG —Asha
 
 ```
 <yaox> 插头上贴着一张条子
-<yaox> DON'T UNPLUG —Asha
-<dimitri> ……
-<dimitri> 她到处贴
-<dimitri> 咖啡机上也有一张。那张写的是 PLEASE UNPLUG
+<yaox> DON'T UNPLUG。落款 Rustam
+<dimitri> 园区的电工
+<dimitri> 你修的那根灯杆，盒盖里那张条子也是他的
+<dimitri> 拔它的是 agent。agent 不看条子
 ```
 
 3. **闸**：立柱上的配电盒，标着 `SCREEN SERVICE`，红色闸把是拉下来的。推上去。
@@ -902,7 +903,6 @@ still here.
 | "等了十一年，没有好" | 第三章"大部分时候，等一等就好了" |
 | Julian Morales | 第三章时间跳跃："最后是保洁的 Julian 把我带过去的" |
 | 午饭是鸡肉 → "明天午饭吃什么" | 第一章 topic、第二章补给箱、第四章日志 |
-| `PLEASE UNPLUG`（咖啡机） | 第三章 `#coffee-incident` 马克杯；第四章 commit `c0ffee1` 和日志"咖啡机又坏了" |
 | "同一辆班车"；"我说明年" | 第一章南门外的班车站牌；老季的"明天" |
 | "我还欠他一个冰淇淋"；"签了名要请大家吃冰淇淋" | 第三章生日卡 Kenji 那一行；第二章老丹背后的规矩 |
 | "她当着我的面 commit 的" | 第四章 `a77e01b add Yiming. three days counts` |
@@ -912,5 +912,5 @@ still here.
 | "待会儿见" → "明天见" | 第一章起的口头禅；第四章日志 `* asha has quit (好吧。明天见)`；5-13；5-18 告别 |
 | `a7c04d6 <message>` | 5-15；第四章 `wip: finish tomorrow` |
 | 屏上映出的天 | 第一章 1-7 |
-| `DON'T UNPLUG —Asha` | 第四章 README（"放在 Geek Square 那块大屏上"） |
+| `DON'T UNPLUG — Rustam, electrical` | 第二章灯杆 AP 盒盖里 Rustam 的条子；B23 大厅配电箱 |
 | `still here.` | 第三章屏保，第四章 .xscreensaver |

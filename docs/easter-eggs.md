@@ -14,8 +14,8 @@
 | 签了名要请冰淇淋 | 在老丹台座上签名的新人要请全组吃冰淇淋。老季欠 Kenji 一个；许遥上了名单，"四千多份，不急" | 第二章老丹；第三章生日卡；第五章名单 |
 | 恐龙 | 老丹的铭牌：`DON'T FEED THE DINOSAUR` / 世界变化得比你以为的快。程序员用它提醒自己别变成恐龙。Asha 叫老季恐龙；生日卡 `Happy birthday, you dinosaur. —Asha`；大厅海报 `DON'T BE EXTINCT.` | 第二、三、四章 |
 | `still here.` | Asha 给那台机器设的屏保："要是有人走进这间屋子，至少让他知道它没死"。也是全剧最后一行 | 第三章末；第四章 `.xscreensaver`；结尾黑底 |
-| 咖啡机 | `#coffee-incident`：咖啡机是 Camille Moreau 弄坏的（杯子上写着 `(it was me)`）；commit `c0ffee1 fix: coffee machine broke again. unrelated, just want it on record`；最后一晚 Asha"带的是水"；Asha 在咖啡机上贴的条子是 `PLEASE UNPLUG`；机房告示 `coffee is not a drink, it's infrastructure` | 第三章马克杯；第四章 git log 和日志；第五章插头 |
-| Asha 的条子 | 她到处贴条子、写注释，落款 `—Asha`：生日卡、屏保配置、`# TODO: me —Asha`、scroll.js 的注释、大屏插头上的 `DON'T UNPLUG —Asha`；`// TODO: learn to cook` | 第三、四、五章 |
+| 咖啡机 | `#coffee-incident`：咖啡机是 Camille Moreau 弄坏的（杯子上写着 `(it was me)`）；commit `c0ffee1 fix: coffee machine broke again. unrelated, just want it on record`；最后一晚 Asha"带的是水"；机房告示 `coffee is not a drink, it's infrastructure` | 第三章马克杯；第四章 git log 和日志 |
+| Asha 的条子 | 她到处贴条子、写注释，落款 `—Asha`：生日卡、屏保配置、`# TODO: me —Asha`、scroll.js 的注释；`// TODO: learn to cook` | 第三、四、五章 |
 | up there | 第五章给 Asha 的 TODO 写一句话的选项：`# Asha's already up there. she always was`。字面是"她早就在名单上面了"；她人在火星 | 第五章 5-14b |
 | 狐狸 | 园区里的灰狐狸比公司来得早（原型是真实科技园区里住过的狐狸）。黄色菱形牌 `FOX CROSSING`，有人加了一行 `Please don't feed them. They were here first.`；`#foxwatch` 是 Olu 建的，四百多人，狐狸都起了数据库的名字，缺耳朵的那只叫 Redis | 第二章北步道；第五章凌晨楼梯口（"夜班"）；结尾蹲在砖地边看名单 |
 | 喷泉里的硬币 | 第一章：池底最新的一枚是 2035 年的。第五章上午路过喷泉，老季说 Asha 每次上线前往里面扔一枚 | 第一章喷泉；`ambient.md` 的 `a-coin` |
@@ -84,7 +84,7 @@
 | --- | --- |
 | Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `羊驼在等我`（2035 年她在 Half Moon Bay 养着一只叫 Panic 的羊驼；山羊是后来回云南的事）；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
 | Kenji Watanabe | 鼓槌；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
-| Rustam Karimov | 园区电工。B23 一楼大厅配电箱门内侧 `tested 03/2034 — Rustam Karimov, electrical`；第二章路灯上的 AP 是他装的，盒盖里的条子 `if this is blinking, call Rustam. if Rustam is blinking, call Facilities`（Facilities 那时已经是 agent） |
+| Rustam Karimov | 园区电工。B23 一楼大厅配电箱门内侧 `tested 03/2034 — Rustam Karimov, electrical`；第二章路灯上的 AP 是他装的，盒盖里的条子 `if this is blinking, call Rustam. if Rustam is blinking, call Facilities`（Facilities 那时已经是 agent）；第五章大屏插头上的便利贴 `DON'T UNPLUG — Rustam, electrical`（屏的电是他接的；拔它的是 agent，"agent 不看条子"） |
 | Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，2008 年来掌勺，之前只叫 Café B22。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 2008`（可以抄到的名字，年份 2008；结尾老季："她来以前食堂只有个编号"）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
 | The 502s | Kenji 和保洁 Julian Morales 的乐队（Kenji 打鼓，Julian 唱）（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + JULIAN`（树上只有名，不记名字；姓在保洁排班表上） / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |

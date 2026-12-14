@@ -531,7 +531,7 @@ $ cat hce.log
 | --- | --- | --- |
 | 植物导览牌 → 紫薇 | 第一章喷泉、导览牌 | — |
 | Asha 的 commit `add yiming. three days counts` | 第三章 Yiming | 第五章许遥引用："她 commit 里写了，三天也算" |
-| `—Asha` | 第三章生日卡 | 第五章大屏立柱脚下的插头 |
+| `—Asha` | 第三章生日卡 | 第四章 scroll.js 的注释、第五章 `# TODO: me —Asha` |
 | `-Dimitri Volkov` | 第二章"我的名字在最底下" | 第五章是否加回；名单里 `Dimitri Volkov` 那一行 |
 | `# TODO: me —Asha` | — | 第五章那一行怎么办 |
 | scroll.js 的"明天再想" | — | 第五章：明天不是老季一个人说的 |
