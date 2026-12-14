@@ -54,7 +54,7 @@ export default async function chapter3() {
     })()
     await waitUse('printer', '看打印机', { early: true })
     printed = true
-    // the night chat quotes the TODO note and the "—A" on the birthday card: see both before leaving
+    // the night chat quotes the TODO note and the "—Asha" on the birthday card: see both before leaving
     // the night chat (3-2a) talks about all of them in one go: see every desk first (12-06)
     const DESK_NAMES = { strawhat: '草帽', drumsticks: '鼓槌', swimbook: '游泳教材', badge: '工牌', keyboard: '键盘' }
     const left = []

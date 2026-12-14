@@ -75,7 +75,7 @@ export default async function chapter5() {
         const k1 = await termChoose('这一行怎么办？', opt(c1))
         G().set({ repo: { ...G().repo, todo: ['asha', 'keep', 'delete'][k1] } })
         if (k1 === 0) out("+# Asha's already up there. she always was")
-        if (k1 === 2) out('-# TODO: me  —A')
+        if (k1 === 2) out('-# TODO: me  —Asha')
         let asked = false
         let k2
         while (true) {
