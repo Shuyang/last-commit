@@ -47,7 +47,7 @@ Happy 57th, Dimitri!
 【可交互：键盘旁边那本书】
 > A paperback novel. `The Martian`. Not one crease in the spine.
 > The bookmark is at page 12.
-> Handwritten on the flyleaf: `D — he fixes everything himself. you'll like him. —A`
+> Handwritten on the flyleaf: `D — he fixes everything himself. you'll like him. —Asha`
 > Yao takes it along.
 
 【可交互：第六张桌子】
