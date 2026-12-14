@@ -175,7 +175,7 @@ export default async function chapter4() {
     await openLid()
     G().set({ tab: 'term' })
     // reading it from anywhere counts, also if it was read before (playtest)
-    if (!G().flags.readLog) await Promise.race([term('cat campus-watch.log'), waitFor('tick', () => G().flags.readLog)])
+    if (!G().flags.readLog) await Promise.race([term('cat hce.log'), waitFor('tick', () => G().flags.readLog)])
     await sleep(6000)
 
   }

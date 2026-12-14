@@ -215,10 +215,11 @@ function scrollJs() {
   return src
 }
 
-function campusLog() {
+// 4-9 (script 9d36dd1): one log per channel. #hce (the team, 2009 – 2035-08-29) = every irc node
+// but the last; #campus-watch (Dimitri's ranger channel, from 2043-03-18) = the last node
+function logLines(nodes) {
   const lines = []
-  for (const n of ircNodes('4-9')) {
-    if (n.type !== 'irc') continue
+  for (const n of nodes) {
     for (const l of n.lines) {
       const st = l.stamp ? `[${l.stamp}] ` : ''
       if (l.kind === 'raw') { lines.push(l.text); continue }
@@ -226,7 +227,15 @@ function campusLog() {
     }
     lines.push('')
   }
-  return ['[2009-04-01 10:00] * dimitri has joined #campus-watch', '...', '(skipping to the last month: August 2035)', '', ...lines].join('\n')
+  return lines
+}
+const logNodes = () => ircNodes('4-9').filter((n) => n.type === 'irc')
+function hceLog() {
+  const n = logNodes()
+  return ['[2009-04-01 10:00] * dimitri has joined #hce', '...', '(skipping to the last month: August 2035)', '', ...logLines(n.slice(0, -1))].join('\n')
+}
+function campusLog() {
+  return logLines(logNodes().slice(-1)).join('\n')
 }
 
 // git commit stages everything on this machine (user 12-07): Dimitri wraps git in ~/.bashrc so
@@ -257,7 +266,8 @@ const FILES = {
   '~/.xscreensaver': () => block('4-3', 3).split('\n').slice(1).join('\n'),
   '~/credits/README.md': () => block('4-3', 2),
   '~/credits/scroll.js': scrollJs,
-  '~/ircd/ircd.conf': () => ['# ircd.conf', 'servername  irc.campus.logoog.internal', 'network     Logoog Campus IRC (est. 2009)', 'listen      6667', 'channel     #campus-watch', '# 别关。 —D'].join('\n'),
+  '~/ircd/ircd.conf': () => ['# ircd.conf', 'servername  irc.campus.logoog.internal', 'network     Logoog Campus IRC (est. 2009)', 'listen      6667', 'channel     #hce', 'channel     #campus-watch', '# 别关。 —D'].join('\n'),
+  '~/ircd/hce.log': hceLog,
   '~/ircd/campus-watch.log': campusLog,
 }
 FILES['~/credits/.git/HEAD'] = () => 'ref: refs/heads/main'
@@ -272,7 +282,7 @@ const DIRS = {
   '~/credits/.git/objects/pack': [],
   '~/credits/.git/refs': ['heads/'],
   '~/credits/.git/refs/heads': ['main'],
-  '~/ircd': ['ircd.conf', 'campus-watch.log'],
+  '~/ircd': ['ircd.conf', 'hce.log', 'campus-watch.log'],
 }
 const isFile = (p) => !!FILES[p] || p === '~/credits/humans.txt'
 
@@ -522,7 +532,11 @@ export async function remoteShell(line) {
       const f = FILES[p]
       if (!f) return out(`cat: ${args[0]}: ${DIRS[p] ? 'Is a directory' : 'No such file or directory'}`)
       out(f())
-      if (/campus-watch\.log$/.test(p)) G().flag('readLog')
+      // the team's log runs straight on into the ranger channel's (md 4-9: 接着自动打开)
+      if (p === '~/ircd/hce.log') {
+        out(['', "dimitri@gw-credits-01:~/ircd$ cat campus-watch.log", campusLog()].join('\n'))
+        G().flag('readLog')
+      }
       emit('term', `cat ${p.split('/').pop()}`)
       return
     }
