@@ -13,8 +13,16 @@
 
 ```
 <dimitri> you been up to the second floor of B23?
-<yaox> no. there's a filing cabinet lying on the stairs. saw it last time
-<dimitri> just shove it. it's empty
+<yaox> no. isn't B23 locked?
+<dimitri> the front door should open now
+<dimitri> once the AP by the entrance came back, the door controller got power too
+<dimitri> before it opens, it asks the directory who you are
+<dimitri> the directory was deleted eleven years ago. it can't get an answer, so it keeps asking
+<dimitri> after enough tries it decides it's broken. a broken door controller has to fail open. can't lock people in
+<dimitri> by my count it's about time
+<yaox> will the basement door open too?
+<dimitri> that one isn't on its system
+<dimitri> stairs are on your right as you walk in. there's a filing cabinet lying across them. just shove it. it's empty
 <dimitri> the corner by the windows was my old team
 <dimitri> you like old stuff. there's plenty of old stuff up there
 ```
@@ -296,9 +304,16 @@ still here.
 
 **End of Chapter 3**
 
-## 3-b21
+## 3-lobby
 
-【可交互：B21 正门】
-> The door still only gives a crack. The fallen display racks are wedged behind it.
-> The checklist said "confirm main entrance is closed." It never said stay out.
-> Yao leans a shoulder into the glass and pushes, a little at a time. The racks scrape a pale line across the floor and leave a gap just wide enough for one person.
+【可交互：B23 正门】
+> The reader by the door is lit, amber:
+> `DIRECTORY UNREACHABLE · RETRY LIMIT REACHED`
+> `FAIL-SAFE MODE · DOOR RELEASED`
+> One push and the door swings open.
+
+【可交互：滑梯】
+> There's a sign screwed to the wall beside the entrance of the slide:
+> `EXPRESS · 2F → LOBBY`
+> `Feet first. Close your laptop.`
+> Yao closes the Prismbook and gets in.

@@ -48,11 +48,13 @@
 | `MOVE FAST WITH STABLE HARNESS` / `Clip in before you ship.` | 标语海报 |
 | `DON'T SLOP.` | 标语海报 |
 | `80% TIME` / `Four days a week on whatever you find interesting. The fifth day is optional too.` | 标语海报 |
-| `OUR MISSION: MAKE THE WORLD'S WORK OPTIONAL.` / `est. 1998 · mission accomplished 2031` | B21 大厅 |
-| `ALL-HANDS · FRIDAYS 4:30` / `Hands optional since 2031.` | B21 大厅 |
-| `THIS CAMPUS HAS GONE ___ DAYS WITHOUT PAGING A HUMAN` / `Previous record: 11. Be the reason this number goes up.` | B21 大厅 |
-| `DON'T BE EXTINCT.` / `Reskilling workshops · Thursdays · B22` | B21 大厅 |
-| `GUEST WI-FI` · password `ask-an-agent-nicely` / `Humans: 2 devices. Agents: please stop joining.` | B21 大厅 |
+| `OUR MISSION: MAKE THE WORLD'S WORK OPTIONAL.` / `est. 1998 · mission accomplished 2031` | B23 一楼大厅 |
+| `ALL-HANDS · FRIDAYS 4:30` / `Hands optional since 2031.` | B23 一楼大厅 |
+| `THIS CAMPUS HAS GONE ___ DAYS WITHOUT PAGING A HUMAN` / `Previous record: 11. Be the reason this number goes up.` | B23 一楼大厅 |
+| `DON'T BE EXTINCT.` / `Reskilling workshops · Thursdays · B22` | B23 一楼大厅 |
+| `GUEST WI-FI` · password `ask-an-agent-nicely` / `Humans: 2 devices. Agents: please stop joining.` | B23 一楼大厅 |
+| `EXPRESS · 2F → LOBBY` / `Feet first. Close your laptop.`（滑梯入口的牌子；老季一次都没坐过，"总想着下次"，和 2-2b 聚餐"十次有九次说下次"是同一件事） | B23 二楼滑梯口（3-lobby） |
+| `DIRECTORY UNREACHABLE · RETRY LIMIT REACHED` / `FAIL-SAFE MODE · DOOR RELEASED`（目录删了，门禁问不到人是谁，问到上限就放所有人进去） | B23 正门读卡器（3-lobby） |
 | `YOUR AGENT IS IN A MEETING so you don't have to be.` / `Go outside. This is not optional. (It is optional.)` | B23 二楼 |
 | `Q3 2035 OKRs` · `final quarter` · `stretch goal!` | B23 二楼 |
 | `DAILY STAND-UP` / `Updates are generated. Please look interested.` | B23 二楼 |
@@ -82,7 +84,7 @@
 | --- | --- |
 | Lan Shen 沈岚（组长） | 老丹台座上唯一的汉字签名；草帽；退出消息 `羊驼在等我`（2035 年她在 Half Moon Bay 养着一只叫 Panic 的羊驼；山羊是后来回云南的事）；每年春节寄一张山羊贺卡，今年那只叫 Kubernetes |
 | Kenji Watanabe | 鼓槌；退出消息 `see you, space cowboy`；零食轮值表 `Fri  Kenji (sorry)` |
-| Rustam Karimov | 园区电工。B21 大厅配电箱门内侧 `tested 03/2034 — Rustam Karimov, electrical`；第二章路灯上的 AP 是他装的，盒盖里的条子 `if this is blinking, call Rustam. if Rustam is blinking, call Facilities`（Facilities 那时已经是 agent） |
+| Rustam Karimov | 园区电工。B23 一楼大厅配电箱门内侧 `tested 03/2034 — Rustam Karimov, electrical`；第二章路灯上的 AP 是他装的，盒盖里的条子 `if this is blinking, call Rustam. if Rustam is blinking, call Facilities`（Facilities 那时已经是 agent） |
 | Fe's Kitchen | B22 的食堂，以第一任主厨 Felicidad "Fe" Santos（Mama Fe）命名，2008 年来掌勺，之前只叫 Café B22。外包员工不在目录里：名字在楼牌上，名单里却没有用户名。B22 门口的指示牌 `Fe's Kitchen` / `for Felicidad "Fe" Santos, head chef since 2008`（可以抄到的名字，年份 2008；结尾老季："她来以前食堂只有个编号"）；菜单抬头 `FE'S KITCHEN` / `B22 · this week`（一周五天都是鸡肉） | B22 指示牌；B23 二楼菜单 |
 | The 502s | Kenji 和保洁 Julian Morales 的乐队（Kenji 打鼓，Julian 唱）（502 是 Bad Gateway），每周五在大屏底下演。加那利松上的刻字 `KENJI + JULIAN`（树上只有名，不记名字；姓在保洁排班表上） / `THE 502s · 2019`；钢架东腿上的传单 `LIVE AT TGIF · every Friday · bad gateway, good times` |
 | Olu Adeyemi | 游泳教材（扉页 `To Olu — lane 3 misses you. Coach Tatiana Petrova`）；`#foxwatch`；改了频道 topic；退出消息 `去游泳了。真的去了`；"Olu 说要教我游泳。我说明年" |

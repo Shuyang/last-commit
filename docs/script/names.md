@@ -38,7 +38,7 @@
 | 1 | 南门外班车站牌（第一章起） | `SHUTTLE DRIVER OF THE YEAR 2031` / `Mehmet Yilmaz` / `he waits for you. don't make him.` | Mehmet Yilmaz | 无 | 班车司机。老季他们四个人"同一辆班车来的" |
 | 2 | 南门门卫亭里的值班板（第一章起） | `ON DUTY: Desmond Clarke` / `last round 08/28/2035 23:40 — all quiet` | Desmond Clarke | 无 | 保安。最后一晚还在巡逻 |
 | 3 | 喷泉边紫薇树下的小铜牌（第一章起） | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | Bea Lindholm | 1999 | 1999 年建园时种下那棵紫薇的园丁；喷泉是围着树修的。紫薇是第四章的密码。结尾老季会说 |
-| 4 | B21 大厅前台的桌牌（第一章起） | `FRONT DESK` / `You were greeted by: Rosa Delgado` | Rosa Delgado | 无 | 前台 |
+| 4 | B23 一楼大厅前台的桌牌（第三章起） | `FRONT DESK` / `You were greeted by: Rosa Delgado` | Rosa Delgado | 无 | 前台 |
 | 5 | 园区单车的车铃贴纸（任意一辆，第二章起） | `this one is Hana Kobayashi's.` / `yes, I can tell them apart.` | Hana Kobayashi | 无 | 认得出自己那辆公共单车的人 |
 | 6 | 庭院步道上，从天桥掉下来的一块红色踢脚板，上面的刻痕（第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
 | 7 | B24 废墟里露出来的奠基石（第二章起） | `B24 · 1996` / `site foreman: Stan Nowicki` | Stan Nowicki | 无 | 盖这栋楼的工头，比公司来得还早 |
@@ -65,9 +65,9 @@
 | 17 | 广场北段长椅的小铜牌（`northbench`） | `Reserved for Abebe Girma's 3 pm nap. est. 2014` | Abebe Girma | 2014 |
 | 18 | 喷泉边植物指示牌的最下面一行小字 | `Campus plant guide · drawn by Soo-ah Han` | Soo-ah Han | 无 |
 | 19 | 老丹旁边一只火烈鸟的肚子底下（`flamingo`） | `adopted by Paloma Ferreira. his name is Kevin.` | Paloma Ferreira | 无 |
-| 20 | B21 大厅访客簿最后一页（`guestbook`） | `08/27/2035  Odalys Perez — came to say bye to my desk` / `08/27/2035  Thabo Nkosi — returning a stapler. finally.` | Odalys Perez；Thabo Nkosi | 无 |
-| 21 | B21 大厅配电箱门内侧（`breaker`） | `tested 03/2034 — Rustam Karimov, electrical` | Rustam Karimov | 无 |
-| 22 | B21 大厅 Wi-Fi 告示底下的手写 | `Wi-Fi questions → Siobhan Kelly, helpdesk.` / `(the password has not changed. please stop.)` | Siobhan Kelly | 无 |
+| 20 | B23 一楼大厅访客簿最后一页（`guestbook`） | `08/27/2035  Odalys Perez — came to say bye to my desk` / `08/27/2035  Thabo Nkosi — returning a stapler. finally.` | Odalys Perez；Thabo Nkosi | 无 |
+| 21 | B23 一楼大厅配电箱门内侧（`breaker`） | `tested 03/2034 — Rustam Karimov, electrical` | Rustam Karimov | 无 |
+| 22 | B23 一楼大厅 Wi-Fi 告示底下的手写 | `Wi-Fi questions → Siobhan Kelly, helpdesk.` / `(the password has not changed. please stop.)` | Siobhan Kelly | 无 |
 | 23 | B23 二楼白板边的"技术债罐子"便签 | `tech debt jar · IOU $5 — Anjali Deshmukh` | Anjali Deshmukh | 无 |
 | 24 | B23 二楼 Human Voices 上线海报右下角 | `poster by Kalani Akana` | Kalani Akana | 无 |
 | 25 | Olu 那本游泳教材的扉页 | `To Olu — lane 3 misses you. Coach Tatiana Petrova` | Tatiana Petrova | 无 |
