@@ -86,7 +86,7 @@ Camila Silva             csilva     2016
 > [C] A swimming textbook
 > [D] A broken keyboard
 > [E] A badge still in its plastic
-> [F] The desk by the window
+> [F] The desk at the end
 
 **[A]**
 ```
