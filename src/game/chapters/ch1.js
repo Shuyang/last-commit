@@ -335,7 +335,7 @@ export default async function chapter1() {
       (async () => {
         await waitUse(['tree', 'coins'], '看看喷泉', { early: true })
         // the checklist item is the fountain: say what got noted (testers: it ticked off on "看树" alone)
-        await popup(['（记下了：喷泉是干的，池子里长了一棵树。）'])
+        await popup(['（记下了：喷泉不喷了，池子里长了一棵树。）'])
         check(0)
         done('检查广场喷泉')
       })(),

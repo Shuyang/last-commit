@@ -68,7 +68,7 @@ export const EN = {
   "检查 B21 正门": "Check B21's main door",
   "关闭。没锁。门后有东西。": "Shut. Not locked. Something behind it.",
   "看看喷泉": "Look at the fountain",
-  "（记下了：喷泉是干的，池子里长了一棵树。）": "(Noted: the fountain is dry. There's a tree growing in the basin.)",
+  "（记下了：喷泉不喷了，池子里长了一棵树。）": "(Noted: the fountain doesn't run anymore. There's a tree growing in the basin.)",
   "傍晚": "Evening",
   "打开 Prismbook（B），在频道里打卡：输入 !checkin，或直接按 Enter": "Open the Prismbook (B) and check in: type !checkin, or just press Enter",
   "这里没有信号。回广场附近再打卡。": "No signal here. Check in from near the square.",
