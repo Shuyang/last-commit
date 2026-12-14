@@ -20,7 +20,7 @@ function NamesPage({ back }) {
         <ol className="names-list">
           {CATALOG.map(([name, place]) =>
             all.includes(name) ? (
-              <li key={name}>{G().lang === 'en' ? name : name.replace(/^Lan Shen$/, 'Lan Shen（沈岚）')} <small>· {place}</small></li>
+              <li key={name}>{name === 'Lan Shen' ? (G().lang === 'en' ? 'Lan Shen (沈岚)' : 'Lan Shen（沈岚）') : name} <small>· {place}</small></li>
             ) : (
               <li key={name} className="blank">__________</li>
             ),
