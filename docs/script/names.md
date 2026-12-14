@@ -27,9 +27,8 @@
 | 门卫亭窗台上的交接便签（第一章，必看） | Ian C.（上一任巡护员，落款 `— Ian C., 2046.5.29`；年份 2046，没有用户名，排在许遥前面） |
 | 老丹台座背面（第二章） | 沈岚（= Lan Shen）、Kenji Watanabe、Olu Adeyemi、Yiming Chen、Fatima Al-Sayed、Tom "Tommy" Brandt |
 | 楼梯间 on-call 值班表（第二章） | Asha R.、Dimitri V.（另外三个和上面重复） |
-| 保洁排班表（第五章） | Julian Morales |
+| 楼梯间保洁间门背面的排班表（第五章，老季说了钥匙在门框上面以后才打得开） | Julian Morales |
 | 老丹台座最底下（第五章） | Marisol Vega、T. Hughes |
-| 加那利松（第五章） | 不记名字。刻的是 `KENJI + JULIAN`：Kenji 已经在名单上，Julian 只有名，姓在保洁排班表上 |
 
 ## 彩蛋 · 园区各处，12 个
 

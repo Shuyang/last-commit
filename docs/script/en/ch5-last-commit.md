@@ -315,31 +315,20 @@
 <dimitri> I didn't sleep. went over every place that still has names on it
 <dimitri> the bottom of Old Dan's plinth. you'll have to dig the dirt away
 <dimitri> ...that layer has me in it
-<dimitri> and the canary island pines along the south walk
-<dimitri> one of them has something carved in the trunk. Kenji did it, with Julian
-<dimitri> Julian was the custodian. the two of them had a band called The 502s
-<dimitri> Kenji on drums, Julian singing. every friday under the big screen
-<dimitri> terrible. but loud
-<dimitri> I caught them carving that tree and made them buy the whole team ice cream
-<dimitri> Julian paid for all of it himself. I said that doesn't count
-<dimitri> the tree just says Julian. I never knew his last name
-<dimitri> custodial staff were never in the directory. there's a schedule in the stairwell, it should be on there
+<dimitri> and that little door in the stairwell. the custodial closet
+<dimitri> custodial staff were never in the directory. their schedule is taped inside that door
+<dimitri> it's locked. the key's on top of the door frame
+<dimitri> Julian left it there. he said nobody steals mops
 ```
+
+【可交互：保洁间的门（第五章）】
+> Yao stands on tiptoe and finds a key on top of the door frame, thick with dust.
+> The door opens. Mops, a bucket, an unopened box of trash bags. A schedule is taped to the back of the door:
 
 ```
 CUSTODIAL · B23 · AUG 2035
 Mon–Fri 06:00   Julian Morales
 ```
-
-```
-KENJI + JULIAN
-THE 502s · 2019
-```
-
-【可交互：树干】
-> Carved deep. The bark has grown into it.
-> Kenji's already on the list. Julian isn't.
-> First name only. No last name on the tree.
 
 ```
 <yaox> this custodial schedule says Julian Morales
@@ -348,6 +337,8 @@ THE 502s · 2019
 <dimitri> my first day I got lost and he walked me to the meeting room. laughing the whole way
 <dimitri> thirty-one years he called "Dimitri" down the hall at me every morning
 <dimitri> all I ever knew was Julian
+<dimitri> he and Kenji had a band. The 502s. Kenji on drums, him singing
+<dimitri> every friday under the big screen. terrible. but loud
 ```
 
 ```
