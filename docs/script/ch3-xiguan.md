@@ -483,13 +483,9 @@ still here.
 
 （掉线的原因不交代，之后也不解释。）
 
-【可交互：滑梯】（在二楼西北角，白板过去、靠窗的那个栏杆开口边上。第一次按 E 读牌子并坐下去，之后按 E 直接滑下去。）
-> 滑梯入口边上钉着一块牌子：
-> `EXPRESS · 2F → LOBBY`
-> `Feet first. Close your laptop.`
-> 许遥合上 Prismbook，坐了进去。
+滑梯入口边上钉着一块牌子 `EXPRESS · 2F → LOBBY` / `Feet first. Close your laptop.`，只是贴图，不单独弹出。在二楼开口边上按 E 直接滑下去。
 
-（转一圈多，四秒左右落到大厅的垫子上。Prismbook 合着，落地以后再打开。第一次滑下来，老季会说一句，见 `ambient.md` 的 `a-slide`。第一次进大厅见 `a-lobby`。）
+（转一圈多，四秒左右落到大厅的垫子上。第一次滑下来，老季会说一句，见 `ambient.md` 的 `a-slide`。第一次进大厅见 `a-lobby`。）
 
 ---
 

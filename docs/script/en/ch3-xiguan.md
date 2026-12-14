@@ -350,9 +350,3 @@ still here.
 > `READER OFFLINE · 03:12`
 > `FAIL-SAFE MODE · DOOR RELEASED`
 > One push and the door swings open.
-
-【可交互：滑梯】
-> There's a sign screwed to the wall beside the entrance of the slide:
-> `EXPRESS · 2F → LOBBY`
-> `Feet first. Close your laptop.`
-> Yao closes the Prismbook and gets in.
