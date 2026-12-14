@@ -230,7 +230,12 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> 门口桌上摞着六个餐盒。和我的补给箱一样
-<dimitri> 我们组的。六个人，最后那天的早饭。也是鸡肉
+<dimitri> 我们组的。六个人
+<dimitri> 最后那天早上，在门口吃的。没进去
+<yaox> 为什么没进去
+<dimitri> ……
+<dimitri> 门没开
+<dimitri> 一架无人机落下来，放下六个盒子就走了。也是鸡肉
 <dimitri> 我那份被 Asha 吃了。她说我反正吃不下
 ```
 

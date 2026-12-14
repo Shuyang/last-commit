@@ -157,7 +157,12 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> six meal boxes stacked on the table out front. same as my supply crate
-<dimitri> my team's. six of us, breakfast on the last day. chicken, of course
+<dimitri> my team's. six of us
+<dimitri> the last morning. we ate out here. never got inside
+<yaox> why not
+<dimitri> ...
+<dimitri> the door didn't open
+<dimitri> a drone came down, left six boxes and flew off. chicken, of course
 <dimitri> Asha ate mine. she said I wasn't going to get it down anyway
 ```
 
