@@ -77,7 +77,7 @@
 | 30 | 地下室折叠床毯子上缝的布标（`cot`） | `NIGHT SHIFT · Emeka Obi` | Emeka Obi | 无 |
 | 31 | 地下室机柜的网线标签 | `do not unplug. seriously. — Giulia Romano, netops` | Giulia Romano | 无 |
 | 32 | RV 旁旧停车场的车位喷字 | `RESERVED · VANPOOL CAPTAIN · Lorenzo Ricci` | Lorenzo Ricci | 无 |
-| 33 | 南步道另一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
+| 33 | 南步道一棵加那利松上系的布条 | `for Nomvula Dlamini, who ran this loop every morning` | Nomvula Dlamini | 无 |
 
 （23 处，27 个名字。南门一带只留三样有名字的东西：Ian 的便签、班车站牌（1）、门卫亭的值班板（2），不要再往那儿加。RV 登记本最后一行的空格是留给许遥的，不能填；不解释。）
 
