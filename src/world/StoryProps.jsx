@@ -237,7 +237,7 @@ function ApBoxes() {
 }
 
 // A lamp post that fell over long ago, lying across the paved B22 path (easy to spot,
-// no grass on it): the fuse donor in chapter 2. Its fuse box is painted safety yellow.
+// no grass on it): the fuse donor in chapter 2.
 // (12-14: its foot used to be inside B22's wall; it now lies on the path along the wall)
 export const FALLEN_LAMP = { x: 13.9, z: -5.35, rot: 1.3 }
 function FallenLamp() {
@@ -252,10 +252,14 @@ function FallenLamp() {
           <B p={[0, 0.12, -0.1]} s={[0.36, 0.22, 0.36]} c="#6e6a60" />
         </>
       )}
-      <mesh position={[0.14, 0.24, 0.8]}>
-        <boxGeometry args={[0.36, 0.22, 0.26]} />
-        <meshStandardMaterial color="#f2c230" emissive="#f2a818" emissiveIntensity={0.35} roughness={0.7} />
-      </mesh>
+      {/* the bright yellow fuse box that sat on the pole is gone (Shuyang 12-14: it read as an odd box);
+          only the old placeholder keeps it */}
+      {OLD_ART && (
+        <mesh position={[0.14, 0.24, 0.8]}>
+          <boxGeometry args={[0.36, 0.22, 0.26]} />
+          <meshStandardMaterial color="#f2c230" emissive="#f2a818" emissiveIntensity={0.35} roughness={0.7} />
+        </mesh>
+      )}
     </group>
   )
 }

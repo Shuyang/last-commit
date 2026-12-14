@@ -86,12 +86,12 @@ export function FeKitchenPatio() {
   const crates = useMemo(() => {
     const p = []
     FE_KITCHEN.crates.forEach(([x, z], i) => put(p, milkCrate(...CRATE_COL[i]), [x, restAt(x, z) + (i === 1 ? 0.012 : 0), z], [i === 1 ? 0.06 : 0, 0.4 + i * 1.1, 0]))
-    return fuse(p, { jitter: 0.05, seed: 31 })
+    return p.length ? fuse(p, { jitter: 0.05, seed: 31 }) : null
   }, [])
   const boxes = useMemo(() => fuse(mealBoxes(), { jitter: 0.035, seed: 29 }), [])
   return (
     <group>
-      <mesh geometry={crates} material={mat} castShadow receiveShadow />
+      {FE_KITCHEN.crates.length > 0 && <mesh geometry={crates} material={mat} castShadow receiveShadow />}
       <group position={[PATIO.x, restAt(PATIO.x, PATIO.z), PATIO.z]} rotation={[0, PATIO.yaw, 0]}>
         <mesh geometry={boxes} material={mat} castShadow receiveShadow />
         {/* DEPARTURE MEAL · 1 of 1 · Chicken is on the boxes themselves: pressed into the two top

@@ -7,7 +7,7 @@ export const FLOOR_H = 3.3
 // World positions for the scene (FeKitchenFable.jsx builds it) and for the game's interactables.
 export const FE_KITCHEN = {
   table: [5.0, 1.2, -20.3], // the patio table: six meal boxes under a rock (lid text art 'feMealLid')
-  crates: [[5.79, -20.09], [5.47, -19.63], [4.33, -19.83], [4.18, -20.37]], // upturned milk crates: with the two chairs, six seats
+  crates: [], // the four upturned milk crates are gone (Shuyang 12-14: they read as odd boxes on the ground)
   door: [6.75, 1.3, -14.0], // the locked glass doors
   card: [8.45, 0.84, -14.75], // the RESERVED card on the window table, seen through the glass (art 'feReserved')
   photo: [8.17, 0.96, -14.43], // the print leaning on a glass beside the card, back to the window (art 'fePhotoBack': D sits here. no excuses. —Asha)
