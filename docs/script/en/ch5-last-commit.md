@@ -467,9 +467,9 @@ THE 502s · 2019
 
 ```
 <yaox> it loops back to the first one
+<yaox> she left a comment: ask D, he'll say loop back so it never crashes
 <dimitri> ha
-<dimitri> she knew I'd say that
-<yaox> it's in the comments
+<dimitri> she called it
 <dimitri> she put everything in the comments
 ```
 
