@@ -386,12 +386,29 @@ function PlantSign() {
 // a green light that never goes off (playtest: the old LED faced into the wall, nobody saw it).
 function Vent() {
   const led = useRef()
+  const halo = useRef()
+  const night = useGame((st) => st.time === 'night' || st.time === 'dusk')
   useFrame(({ clock }) => {
     const on = Math.sin(clock.elapsedTime * 2.2) > 0.2
     // a small pilot light, not a beacon (Shuyang 12-14: it drew the eye before the crack did):
     // you find it once the crack has led you down to the well
-    if (led.current) led.current.material.emissiveIntensity = on ? 3 : 1
+    if (led.current) led.current.material.emissiveIntensity = on ? 6 : 2
+    // a soft halo in front of the slats, so the blink can be found from a few metres off (Shuyang
+    // 12-14 later: the bare 2 cm dot could not be seen at all); still no light cast on the wall
+    if (halo.current) halo.current.material.opacity = (on ? 0.6 : 0.16) * (night ? 1 : 0.6)
   })
+  const glow = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 64
+    const g = c.getContext('2d')
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+    r.addColorStop(0, 'rgba(140,255,170,1)')
+    r.addColorStop(0.25, 'rgba(70,255,120,0.55)')
+    r.addColorStop(1, 'rgba(40,255,100,0)')
+    g.fillStyle = r
+    g.fillRect(0, 0, 64, 64)
+    return new THREE.CanvasTexture(c)
+  }, [])
   return (
     <group position={[12, 0, -49]}>
       {/* concrete well and sill */}
@@ -406,9 +423,13 @@ function Vent() {
         <B key={y} p={[0, y, -0.07]} s={[1.32, 0.025, 0.04]} m={metal} />
       ))}
       {/* the green light inside, seen between the slats */}
-      <mesh ref={led} position={[0.35, 0.49, -0.045]}>
-        <sphereGeometry args={[0.022, 10, 8]} />
+      <mesh ref={led} position={[0.35, 0.77, -0.045]}>
+        <sphereGeometry args={[0.035, 10, 8]} />
         <meshStandardMaterial color="#3f6" emissive="#3f6" emissiveIntensity={5} toneMapped={false} />
+      </mesh>
+      <mesh ref={halo} position={[0.35, 0.77, -0.1]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.34, 0.34]} />
+        <meshBasicMaterial map={glow} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} />
       </mesh>
     </group>
   )

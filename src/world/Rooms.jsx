@@ -608,7 +608,7 @@ function Office() {
       <B p={[7.5, room.h / 2, -1.5]} s={[0.2, room.h, 9]} c="#d4cfc4" />
       <Cabinet />
       {/* whiteboard */}
-      <Panel p={[-room.w / 2 + 0.12, 1.6, 0]} rot={[0, Math.PI / 2, 0]} s={[3, 1.4]} art="whiteboard" lines={['[directory] → [ credits ] → [B21 screen]', '                  🦖', '', '3 DAYS TO SHUTDOWN', '  (12) (7) (5)']} opts={{ w: 640, h: 300, bg: '#f2f2ee', fg: '#2a4a8a', size: 34 }} glow={0.2} />
+      <Panel p={[-room.w / 2 + 0.12, 1.6, 0]} rot={[0, Math.PI / 2, 0]} s={[3, 1.4]} art="whiteboard" lines={['[directory] → [ credits ] → [B21 screen]', '                  🦖', '', '1 DAY TO SHUTDOWN', '  (12) (7) (5) (3) (2)']} opts={{ w: 640, h: 300, bg: '#f2f2ee', fg: '#2a4a8a', size: 34 }} glow={0.2} />
       {/* printer */}
       {OLD && <B p={[6.95, 0.5, -5.3]} s={[0.9, 1, 0.7]} c="#cfcfc9" />}
     </Shell>

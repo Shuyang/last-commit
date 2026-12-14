@@ -350,15 +350,16 @@ const ART = {
     // the dinosaur next to credits
     dino(g, 640, 176, 0.85, green, { bones: true })
     text(g, 'rawr', 520, 70, { font: MARKER, size: 28, color: green, rot: -0.15 })
-    // the countdown in the corner: 12, 7, 5 wiped, 3 written over them
-    text(g, 'DAYS TO SHUTDOWN', 900, 82, { font: MARKER, size: 31, color: INK })
-    ;[['12', 808, 146], ['7', 850, 150], ['5', 880, 142]].forEach(([n, x, y]) => {
+    // the countdown in the corner: 12, 7, 5, 3, 2 wiped, 1 written over them (it stopped at 1: the
+    // site closed a day early and nobody got to write 0)
+    text(g, 'DAY TO SHUTDOWN', 900, 82, { font: MARKER, size: 31, color: INK })
+    ;[['12', 800, 146], ['7', 838, 150], ['5', 868, 142], ['3', 898, 150], ['2', 928, 144]].forEach(([n, x, y]) => {
       text(g, n, x, y, { font: MARKER, size: 34, color: '#7d8087', alpha: 0.5, align: 'center' })
       stroke(g, [[x - 18, y - 4], [x + 18, y - 18]], '#7d8087', 3, rnd)
     })
     g.fillStyle = 'rgba(245,245,240,0.8)'
     g.fillRect(814, 38, 70, 62)
-    text(g, '3', 850, 92, { font: MARKER, size: 76, color: red, align: 'center' })
+    text(g, '1', 850, 92, { font: MARKER, size: 76, color: red, align: 'center' })
     g.strokeStyle = red
     g.lineWidth = 4
     g.beginPath()
@@ -467,11 +468,12 @@ const ART = {
       text(g, d, 24, y - 24, { font: MONO, size: 20, color: DEEP, weight: '700' })
       text(g, n, 24, y + 8, { size: 27, color: INK })
       if (i === 3) {
-        // Asha R. crossed out, then written back in by hand
+        // printed for Dimitri alone ("(solo)"); Asha struck that out and wrote herself in (script 2-8:
+        // "她自己划了换进来的。说最后一班不能让我一个人值"). Her own name is never struck (Shuyang 12-14).
         g.font = `27px ${PRINT}`
         const x0 = 24 + g.measureText(n).width
-        text(g, 'Asha R.', x0, y + 8, { size: 27, color: '#6f6a5e' })
-        const w = g.measureText('Asha R.').width
+        text(g, '(solo)', x0, y + 8, { size: 27, color: '#6f6a5e' })
+        const w = g.measureText('(solo)').width
         g.strokeStyle = '#2a4a8a'
         g.lineWidth = 3
         g.beginPath(); g.moveTo(x0 - 4, y + 1); g.lineTo(x0 + w + 6, y - 3); g.stroke()
@@ -786,7 +788,7 @@ const ART = {
     text(g, 'TBD', 150, 320, { font: MARKER, size: 26, color: '#2a4a8a', rot: 0.02 })
     // an orange move sticker
     fill(g, ORANGE, 380, 300, 100, 60)
-    text(g, '0831', 430, 340, { size: 30, color: INK, align: 'center', weight: '800' })
+    text(g, '0829', 430, 340, { size: 30, color: INK, align: 'center', weight: '800' })
     age(g, 512, 384, rnd, { specks: 160, edge: 0.2, bleach: 0.1 })
     return tex(c)
   },
@@ -957,8 +959,7 @@ const ART = {
   mug() {
     const [c, g] = make(512, 128)
     fill(g, '#e8e4da', 0, 0, 512, 128)
-    fill(g, '#6a4a30', 0, 104, 512, 6)
-    text(g, '#coffee-incident', 256, 76, { font: MONO, size: 40, weight: '700', color: '#3a342c', align: 'center' })
+    // a plain white mug, no print (script 12-14: the #coffee-incident mug lives only in the 2F kitchenette)
     return tex(c)
   },
 
