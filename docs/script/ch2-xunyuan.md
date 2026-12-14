@@ -140,7 +140,7 @@ no chicken. please.
 FE'S KITCHEN · PET OF THE YEAR 2031
 one sticker = one vote. no agents.
 
-1  "D." · dinosaur (backend) · entered by Asha             214
+1  "D." · dinosaur (infra) · entered by Asha               214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
    official taster. unpaid.
@@ -209,7 +209,7 @@ one sticker = one vote. no agents.
 ```
 <yaox> 对上了。壳上有一道白的
 <dimitri> 是它。Kenji 的。他一直以为它是自己走的
-<yaox> 第一名叫 D.，品种 dinosaur (backend)。这是谁
+<yaox> 第一名叫 D.，品种 dinosaur (infra)。这是谁
 <dimitri> ……
 <dimitri> 我
 <dimitri> 组里的 Asha 拿我的照片交上去，说是组里养的恐龙

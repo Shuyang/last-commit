@@ -5,7 +5,7 @@
 
 ## 故事是什么
 
-2035 年 8 月 28 日，Logoog Bayside Campus 关门。最后三天，后端工程师老季（Dimitri Volkov）和前端工程师 Asha Raman 在 B23 地下室手写一份 credits：`humans.txt`，每一个在这个园区工作过的人的名字，打算放在 B23 门口的大屏上慢慢滚。零点目录要删，他们只导出了一半。十一点，老季说累了，"明天再弄"。Asha 说"好吧。明天见"。第二天早上，两个人的卡都刷不开门了。老季最后一条 commit 是 `wip: finish tomorrow`，里面只做了一件事：删掉了他自己的名字。
+2035 年 8 月 28 日，Logoog Bayside Campus 关门。最后三天，做 infra 的老季（Dimitri Volkov）和前端工程师 Asha Raman 在 B23 地下室手写一份 credits：`humans.txt`，每一个在这个园区工作过的人的名字，打算放在 B23 门口的大屏上慢慢滚。零点目录要删，他们只导出了一半。十一点，老季说累了，"明天再弄"。Asha 说"好吧。明天见"。第二天早上，两个人的卡都刷不开门了。老季最后一条 commit 是 `wip: finish tomorrow`，里面只做了一件事：删掉了他自己的名字。
 
 后来 Asha 搬去了北边。2040 年她买了一张单程票去了火星，火星和地球之间没有民用通讯。老季是从 Lan 的贺卡上知道的。
 

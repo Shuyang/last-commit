@@ -103,7 +103,7 @@ no chicken. please.
 FE'S KITCHEN · PET OF THE YEAR 2031
 one sticker = one vote. no agents.
 
-1  "D." · dinosaur (backend) · entered by Asha             214
+1  "D." · dinosaur (infra) · entered by Asha               214
    house-trained. mostly.
 2  Adobo · cat · Fe                                         61
    official taster. unpaid.
@@ -140,7 +140,7 @@ one sticker = one vote. no agents.
 ```
 <yaox> it's a match. white streak on the shell
 <dimitri> that's him. Kenji's. he always figured it just left
-<yaox> first place is D. species: dinosaur (backend). who's that
+<yaox> first place is D. species: dinosaur (infra). who's that
 <dimitri> ...
 <dimitri> me
 <dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
