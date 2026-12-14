@@ -226,8 +226,9 @@ function target(time, smoke, where) {
   const night = p.veilA > 0.5
   const kc = k * (night ? 0.3 : 0.7)
   const indoor = where && where !== 'outside'
+  const fogC = new THREE.Color(p.fog).lerp(SMOKE.fog, kc)
   return {
-    fog: new THREE.Color(p.fog).lerp(SMOKE.fog, kc),
+    fog: fogC,
     // smoke leaks into the RV and the offices too (playtest: "smoke pours in" but the RV looked clean);
     // the sealed basement is the shelter, it stays clear
     density: indoor ? 0.004 + (where === 'basement' ? 0 : k * 0.2) : p.density + k * 0.02,
@@ -236,8 +237,11 @@ function target(time, smoke, where) {
     dir: new THREE.Vector3(...p.dir).normalize(),
     hemi: p.hemi * (1 - k * 0.08),
     sky: new THREE.Color(p.sky).lerp(SMOKE.sky, k * 0.45),
-    veil: night ? new THREE.Color(p.veil) : new THREE.Color(p.veil).lerp(SMOKE.veil, k ? 1 : 0),
-    veilA: Math.max(p.veilA, k * 0.5),
+    // the veil is what hides everything past the fog's reach (hills, the far campus, the data center
+    // and the drones: fog-less backdrops). In thick smoke it has to be as thick as the fog, or the far
+    // backdrop shows while the nearby buildings are gone (user 12-14, 07/19); it takes the fog's colour
+    veil: night ? new THREE.Color(p.veil) : new THREE.Color(p.veil).lerp(fogC, k ? 1 : 0),
+    veilA: Math.max(p.veilA, Math.min(0.97, k * 0.5 + THREE.MathUtils.smoothstep(k, 0.25, 0.7) * 0.55)),
   }
 }
 
