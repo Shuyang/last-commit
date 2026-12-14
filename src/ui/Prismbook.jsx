@@ -97,7 +97,7 @@ function Irc() {
         ))}
       </div>
     )
-  else if (s.inputLocked) box = <div className="irc-input off">{s.inputLocked}</div>
+  else if (s.inputLocked) box = <div className="irc-input off">{L(s.inputLocked)}</div>
   else
     box = (
       <form onSubmit={submit} className="irc-form">

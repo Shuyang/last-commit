@@ -113,7 +113,7 @@ export function registerThings() {
   // 2-6f: the FOX CROSSING sign on the north walk (FoxFable.jsx FOX_SIGN)
   thing({ id: 'foxsign', pos: [3.0, 1.2, -19.5], range: 2.6, prompt: '看小牌子', art: 'foxCrossing', after: () => examineNarr('2-6f', '小牌子') })
   // 5-12: the first night sky since the smoke, from the top of the B23 east stairs
-  thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
+  thing({ id: 'lookup', pos: [B23_STAIRS.x + 1.6, 1.7, B23_STAIRS.z + 1.2], range: 3.5, sky: true, face: false, prompt: '抬头', when: (s) => s.chapter === 5 && !!s.flags.skyCue, text: [] }) // only while 5-12 waits for it (user 12-11: it came back on the way up to the screen)
   // the custodial closet (script 42ad699): a narrow key-locked door next to the on-call sheet. Locked from
   // ch2 on; on 8/2 Dimitri says the key is on the frame (flags.closetKey), and the schedule is inside the door
   // the door is in the stairwell's end wall beside the basement door (visuals b576d77, StairwellFable CLOSET)

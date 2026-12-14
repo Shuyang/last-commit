@@ -406,6 +406,8 @@ export function Player() {
           t1 = Math.min(t1, Math.max(a1, a2))
         }
         let hit = t1 >= Math.max(t0, 0) ? Math.max(t0, 0) : Infinity
+        // sky: looking up anywhere near it is the aim (EN tester 12-14: "Look up" took the crosshair off a box at eye height)
+        if (t.sky && fwd.y > 0.42 && Math.hypot(t.pos[0] - camera.position.x, t.pos[2] - camera.position.z) < (t.range || 3)) hit = 0
         // easy: the right heading is enough up close (the roof ladder: "下去" only showed aimed at the rail top)
         if (hit === Infinity && t.easy && dist < 3) {
           const hx = t.pos[0] - camera.position.x
