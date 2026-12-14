@@ -167,10 +167,10 @@ const pin = (g, x, y, c = '#c9503c') => { el(g, x + 2, y + 3, 7, 7, 'rgba(0,0,0,
 
 const CARDS = [
   ['"D."', 'dinosaur (backend) · entered by Asha R.', 214, 'house-trained. mostly.', null],
-  ['Adobo', 'cat · Fe', 61, 'recount requested —Fe', 'adobo'],
+  ['Adobo', 'cat · Fe', 61, 'official taster. unpaid.', 'adobo'],
   ['Latency', 'snail · Kenji W.', 58, 'still arriving.', 'latency'],
   ['Panic', 'alpaca · Lan S.', 47, 'lives in Half Moon Bay. does not commute.', 'panic'],
-  ['Echo', 'parrot · Mehmet Y.', 38, 'voted for himself. loudly.', 'echo'],
+  ['Echo', 'parrot · Mehmet Y.', 38, 'repeats everything. loudly.', 'echo'],
   ['Mop', 'dog · Julian M.', 22, "knows everyone's name.", 'mop'],
   ['Dimitri', 'turtle · Dimitri V.', 11, '', 'dimitri'],
 ]
@@ -234,8 +234,7 @@ function petBoard(full) {
       g.restore()
       T(g, who, 18, 266, 17, '#5a5246', { align: 'left', weight: '600', maxW: CW - 36 })
       if (quip) {
-        if (i === 1) T(g, quip, 22, 298, 21, '#77726a', { align: 'left', font: HAND, weight: '400', maxW: CW - 40, rot: -0.03 }) // pencil
-        else T(g, quip, 18, 296, 19, '#22424a', { align: 'left', font: SERIF, weight: 'italic 400', maxW: CW - 34 })
+        T(g, quip, 18, 296, 19, '#22424a', { align: 'left', font: SERIF, weight: 'italic 400', maxW: CW - 34 })
       }
       g.restore()
     })
