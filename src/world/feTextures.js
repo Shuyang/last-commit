@@ -178,11 +178,13 @@ const DOTS = ['#d2523c', '#e8b030', '#3d7fc0', '#4f9a5a', '#d98ab0']
 
 // Where each card's photo hangs on the board, as fractions of the board (x right, y down), for the
 // prints the player pins back (FeKitchenFable PetBoard), and each card's key in flags.petPin_<key>.
+// Every photo hung on four pins, one in each corner (card px; the same on all seven cards).
+const PIN_PX = [[41, 30], [241, 30], [41, 176], [241, 176]]
 export const PET_KEYS = ['d', 'adobo', 'latency', 'panic', 'echo', 'mop', 'dimitri']
 export const PET_SLOTS = PET_KEYS.map((_, i) => {
   const x = 32 + (i < 4 ? i : i - 4) * 312 + (i < 4 ? 0 : 6)
   const y = i < 4 ? 162 : 540
-  return { photo: [(x + 141) / 1280, (y + 103) / 920], dot: [(x + 250) / 1280, (y + 318) / 920] }
+  return { photo: [(x + 141) / 1280, (y + 103) / 920], dot: [(x + 250) / 1280, (y + 318) / 920], pins: PIN_PX.map(([px, py]) => [(x + px) / 1280, (y + py) / 920]) }
 })
 
 function petBoard(full) {
@@ -214,12 +216,12 @@ function petBoard(full) {
       if (photo && full) {
         rc(g, 22, 18, CW - 40, 178, 'rgba(0,0,0,0.2)'); rc(g, 18, 14, CW - 36, 178, '#f8f4e8')
         snap(g, photo, 26, 22, CW - 52, 162)
-        pin(g, CW / 2, 16, i % 2 ? '#e8b030' : '#c9503c')
+        for (const [px, py] of PIN_PX) pin(g, px, py, '#c9503c')
       } else {
         // first place: the photo is gone. A paler square where it hung, and its four pins
         rc(g, 18, 14, CW - 36, 178, '#f6efd6')
-        if (i === 0) for (const [px, py] of [[26, 22], [CW - 26, 22], [26, 184], [CW - 26, 184]]) pin(g, px, py, '#c9503c')
-        else el(g, CW / 2, 20, 3, 3, '#5a4630') // the others hung on one pin each; only its hole is left
+        // all seven alike: four pinholes where the photo's corners were (the pins went with the photos)
+        for (const [px, py] of PIN_PX) { el(g, px, py, 5, 5, 'rgba(120,100,70,0.22)'); el(g, px, py, 2.6, 2.6, '#4a3a28') }
       }
       // The cards were printed before the vote: name, kind, owner and the owner's line. The place
       // and the total were written on by hand at the count (Fe's marker), the place in a ring.

@@ -214,7 +214,10 @@ function PetBoard() {
           return (
             <group key={k} position={[x, y, 0.038]} rotation={[0, 0, ((i * 37) % 7 - 3) * 0.008]}>
               <Decal art={art} p={[0, 0, 0]} s={PRINT} glow={0.34} />
-              <mesh position={[0, PRINT[1] / 2 - 0.012, 0.004]} material={pinMat}><sphereGeometry args={[0.007, 8, 6]} /></mesh>
+              {PET_SLOTS[i].pins.map((q, n) => {
+                const [px, py] = at(q)
+                return <mesh key={n} position={[px - x, py - y, 0.004]} material={pinMat}><sphereGeometry args={[0.006, 8, 6]} /></mesh>
+              })}
             </group>
           )
         }
