@@ -442,7 +442,7 @@ export function registerThings() {
   // the launch cake box on Olu's desk: its own E (12-09: aiming at it offered the swimming book)
   thing({ id: 'cakebox', where: 'office', pos: o(4.45, 0.9, 2.55), range: 2.0, prompt: '看蛋糕盒', art: 'hvCake', lead: '一只蛋糕店的纸盒，棉线还系着。盒盖上印着：', after: ['盒子很轻，里面是空的。旁边的纸盘上剩了一点碎屑。'] })
   desk('badge', [-4.6, 0.78, 2.3], '看工牌', ['一张还没撕掉塑封的工牌。'], 'badge')
-  desk('keyboard', [0.2, 0.8, 2.35], '看键盘', ['一只坏掉的机械键盘。少了几个键帽。'])
+  desk('keyboard', [0.2, 0.8, 2.35], '看键盘', () => ['一只坏掉的机械键盘。少了几个键帽。', '', ...examine('3-1', '键盘旁边那本书')])
   desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', () => examine('3-1', '第六张桌子'), 'stickyTodo')
   thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {

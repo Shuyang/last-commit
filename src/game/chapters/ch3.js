@@ -120,16 +120,17 @@ export default async function chapter3() {
 
   }
   if (cp(2, { dark: true })) {
-    // 3-3a five evenings in the smoke (12-06 pacing pass): a shot, the chat typed over it, the bot's
+    // 3-3a six evenings (script 12-13 adds the night of the book, n[1]); was five evenings in the smoke (12-06 pacing pass): a shot, the chat typed over it, the bot's
     // air report as the first line; smoke 0 → 3.5; APs go yellow on the fourth night
     const n = ircNodes('3-3a')
     const yellow = (ids) => Object.fromEntries(Object.entries(G().aps).map(([k, v]) => [k, ids.includes(k) ? 'yellow' : v]))
     await montage([
       { nodes: [n[0]], date: '2046-07-06', clock: '21:10', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [0.02, 0, -0.03] }, patch: { time: 'night', smoke: 0 } },
-      { nodes: [n[1]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
-      { nodes: [n[2]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
-      { nodes: [n[3]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south']) } }, // never 'lot': see RV_AP
-      { nodes: [n[4]], date: '2046-07-22', clock: '19:20', shot: { pos: [DINO.x - 9, 1.4, DINO.z + 7], look: [DINO.x, 4, DINO.z], drift: [0.1, 0, 0] }, patch: { time: 'dusk', smoke: 3.5 } },
+      { nodes: [n[1]], date: '2046-07-08', clock: '22:30', shot: { pos: [-40.5, 1.5, 30.5], look: [-44, 1.2, 26], drift: [-0.02, 0, 0.02] }, patch: { time: 'night', smoke: 0 } },
+      { nodes: [n[2]], date: '2046-07-10', clock: '19:40', shot: { pos: [-6, 1.5, 8], look: [0, 2, 0], drift: [0.06, 0, 0] }, patch: { time: 'dusk', smoke: 1 } },
+      { nodes: [n[3]], date: '2046-07-15', clock: '18:30', shot: { pos: [6, 1.6, 20], look: [0, 4, -20], drift: [0, 0, -0.1] }, patch: { time: 'dusk', smoke: 2 } },
+      { nodes: [n[4]], date: '2046-07-19', clock: '17:50', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 3, aps: yellow(['b22', 'north', 'south']) } }, // never 'lot': see RV_AP
+      { nodes: [n[5]], date: '2046-07-22', clock: '19:20', shot: { pos: [DINO.x - 9, 1.4, DINO.z + 7], look: [DINO.x, 4, DINO.z], drift: [0.1, 0, 0] }, patch: { time: 'dusk', smoke: 3.5 } },
     ], { title: '之后的三个星期' })
 
   }

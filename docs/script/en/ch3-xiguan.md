@@ -44,6 +44,12 @@ Happy 57th, Dimitri!
 // TODO: learn to cook
 ```
 
+【可交互：键盘旁边那本书】
+> A paperback novel. `The Martian`. Not one crease in the spine.
+> The bookmark is at page 12.
+> Handwritten on the flyleaf: `D — he fixes everything himself. you'll like him. —A`
+> Yao takes it along.
+
 【可交互：第六张桌子】
 > Very clean. Like whoever sat here tidied up before they left. Just the one sticky note.
 
@@ -81,6 +87,7 @@ Camila Silva             csilva     2016
 > [D] A broken keyboard
 > [E] A badge still in its plastic
 > [F] The desk by the window
+> [G] The book by the keyboard
 
 **[A]**
 ```
@@ -140,13 +147,32 @@ Camila Silva             csilva     2016
 **[F]**
 ```
 <yaox> there's one more desk by the window. cleared off
-<yaox> just a sticky note left. TODO: learn to cook
+<yaox> six desks and you've told me about five. that one's Asha's, isn't it
 <dimitri> mm
-<yaox> whose was it
+<yaox> everyone else left something. she left nothing
+<dimitri> she spent a whole afternoon clearing it
+<dimitri> she said people who leave things behind are planning to come back
+<yaox> she left one sticky note. TODO: learn to cook
+<dimitri> she said once she learned she'd cook for the whole team
+<dimitri> she never learned
 <dimitri> how's your battery tonight
 <yaox> 60%
 <dimitri> plenty, then
 <dimitri> let me tell you about Kenji. one time he got paged in the middle of a drum solo
+```
+
+**[G]**
+```
+<yaox> there's a book next to your keyboard. bookmark's on page twelve
+<dimitri> Asha gave me that
+<dimitri> it's about a guy who gets left behind on Mars. has to fix everything himself
+<dimitri> she said I'd like him
+<yaox> did you
+<dimitri> I got to page twelve
+<dimitri> I said when I have time
+<dimitri> then I had nothing but time
+<yaox> I took it with me. I'll tell you when I finish it
+<dimitri> ok
 ```
 
 ## 3-2 Day 1, night: the printer
@@ -155,10 +181,10 @@ Camila Silva             csilva     2016
 <yaox> there was a page stuck in the printer
 <yaox> it says Credits. it's a list of names
 <dimitri> ...
-<yaox> Asha Raman is on it
-<yaox> the Asha who signed the birthday card. that's her?
-<dimitri> yes
-<dimitri> she did frontend
+<yaox> Asha Raman is on it too. right next to Kenji
+<yaox> was this her doing
+<dimitri> her idea
+<dimitri> she did frontend. she thought everything deserved an ending
 <yaox> where is she now
 <dimitri> ...
 <dimitri> a long way off
@@ -174,7 +200,7 @@ Camila Silva             csilva     2016
 
 ---
 
-## 3-3a Time skip (7/5 – 7/23): five nights
+## 3-3a Time skip (7/5 – 7/23): six nights
 
 ```
 <dimitri> when you were a kid, did you know what "going to work" was?
@@ -185,6 +211,20 @@ Camila Silva             csilva     2016
 <dimitri> Julian from custodial finally walked me there. he seemed happier about it than I was. like getting lost was good news
 <dimitri> there were around two thousand people here then. the lunch line went out the cafeteria door
 <dimitri> now it's one of you and one of me
+```
+
+```
+<yaox> I finished your book
+<dimitri> that was fast
+<yaox> not much else to do at night
+<dimitri> she wrote in the front that I'd like him
+<dimitri> she meant it as a compliment
+<yaox> do you want to know how it ends
+<dimitri> ...
+<dimitri> does he make it back
+<yaox> he does. everybody comes to meet him
+<dimitri> mm
+<dimitri> well. it's a novel
 ```
 
 ```
