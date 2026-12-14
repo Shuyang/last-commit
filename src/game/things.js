@@ -453,7 +453,8 @@ export function registerThings() {
   thing({ id: 'breaker', where: 'b23f1', pos: f1(8.0, 1.5, -5.93), range: 2.2, normal: [0, 1], prompt: '看配电箱', text: ['配电箱。门内侧贴着一张保洁排班表。'] })
   thing({ id: 'screen', where: 'b23f1', pos: f1(-8.88, 2.0, 1.9), range: 6, normal: [1, 0], prompt: '看大屏', text: ['墙上一块很大的屏幕，黑的。', '玻璃上一层灰，映出大厅门口的光。'] })
   // the slide (3-lobby): one way, 2F → lobby. First E reads the sign, later E just goes
-  thing({ id: 'slide', where: 'office', pos: rp('office', -7.63, 1.0, -2.61), stand: [ROOMS.office.x - 8.55, ROOMS.office.z - 2.2], lookAt: [ROOMS.office.x - 8.55, 0.4, ROOMS.office.z - 3.6], range: 2.4, prompt: (s) => (s.flags.slideRead ? '滑下去' : '看滑梯'),
+  // user 12-14: always 滑下去, and a big target round the gate (the sign alone was hard to hit)
+  thing({ id: 'slide', where: 'office', pos: rp('office', -8.3, 0.8, -2.8), size: [1.8, 1.8, 1.4], stand: [ROOMS.office.x - 8.55, ROOMS.office.z - 2.2], lookAt: [ROOMS.office.x - 8.55, 0.4, ROOMS.office.z - 3.6], range: 2.8, prompt: '滑下去',
     onUse: async () => {
       if (!G().flags.slideRead) {
         const narr = examineNarr('3-lobby', '滑梯')

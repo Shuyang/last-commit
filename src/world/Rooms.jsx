@@ -38,7 +38,9 @@ export const ROOM_COLLIDERS = {
     box('office', 6.95, -5.3, 0.9, 0.7), // printer
     // the stair opening (OFFICE_STAIR): its rail on the west side and across the north end; the flight
     // itself is walked as a ramp (game/b23.js), entered from the south at the top
-    box('office', 8.0, 1.9, 0.1, 3.2), box('office', 8.5, 0.25, 0.95, 0.1),
+    // (the west rail stops short of the top step: with the player's radius it used to block stepping off
+    // the flight onto the landing when walking up its west side; user 12-14 "楼梯口卡住了")
+    box('office', 8.0, 1.7, 0.1, 2.8), box('office', 8.5, 0.25, 0.95, 0.1),
     box('office', -8.7, 4.95, 0.6, 1.14), // coffee counter (NameSpotsFable.jsx)
     box('office', -8.76, 3.55, 0.42, 1.04), // snack rack (RoomsFable.jsx)
     box('office', -0.7, 5.72, 2.3, 0.5), // the movers' cartons against the back wall (OfficePropsFable.jsx)
@@ -53,7 +55,7 @@ export const ROOM_COLLIDERS = {
     box('b23f1', 0.6, -5.7, 9.6, 0.6), // planter along the brick wall
     box('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
     box('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
-    box('b23f1', 8.0, 1.0, 0.1, 5.0), // the flight's west side (walked from its foot, game/b23.js)
+    box('b23f1', 8.0, 1.25, 0.1, 4.5), // the flight's west side (walked from its foot, game/b23.js); stops short of the foot
     box('b23f1', 8.5, 3.55, 0.95, 0.1), // under the top of the flight
     ...B23_CHAIRS.map(([x, z]) => box('b23f1', x, z, 0.8, 0.8)), ...B23_TABLES.map(([x, z]) => box('b23f1', x, z, 0.6, 0.6)),
     box('b23f1', 8.3, -5.85, 0.7, 0.3), // breaker box
