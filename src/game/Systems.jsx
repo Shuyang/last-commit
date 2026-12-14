@@ -75,7 +75,7 @@ export function Systems() {
     if (plugged(s)) drain -= step * ff / 3.0
     // EN run 12-14: a story chat no longer drains it (61% → 0% just from reading felt like a punishment for reading);
     // open with nothing playing (terminal, free chat, idle) still does
-    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 6 : 24)
+    else if (s.prismOn && !s.batteryFrozen && !s.montage && !s.shot && !s.cinema && !s.frozen) drain += step * ff / (s.lid ? 9 : 36)
     if (Math.abs(drain) >= 1) {
       const d = Math.trunc(drain)
       drain -= d
