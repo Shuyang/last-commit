@@ -1,4 +1,4 @@
-// 第一章 · 下一任巡护员 (docs/script/ch1-baodao.md)
+// 第一章 · 新人 (docs/script/ch1-baodao.md)
 import { G } from '../store.js'
 import { cp, isNewGame, setupChapter } from '../run.js'
 import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objective, popup, reach, setTarget, sleep, teleport, things, unwant, waitFor, waitUse } from '../director.js'
@@ -220,9 +220,9 @@ export default async function chapter1() {
       else if (left > 0) await sleep(left * 1000)
       G().set({ shot: null, cinema: false, frozen: false, teleport: { pos: [0, 53], yaw: 0 } })
       if (G().fade > 0) fade(0, 900)
-      await card('第一章 · 下一任巡护员', '2046 年 6 月 14 日 · 星期四')
+      await card('第一章 · 新人', '2046 年 6 月 14 日 · 星期四')
     } else {
-      await card('第一章 · 下一任巡护员', '2046 年 6 月 14 日 · 星期四')
+      await card('第一章 · 新人', '2046 年 6 月 14 日 · 星期四')
       await fade(0, 1600)
     }
 
