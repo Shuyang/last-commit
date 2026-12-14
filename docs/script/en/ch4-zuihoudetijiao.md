@@ -269,13 +269,13 @@ function scroll(names) {
 
 ---
 
-## 4-9 August 2, small hours: `campus-watch.log`
+## 4-9 August 2, small hours: `hce.log`
 
 ```
 $ cd ~/ircd
 $ ls
-ircd.conf  campus-watch.log
-$ cat campus-watch.log
+ircd.conf  hce.log  campus-watch.log
+$ cat hce.log
 ```
 
 ```
@@ -289,7 +289,7 @@ $ cat campus-watch.log
 [2035-08-03 12:03] <kwatanabe> it was chicken yesterday
 [2035-08-03 12:03] <lans> the cafeteria agent ran the numbers. chicken is optimal
 [2035-08-03 12:03] <olu> can we please stop asking about lunch in this channel
-[2035-08-03 12:04] * olu changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
+[2035-08-03 12:04] * olu changed the topic to: hce · human compatibility engineering | stop asking what's for lunch in here
 [2035-08-03 14:12] <asha> today's meeting is cancelled
 [2035-08-03 14:12] <asha> all future meetings are also cancelled
 [2035-08-03 14:12] <asha> forever
@@ -301,7 +301,7 @@ $ cat campus-watch.log
 ```
 
 ```
-[2035-08-24 11:20] * yimingc has joined #campus-watch
+[2035-08-24 11:20] * yimingc has joined #hce
 [2035-08-24 11:20] <yimingc> hi everyone! I'm the new intern
 [2035-08-24 11:21] <asha> welcome! you know the company closes next week, right?
 [2035-08-24 11:21] <yimingc> yes
@@ -357,9 +357,13 @@ $ cat campus-watch.log
 [2035-08-29 00:00] <offboarding-agent> The site is now closed. Thank you, everyone.
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved
 [2035-08-29 07:31] <offboarding-agent> 6 former employees detected outside B22. Departure meals dispatched ×6 (chicken).
+```
+
+```
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
+[2043-03-18 21:09] * dimitri changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
 [2043-04-01 16:20] * mdubois has joined #campus-watch
 [2043-04-01 22:30] <dimitri> see you tomorrow
 [2043-04-01 22:31] <mdubois> see you tomorrow

@@ -14,7 +14,7 @@
 | 第 1 夜 | 7/24 | 登录失败（4-1） | 2 分钟 |
 | 第 2 天 | 7/25 | 烟里出门找紫薇的名字（喷泉边的导览牌）；登录，读完文件；读完就地开盖（4-2 到 4-7） | 9 分钟 |
 | 跳跃 | 7/26 – 8/1 | 老季沉默；烟散，许遥搬回 RV；AP 一根根自己变绿；最后一个镜头：8/1 傍晚，许遥又走去 B23（4-8） | 半分钟 |
-| 8/2 凌晨 | | 读 campus-watch.log；"你还在吗"（4-9、4-10） | 4 分钟 |
+| 8/2 凌晨 | | 读 hce.log；"你还在吗"（4-9、4-10） | 4 分钟 |
 
 - 沉默的日子全部放进时间跳跃，没有可玩的"空白日"。跳跃是**一段连续的画面**，不是一天一张日期卡（见 4-8）。
 - 本章不补名字、不用 `vim`。补名字整合到第五章。
@@ -389,18 +389,18 @@ function scroll(names) {
 
 ---
 
-## 4-9 8 月 2 日凌晨：`campus-watch.log`
+## 4-9 8 月 2 日凌晨：`hce.log`
 
 【场景】接跳跃的最后一个镜头。标题卡 `8 月 2 日 · 凌晨`。淡入地下室，机器的绿灯在闪，01:40。笔记本提示：`睡不着。看看 ~/ircd？`（只要玩家开盖，终端就会停在 `~/ircd`。）
 
 ```
 $ cd ~/ircd
 $ ls
-ircd.conf  campus-watch.log
-$ cat campus-watch.log
+ircd.conf  hce.log  campus-watch.log
+$ cat hce.log
 ```
 
-（日志从 2009 年开始，非常长。默认跳到最后一个月：2035 年 8 月。以下是玩家能读到的片段。这是**玩家第一次"听见" Asha**。）
+（`hce.log` 是老季组里的频道 `#hce`（Human Compatibility Engineering）的日志，从 2009 年开始，非常长。`#campus-watch` 是 2043 年遗址登记那天，老季在同一台 ircd 上开的新频道：巡护员计划要一个聊天 channel，他报名说用这台（第五章他自己说）。默认跳到最后一个月：2035 年 8 月。以下是玩家能读到的片段。这是**玩家第一次"听见" Asha**。）
 
 ```
 [2035-08-03 09:00] <review-agent> 昨日已合并 312 个 PR，0 个需要人工 review
@@ -413,7 +413,7 @@ $ cat campus-watch.log
 [2035-08-03 12:03] <kwatanabe> 昨天也是鸡肉
 [2035-08-03 12:03] <lans> 食堂 agent 算过了，鸡肉是最优解
 [2035-08-03 12:03] <olu> 能不能别在频道里问午饭了
-[2035-08-03 12:04] * olu changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
+[2035-08-03 12:04] * olu changed the topic to: hce · human compatibility engineering | stop asking what's for lunch in here
 [2035-08-03 14:12] <asha> 今天的会取消了
 [2035-08-03 14:12] <asha> 以后的会也取消了
 [2035-08-03 14:12] <asha> 永久取消
@@ -425,7 +425,7 @@ $ cat campus-watch.log
 ```
 
 ```
-[2035-08-24 11:20] * yimingc has joined #campus-watch
+[2035-08-24 11:20] * yimingc has joined #hce
 [2035-08-24 11:20] <yimingc> 大家好！我是新来的实习生
 [2035-08-24 11:21] <asha> 欢迎！你知道公司下周关门吗
 [2035-08-24 11:21] <yimingc> 知道
@@ -481,9 +481,15 @@ $ cat campus-watch.log
 [2035-08-29 00:00] <offboarding-agent> 园区即刻关闭。感谢各位
 [2035-08-29 00:00] * irc.campus.logoog.internal: directory sync: site BAYSIDE closed. site roster removed (4,316 people). 203,771 usernames remain reserved
 [2035-08-29 07:31] <offboarding-agent> 检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）
+```
+
+（hce.log 到这里就完了。同一个目录里的 campus-watch.log 是 2043 年才有的频道，接着自动打开（`$ cat campus-watch.log`）：）
+
+```
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only
 [2043-03-18 09:00] * ranger-bot has joined #campus-watch
 [2043-03-18 21:07] * dimitri has joined #campus-watch
+[2043-03-18 21:09] * dimitri changed the topic to: campus watch | leave a message | stop asking what's for lunch in here
 [2043-04-01 16:20] * mdubois has joined #campus-watch
 [2043-04-01 22:30] <dimitri> 明天见
 [2043-04-01 22:31] <mdubois> 明天见
@@ -493,11 +499,11 @@ $ cat campus-watch.log
 ```
 
 （注意几件事，剧本不让许遥说出来：
-1. `明天见` 是 Asha 十一年前在这个频道里的最后一句话。老季每晚对许遥说的"明天见"，是她的。
+1. `明天见` 是 Asha 十一年前在组里的频道里的最后一句话。老季每晚对许遥说的"明天见"，是她的。
 2. 两人在地下室的最后一个小时（22:58–23:43）没有在 IRC 上说话：他们就坐在一起。那一小时发生了什么，只有第五章老季能讲。
 3. 零点那几行：所有人都以为关园是 29 号的零点，午饭和上线都排在 29 号白天。agent 把交接提前做完了，就提前一天关了园，没有通知任何人。频道里一个人都没有，它还是说了谢谢。07:31 那一行对上第二章食堂门口的六个餐盒。
 4. 28 号傍晚大家是照常下班的，都以为明天还来。Yiming 的下线留言也是"明天见"。
-5. 中间空了八年。）
+5. `#hce` 停在 2035-08-29，`#campus-watch` 从 2043 年开始，中间空了八年。老季开新频道时，把 Olu 那半句 topic 原样抄了过去。）
 
 ---
 

@@ -47,7 +47,7 @@
 3. `git log` 七条 commit。最后一条 `wip: finish tomorrow`：老季删了自己的名字。scroll.js 里 Asha 也写了 "figure it out tomorrow"。
 4. 许遥告诉老季看到了什么。老季不回。可以给他留一句话。
 5. 时间跳跃：七天沉默，烟散了，AP 自己变绿，许遥搬回 RV。
-6. 8 月 2 日凌晨回到地下室，读 2035 年 8 月的 campus-watch.log，第一次"听见" Asha。她在频道里的最后一行是 `* asha has quit (好吧。明天见)`。
+6. 8 月 2 日凌晨回到地下室，读 2035 年 8 月的 hce.log（老季组里的频道；#campus-watch 是 2043 年才开的），第一次"听见" Asha。她在频道里的最后一行是 `* asha has quit (好吧。明天见)`。
 7. 老季回来："你还在吗"。
 
 ## 第五章 · Last Commit（8 月 2 日，凌晨到入夜，约 22 分钟）
