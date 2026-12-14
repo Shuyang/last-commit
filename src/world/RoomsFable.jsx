@@ -412,7 +412,6 @@ function buildRV(s, g, sun) {
   win(1, 1.6, 1.0, 1.5, 0.6, [1]) // the vest hangs where the other curtain would be
   // rear window: the same frame, facing down the aisle
   rvWindowFrame(s, 1.0, 0.5, [0, 1.4, -Z + 0.002], 0)
-  sun.push(quad(0.5, 0.9, '#ffd9a0', 0.35, 0.02, -1.5, 0.3))
 
   // the bed (user 12-07: a real bed, not a fold-down bench): base with drawer fronts, mattress,
   // sheet turned down, striped blanket, pillow at the back-window end.

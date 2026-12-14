@@ -230,7 +230,7 @@ export function B23Stairwell() {
           <boxGeometry args={[0.05, 0.04, 0.16]} />
           <meshStandardMaterial color="#c9c5b8" roughness={0.4} metalness={0.6} />
         </mesh>
-        <Decal art="basementSign" p={[0.03, 1.6, -B1_DOOR.w / 2]} s={[0.8, 0.2]} rot={[0, Math.PI / 2, 0]} glow={0.25} />
+        <Decal art="basementSign" p={[0.03, 1.8, -B1_DOOR.w / 2]} s={[0.8, 0.2]} rot={[0, Math.PI / 2, 0]} glow={0.25} />
         <Decal art="tailgate" p={[0.03, 1.22, -B1_DOOR.w / 2 + 0.2]} s={[0.24, 0.24]} rot={[0, Math.PI / 2, 0.04]} glow={0.2} />
       </group>
       {open && (

@@ -267,16 +267,16 @@ function drawRow(g, l, w, py) {
   }
   const font = g.font
   g.textAlign = 'right'
-  g.fillText(m[1].trim(), w * 0.56, py)
+  g.fillText(m[1].trim(), w * 0.47, py) // (12-14 retest: the three columns sat right of centre, the left 40% of the wall was empty)
   g.textAlign = 'left'
   if (m[2]) {
     g.save()
     g.font = '400 34px Menlo, Consolas, monospace'
     g.fillStyle = '#a9a494'
-    g.fillText(m[2], w * 0.6, py - 4)
+    g.fillText(m[2], w * 0.51, py - 4)
     g.restore()
   }
-  if (m[3]) g.fillText(m[3], w * 0.8, py)
+  if (m[3]) g.fillText(m[3], w * 0.76, py)
   g.font = font
 }
 
