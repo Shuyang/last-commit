@@ -385,7 +385,7 @@ export function registerThings() {
   thing({ id: 'vent', pos: [12.3, 0.5, -49.2], range: 2.8, lookAt: [12.3, 0.5, -49], stand: [12.3, -51], prompt: '看通风窗', text: ['一个通风口。里面有风在往外吹，暖的。', '旁边一盏小绿灯，一闪一闪。'] })
   thing({ id: 'northbench', pos: [9.5, 0.6, -52], range: 2.2, prompt: '坐下', text: ['一张长椅，正对着 B23 的北墙。'] })
   thing({
-    id: 'b23stairs', pos: [B23_STAIRS.x + 0.35, -0.4, B23_STAIRS.z], range: 2.4, door: true, face: false, prompt: (st) => (st.flags.basementOpen ? '开门' : '看门'),
+    id: 'b23stairs', pos: [B23_STAIRS.x + 0.35, -0.4, B23_STAIRS.z], range: 2.4, door: true, face: false, prompt: (st) => (st.flags.badged ? '进去' : st.flags.basementOpen ? '开门' : '看门'), // user 12-14: unlocked = go in
     // 3-5 (Shuyang 12-07): the door only opens after the Prismbook is held to the reader, every time
     onUse: () => {
       const f = G().flags
@@ -429,7 +429,7 @@ export function registerThings() {
   thing({ id: 'basementexit', where: 'basement', pos: rp('basement', 6.4, 1.2, 3.8), range: 3.2, prompt: '上楼出去', onUse: () => enterRoom('outside', [B23_STAIRS.x + 1.15, B23_STAIRS.z], 180) })
   // B23's front door: locked in ch1-2; from ch3 its reader is offline and fails open (3-1, 3-lobby).
   // Inside is the ground-floor lobby; the office is up the stair (user 12-14)
-  thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: '推门',
+  thing({ id: 'b23door', pos: DOORS.b23, range: 3.2, door: true, face: false, prompt: (st) => (st.flags.b23Released ? '进去' : '推门'),
     onUse: async () => {
       const s = G()
       if (!s.flags.b23Open) return sfx('locked'), popup(['门锁着。门边的读卡器是黑的。'])

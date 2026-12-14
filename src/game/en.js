@@ -418,6 +418,7 @@ export const EN = {
   "看植物导览牌": "Read the plant plaque",
   "喷泉边的植物导览牌": "Plant plaque by the fountain",
   "进 RV": "Enter the RV",
+  "进去": "Go in",
   "出去": "Go outside",
   "一张单人床，叠着一条条纹毯子。": "A single bed with a folded striped blanket.",
   "拉开抽屉": "Open the drawer",
