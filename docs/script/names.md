@@ -39,7 +39,7 @@
 | 3 | 喷泉边紫薇树下的小铜牌（第一章起） | `Planted by Bea Lindholm, grounds crew, 1999.` / `Water it or she'll know.` | Bea Lindholm | 1999 | 1999 年建园时种下那棵紫薇的园丁；喷泉是围着树修的。紫薇是第四章的密码。结尾老季会说 |
 | 4 | B23 一楼大厅前台的桌牌（第三章起） | `FRONT DESK` / `You were greeted by: Rosa Delgado` | Rosa Delgado | 无 | 前台 |
 | 5 | 园区单车的车铃贴纸（任意一辆，第二章起） | `this one is Hana Kobayashi's.` / `yes, I can tell them apart.` | Hana Kobayashi | 无 | 认得出自己那辆公共单车的人 |
-| 6 | 庭院步道上，从天桥掉下来的一块红色踢脚板，上面的刻痕（第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
+| 6 | 东边那座天桥的楼梯扶手上刻的字（南侧扶手，靠近楼梯脚，第二章起） | `Ravi + Noor were here 2027` | Ravi；Noor | 2027 | 两个名字，只有名 |
 | 7 | B24 废墟里露出来的奠基石（第二章起） | `B24 · 1996` / `site foreman: Stan Nowicki` | Stan Nowicki | 无 | 盖这栋楼的工头，比公司来得还早 |
 | 8 | 大屏钢架检修梯上的贴纸（第二章起） | `GEEK SQUARE AV` / `if it's too loud, tell Bao Tran. he won't fix it.` | Bao Tran | 无 | 音响师。The 502s 就是在这块屏底下演的 |
 | 9 | B23 二楼茶水间的马克杯（第三章起） | `#coffee-incident SURVIVOR` / `(it was me) —Camille Moreau` | Camille Moreau | 目录里已有 | 咖啡机是她弄坏的。结尾老季会说 |
@@ -120,7 +120,7 @@
 | Bea Lindholm | `the fountain tree` |
 | Rosa Delgado | `the front desk` |
 | Hana Kobayashi | `a bicycle bell` |
-| Ravi、Noor | `a kick plate off the sky bridge` |
+| Ravi、Noor | `a footbridge handrail` |
 | Stan Nowicki | `the cornerstone of B24` |
 | Bao Tran | `the ladder under the big screen` |
 | Camille Moreau | `a mug` |
