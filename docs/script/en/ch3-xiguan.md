@@ -133,7 +133,7 @@ Camila Silva             csilva     2016
 <dimitri> Yiming Chen. our intern
 <dimitri> started three days before the campus closed
 <yaox> three days
-<dimitri> the company had already announced it. he came anyway
+<dimitri> they'd already announced this place was closing. he came anyway
 <dimitri> said he wanted to see what going to work was like
 <dimitri> we took him out to sign Old Dan
 <dimitri> first day on the job. no paycheck yet

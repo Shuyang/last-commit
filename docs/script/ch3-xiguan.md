@@ -197,7 +197,7 @@ Camila Silva             csilva     2016
 <dimitri> Yiming Chen。实习生
 <dimitri> 关园前三天入职的
 <yaox> 三天
-<dimitri> 公司已经宣布要关了。他还是来了
+<dimitri> 我们这儿已经宣布要关了。他还是来了
 <dimitri> 他说，想看看上班是什么样子
 <dimitri> 我们带他去老丹背后签名
 <dimitri> 上班第一天，工资还没发
