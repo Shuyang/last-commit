@@ -134,7 +134,8 @@ function useKeys() {
         setTimeout(() => G().set({ toast: null }), 1500)
         return
       }
-      if (e.code === 'KeyE' && !e.repeat) {
+      // not while a story choice is up (zh blind run 12-15: E under the '回 RV' menu opened a popup on top of it)
+      if (e.code === 'KeyE' && !e.repeat && !s.pick) {
         const id = s.focus
         const th = id && things.get(id)
         if (!th) return
@@ -428,6 +429,7 @@ function Guide() {
 // An on-screen choice from the story (common.js pick): number keys or a click.
 function Pick() {
   const p = useGame((s) => s.pick)
+  const [nudge, setNudge] = useState(0)
   useEffect(() => {
     if (!p) return
     // free the mouse so the options can be clicked (Shuyang 12-07: only 1 / 2 worked); a click on one
@@ -438,6 +440,9 @@ function Pick() {
       // digits only: Enter is for chat and skipping, so it never picks (Shuyang 12-06)
       const n = e.code.startsWith('Digit') ? Number(e.code.slice(5)) - 1 : -1
       if (n >= 0 && n < p.options.length) { e.preventDefault(); p.resolve(n) }
+      // Enter never picks (Shuyang 12-06), but it shouldn't look dead either (zh blind run 12-15: 15 presses):
+      // the number keys pulse
+      else if ((e.code === 'Enter' || e.code === 'NumpadEnter') && p.options.length) setNudge((v) => v + 1)
     }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
@@ -449,7 +454,7 @@ function Pick() {
       <div className="pick-q">{L(p.question)}</div>
       {p.options.map((o, i) => (
         <button key={i} onClick={() => { p.resolve(i); lockPointer() }}>
-          <kbd>{i + 1}</kbd><span>{L(o)}</span>
+          <kbd key={nudge} className={nudge ? 'nudge' : ''}>{i + 1}</kbd><span>{L(o)}</span>
         </button>
       ))}
     </>

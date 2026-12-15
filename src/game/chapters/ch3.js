@@ -4,7 +4,7 @@ import { cp, setupChapter } from '../run.js'
 import { arrive, caption, card, clearTarget, fade, hint, irc, objective, play, popup, setTarget, sleep, things, montage, waitFor, waitUse } from '../director.js'
 import { ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
-import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN, sitOnCot, todo } from './common.js'
+import { closeLid, cutToRv, endChapter, goToBed, newDay, openLid, passClock, pick, RV_IN, sitOnCot, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 
 export default async function chapter3() {
@@ -169,7 +169,8 @@ export default async function chapter3() {
     await arrive('basement')
     inBase = true
     objective('')
-    G().set({ time: 'night', clock: '20:30' }) // night falls while Yao Xu is underground
+    G().set({ time: 'night' }) // night falls while Yao Xu is underground
+    passClock('20:30', 40000) // and the clock runs on while they look around (no jump)
     // once only (r26: Continue replayed it)
     if (!G().flags.basementSeen) await popup(['凉的空气。风扇的声音一下子变大。', '一排机柜，全黑。最里面靠墙是一张折叠床，床上叠着一条毯子。', '床边一张小桌子，桌上一点绿光，一秒亮，一秒灭。'])
     G().flag('basementSeen')

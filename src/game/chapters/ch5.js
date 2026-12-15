@@ -10,7 +10,7 @@ import { block, ircNodes, section } from '../../story/script.js'
 import { PINE_CARVED } from '../../world/vegetation.js'
 import { heightAt } from '../../world/terrain.js'
 import { SSH_NOTE, handRow, humanRow, inList, remoteShell, termChoose } from '../shell.js'
-import { closeLid, newDay, openLid, pick, termStep, toTab, todo } from './common.js'
+import { closeLid, newDay, openLid, passClock, pick, termStep, toTab, todo } from './common.js'
 import { B23_STAIRS } from '../../world/StoryProps.jsx'
 import { BASEMENT_COT } from './ch4.js'
 
@@ -270,11 +270,11 @@ export default async function chapter5() {
     G().flag('vimReady')
     // noon: he changes the subject (chicken)
     if (G().lid) await closeLid()
-    // EN run 12-14: 10:36 → 12:23 with no transition; a short fade covers the late morning
-    await fade(1, 600)
-    G().set({ clock: '12:20', time: 'day' })
-    await sleep(400)
-    await fade(0, 800)
+    // EN run 12-14: 10:36 → 12:23 with no transition; zh run 12-15: the short fade still read as a jump.
+    // The late morning goes by on the clock instead, the light easing to midday
+    G().set({ time: 'day', timeEase: 0.3 })
+    await passClock('12:20', 5000)
+    G().set({ timeEase: null })
     await openLid()
     G().set({ tab: 'irc' })
     await play([a[2]])

@@ -124,3 +124,21 @@ export function lieDown() {
   const r = ROOMS.rv
   G().set({ sitting: true, lying: true, face: { at: [r.x + 0.5, 2.25, r.z - 0.6], stand: [r.x - 0.65, r.z - 2.9], glide: true, dur: 1.6, n: Math.random() } })
 }
+
+// Let the HUD clock run forward to `to` ('HH:MM') over `ms`, a minute at a time, instead of jumping
+// (zh blind run 12-15: 19:07 → 20:31 and 10:16 → 12:20 with no cue). Stops if something else sets the clock.
+export async function passClock(to, ms = 6000) {
+  const mins = (c) => { const [h, m] = String(c).split(':').map(Number); return h * 60 + m }
+  const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
+  let m = mins(G().clock)
+  const end = mins(to)
+  if (!(end > m)) return G().set({ clock: to })
+  const step = Math.max(16, ms / (end - m))
+  while (m < end) {
+    const cur = mins(G().clock)
+    if (Math.abs(cur - m) > 2) return // the story moved the clock itself (the 12 s minute tick is fine)
+    m = Math.max(m, cur) + 1
+    G().set({ clock: fmt(m) })
+    await sleep(G().fastForward ? 1 : step)
+  }
+}
