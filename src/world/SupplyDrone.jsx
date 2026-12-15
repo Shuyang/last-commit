@@ -183,7 +183,7 @@ function LunchShot() {
 // Ch2 2-5a, 6/27 beat ("same sky"): a big bank of sunset clouds, poster style: flat stacked
 // shapes, lit gold-orange underneath, cool mauve on top, no fog. Only while store.cloudShot is set.
 const CLOUD_COLS = ['#f6d4a2', '#f0a868', '#e07a4c', '#b97a8a', '#8a6f93']
-function CloudBank({ at = [122, 92, -132], face = [16, 1.2, -23.5] }) {
+function CloudBank({ at = [150, 170, -100], face = [17.2, 0.7, -27] }) {
   const ref = useRef()
   useEffect(() => { ref.current?.lookAt(...face) }, [])
   const g = useMemo(() => {
@@ -198,7 +198,7 @@ function CloudBank({ at = [122, 92, -132], face = [16, 1.2, -23.5] }) {
     return puffs
   }, [])
   return (
-    <group ref={ref} position={at} scale={1.7}>
+    <group ref={ref} position={at} scale={2.4}>
       {/* (12-14 retest: the bank was a thin strip behind the trees; it now fills the sky over Old Dan) */}
       {g.map((p, i) => (
         <group key={i} position={[p.x, p.y, -p.row * 4]}>

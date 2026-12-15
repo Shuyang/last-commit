@@ -225,7 +225,7 @@ export default async function chapter2() {
     // 6/21: from beside the tree, out over the box on the north rim to the open sky above B23
     const LUNCH_SHOT = { pos: [-0.7, 1.5, -1.2], look: [0.9, 2.0, -10], drift: [0.05, 0, 0] } // (visuals 12-14: the old spot had a fountain boulder against the lens)
     // 6/27: at the dinosaur's feet, looking up past it into the sunset cloud bank (SupplyDrone.jsx CloudBank)
-    const SKY_SHOT = { pos: [DINO.x - 3, 1.2, DINO.z + 4.2], look: [DINO.x + 1.5, 6, DINO.z - 0.5], drift: [0.08, 0.02, 0] } // (visuals 12-14: out from under the footbridge stair, so the cloud bank shows)
+    const SKY_SHOT = { pos: [DINO.x - 4.8, 0.7, DINO.z + 2.5], look: [DINO.x + 1, 7, DINO.z - 1.5], drift: [0.06, 0.02, 0] } // (visuals 12-15: at Old Dan's feet, clear of the footbridge and both eaves; CloudBank in SupplyDrone.jsx is aimed at this camera)
     await montage([
       // the nest in the open box, close enough to read in a few seconds; the light goes green as Yao closes it
       { nodes: [n[0]], date: '2046-06-17', clock: '10:40', shot: NEST_SHOT, patch: { time: 'day', nestShot: true }, later: [[9500, () => ({ nestShot: false, aps: { ...G().aps, north: 'on' } })]] },
