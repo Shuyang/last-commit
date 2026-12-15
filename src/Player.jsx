@@ -112,9 +112,12 @@ export function Player() {
       // B23's stair between the two floors: only its own width, whichever floor's colliders
       if (B23_FLOORS[where] && inStair(x, z)) return stairBlocked(x)
       // r.south: the room runs on that far past its south wall line (the B23 office's hall of cleared desks)
-      if (Math.abs(x - r.x) > r.w / 2 - RADIUS || z - r.z < -(r.d / 2 - RADIUS) || z - r.z > r.d / 2 + (r.south || 0) - RADIUS) return true
+      // the RV's aisle between the bed and the galley is 0.7 m: a 0.35 m body never fit down it to the
+      // head of the bed (user 12-15). A slimmer body in the van only
+      const R = where === 'rv' ? 0.2 : RADIUS
+      if (Math.abs(x - r.x) > r.w / 2 - R || z - r.z < -(r.d / 2 - R) || z - r.z > r.d / 2 + (r.south || 0) - R) return true
       return [...(ROOM_COLLIDERS[where] || []), ...((G().roomBlockers || {})[where] || [])].some(
-        (c) => x > c.minX - RADIUS && x < c.maxX + RADIUS && z > c.minZ - RADIUS && z < c.maxZ + RADIUS,
+        (c) => x > c.minX - R && x < c.maxX + R && z > c.minZ - R && z < c.maxZ + R,
       )
     }
     const extra = G().blockers || []
