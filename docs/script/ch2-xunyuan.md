@@ -214,7 +214,7 @@ one sticker = one vote. no agents.
 <yaox> 第一名叫 D.，品种 dinosaur (infra)。这是谁
 <dimitri> ……
 <dimitri> 我
-<dimitri> 组里的 Asha 拿我的照片交上去，说是组里养的恐龙
+<dimitri> Asha 拿我的照片交上去，说是组里养的恐龙
 <yaox> D. 也是外号？
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
@@ -278,7 +278,7 @@ one sticker = one vote. no agents.
 【顺序不同时的替换块】三处顺序随意（代码只在三处都看过以后才指向恐龙）。下面三块是按顺序替换用的，接在收尾后面，不动前面的块号：
 
 - 块 7：先看过玻璃里的卡片、再看公告栏时，代替块 2 和块 4（照片在里面已经看到了，直接说出来）。
-- 块 8：先看露台桌、此前还没人提过 Asha 时，代替块 3（第一次提到她要说"我们组的"）。
+- 块 8：先看露台桌、此前还没人提过 Asha 时，代替块 3。
 - 块 9：先看卡片、此前还没人提过 Asha 时，代替块 5 的订位对话。
 
 ```
@@ -287,7 +287,7 @@ one sticker = one vote. no agents.
 <yaox> 第一名叫 D.，品种 dinosaur (infra)。这是谁
 <dimitri> ……
 <dimitri> 我
-<dimitri> 组里的 Asha 拿我的照片交上去，说是组里养的恐龙
+<dimitri> Asha 拿我的照片交上去，说是组里养的恐龙
 <yaox> D. 也是外号？
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
@@ -312,7 +312,7 @@ one sticker = one vote. no agents.
 <dimitri> ……
 <dimitri> 门没开
 <dimitri> 一架无人机落下来，放下六个盒子就走了。也是鸡肉
-<dimitri> 我那份被我们组的 Asha 吃了。她说我反正吃不下
+<dimitri> 我那份被 Asha 吃了。她说我反正吃不下
 ```
 
 ```
@@ -323,7 +323,7 @@ one sticker = one vote. no agents.
 <dimitri> 订位的时候还是 29 号
 <dimitri> 没吃成
 <yaox> 订位没人取消吗
-<dimitri> 我们组的 Asha 订的
+<dimitri> Asha 订的
 <dimitri> 她没取消
 ```
 

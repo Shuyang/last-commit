@@ -145,7 +145,7 @@ one sticker = one vote. no agents.
 <yaox> first place is D. species: dinosaur (infra). who's that
 <dimitri> ...
 <dimitri> me
-<dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
+<dimitri> Asha sent in a photo of me. said I was the team's pet dinosaur
 <yaox> is D. a nickname too?
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
@@ -202,7 +202,7 @@ one sticker = one vote. no agents.
 <yaox> first place is D. species: dinosaur (infra). who's that
 <dimitri> ...
 <dimitri> me
-<dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
+<dimitri> Asha sent in a photo of me. said I was the team's pet dinosaur
 <yaox> is D. a nickname too?
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
@@ -227,7 +227,7 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> the door didn't open
 <dimitri> a drone came down, left six boxes and flew off. chicken, of course
-<dimitri> Asha, on my team, ate mine. she said I wasn't going to get it down anyway
+<dimitri> Asha ate mine. she said I wasn't going to get it down anyway
 ```
 
 ```
@@ -238,7 +238,7 @@ one sticker = one vote. no agents.
 <dimitri> when she booked it, the last day was still the 29th
 <dimitri> never happened
 <yaox> nobody cancelled it?
-<dimitri> Asha booked it. she was on my team
+<dimitri> Asha booked it
 <dimitri> she never cancelled
 ```
 
