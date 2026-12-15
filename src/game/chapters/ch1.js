@@ -5,7 +5,9 @@ import { arrive, caption, card, introType, clearTarget, fade, hint, irc, objecti
 import { player } from '../events.js'
 import { block, blockEn, examine, hasEn, ircNodes } from '../../story/script.js'
 import { liveStatus } from '../irc.js'
-import { DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
+import { buildColliders, DEFAULT_APS, SOLAR_PATH } from '../../world/layout.js'
+import { TREES } from '../../world/vegetation.js'
+import { sightBlocked } from '../nav.js'
 import { RESERVED } from '../shell.js'
 import { gain, gotLine } from '../names.js'
 import { closeLid, lieDown, openLid, pick, sitOnRvBed } from './common.js'
@@ -133,13 +135,26 @@ async function edgeOfWifi() {
 }
 
 // 1-9a (Shuyang 12-09): on the way back to the RV the day's supply drone comes in over the van,
-// winches the box down by the door and leaves. It starts when Yao Xu is ~20 m from the RV, and the
-// view is turned onto it and held there (no walking) until the box is down and the drone lifts off.
+// winches the box down by the door and leaves. Only lock the camera once the landing is in view.
 const RV_DOOR = [-43.7, 26.0]
 // "go straight back" lands here, outside on the trail at the lot entrance, facing the RV: never
 // inside, or the drop would be missed
 const LOT_VIEW = { pos: [-38.6, 17.6], yaw: 146 }
 const STEP_BACK = [-35.4, 24.2] // out in the lot, ~6 m east of the doorstep, clear of the awning
+
+// The 20 m approach circle extends behind B25. Check both sides of the descent so the
+// whole parcel clears the corner before we stop the player and turn their head.
+const dropWalls = buildColliders(TREES).filter((c) => !c.thin)
+function hasDropView() {
+  const { x, z } = player
+  if (G().where !== 'outside' || G().teleport || Math.hypot(x - RV_DOOR[0], z - RV_DOOR[1]) > 20) return false
+  const [bx, bz] = SUPPLY_BOX
+  const distance = Math.hypot(bx - x, bz - z)
+  const offset = 0.6 / Math.max(distance, 1)
+  const dx = (bz - z) * offset
+  const dz = (x - bx) * offset
+  return !sightBlocked(x, z, bx - dx, bz - dz, dropWalls) && !sightBlocked(x, z, bx + dx, bz + dz, dropWalls)
+}
 
 async function cutToLot() {
   await fade(1, 1200)
@@ -156,7 +171,7 @@ async function supplyDrop() {
     objective('外面有动静，出去看看')
     while (G().where !== 'outside') await waitFor('tick')
   }
-  while (Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) > 20 || G().where !== 'outside' || edgeTalking) await waitFor('tick')
+  while (edgeTalking || G().popup || !hasDropView()) await waitFor('tick')
   objective('')
   if (G().lid) G().set({ lid: false })
   // right by the door (came out of the van): the awning would hide the drone overhead, so step
@@ -269,9 +284,7 @@ export default async function chapter1() {
       await sleep(1500)
       await fade(1, 1200)
       // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
-      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31) }) // a few hours of sun
-      await card('下午', null, 2000)
-      G().set({ sitting: false })
+      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), sitting: false })
       await fade(0, 1200)
     })()
     const walkWait = (async () => {
@@ -286,7 +299,6 @@ export default async function chapter1() {
       unwant('rvbed')
       await fade(1, 1200)
       G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), sitting: false })
-      await card('下午', null, 2000)
       await fade(0, 1200)
     })()
     await Promise.race([sitWait, walkWait])
@@ -396,7 +408,8 @@ export default async function chapter1() {
     objective('天快黑了，回 RV 吧')
     if (G().lid) await closeLid()
     // already at (or in) the van: nothing to go back for, the drone comes now
-    const atRv = G().where === 'rv' || G().where === 'roof' || Math.hypot(player.x - RV_DOOR[0], player.z - RV_DOOR[1]) < 20
+    while (G().teleport) await waitFor('tick')
+    const atRv = G().where === 'rv' || G().where === 'roof' || hasDropView()
     const how = atRv ? 2 : await pick('回 RV 休息', ['直接回去', '自己走回去（沿着太阳能小灯，约 1 分钟）'])
     if (how === 2) {
       await supplyDrop()

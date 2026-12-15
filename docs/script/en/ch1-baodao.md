@@ -198,7 +198,7 @@ users: ranger-bot, dimitri (away)
 > A small sign. The bottom half is buried in dead leaves.
 
 【可交互：看硬币】
-> Somebody made wishes here. The newest coin is from 2035.
+> Somebody made a wish here.
 
 ## 1-7 B21 main entrance
 
@@ -249,8 +249,8 @@ users: ranger-bot, dimitri (away)
 <dimitri> still alive, huh
 <dimitri> that tree got here before I did
 <dimitri> are the coins still in the basin
-<yaox> yeah. the newest one's from 2035
-<dimitri> that's Asha's
+<yaox> yeah. a lot of them have turned green
+<dimitri> bet a bunch of those are Asha's
 <dimitri> she threw one in before every launch
 <yaox> Asha?
 <dimitri> a coworker
