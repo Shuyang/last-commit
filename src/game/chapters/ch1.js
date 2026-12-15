@@ -277,15 +277,20 @@ export default async function chapter1() {
     else hint('充到 5% 就能开机。坐到车里的床上（按 E）可以直接等；出去走走也行，一会儿就好')
     const rvbed = things.get('rvbed')
     let waited = false
+    const afternoon = () => {
+      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), timeEase: 0.2 })
+      sleep(15000).then(() => G().time === 'day' && G().set({ timeEase: null }), () => {})
+    }
     const sitWait = (async () => {
       await waitUse('rvbed', '坐下等', { replace: true })
       if (waited) return
       sitOnRvBed()
       await sleep(1500)
-      await fade(1, 1200)
-      // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06)
-      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), sitting: false })
-      await fade(0, 1200)
+      // Dimitri sleeps in the afternoon and comes on in the evening: wait into the afternoon (12-06).
+      // No black (user 12-15: a leftover of the old "afternoon" card): the light just eases over
+      afternoon()
+      await sleep(2500)
+      G().set({ sitting: false })
     })()
     const walkWait = (async () => {
       // user 12-09: it boots at 5% (about 15 s on the panel), no fixed wait
@@ -297,9 +302,7 @@ export default async function chapter1() {
       // the same few hours as sitting on the bed (EN retest 12-14c: a bare 07:48 → 16:40 with 11%)
       waited = true
       unwant('rvbed')
-      await fade(1, 1200)
-      G().set({ time: 'day', clock: '16:40', battery: Math.max(G().battery, 31), sitting: false })
-      await fade(0, 1200)
+      afternoon()
     })()
     await Promise.race([sitWait, walkWait])
     waited = true
