@@ -7,6 +7,7 @@ import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
 import { player } from './events.js'
 import { remoteShell } from './shell.js'
+import { resetReplies } from './irc.js'
 import * as ch1 from './chapters/ch1.js'
 import * as ch2 from './chapters/ch2.js'
 import * as ch3 from './chapters/ch3.js'
@@ -135,6 +136,7 @@ const CHAPTERS = {
 // the battery carries over instead of jumping to the chapter's preset (EN blind run: 100→36→45→78→36)
 export const carryBattery = (n, v) => (G().phase === 'play' && G().chapter === n - 1 ? G().battery : v)
 export function setupChapter(n, patch = {}) {
+  resetReplies()
   clearAllTargets()
   G().set({
     chapter: n,

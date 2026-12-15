@@ -43,6 +43,9 @@ function subst(text) {
 }
 
 const PLAYER = 'yaox'
+let replyQueue = Promise.resolve()
+// a new chapter / quit to title: whatever waited for Enter is gone
+export const resetReplies = () => { replyQueue = Promise.resolve() }
 
 export function say(nick, text, extra = {}) {
   G().addMessage({ nick: nick === PLAYER ? G().nick : nick, text: subst(text), kind: 'msg', mine: nick === PLAYER, ...extra })
@@ -148,11 +151,21 @@ async function playLine(l, opts) {
       say(PLAYER, l.text, { stamp })
       return
     }
-    G().set({ suggest: subst(l.text) })
-    await waitFor('sent')
-    G().set({ suggest: null })
-    say(PLAYER, l.text, { stamp })
-    await sleep(250)
+    // one line in the input at a time (zh blind run 12-15: the ch5 machine talk's line still waited when
+    // vim started 5-14n; the count answer replaced it and the one Enter sent both): queue behind it
+    const prev = replyQueue
+    let done
+    replyQueue = new Promise((r) => (done = r))
+    await prev
+    try {
+      G().set({ suggest: subst(l.text) })
+      await waitFor('sent')
+      G().set({ suggest: null })
+      say(PLAYER, l.text, { stamp })
+      await sleep(250)
+    } finally {
+      done()
+    }
     return
   }
   await pause(delayFor(l.text), opts)

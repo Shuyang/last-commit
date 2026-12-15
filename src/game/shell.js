@@ -505,7 +505,7 @@ async function catHce() {
   G().flag('hceRead')
   if (!G().flags.readLog) {
     G().note('还有一个日志。')
-    if (!G().term.hint) G().termSet({ hint: 'cat campus-watch.log' })
+    if (!G().term.hint || ['cat hce.log', 'cd ~/ircd'].includes(G().term.hint)) G().termSet({ hint: 'cat campus-watch.log' })
   }
   emit('term', 'cat hce.log')
 }

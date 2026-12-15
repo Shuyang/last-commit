@@ -188,7 +188,19 @@ export default async function chapter4() {
     await openLid(null, 'open') // the terminal, not a "new message" (EN re-check 12-15: it promised a message)
     G().set({ tab: 'term' })
     // reading it from anywhere counts, also if it was read before (playtest)
+    // zh blind run 12-15: the ssh session sits in ~/credits, so "cd ircd" failed: offer the next step as a ghost
+    let ghosting = true
+    ;(async () => {
+      while (ghosting && !G().flags.hceRead && !G().flags.readLog) {
+        const t = G().term || {}
+        const want = !t.prompt?.startsWith('dimitri@') ? null : t.cwd === '~/ircd' ? 'cat hce.log' : 'cd ~/ircd'
+        if (want && (!t.hint || t.hint === 'cd ~/ircd' || t.hint === 'cat hce.log') && t.hint !== want) G().termSet({ hint: want })
+        await sleep(500)
+      }
+      if (['cd ~/ircd', 'cat hce.log'].includes(G().term?.hint)) G().termSet({ hint: null })
+    })()
     if (!G().flags.readLog) await Promise.race([term('cat hce.log'), waitFor('tick', () => G().flags.hceRead || G().flags.readLog)])
+    ghosting = false
     // then the ranger channel's log, which the player opens (script eb368c2: not automatic)
     if (!G().flags.readLog) {
       objective('还有一个日志：cat campus-watch.log')
