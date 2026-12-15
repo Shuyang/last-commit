@@ -171,6 +171,7 @@ export function setupChapter(n, patch = {}) {
     cloudShot: null, // ch2 2-5a 6/27 beat: sunset cloud bank (SupplyDrone.jsx CloudBank)
     nestShot: null, // ch2 2-5a 6/17 beat: nest in the open north AP box (StoryProps ApNest)
     noLid: null,
+    hush: false, // ch1 1-10's last quiet seconds
     lidLocked: false,
     ircGhost: null,
     signalCap: null,

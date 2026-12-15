@@ -165,16 +165,17 @@ export default async function chapter4() {
 
   }
   if (cp(3)) {
-    // 4-8 silence, one continuous stretch (~30 s): the bot's seven evenings typed under four shots,
+    // 4-8 silence, one continuous stretch (~30 s): the bot's seven evenings and Yao's four lines (script
+    // eb368c2: 11 lines) typed under four shots,
     // no day cards, no Enter
     const L = ircNodes('4-8')[0]?.lines || []
     const at = (i, j) => ({ type: 'irc', lines: L.slice(i, j) })
     await montage([
-      { nodes: [at(0, 2)], date: '2046-07-26', clock: '10:20', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 2, aps: { ...G().aps, b22: 'on' } } },
-      { nodes: [at(2, 4)], date: '2046-07-28', clock: '11:10', shot: { pos: [-41, 1.3, 28.5], look: [-44, 0.9, 26], drift: [0, 0, 0.05] }, patch: { time: 'day', smoke: 0.5, aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' } } },
-      { nodes: [at(4, 6)], date: '2046-07-30', clock: '15:30', shot: { pos: [DINO.x - 8, 1.3, DINO.z + 7], look: [DINO.x - 3, 5, DINO.z], drift: [0.08, 0, 0] }, patch: { time: 'day', smoke: 0 } },
+      { nodes: [at(0, 4)], date: '2046-07-26', clock: '10:20', shot: { pos: [19.5, 3.4, -1.4], look: [17, 3.2, -3.6], drift: [0.03, 0, 0.03] }, patch: { time: 'day', smoke: 2, aps: { ...G().aps, b22: 'on' } } },
+      { nodes: [at(4, 8)], date: '2046-07-28', clock: '11:10', shot: { pos: [-41, 1.3, 28.5], look: [-44, 0.9, 26], drift: [0, 0, 0.05] }, patch: { time: 'day', smoke: 0.5, aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' } } },
+      { nodes: [at(8, 10)], date: '2046-07-30', clock: '15:30', shot: { pos: [DINO.x - 8, 1.3, DINO.z + 7], look: [DINO.x - 3, 5, DINO.z], drift: [0.08, 0, 0] }, patch: { time: 'day', smoke: 0 } },
       // 8/1 dusk: Yao Xu walks back to B23 (not playable)
-      { nodes: [at(6, 7)], date: '2046-08-01', clock: '19:30', shot: { pos: [0, 1.6, -12], look: [0, 1.8, -36], drift: [0, 0, -0.18] }, patch: { time: 'dusk', smoke: 0 } },
+      { nodes: [at(10, 11)], date: '2046-08-01', clock: '19:30', shot: { pos: [0, 1.6, -12], look: [0, 1.8, -36], drift: [0, 0, -0.18] }, patch: { time: 'dusk', smoke: 0 } },
     ], { pace: 1300 })
 
   }
@@ -186,7 +187,13 @@ export default async function chapter4() {
     await openLid(null, 'open') // the terminal, not a "new message" (EN re-check 12-15: it promised a message)
     G().set({ tab: 'term' })
     // reading it from anywhere counts, also if it was read before (playtest)
-    if (!G().flags.readLog) await Promise.race([term('cat hce.log'), waitFor('tick', () => G().flags.readLog)])
+    if (!G().flags.readLog) await Promise.race([term('cat hce.log'), waitFor('tick', () => G().flags.hceRead || G().flags.readLog)])
+    // then the ranger channel's log, which the player opens (script eb368c2: not automatic)
+    if (!G().flags.readLog) {
+      objective('还有一个日志：cat campus-watch.log')
+      await waitFor('tick', () => G().flags.readLog)
+      objective('')
+    }
     await sleep(6000)
 
   }

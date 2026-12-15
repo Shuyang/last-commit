@@ -146,7 +146,7 @@ function critters() {
   if (!ctx || muted || s.phase !== 'play' || s.ending || s.rolling) return
   const out = s.where === 'outside' || s.where === 'roof'
   const vol = (out ? 1 : s.where === 'rv' ? 0.25 : 0) * (globalThis.__lcMusicOn ? 0.25 : 1)
-  if (!vol || s.smoke >= 3 || s.fade > 0.99 && !s.insectsInDark) return
+  if (!vol || s.hush || s.smoke >= 3 || s.fade > 0.99 && !s.insectsInDark) return // hush: ch1's last seconds
   // insects fade in from dusk: a few chirps at dusk, a full chorus at night (user 12-06: 晚上加上虫鸣)
   const bugs = { dusk: 0.3, sunset: 0.4, blue: 0.6, night: 0.75 }[s.time]
   if (bugs && Math.random() < bugs) cricket(vol * (s.time === 'dusk' ? 0.6 : 1))
@@ -347,9 +347,55 @@ export function sfx(name, kind) {
       blip({ freq: 1250 + (i % 2) * 180, dur: 0.25, vol: 0.08, at: i * 0.2 })
       burst({ freq: 700, q: 5, dur: 0.08, vol: 0.25, at: i * 0.2 })
     }
+  } else if (name === 'foxcry') {
+    foxCry()
   } else if (name === 'pickup') {
     burst({ freq: 1200, q: 1, dur: 0.12, attack: 0.03, vol: 0.06 })
   }
+}
+
+// ch1 1-10 (script eb368c2): one far-off fox scream in the dark, sharp and almost human. A red fox's
+// scream is a hoarse, rising-then-falling shriek about a second long: two rough saw partials gliding
+// ~900 → 1500 → 800 Hz, a wobble, breath noise, all low-passed and quiet (far away), with a faint
+// echo off the buildings.
+function foxCry() {
+  const make = (at, vol, pan) => {
+    const t = ctx.currentTime + at
+    const dur = 1.15
+    const lp = ctx.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = 2600
+    const g = ctx.createGain()
+    g.gain.setValueAtTime(0, t)
+    g.gain.linearRampToValueAtTime(vol, t + 0.12)
+    g.gain.setValueAtTime(vol * 0.9, t + 0.55)
+    g.gain.linearRampToValueAtTime(vol * 0.5, t + 0.85)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+    const p = ctx.createStereoPanner()
+    p.pan.value = pan
+    lp.connect(g).connect(p).connect(master)
+    for (const [mul, v] of [[1, 1], [2.02, 0.35]]) {
+      const o = ctx.createOscillator()
+      o.type = 'sawtooth'
+      o.frequency.setValueAtTime(900 * mul, t)
+      o.frequency.exponentialRampToValueAtTime(1500 * mul, t + 0.32)
+      o.frequency.exponentialRampToValueAtTime(1250 * mul, t + 0.7)
+      o.frequency.exponentialRampToValueAtTime(780 * mul, t + dur)
+      const l = ctx.createOscillator() // the hoarse wobble
+      l.frequency.value = 23
+      const lg = ctx.createGain()
+      lg.gain.value = 38 * mul
+      l.connect(lg).connect(o.frequency)
+      const og = ctx.createGain()
+      og.gain.value = v
+      o.connect(og).connect(lp)
+      o.start(t); l.start(t)
+      o.stop(t + dur + 0.05); l.stop(t + dur + 0.05)
+    }
+    burst({ freq: 1400, q: 1.2, dur: 0.9, attack: 0.1, vol: vol * 0.5, at, pan })
+  }
+  make(0, 0.05, -0.35)
+  make(0.28, 0.012, 0.25) // the echo
 }
 
 // The ch1 supply drone (SupplyDrone.jsx): a soft, steady rotor hum the scene steers by distance and side.

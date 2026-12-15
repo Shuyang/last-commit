@@ -299,6 +299,18 @@ export default async function chapter5() {
   }
   if (cp(4)) {
     G().flag('vimReady')
+    // script eb368c2: the last block of 5-14b plays first, back at the machine in the afternoon, before
+    // vim humans.txt: how the machine kept its power ("现在在你手里了")
+    if (!G().flags.machineTalk && !G().repo?.edited && !G().term?.raw) {
+      const m = ircNodes('5-14b').filter((n) => n.type === 'irc').at(-1)
+      if (m && /历史设备|historic/i.test(m.lines.map((l) => l.text).join(' '))) {
+        await openLid(null, 'open')
+        G().set({ tab: 'irc' })
+        await play([m])
+        G().flag('machineTalk')
+        await sleep(1500)
+      }
+    }
     // 5-14b names and scroll.js, in the basement
     G().set({ lidCue: null })
     hint('终端：vim humans.txt，然后 vim scroll.js')

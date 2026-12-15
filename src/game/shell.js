@@ -487,6 +487,29 @@ async function catHumans() {
   emit('term', 'cat humans.txt')
 }
 
+// script 4-9 (eb368c2): after `* asha has quit (好吧。明天见)` the log holds two or three seconds with the
+// cursor blinking, then the 00:00 and 07:31 lines come one at a time. campus-watch.log is NOT opened
+// for the player any more: a notebook line and a grey `cat campus-watch.log` (Tab / Enter takes it).
+async function catHce() {
+  const lines = hceLog().split('\n')
+  const k = lines.findIndex((l) => /\* asha has quit/.test(l))
+  out(lines.slice(0, k + 1).join('\n'))
+  G().termSet({ busy: true })
+  const wait = async (ms) => { for (let t = 0; t < ms && !G().term.stop; t += 100) await sleep(G().fastForward ? 10 : 100) }
+  await wait(2800)
+  for (const l of lines.slice(k + 1)) {
+    out(l)
+    await wait(/^\[/.test(l) ? 900 : 200)
+  }
+  G().termSet({ busy: false, stop: false })
+  G().flag('hceRead')
+  if (!G().flags.readLog) {
+    G().note('还有一个日志。')
+    if (!G().term.hint) G().termSet({ hint: 'cat campus-watch.log' })
+  }
+  emit('term', 'cat hce.log')
+}
+
 export async function remoteShell(line) {
   const s = G()
   const cwd = s.term.cwd
@@ -533,13 +556,13 @@ export async function remoteShell(line) {
       if (!args[0]) return
       const p = resolve(cwd, args[0])
       if (p === '~/credits/humans.txt') return catHumans()
+      if (p === '~/ircd/hce.log') return catHce()
       const f = FILES[p]
       if (!f) return out(`cat: ${args[0]}: ${DIRS[p] ? 'Is a directory' : 'No such file or directory'}`)
       out(f())
-      // the team's log runs straight on into the ranger channel's (md 4-9: 接着自动打开)
-      if (p === '~/ircd/hce.log') {
-        out(['', "dimitri@gw-credits-01:~/ircd$ cat campus-watch.log", campusLog()].join('\n'))
+      if (p === '~/ircd/campus-watch.log') {
         G().flag('readLog')
+        if (G().term.hint === 'cat campus-watch.log') G().termSet({ hint: null })
       }
       emit('term', `cat ${p.split('/').pop()}`)
       return

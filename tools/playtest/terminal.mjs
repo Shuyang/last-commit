@@ -35,7 +35,7 @@ async function check(name, cmds, expect, { state, wait } = {}) {
   const from = await lines()
   for (const c of [].concat(cmds)) await type(c, wait)
   const out = await page.evaluate((from) => window.__lc.G().term.lines.slice(from).join('\n'), from)
-  const st = await page.evaluate(() => { const s = window.__lc.G(); return { prompt: s.term.prompt, raw: !!s.term.raw, secret: !!s.term.secret, busy: !!s.term.busy, repo: s.repo || {}, flags: s.flags } })
+  const st = await page.evaluate(() => { const s = window.__lc.G(); return { prompt: s.term.prompt, raw: !!s.term.raw, secret: !!s.term.secret, busy: !!s.term.busy, hint: s.term.hint, repo: s.repo || {}, flags: s.flags } })
   let ok = !expect || expect.test(out)
   if (ok && state) ok = state(st)
   if (ok) pass++
@@ -145,7 +145,9 @@ await check('git add -A then commit -am', ['git add -A', "git commit -am 'single
 
 // 4-9 (script 9d36dd1): one log per channel; the team's #hce log runs on into #campus-watch
 await check('ls ~/ircd', ['cd ~/ircd', 'ls'], /ircd\.conf\s+hce\.log\s+campus-watch\.log/, { state: remote })
-await check('cat hce.log then campus-watch.log', 'cat hce.log', /joined #hce[\s\S]*2035-08-29 07:31[\s\S]*cat campus-watch\.log[\s\S]*2043-03-18/, { state: (s) => remote(s) && !!s.flags.readLog, wait: 1500 })
+// script eb368c2: a hold after Asha's quit, then the last lines one by one; campus-watch.log is the player's own cat
+await check('cat hce.log holds, then offers campus-watch.log', 'cat hce.log', /joined #hce[\s\S]*asha has quit[\s\S]*2035-08-29 07:31/, { state: (s) => remote(s) && !s.busy && s.hint === 'cat campus-watch.log' && !s.flags.readLog, wait: 16000 })
+await check('cat campus-watch.log', 'cat campus-watch.log', /2043-03-18/, { state: (s) => remote(s) && !!s.flags.readLog && !s.hint, wait: 1500 })
 await check('ircd.conf lists both channels', 'cat ircd.conf', /#hce[\s\S]*#campus-watch/, { state: remote })
 
 console.log(`\n${pass} passed, ${fail} failed${errors.length ? `, ${errors.length} page errors:\n  ` + errors.join('\n  ') : ''}`)

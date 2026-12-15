@@ -454,11 +454,18 @@ export default async function chapter1() {
     await irc('1-10')
     G().set({ inputLocked: G().battery < 20 ? 'battery low · input disabled' : 'night mode · input disabled', toast: null })
     await closeLid()
+    // script 1-10 (eb368c2): crickets in the dark, then they stop; two or three seconds of quiet; one
+    // far-off fox scream, sharp, almost human; then full black
     G().set({ inputLocked: null, insectsInDark: true })
-    await fade(1, 2500)
+    await fade(0.88, 2500)
     await sleep(3000)
-    G().set({ insectsInDark: false })
-    await sleep(1500)
+    G().set({ hush: true })
+    await sleep(2600)
+    sfx('foxcry')
+    await sleep(1900)
+    await fade(1, 1400)
+    await sleep(1200)
+    G().set({ insectsInDark: false, hush: false })
     await card('第一章 完', null, 3200)
     G().set({ sitting: false, lying: false })
   }

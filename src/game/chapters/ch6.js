@@ -184,6 +184,9 @@ async function montageNames(lines) {
       talk = talk.then(async () => {
         if (!last && (lastUp || mid() - t > 4)) return
         await typed(aside[1], ff)
+        // script eb368c2: Kenji and Asha are next to each other; two or three seconds of nothing after
+        // his line before "……Asha"
+        if (/^Kenji\b/.test(lines[t] || '')) await sleep(2600 / ff)
       })
     }
     const next = targets[k + 1]

@@ -518,6 +518,8 @@ export const EN = {
   "一副鼓槌，头上的漆都磨掉了。": "A pair of drumsticks, the paint worn off the tips.",
   "看书": "Look at the book",
   "看那本书": "Look at the paperback",
+  "还有一个日志。": "There's one more log.",
+  "还有一个日志：cat campus-watch.log": "There's one more log: cat campus-watch.log",
   "把 Prismbook 贴上去。读卡器没反应。": "You hold the Prismbook to the reader. Nothing.",
   "Prismbook 没电了。": "The Prismbook is dead.",
   "看蛋糕盒": "Look at the cake box",
