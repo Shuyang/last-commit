@@ -602,13 +602,13 @@ primary: oncall-agent · humans paged only if it gives up
 【场景】B23 东侧楼梯口，下午约 16:20，**还是白天，天色不变**（不要因为这段对话把天调成黄昏）。楼梯口在地面上，信号两格（B23 门口那根 AP 在跳跃期间修好了，照得到这里；往下走半层到门口就没有信号了，所以要站在楼梯口上面问）。开盖：
 
 ```
-<ranger-bot> 恭喜！遗址 #A-0291 网络覆盖率已恢复至 94%。
-<dimitri> 94。不错
 <yaox> 楼梯间贴着你们组的值班表。最后一周是你和 Asha
-<dimitri> 本来不是她
+<dimitri> 那周本来只排了我一个
 <dimitri> 那格原来印的是 solo。她拿笔划了，把自己写上去。说最后一班不能让我一个人值
 <dimitri> ……
 <dimitri> 后来都是我一个人值
+<ranger-bot> 恭喜！遗址 #A-0291 网络覆盖率已恢复至 94%。
+<dimitri> 94。不错
 <yaox> 剩下 6% 是哪
 <dimitri> 有些地方本来就没有信号
 <yaox> 比如地下室

@@ -457,13 +457,13 @@ primary: oncall-agent · humans paged only if it gives up
 ## 2-8 Day 3, afternoon: asking Dimitri on the spot
 
 ```
-<ranger-bot> Congratulations! Network coverage at site #A-0291 is back up to 94%.
-<dimitri> 94. not bad
 <yaox> your team's on-call sheet is up in the stairwell. the last week is you and Asha
-<dimitri> it wasn't supposed to be her
+<dimitri> that week was just me at first
 <dimitri> that slot was printed "solo". she crossed it out and wrote herself in. said I shouldn't take the last shift alone
 <dimitri> ...
 <dimitri> I've taken every one since alone
+<ranger-bot> Congratulations! Network coverage at site #A-0291 is back up to 94%.
+<dimitri> 94. not bad
 <yaox> where's the other 6%
 <dimitri> some places never had signal
 <yaox> like the basement
