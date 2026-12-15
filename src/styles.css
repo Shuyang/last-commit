@@ -310,7 +310,7 @@ html.touch .pick.with-photo .photo-box img { max-width: 80vw; max-height: 34vh; 
 .pick kbd { font-size: 12px; opacity: 0.8; }
 
 /* after closing the Prismbook with Esc: one click takes the mouse back (no pause menu) */
-.overlay.resume-click { z-index: 15; cursor: pointer; background: transparent; }
+.overlay.resume-click { z-index: 15; cursor: none; background: transparent; }
 .resume-hint { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); padding: 6px 16px; background: rgba(20, 16, 10, 0.45); border-radius: 3px; font-size: 13px; letter-spacing: 0.08em; opacity: 0; animation: resume-in 0.3s ease 1.2s forwards; }
 @keyframes resume-in { to { opacity: 0.85; } }
 

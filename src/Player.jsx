@@ -28,6 +28,16 @@ const JUMP_V = 4.4
 const GRAVITY = 14
 const HOP_CLEAR = 0.3
 const jump = { y: 0, v: 0, held: false }
+// Mouse look without the pointer lock (user 12-15: after closing the Prismbook the mouse stopped
+// turning the view until Esc + click). The Esc that closes the lid can't take the lock back (browsers
+// never count Esc as a gesture), so until the next key or click relocks it, plain mouse moves turn the view.
+const free = { dx: 0, dy: 0 }
+if (typeof document !== 'undefined' && !IS_TOUCH)
+  document.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement) return
+    free.dx += e.movementX || 0
+    free.dy += e.movementY || 0
+  })
 
 const up = new THREE.Vector3(0, 1, 0)
 const fwd = new THREE.Vector3()
@@ -257,6 +267,18 @@ export function Player() {
         unstick(camera.position, s.where) // came down on a bench or a fence: step off it
         step(camera.position.x, camera.position.z, s.where, true)
       }
+    }
+    if (!IS_TOUCH) {
+      const lookFree = s.phase === 'play' && !s.locked && !s.paused && !s.lid && !s.popup && !s.frozen && !s.sitting &&
+        !s.shot && !s.card && !s.pick && !s.cinema && !s.montage && !document.pointerLockElement
+      if (lookFree && (free.dx || free.dy)) {
+        euler.setFromQuaternion(camera.quaternion)
+        euler.y -= free.dx * 0.002 // PointerLockControls' rate
+        euler.x = Math.max(-1.22, Math.min(1.22, euler.x - free.dy * 0.002))
+        euler.z = 0
+        camera.quaternion.setFromEuler(euler)
+      }
+      free.dx = free.dy = 0
     }
     // touch: drag to look, the stick to walk (pushed to the rim = run)
     let run = runKey
