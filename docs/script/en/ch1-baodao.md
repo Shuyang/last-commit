@@ -263,9 +263,9 @@ users: ranger-bot, dimitri (away)
 ```
 <dimitri> how far'd you get today
 <yaox> the square. B21's front door
-<dimitri> don't go in the B21 lobby. those display racks fall over
-<yaox> they already fell over
-<dimitri> then don't go in and stand them back up
+<dimitri> B21's door still locked?
+<yaox> locked. a row of display racks fell over in there
+<dimitri> then let them lie
 <dimitri> signal drops out further north. the APs are on the lamp posts and most of them are dead
 <dimitri> go too far and you're on your own
 ```
