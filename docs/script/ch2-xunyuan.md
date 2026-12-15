@@ -219,8 +219,8 @@ one sticker = one vote. no agents.
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
 <yaox> 你的照片没了。只剩四个图钉孔
-<dimitri> 照片是她交的，八成也是她拿走的
-<dimitri> 她拿东西从来不拿远。八成还在这附近
+<dimitri> 照片是她交的。八成还在这附近
+<dimitri> 没法问她了
 <dimitri> 你在附近找找看，说不定能找到
 <yaox> 最后一名那只乌龟也叫 Dimitri
 <dimitri> 那只是真的。我不会起名字
@@ -248,10 +248,9 @@ one sticker = one vote. no agents.
 <yaox> 找到了。你的照片在里面，立在一张订了位的桌子上
 <yaox> 背面写着 D sits here. no excuses.
 <dimitri> 组里聚餐，我十次有九次说下次
-<dimitri> 她说那就把我钉在椅子上
-<dimitri> 我以为她在开玩笑
 <dimitri> ……
 <dimitri> 她真钉了
+<dimitri> 没有下次了
 ```
 
 （然后是订位。）
@@ -296,10 +295,9 @@ one sticker = one vote. no agents.
 <yaox> 背面写着 D sits here. no excuses.
 <yaox> 原来是你
 <dimitri> 组里聚餐，我十次有九次说下次
-<dimitri> 她说那就把我钉在椅子上
-<dimitri> 我以为她在开玩笑
 <dimitri> ……
 <dimitri> 她真钉了
+<dimitri> 没有下次了
 <yaox> 最后一名那只乌龟也叫 Dimitri
 <dimitri> 那只是真的。我不会起名字
 <dimitri> 它会比我活得久
@@ -603,8 +601,7 @@ primary: oncall-agent · humans paged only if it gives up
 
 ```
 <yaox> 楼梯间贴着你们组的值班表。最后一周是你和 Asha
-<dimitri> 那周本来只排了我一个
-<dimitri> 那格原来印的是 solo。她拿笔划了，把自己写上去。说最后一班不能让我一个人值
+<dimitri> 那周本来只排了我一个。她自己写上去的
 <dimitri> ……
 <dimitri> 后来都是我一个人值
 <ranger-bot> 恭喜！遗址 #A-0291 网络覆盖率已恢复至 94%。

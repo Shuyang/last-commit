@@ -150,8 +150,8 @@ one sticker = one vote. no agents.
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
 <yaox> your photo's gone. just four pinholes
-<dimitri> she put it up, so she probably took it down too
-<dimitri> she never took anything far. it's probably still around here
+<dimitri> she put it up. it's probably still around here
+<dimitri> can't ask her now
 <dimitri> have a look around. you might find it
 <yaox> the turtle in last place is also named Dimitri
 <dimitri> that one's real. I'm bad at names
@@ -173,10 +173,9 @@ one sticker = one vote. no agents.
 <yaox> found it. your photo's inside, standing on a table that's reserved
 <yaox> the back says D sits here. no excuses.
 <dimitri> team lunches, nine times out of ten I said next time
-<dimitri> she said fine, she'd pin me to the chair
-<dimitri> I thought she was joking
 <dimitri> ...
-<dimitri> she really did it
+<dimitri> she really pinned me there
+<dimitri> there's no next time now
 ```
 
 ```
@@ -211,10 +210,9 @@ one sticker = one vote. no agents.
 <yaox> the back says D sits here. no excuses.
 <yaox> so that was you
 <dimitri> team lunches, nine times out of ten I said next time
-<dimitri> she said fine, she'd pin me to the chair
-<dimitri> I thought she was joking
 <dimitri> ...
-<dimitri> she really did it
+<dimitri> she really pinned me there
+<dimitri> there's no next time now
 <yaox> the turtle in last place is also named Dimitri
 <dimitri> that one's real. I'm bad at names
 <dimitri> it'll outlive me
@@ -458,8 +456,7 @@ primary: oncall-agent · humans paged only if it gives up
 
 ```
 <yaox> your team's on-call sheet is up in the stairwell. the last week is you and Asha
-<dimitri> that week was just me at first
-<dimitri> that slot was printed "solo". she crossed it out and wrote herself in. said I shouldn't take the last shift alone
+<dimitri> that week was just me at first. she wrote herself in
 <dimitri> ...
 <dimitri> I've taken every one since alone
 <ranger-bot> Congratulations! Network coverage at site #A-0291 is back up to 94%.

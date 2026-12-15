@@ -250,10 +250,10 @@ users: ranger-bot, dimitri (away)
 <dimitri> that tree got here before I did
 <dimitri> are the coins still in the basin
 <yaox> yeah. a lot of them have turned green
-<dimitri> bet a bunch of those are Asha's
-<dimitri> she threw one in before every launch
+<dimitri> ...a lot of those are Asha's
 <yaox> Asha?
-<dimitri> a coworker
+<dimitri> a coworker. the last few years she was the only one still throwing them in
+<dimitri> don't pick them up. leave them
 <dimitri> we used to sit on the edge of that fountain and eat lunch
 <yaox> who's we
 <dimitri> the people who worked here
