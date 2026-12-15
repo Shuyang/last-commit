@@ -25,7 +25,7 @@
 <dimitri> it's eleven years old. things break
 <yaox> did the basement door open too?
 <dimitri> that one isn't on its system
-<dimitri> stairs are on your right as you walk in. there's a filing cabinet lying across them. just shove it. it's empty
+<dimitri> stairs are on your right as you walk in
 <dimitri> the desks under the whiteboard were my old team
 <dimitri> you like old stuff. there's plenty of old stuff up there
 ```
