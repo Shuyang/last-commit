@@ -24,7 +24,7 @@ export default async function chapter3() {
     G().set({ clock: '08:10', time: 'morning' })
     await openLid('早上了')
     await irc('3-1')
-    objective('去 B23 二楼，滑梯旁边那一组桌子（B23 正门）')
+    objective('去 B23 二楼，白板底下那一组桌子（B23 正门）')
     await closeLid()
     await arrive('office')
     // the arrival is the top of the stairs: say so, and face the cabinet (playtest: dropped into the
@@ -41,7 +41,7 @@ export default async function chapter3() {
     // printer after 30 s, and the night chat then quoted things never seen)
     const DESK_IDS = ['strawhat', 'drumsticks', 'swimbook', 'badge', 'keyboard', 'desk6']
     const seen = () => DESK_IDS.filter((d) => G().flags['desk_' + d]).length
-    objective('看看滑梯旁边那一组桌子')
+    objective('看看白板底下那一组桌子')
     const dm = setTarget(ROOMS.office.x - 3.4, ROOMS.office.z + 0.1, 'use', 'office') // the team's desk block, inner side by the slide (visuals 8160363)
     await waitFor('tick', () => seen() > 0)
     clearTarget(dm)
