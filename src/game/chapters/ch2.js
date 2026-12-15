@@ -39,9 +39,10 @@ async function cafeTalk() {
   const n = ircNodes('2-2b')
   for (const k of cafeDue()) {
     const f = G().flags
-    // order (user 12-14): whichever talk comes first introduces Asha ("我们组的 Asha"); a board talk after
-    // the card was read says the photo was seen inside. Variants are appended blocks: ircNodes 5 board
-    // with the photo already seen (replaces 0 + 2), 6 table and 7 reservation before Asha was named.
+    // order (user 12-14): a board talk after the card was read says the photo was seen inside. Variants
+    // are appended blocks: ircNodes 5 board with the photo already seen (replaces 0 + 2), 6 table and 7
+    // reservation for the first talk. Since ad9e226 (user: Asha is named in ch1) 6/7 read like 1/3,
+    // with no "我们组的 Asha"; the branching is kept so the script can make them differ again.
     const named = f.talkBoard || f.talkTable || f.talkCard
     if (k === 'board') {
       if (f.cardRead && n[5]) {
