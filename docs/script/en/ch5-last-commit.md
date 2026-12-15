@@ -198,7 +198,7 @@
 
 ```
 <yaox> why did you delete yourself
-<dimitri> git show, huh
+<dimitri> you saw that commit, huh
 <dimitri> it wasn't regret, that night. the regret came later
 <dimitri> I did infra. infra doesn't go in the credits
 <dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security

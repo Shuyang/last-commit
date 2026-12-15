@@ -237,7 +237,7 @@
 
 ```
 <yaox> 你为什么删了你自己
-<dimitri> git show，是吧
+<dimitri> 那条 commit 你看到了，是吧
 <dimitri> 那天晚上不是因为后悔。后悔是后来的事
 <dimitri> 我是做 infra 的。infra 不上 credits
 <dimitri> 名单是给写代码的人、做产品的人、食堂的人、保安的
