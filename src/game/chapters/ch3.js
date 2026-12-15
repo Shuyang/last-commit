@@ -12,10 +12,8 @@ export default async function chapter3() {
     // battery: a night on the RV charger
     date: '2046-07-04', battery: 100, fade: 1, where: 'rv', teleport: { pos: RV_IN, yaw: 90 },
     aps: { plaza1: 'on', plaza2: 'on', south: 'on', lot: 'on', b22: 'on', north: 'on', b23: 'on' },
-    roomBlockers: { office: [{ minX: ROOMS.office.x + 7.2, maxX: ROOMS.office.x + 7.8, minZ: ROOMS.office.z + 3.2, maxZ: ROOMS.office.z + 5.8 }] },
   })
   G().flag('b23Open')
-  G().flag('cabinetMoved', false)
   if (cp(0)) {
     await card('第三章 · 山火', '2046 年 7 月 4 日')
     await fade(0, 1400)
@@ -27,16 +25,7 @@ export default async function chapter3() {
     objective('去 B23 二楼，白板底下那一组桌子（B23 正门）')
     await closeLid()
     await arrive('office')
-    // the arrival is the top of the stairs: say so, and face the cabinet (playtest: dropped into the
-    // office with "push the cabinet on the stairs" and nothing in view)
-    if (!G().flags.cabinetMoved) {
-      // it lies flat, below eye level: look down at it
-      G().set({ face: { at: [ROOMS.office.x + 7.0, 0.9, ROOMS.office.z + 4.5], stand: null, n: Math.random() } })
-      await sleep(500)
-      await popup(['楼梯口横着一个倒下的文件柜，把路堵住了。'])
-      hint('文件柜就在面前。按住 E 推开')
-      await waitFor('tick', () => G().flags.cabinetMoved)
-    }
+    // (no fallen filing cabinet on the stairs any more, user 12-15: the badge reader at the front door is the gate now)
     // desks first: the night chat is about what's on them (playtest: the objective jumped to the
     // printer after 30 s, and the night chat then quoted things never seen)
     const DESK_IDS = ['strawhat', 'drumsticks', 'swimbook', 'badge', 'keyboard', 'desk6']

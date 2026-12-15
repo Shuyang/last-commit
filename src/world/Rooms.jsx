@@ -14,7 +14,7 @@ import { RVWindows } from './RVWindowsFable.jsx'
 import { B23_CHAIRS, B23_DESK, B23_TABLES, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
 import { B23_F1, OFFICE_DESKS, OFFICE_EMPTY, OFFICE_HALL } from './layout.js'
 import { MartianBook, MEETING, OfficeHall } from './OfficeHallFable.jsx'
-import { BreakerBox, FileCabinet, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
+import { BreakerBox, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
 // Interiors: small rooms far outside the campus. Coordinates inside are relative to
@@ -528,16 +528,6 @@ function Desk({ p, item }) {
   )
 }
 
-function Cabinet() {
-  const moved = useGame((s) => s.flags.cabinetMoved)
-  if (!OLD) return <FileCabinet />
-  return moved ? (
-    <B p={[6.6, 0.3, 5.4]} s={[1.6, 0.6, 0.5]} c="#7d8580" rot={[0, 0.3, 0]} />
-  ) : (
-    <B p={[7.5, 0.35, 4.5]} s={[0.6, 0.7, 2.6]} c="#7d8580" rot={[0.1, 0, 0]} />
-  )
-}
-
 function OfficeBookTitles() {
   const cases = useMemo(() => OFFICE_BOOKCASES.map((b) => ({ ...b, z: ROOMS.office.d / 2 + 2.05, spines: bookcaseSpines(b.x, ROOMS.office.d / 2 + 2.05, b.seed) })), [])
   return cases.map((b, i) => <BookcaseTitles key={b.x} x={b.x} z={b.z} spines={b.spines} offset={i * 36} />)
@@ -603,9 +593,8 @@ function Office() {
       )}
       <Decal art="hvTee" p={[-2.68, 0.812, 1.98]} s={[0.3, 0.36]} rot={[-Math.PI / 2, 0, -0.2]} />
       <Decal art="hvSticker" p={[-1.7, 1.0, 1.825]} s={[0.2, 0.083]} rot={[0, 0, 0.07]} glow={0.2} />
-      {/* stairwell partition and the fallen file cabinet */}
+      {/* stairwell partition */}
       <B p={[7.5, room.h / 2, -1.5]} s={[0.2, room.h, 9]} c="#d4cfc4" />
-      <Cabinet />
       {/* whiteboard */}
       <Panel p={[-room.w / 2 + 0.12, 1.6, 0]} rot={[0, Math.PI / 2, 0]} s={[3, 1.4]} art="whiteboard" lines={['[directory] → [ credits ] → [big screen]', '                  🦖', '', '1 DAY TO SHUTDOWN', '  (12) (7) (5) (3) (2)']} opts={{ w: 640, h: 300, bg: '#f2f2ee', fg: '#2a4a8a', size: 34 }} glow={0.2} />
       {/* printer */}
