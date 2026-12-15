@@ -96,8 +96,9 @@ export function registerThings() {
   thing({
     id: 'b21door', pos: DOORS.b21, range: 3, door: true, face: false, prompt: '推门',
     onUse: () => {
+      // user 12-15 (card): a plain locked door, not one that opens a crack onto a shelf
       sfx('locked')
-      return popup(['门没锁死，一推就开一条缝，推不开更多。', '透过玻璃能看到大厅：前台，一排展示架倒在门后，把门顶住了。'])
+      return popup(['门锁着，推不动。', '透过玻璃能看到大厅：前台，一排倒下的展示架。'])
     },
   })
   // The Geek Square screen on its gantry at the plaza's north entrance (PlazaScreenFable.jsx), faces south
