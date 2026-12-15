@@ -45,6 +45,8 @@
 **（回到主线）**
 ```
 <dimitri> I read everything you wrote those days
+<dimitri> two nights you said see you tomorrow. the third night you didn't
+<dimitri> I was counting
 <dimitri> I didn't answer
 <dimitri> I'm sorry
 <yaox> it's ok
@@ -80,10 +82,8 @@
 <dimitri> august 28. we thought it was the second to last day
 <dimitri> right where you're sitting
 <dimitri> I had the cot. she had that chair
-<dimitri> the accounts were company-wide, nobody touched those. what got wiped at midnight on closing day was this site's roster. four thousand-some people
-<dimitri> current staff was easy, one command. the hard part was everyone who'd left. thirty-six years of them, all in the archive
-<dimitri> privacy rules. one archive lookup at a time, and you had to type a reason for every one
-<dimitri> I wrote a script to do it for us. in the reason field it put "credits"
+<dimitri> at midnight on closing day this site's roster got wiped. current staff was one command. everyone who'd left had to come out of the archive, one lookup at a time
+<dimitri> every lookup needed a reason. I wrote a script to fill it in for us. in the reason field it put "credits"
 <dimitri> it ran for three days. those two thousand you saw, that's where they came from
 <dimitri> at eleven the script died. our archive access was gone
 <dimitri> I figured it was a glitch. there were a lot of those, those years
@@ -234,10 +234,6 @@
 
 **（回到主线）**
 ```
-<dimitri> at handover there was a form. one line said "retain existing power"
-<dimitri> I listed it as historic equipment. so it never lost power
-<dimitri> Kenji always wanted it shut down. every quarterly postmortem he wrote the same line: this machine should not exist
-<dimitri> it never went through review. and I never gave up root
 <dimitri> three years ago the ranger program wanted someone to keep the rangers company, and a chat channel. I signed up and said use this one. the minute the network came back I connected
 <dimitri> I never forgot the password. I just couldn't make myself open that folder
 <dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
@@ -515,6 +511,17 @@ Sat–Sun 07:00   Deshawn Carter
 <dimitri> all this time I thought it was just me
 ```
 
+(Sitting down at the machine. Placed last so block numbers don't move; it plays first, before `vim humans.txt`. See the Chinese file.)
+
+```
+<yaox> the building was sealed eight years. how did this machine keep its power
+<dimitri> at handover there was a form. one line said "retain existing power"
+<dimitri> I listed it as historic equipment. so it never lost power
+<dimitri> Kenji always wanted it shut down. every quarterly postmortem he wrote the same line: this machine should not exist
+<dimitri> it never went through review. and I never gave up root
+<dimitri> it's yours now
+```
+
 ---
 
 ## 5-14n How many you copied
@@ -674,7 +681,7 @@ Gordon Hartley           gordon     1999
 | `Lan Shen` | `<dimitri> Lan. english on the screen, characters on Old Dan` / `<dimitri> goats` / `<dimitri> this year's goat on the card was named Kubernetes` |
 | `Shuyang Lin` | `<dimitri> Shuyang Lin. don't remember this one` / `<dimitri> grabbed a good username early though` |
 | `Olu Adeyemi` | `<dimitri> Olu said he'd teach me to swim. I said next year` |
-| `Kenji Watanabe` | `<dimitri> Kenji. drummer, The 502s` / `<dimitri> I still owe him an ice cream` |
+| `Kenji Watanabe` | `<dimitri> Kenji. I still owe him an ice cream` |
 | `Asha Raman` | `<dimitri> ...Asha` / `<yaox> the font's handwritten. a little crooked` / `<dimitri> she spent a whole night pikcing that font` / `<dimitri> *picking` / `<dimitri> it's on her now. no way to tell her` / `<dimitri> she probably doesn't need me to` |
 | `Yiming Chen` | `<dimitri> Yiming. I told Asha interns don't count` / `<dimitri> she committed him right in front of me` |
 | `Mehmet Yilmaz` | `<dimitri> Mehmet. drove the shuttle` / `<dimitri> he waited for me. a lot` |

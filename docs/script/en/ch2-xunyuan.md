@@ -24,6 +24,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> real skeleton. fake bones. resin casts
 <dimitri> t. rex. in the courtyard between B22 and B23
 <dimitri> you'll see
+<yaox> something was screaming last night
+<dimitri> fox. they sound like people. you get used to it
 <dimitri> oh, and if you want better wifi
 <dimitri> east from the square, the path to B22, second lamp post
 <dimitri> I watched that one go in. guy who installed it was Rustam, the campus electrician
@@ -145,7 +147,6 @@ one sticker = one vote. no agents.
 <dimitri> me
 <dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
 <yaox> is D. a nickname too?
-<dimitri> ...
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
 <yaox> your photo's gone. just four pinholes
@@ -170,7 +171,6 @@ one sticker = one vote. no agents.
 ```
 <yaox> found it. your photo's inside, standing on a table that's reserved
 <yaox> the back says D sits here. no excuses.
-<dimitri> ...
 <dimitri> team lunches, nine times out of ten I said next time
 <dimitri> she said fine, she'd pin me to the chair
 <dimitri> I thought she was joking
@@ -204,13 +204,11 @@ one sticker = one vote. no agents.
 <dimitri> me
 <dimitri> Asha on my team sent in a photo of me. said I was the team's pet dinosaur
 <yaox> is D. a nickname too?
-<dimitri> ...
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
 <yaox> your photo's gone from the board. I saw one inside, standing on that reserved table
 <yaox> the back says D sits here. no excuses.
 <yaox> so that was you
-<dimitri> ...
 <dimitri> team lunches, nine times out of ten I said next time
 <dimitri> she said fine, she'd pin me to the chair
 <dimitri> I thought she was joking

@@ -387,4 +387,6 @@ battery: 12%  ▮▯▯▯▯▯▯▯▯▯
 <dimitri> see you tomorrow
 ```
 
+(After the lid shuts and the crickets stop: two or three seconds of quiet, then one far-off cry, sharp, almost human. Once. Then black. See the Chinese file.)
+
 **End of Chapter 1**

@@ -368,15 +368,19 @@ function scroll(names) {
 
 ```
 [07-26 21:00] <ranger-bot> 今日空气质量 AQI 210。今日巡查完成。晚安。
+[07-26 21:03] <yaox> 明天见
 [07-27 21:00] <ranger-bot> 今日空气质量 AQI 150。今日巡查完成。晚安。
+[07-27 21:01] <yaox> 明天见
 [07-28 21:00] <ranger-bot> 今日空气质量 AQI 90。今日巡查完成。晚安。
+[07-28 21:10] <yaox> 烟散了。我搬回 RV 了
 [07-29 21:00] <ranger-bot> 今日空气质量 AQI 60。今日巡查完成。晚安。
+[07-29 21:02] <yaox> B22 那根 AP 自己绿了。你说过，等一等就好
 [07-30 21:00] <ranger-bot> 今日空气质量 AQI 40。今日巡查完成。晚安。
 [07-31 21:00] <ranger-bot> 今日空气质量 AQI 35。今日巡查完成。晚安。
 [08-01 21:00] <ranger-bot> 今日空气质量 AQI 30。今日巡查完成。晚安。
 ```
 
-（成员列表里 `dimitri` 一直是灰的：away。七天，七行，没有别人说话。这就是"沉默"的样子。）
+（成员列表里 `dimitri` 一直是灰的：away。许遥头两天照旧说“明天见”，没人回；第三、四天各说了一句别的；最后三天不说了，只剩 bot。两边都安静下来，这就是"沉默"的样子。第五章开头老季会说他数着。）
 
 上方三分之二是四个无对话的镜头，随 AQI 一起变清：
 
@@ -485,7 +489,7 @@ $ cat hce.log
 [2035-08-29 07:31] <offboarding-agent> 检测到 6 名前员工在 B22 门外。已派送离园餐 ×6（鸡肉）
 ```
 
-（hce.log 到这里就完了。同一个目录里的 campus-watch.log 是 2043 年才有的频道，接着自动打开（`$ cat campus-watch.log`）：）
+（节奏：`* asha has quit (好吧。明天见)` 这一行出来以后停两三秒，光标闪着，后面零点和 07:31 那几行再一行一行出。hce.log 到这里就完了。同一个目录里的 campus-watch.log 是 2043 年才有的频道，**不自动打开**：笔记本提示 `还有一个日志。`，玩家自己输入 `cat campus-watch.log`（输入框里浮出灰字，Tab 采用）。她的最后一句话和“他把这句话说了三年”分两次看到。）
 
 ```
 [2043-03-18 08:58] * irc.campus.logoog.internal: site registered as HISTORIC SITE #A-0291. heritage mode on: agent accounts disabled, period technology only

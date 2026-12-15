@@ -160,10 +160,6 @@ Camila Silva             csilva     2016
 <yaox> she left one sticky note. TODO: learn to cook
 <dimitri> she said once she learned she'd cook for the whole team
 <dimitri> she never learned
-<dimitri> how's your battery tonight
-<yaox> 60%
-<dimitri> plenty, then
-<dimitri> let me tell you about Kenji. one time he got paged in the middle of a drum solo
 ```
 
 ## 3-2 Day 1, night: the printer
@@ -201,6 +197,7 @@ Camila Silva             csilva     2016
 <dimitri> Julian from custodial finally walked me there. he seemed happier about it than I was. like getting lost was good news
 <dimitri> there were around two thousand people here then. the lunch line went out the cafeteria door
 <dimitri> now it's one of you and one of me
+<dimitri> see you tomorrow
 ```
 
 ```
@@ -231,6 +228,8 @@ Camila Silva             csilva     2016
 <yaox> no use
 <dimitri> ...
 <dimitri> if you'd been born thirty years earlier you'd have gotten along great with us
+<dimitri> see you tomorrow
+<yaox> see you tomorrow
 ```
 
 ```
@@ -259,6 +258,8 @@ Camila Silva             csilva     2016
 <yaox> you sure?
 <dimitri> no
 <dimitri> but I fixed things for a lot of years. most of the time, you wait a while and it's fine
+<yaox> see you tomorrow
+<dimitri> see you tomorrow
 ```
 
 ```

@@ -37,6 +37,8 @@ battery: 64%  ▮▮▮▮▮▮▯▯▯▯
 <dimitri> 真的骨架。假的骨头。树脂翻模的
 <dimitri> 霸王龙。在 B22 和 B23 中间的院子里
 <dimitri> 你去了就知道
+<yaox> 昨晚有东西在叫
+<dimitri> 狐狸。听着像人。习惯就好
 <dimitri> 对了，想多一格信号的话
 <dimitri> 广场往东，通 B22 的那条路，第二根路灯
 <dimitri> 那根是我当年亲眼看着装的。装的人叫 Rustam，园区的电工
@@ -214,7 +216,6 @@ one sticker = one vote. no agents.
 <dimitri> 我
 <dimitri> 组里的 Asha 拿我的照片交上去，说是组里养的恐龙
 <yaox> D. 也是外号？
-<dimitri> ……
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
 <yaox> 你的照片没了。只剩四个图钉孔
@@ -245,7 +246,6 @@ one sticker = one vote. no agents.
 ```
 <yaox> 找到了。你的照片在里面，立在一张订了位的桌子上
 <yaox> 背面写着 D sits here. no excuses.
-<dimitri> ……
 <dimitri> 组里聚餐，我十次有九次说下次
 <dimitri> 她说那就把我钉在椅子上
 <dimitri> 我以为她在开玩笑
@@ -289,13 +289,11 @@ one sticker = one vote. no agents.
 <dimitri> 我
 <dimitri> 组里的 Asha 拿我的照片交上去，说是组里养的恐龙
 <yaox> D. 也是外号？
-<dimitri> ……
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
 <yaox> 板上你那张没了。我在里面看到一张照片，立在那张订了位的桌子上
 <yaox> 背面写着 D sits here. no excuses.
 <yaox> 原来是你
-<dimitri> ……
 <dimitri> 组里聚餐，我十次有九次说下次
 <dimitri> 她说那就把我钉在椅子上
 <dimitri> 我以为她在开玩笑
