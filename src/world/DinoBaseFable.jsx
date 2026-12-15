@@ -91,8 +91,11 @@ function bankGeo(dug) {
     p.push(at(box(0.42, 0.006, L, '#4f4a3c'), FACE + 0.21, PAVE + 0.004, (DINO_DIG.z0 + DINO_DIG.z1) / 2))
     for (let i = 0; i < 9; i++) p.push(at(box(0.16 + rnd() * 0.14, 0.006, 0.14 + rnd() * 0.12, '#4f4a3c'), FACE + 0.42 + rnd() * 0.08, PAVE + 0.004, DINO_DIG.z0 + (i + 0.5) * (L / 9), [0, rnd() * 3, 0]))
     for (const [z, k] of [[DINO_DIG.z0 - 0.08, 1], [DINO_DIG.z1 + 0.08, 0.85]]) {
-      p.push(xform(ball(1, '#6b6450', 1), { scale: [0.36 * k, 0.17 * k, 0.26 * k], pos: [FACE + 0.3, PAVE + 0.04, z] }))
-      p.push(xform(ball(1, '#7f7a68', 1), { scale: [0.2 * k, 0.1 * k, 0.17 * k], pos: [FACE + 0.56, PAVE + 0.02, z + 0.06] }))
+      // (12-15 zh blind run: the heaps stood half inside the plinth and read as black boulders)
+      // low spreading heaps, clear of the face, in the drift's own two tones
+      p.push(xform(ball(1, '#8a8168', 1), { scale: [0.3 * k, 0.12 * k, 0.27 * k], pos: [FACE + 0.52, PAVE + 0.02, z] }))
+      p.push(xform(ball(1, '#9a917a', 1), { scale: [0.2 * k, 0.07 * k, 0.18 * k], pos: [FACE + 0.8, PAVE + 0.01, z + 0.08] }))
+      p.push(xform(ball(1, '#8a8168', 1), { scale: [0.16 * k, 0.06 * k, 0.2 * k], pos: [FACE + 0.3, PAVE + 0.01, z + (z < 0.5 ? -0.12 : 0.12)] }))
     }
     for (let i = 0; i < 7; i++) {
       const r = 0.03 + rnd() * 0.035
