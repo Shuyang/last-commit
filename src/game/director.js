@@ -403,7 +403,7 @@ export async function montage(groups, { title, sub, pace = 1500 } = {}) {
   await fade(1, 600)
   if (title) await card(title, sub || null, 2600)
   const { nick, firstNick } = G()
-  const sub2 = (t) => t.replace(/\byao\b/g, firstNick).replace(/\byaox\b/g, nick)
+  const sub2 = (t) => t.replace(/\byaox?\b/g, (w) => (w === 'yaox' ? nick : firstNick)) // one pass
   for (const g of groups) {
     if (g.patch) G().set(g.patch)
     const d = g.date ? new Date(g.date + 'T12:00:00') : null

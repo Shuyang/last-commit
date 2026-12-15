@@ -485,5 +485,6 @@ export function commitLine(done, given = null) {
       if (Date.now() - since > 5000 && !G().term.hint) G().termSet({ hint: 'today' })
     }
     off()
+    if (G().term.hint === 'today') G().termSet({ hint: null }) // EN retest 12-14d: it stayed at the shell prompt
   })()
 }

@@ -49,7 +49,8 @@ export function setLid(open) {
       setTimeout(() => G().set({ toast: null }), 2200)
       return
     }
-    s.set({ lid: true })
+    // a "new message" cue opens on the chat, whoever set it (EN retest 12-14d: it opened on the terminal)
+    s.set({ lid: true, ...(s.lidCue === 'msg' || s.pendingCue ? { tab: 'irc' } : {}) })
     document.exitPointerLock?.()
   } else {
     if (s.lidLocked) return

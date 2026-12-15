@@ -28,7 +28,11 @@ export default async function chapter4() {
     // 4-1 the login
     await popup(['Prismbook 插上墙上的插座。', 'charging ⚡']) // no number: the HUD has the live one (EN runs: 34% vs 59%, 38% vs 49%)
     objective('看看折叠床边那台台式机') // user 12-14: "那台机器" said which machine?
-    await waitUse('tower', '晃一下鼠标', { replace: true })
+    // a player who already knows the address can ssh in first (EN retest 12-14d: the night then hung on
+    // a second ssh): logging in skips the desktop and the password steps
+    const early = await Promise.race([waitUse('tower', '晃一下鼠标', { replace: true }).then(() => false), waitFor('tick', () => !!G().flags.loggedIn).then(() => true)])
+    if (early) unwant('tower')
+    if (!early) {
     // Shuyang 12-07: turn to face the monitor and see the login screen and the sticky note on it
     const b = ROOMS.basement
     G().set({ frozen: true, zoom: 40, face: { at: [b.x + 2.95, 1.08, b.z - 4.66], stand: [b.x + 3.3, b.z - 3.6], glide: true, dur: 1.4, n: Math.random() } })
@@ -45,7 +49,9 @@ export default async function chapter4() {
     await openLid(null, 'open')
     G().set({ tab: 'term' })
     G().termPrint(`Prismbook terminal · type help`)
-    const first = await Promise.race([term('badpw').then(() => 'bad'), term('login').then(() => 'ok')])
+    }
+    if (!G().notes.includes(SSH_NOTE)) G().note(SSH_NOTE)
+    const first = G().flags.loggedIn ? 'ok' : await Promise.race([term('badpw').then(() => 'bad'), term('login').then(() => 'ok')])
     if (first === 'bad') {
       // EN blind run: the night hung on an unsent IRC line while the player had already found the
       // password. Logging in at any point now skips straight on; the line plays by itself.

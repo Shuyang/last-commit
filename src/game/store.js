@@ -143,7 +143,8 @@ export const INITIAL = (globalThis.__lcInitial ||= { ...useGame.getState() })
 
 // on a charger: the RV (solar, not under heavy smoke: 3-4 the battery stays at 34%) or the wired basement
 // Under smoke the panel still trickles up to 10%, so a flat Prismbook can always be revived (no soft-lock).
-export const plugged = (s) => !!s.charging && ((s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!(s.flags.basementWired || s.flags.basementSeen)))
+// ch1: the Prismbook lies in the RV while the panel charges it, wherever the player walks (EN retest 12-14d)
+export const plugged = (s) => !!s.charging && ((!s.hasPrism && s.chapter === 1) || (s.where === 'rv' && (!(s.smoke >= 3) || s.battery < 10)) || (s.where === 'basement' && !!(s.flags.basementWired || s.flags.basementSeen)))
 // flat and away from a charger: the HUD sends the player back (objective + compass)
 export const needsCharge = (s) => !!s.flat && !plugged(s)
 // user 12-14: name the ONE right place. The RV can't really charge in heavy smoke, so then it's the

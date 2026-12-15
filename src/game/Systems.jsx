@@ -95,7 +95,7 @@ export function Systems() {
     // the RV's solar panel gets nothing through heavy smoke (store.plugged): say so once a day (EN run 12-14:
     // it just didn't charge, with no reason given)
     if (s.charging && s.where === 'rv' && s.smoke >= 3 && !plugged(s) && !s.flags['smokeNoCharge_' + s.date]) {
-      patch.toast = (s.flags.basementWired || s.flags.basementSeen) ? '烟太厚，车顶的太阳能板充不进电。去 B23 地下室充。' : '烟太厚，车顶的太阳能板充不进电。'
+      patch.toast = (s.flags.basementWired || s.flags.basementSeen) ? '烟太厚，车顶的太阳能板只能充一点点（最多 10%）。去 B23 地下室充。' : '烟太厚，车顶的太阳能板只能充一点点（最多 10%）。' // EN retest 12-14d: it said "can't" and then charged to 10%
       patch.flags = { ...s.flags, ['smokeNoCharge_' + s.date]: true }
     }
     // the clock walks on while you play (EN run 12-14: day 2 sat at 10:40 for 40 minutes): a minute per 12 s,

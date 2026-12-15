@@ -38,7 +38,8 @@ export async function online(opts = {}) {
 
 function subst(text) {
   const { nick, firstNick } = G()
-  return text.replace(/\byao\b/g, firstNick).replace(/\byaox\b/g, nick)
+  // one pass (EN retest 12-14d: a first try typed as "yaox" was then swapped again for the nick)
+  return text.replace(/\byaox?\b/g, (w) => (w === 'yaox' ? nick : firstNick))
 }
 
 const PLAYER = 'yaox'
