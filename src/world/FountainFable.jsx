@@ -26,6 +26,7 @@ const dir = (a, r, y = 0) => V(Math.sin(a) * r, y, Math.cos(a) * r)
 
 const BITE = 2.2 // where the rim is broken out (radians)
 const BITE_W = 0.75
+const LUNCH_A = Math.atan2(0.55, -2.5) // angle of SupplyDrone's RIM_BOX (the 6/21 lunch box on the rim)
 const CRACK = 5.1
 const CRACK_W = 0.1
 
@@ -104,6 +105,7 @@ function buildGreen() {
     if (Math.abs(a - BITE) < BITE_W / 2 + 0.1) continue
     const p = dir(a, 2.45 + rnd() * 0.3, 0.73)
     const s = 0.12 + rnd() * 0.16
+    if (Math.abs(a - LUNCH_A) < 0.28) continue // keep the rim clear under the ch2 lunch box (SupplyDrone RIM_BOX)
     parts.push(xform(ball(1, ['#6c7a3a', '#7d8a42', '#5c6c36'][i % 3], 1), { scale: [s * 1.6, s * 0.45, s], rot: [0, a, 0], pos: [p.x, p.y, p.z] }))
   }
   // algae mats on the water
