@@ -22,7 +22,10 @@ const SCREEN_AT = [SC.x, 7.2, SC.z]
 const VIEW_AT = [SC.x, 4.6, SC.z]
 const VIEW_ZOOM = 60
 // user 12-14: it went black right as it cleared the tree; it now keeps pulling back and up for ~8 s more
-const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0], [8.9, 0, 6.4, -4.2], [11.2, 0, 7.0, -0.6], [13.8, 0, 7.5, 3.4], [16.8, 0, 8.2, 8.0], [20.5, 0, 9.4, 14.5], [24.5, 0, 10.8, 21.5]]
+// user 12-15: it then ran into the planes and pines on the south walk; past the myrtle it now climbs
+// steeply (over 20 m by the end, short of the z 11.7 pistaches and the z 17 pines), looking back at the screen
+const MS = [SC.x, 4.6, SC.z]
+const MYRTLE_PASS = [[4.9, 0, 3.0, -10.0, ...MS], [8.9, 0, 6.4, -4.2, ...MS], [11.2, 0, 7.0, -0.6, ...MS], [13.8, 0, 7.5, 3.4, ...MS], [16.8, 0, 11, 6.5, ...MS], [20.5, 0, 16, 9.5, ...MS], [24.5, 0, 21, 12, ...MS]]
 const VIEW = [0, SC.z + 10.8] // on the SQUARE row of the paving letters, facing the screen (Shuyang 12-06; repaved 12-09)
 // years for names found in the notebook, when the script gives one
 const YEARS = { ...NAME_YEARS, ...HAND_YEARS }
