@@ -385,28 +385,41 @@ function PlantSign() {
 // B23 north side: a basement window well at the foot of the wall, dark glass, and behind it
 // a green light that never goes off (playtest: the old LED faced into the wall, nobody saw it).
 function Vent() {
-  const led = useRef()
   const halo = useRef()
   const night = useGame((st) => st.time === 'night' || st.time === 'dusk')
   useFrame(({ clock }) => {
     const on = Math.sin(clock.elapsedTime * 2.2) > 0.2
-    // a small pilot light, not a beacon (Shuyang 12-14: it drew the eye before the crack did):
-    // you find it once the crack has led you down to the well
-    if (led.current) led.current.material.emissiveIntensity = on ? 6 : 2
-    // a soft halo in front of the slats, so the blink can be found from a few metres off (Shuyang
-    // 12-14 later: the bare 2 cm dot could not be seen at all); still no light cast on the wall
-    if (halo.current) halo.current.material.opacity = (on ? 0.6 : 0.16) * (night ? 1 : 0.6)
+    // (Shuyang 12-15: the dot + halo in front of the slats read as a lamp outside the wall.) The
+    // light is now inside the room: a green wash on the inner face of the dirty glass, so the slats
+    // stand dark against it. Still nothing is cast on the wall or the well.
+    if (halo.current) halo.current.material.opacity = (on ? 0.95 : 0.3) * (night ? 1 : 0.7)
   })
   const glow = useMemo(() => {
     const c = document.createElement('canvas')
-    c.width = c.height = 64
+    c.width = 256
+    c.height = 128
     const g = c.getContext('2d')
-    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-    r.addColorStop(0, 'rgba(140,255,170,1)')
-    r.addColorStop(0.25, 'rgba(70,255,120,0.55)')
-    r.addColorStop(1, 'rgba(40,255,100,0)')
+    // the lamp sits low and deep in the room, right of centre: wide soft wash, small hot core
+    g.save()
+    g.translate(176, 70)
+    g.scale(1.9, 1)
+    const r = g.createRadialGradient(0, 0, 0, 0, 0, 62)
+    r.addColorStop(0, 'rgba(120,255,160,0.95)')
+    r.addColorStop(0.12, 'rgba(60,235,115,0.6)')
+    r.addColorStop(0.45, 'rgba(30,170,80,0.22)')
+    r.addColorStop(1, 'rgba(20,120,60,0)')
     g.fillStyle = r
-    g.fillRect(0, 0, 64, 64)
+    g.fillRect(-140, -90, 280, 180)
+    g.restore()
+    // grime on the glass breaks the wash up
+    let sd = 5
+    const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647)
+    g.globalCompositeOperation = 'destination-out'
+    for (let i = 0; i < 46; i++) {
+      g.fillStyle = `rgba(0,0,0,${0.15 + rnd() * 0.35})`
+      const w = 4 + rnd() * 26
+      g.fillRect(rnd() * 256, rnd() * 128, w, 40 + rnd() * 80)
+    }
     return new THREE.CanvasTexture(c)
   }, [])
   return (
@@ -422,14 +435,10 @@ function Vent() {
       {[0.28, 0.42, 0.56, 0.7, 0.84].map((y) => (
         <B key={y} p={[0, y, -0.07]} s={[1.32, 0.025, 0.04]} m={metal} />
       ))}
-      {/* the green light inside, seen between the slats */}
-      <mesh ref={led} position={[0.35, 0.77, -0.045]}>
-        <sphereGeometry args={[0.035, 10, 8]} />
-        <meshStandardMaterial color="#3f6" emissive="#3f6" emissiveIntensity={5} toneMapped={false} />
-      </mesh>
-      <mesh ref={halo} position={[0.35, 0.77, -0.1]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[0.34, 0.34]} />
-        <meshBasicMaterial map={glow} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} />
+      {/* the green light inside: a wash on the glass itself, behind the slats */}
+      <mesh ref={halo} position={[0, 0.55, -0.034]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[1.3, 0.72]} />
+        <meshBasicMaterial map={glow} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} fog={false} />
       </mesh>
     </group>
   )
