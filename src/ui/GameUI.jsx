@@ -65,7 +65,7 @@ export function setLid(open) {
 // B in play: open the Prismbook (setLid shows a toast when the story doesn't allow it).
 function tryOpenLid() {
   const s = G()
-  if (s.phase !== 'play' || s.lid || s.popup || s.shot || s.card || s.fade > 0.9 || s.ending || s.montage || s.cinema) return
+  if (s.phase !== 'play' || s.lid || s.popup || s.pick || s.shot || s.card || s.fade > 0.9 || s.ending || s.montage || s.cinema) return
   if (!s.hasPrism) return
   setLid(true)
 }

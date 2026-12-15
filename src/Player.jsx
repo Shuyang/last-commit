@@ -376,7 +376,7 @@ export function Player() {
     let best = null
     let bestScore = 0
     if (!s.popup && !s.lid) {
-      const walls = s.where === 'outside' ? [...sightWalls, ...(s.blockers || [])] : s.where === 'roof' ? [] : [...(ROOM_COLLIDERS[s.where] || []), ...((s.roomBlockers || {})[s.where] || [])]
+      const walls = s.where === 'outside' ? [...sightWalls, ...(s.blockers || [])] : s.where === 'roof' ? [] : [...(ROOM_COLLIDERS[s.where] || []), ...((s.roomBlockers || {})[s.where] || [])].filter((c) => !c.low)
       for (const t of things.values()) {
         if ((t.where || 'outside') !== s.where || !isActive(t)) continue
         toTarget.set(t.pos[0] - camera.position.x, t.pos[1] - camera.position.y, t.pos[2] - camera.position.z)
@@ -401,7 +401,7 @@ export function Player() {
         // (small 0.35 m, medium 0.6 m, big 1 m); wall things are 8 cm thick along their normal.
         const w = isWanted(t.id) || t.easy
         const sz = t.size || (t.range <= 1.7 ? [0.35, 0.35, 0.35] : t.range <= 2.5 ? [0.6, 0.6, 0.6] : [1, 1.2, 1])
-        const pad = 0.12 + (w ? 0.25 : 0) + (focus.current === t.id ? 0.1 : 0) // story targets easier; sticky
+        const pad = 0.12 + (w ? 0.16 : 0) + (focus.current === t.id ? 0.1 : 0) // story targets easier; sticky (0.25 reached the next post over, zh run 12-15)
         let ax
         if (nrm) {
           const l = Math.hypot(nrm[0], nrm[1]) || 1
@@ -432,6 +432,24 @@ export function Player() {
           t1 = Math.min(t1, Math.max(a1, a2))
         }
         let hit = t1 >= Math.max(t0, 0) ? Math.max(t0, 0) : Infinity
+        // is the crosshair on the thing itself, not just its padding? (zh run 12-15: on the pink card the
+        // keyboard's padded box won; on the ivy beside the fuse hatch it still offered the fuse)
+        let core = false
+        if (hit < Infinity) {
+          let c0 = -Infinity
+          let c1 = Infinity
+          for (const [x, y, z, e] of ax) {
+            const ee = Math.max(0.04, e - pad)
+            const o = ox * x + oy * y + oz * z
+            const dd = fwd.x * x + fwd.y * y + fwd.z * z
+            if (Math.abs(dd) < 1e-6) { if (Math.abs(o) > ee) { c0 = Infinity; break } continue }
+            const a1 = (-ee - o) / dd
+            const a2 = (ee - o) / dd
+            c0 = Math.max(c0, Math.min(a1, a2))
+            c1 = Math.min(c1, Math.max(a1, a2))
+          }
+          core = c1 >= Math.max(c0, 0)
+        }
         // sky: looking up anywhere near it is the aim (EN tester 12-14: "Look up" took the crosshair off a box at eye height)
         if (t.sky && fwd.y > 0.42 && Math.hypot(t.pos[0] - camera.position.x, t.pos[2] - camera.position.z) < (t.range || 3)) hit = 0
         // easy: the right heading is enough up close (the roof ladder: "下去" only showed aimed at the rail top)
@@ -445,7 +463,7 @@ export function Player() {
         // shelf or a wall overlap a little), then the nearer one; what the story waits on wins ties
         const along = ox * -fwd.x + oy * -fwd.y + oz * -fwd.z
         const perp = Math.sqrt(Math.max(0, ox * ox + oy * oy + oz * oz - along * along))
-        const score = 100 - perp / Math.max(0.15, Math.min(sz[0], sz[1]) / 2 + 0.12) - hit * 0.05 + (w ? 0.5 : 0)
+        const score = 100 - perp / Math.max(0.15, Math.min(sz[0], sz[1]) / 2 + 0.12) - hit * 0.05 + (w ? 0.5 : 0) + (core ? 3 : 0)
         if (score > bestScore) {
           bestScore = score
           best = t.id

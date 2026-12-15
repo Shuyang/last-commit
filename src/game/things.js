@@ -240,7 +240,7 @@ export function registerThings() {
     G().flag('cardRead')
   }
   thing({
-    id: 'cafedoor', pos: CAFE.door, normal: [-1, 0], size: [2.2, 2.2, 0.2], door: true, range: 2.6, when: cafe,
+    id: 'cafedoor', pos: [CAFE.door[0], CAFE.door[1], CAFE.door[2] - 0.5], normal: [-1, 0], size: [3.2, 2.2, 0.2] /* zh run 12-15: the glass runs on south to z -15.6 */, door: true, range: 2.6, when: cafe,
     prompt: (s) => (doorSeen(s) ? '凑近玻璃看卡片' : '看玻璃门'),
     onUse: async () => (doorSeen(G()) ? readCard() : popup(examine('2-2b', '玻璃门'))),
   })
@@ -341,10 +341,14 @@ export function registerThings() {
     onUse: async () => {
       if (!G().flags.boardRead) {
         await closeUp('petBoard', { after: examineAfter('2-2b', '门边的公告栏') })
-        if (!(await pinGame())) return
+        // zh blind run 12-15: "食堂门口的板子" stayed up over the board's own menus
+        const obj = G().objective
+        G().set({ objective: '' })
+        const back = () => { if (!G().objective) G().set({ objective: obj }) }
+        if (!(await pinGame())) return back()
         if (!G().flags.petVoted) await voteGame()
         G().flag('boardRead')
-        return
+        return back()
       }
       // read before: the photos are back up, look at any of them
       const photos = petPhotos()
@@ -518,7 +522,7 @@ export function registerThings() {
     G().flag('desk_keyboard') }
   thing({ id: 'keyboard', where: 'office', pos: o(0.2, 0.81, 2.35), range: 2.3, size: [0.5, 0.15, 0.22], prompt: '看键盘', onUse: keyboardUse })
   thing({ id: 'martianbook', where: 'office', pos: rp('office', MARTIAN.desk[0], 0.78, MARTIAN.desk[2]), range: 2.3, size: [0.2, 0.12, 0.24], prompt: '看那本书', onUse: async () => { await popup(examine('3-1', '键盘旁边那本书')); G().flag('desk_keyboard') } }) /* just the book (EN retest 12-14c: it opened on the keyboard line) */
-  desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', () => examine('3-1', '第六张桌子'), 'stickyTodo')
+  desk('desk6', [5.3, 0.9, -1.9], '看第六张桌子', /* zh run 12-15: the bare top didn't count, only the monitor */ () => examine('3-1', '第六张桌子'), 'stickyTodo', [1.1, 0.6, 0.7])
   thing({ id: 'printer', where: 'office', pos: o(6.95, 1.0, -5.3), range: 2, prompt: '看打印机',
     onUse: async () => {
       await popup(block('3-1', 2).split('\n'), '出纸口卡着一张纸', 'print') // printed, no art for the page: typed paper

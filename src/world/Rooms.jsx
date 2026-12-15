@@ -34,7 +34,7 @@ export const ROOM_COLLIDERS = {
   basement: [box('basement', -3, -2, 6, 1.2), box('basement', -3, 1.6, 6, 1.2), box('basement', 4.6, -3.4, 2, 0.9), box('basement', 2.75, -4.62, 1.2, 0.62),
     box('basement', 6.4, 4.05, 1.2, 1.9)], // the stair flight (EN run 12-14: the camera walked into the steps); walking up to it goes out (things.js)
   office: [
-    ...[...OFFICE_DESKS, ...OFFICE_EMPTY].map(([x, z]) => box('office', x, z, 2.3, 1.2)),
+    ...[...OFFICE_DESKS, ...OFFICE_EMPTY].map(([x, z]) => ({ ...box('office', x, z, 2.3, 1.2), low: true })), // low: desk height, the eye sees over them (zh run 12-15: the birthday card was 'behind' its own desk)
     box('office', 7.5, -1.5, 0.2, 9), // stairwell partition
     box('office', 6.95, -5.3, 0.9, 0.7), // printer
     // the stair opening (OFFICE_STAIR): its rail on the west side and across the north end; the flight
