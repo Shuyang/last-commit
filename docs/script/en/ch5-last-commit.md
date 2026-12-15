@@ -368,8 +368,8 @@ Sat–Sun 07:00   Deshawn Carter
 ```
 <dimitri> got them all?
 <yaox> got them all
-<dimitri> eat first. what's in the supply box today
-<yaox> still on the RV step. haven't picked it up
+<dimitri> what's in the supply box today
+<yaox> haven't opened it yet
 <dimitri> then I'll guess for you
 <dimitri> chicken
 <yaox> no guessing needed

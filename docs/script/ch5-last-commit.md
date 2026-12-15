@@ -429,8 +429,8 @@ Sat–Sun 07:00   Deshawn Carter
 ```
 <dimitri> 齐了？
 <yaox> 齐了
-<dimitri> 先吃饭。今天补给箱是什么
-<yaox> 还在 RV 门口。没去拿
+<dimitri> 今天补给箱是什么
+<yaox> 还没开
 <dimitri> 那我替你猜
 <dimitri> 鸡
 <yaox> 不用猜
