@@ -203,7 +203,7 @@
 <dimitri> I did infra. infra doesn't go in the credits
 <dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
 <dimitri> not for the guy holding the ladder
-<yaox> the README says everyone
+<yaox> isn't the list meant to be everyone
 <dimitri> ...I know
 <dimitri> the second she said "fine" I knew what she thought of me
 <dimitri> I didn't want her opening the file the next day and finding me in it
@@ -292,7 +292,7 @@
 <dimitri> you want to put yourself on it?
 <yaox> thinking about it
 <dimitri> you're not Logoog
-<yaox> the README says "everyone who ever worked here"
+<yaox> it's for everyone who ever worked here, right
 <yaox> I fixed the solar panel. and the APs on the lamp posts
 <dimitri> ...
 <dimitri> she'd have liked you

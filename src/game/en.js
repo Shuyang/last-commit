@@ -492,7 +492,7 @@ export const EN = {
   "咔哒一声。": "Click.",
   "咔哒一声。门开了。": "Click. The door opens.",
   "看墙上的值班表": "Read the roster on the wall",
-  "（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）": "(Asha R. in the last week has been crossed out and written in again. The bottom line is in pencil, very small.)",
+  "（最后一周印的是 (solo)，被划掉了，旁边手写着 Asha R.。最下面那行是铅笔写的，字很小。）": "(The last week was printed \"(solo)\". That's crossed out, with Asha R. handwritten beside it. The bottom line is in pencil, very small.)",
   "楼梯间墙上的值班表": "On-call roster in the stairwell",
   "值班表": "On-call roster",
   "上楼出去": "Go upstairs and out",

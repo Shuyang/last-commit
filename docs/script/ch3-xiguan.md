@@ -330,9 +330,9 @@ Camila Silva             csilva     2016
 <yaox> 今天箱子里又是鸡肉
 <dimitri> 明天也是
 <yaox> 你们组就没人会做饭吗
-<dimitri> Asha 学过。那张便签你看到了
-<dimitri> 她欠全组一顿饭
-<dimitri> 我一直想着吃一回
+<dimitri> Asha 想学。写进了 TODO 里
+<dimitri> 她说学会了请全组吃
+<dimitri> 我一直等着
 <dimitri> 没机会了
 <dimitri> 也不知道她在那边还吃不吃饭
 <yaox> 那边？

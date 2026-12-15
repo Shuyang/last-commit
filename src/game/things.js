@@ -431,7 +431,7 @@ export function registerThings() {
   thing({
     id: 'oncall', pos: [B23_STAIRS.x + 0.4, -0.05, B23_STAIRS.z + 0.98], range: 1.6, aim: 0.85, normal: [1, 0], prompt: '看墙上的值班表', // on the stairwell's west wall, facing east (12-07),
     onUse: async () => {
-      await closeUp('oncall', { title: '楼梯间墙上的值班表', after: ['（最后一周的 Asha R. 被划掉又重写过。最下面那行是铅笔写的，字很小。）'] })
+      await closeUp('oncall', { title: '楼梯间墙上的值班表', after: ['（最后一周印的是 (solo)，被划掉了，旁边手写着 Asha R.。最下面那行是铅笔写的，字很小。）'] })
       if (!G().flags.oncallNames) {
         const got = gain(['Kenji W.', 'Lan S.', 'Olu A.', 'Dimitri V.', 'Asha R.'], '值班表')
         G().flag('oncallNames')

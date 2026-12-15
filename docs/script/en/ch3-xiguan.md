@@ -237,9 +237,9 @@ Camila Silva             csilva     2016
 <yaox> chicken in the box again today
 <dimitri> tomorrow too
 <yaox> did nobody on your team know how to cook
-<dimitri> Asha tried to learn. you saw the sticky note
-<dimitri> she owed the whole team a dinner
-<dimitri> I kept meaning to take her up on it
+<dimitri> Asha wanted to learn. it was on her TODO list
+<dimitri> she said once she learned, she'd cook for the whole team
+<dimitri> I kept waiting
 <dimitri> no chance of that now
 <dimitri> I don't even know if she still eats, over there
 <yaox> over there?

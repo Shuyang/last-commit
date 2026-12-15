@@ -242,7 +242,7 @@
 <dimitri> 我是做 infra 的。infra 不上 credits
 <dimitri> 名单是给写代码的人、做产品的人、食堂的人、保安的
 <dimitri> 不是给扶梯子的人的
-<yaox> README 写的是每一个
+<yaox> 名单不是该有每一个人吗
 <dimitri> ……我知道
 <dimitri> 她说好吧的那一下，我就知道她怎么看我了
 <dimitri> 我不想让她第二天打开文件，看见我在上面
@@ -335,7 +335,7 @@
 <dimitri> 你要把你自己也加上？
 <yaox> 我在想
 <dimitri> 你又不是 Logoog 的人
-<yaox> README 写的是"每一个在这里工作过的人"
+<yaox> 名单是给每一个在这里工作过的人的吧
 <yaox> 我修了太阳能板，还有路灯杆上的那些 AP
 <dimitri> ……
 <dimitri> 她会喜欢你的
