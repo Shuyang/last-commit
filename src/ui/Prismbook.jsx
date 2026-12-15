@@ -26,7 +26,8 @@ function Line({ m, nick }) {
   const col = m.mine ? '#c8e6a0' : NICK_COLORS[m.nick] || '#ddd'
   // someone says the player's nick: the line lights up a little, like a real client
   const me = G().nick
-  const mention = !m.mine && me && new RegExp(`(^|[^\\w])(${me}|${G().firstNick || me})([^\\w]|$)`, 'i').test(m.text)
+  // only the nick that is the player's (user 12-15: "yao", the name that was taken, is somebody else)
+  const mention = !m.mine && me && new RegExp(`(^|[^\\w])${me}([^\\w]|$)`, 'i').test(m.text)
   return (
     <div className={'irc-msg' + (mention ? ' mention' : '')}>
       {m.stamp && <span className="stamp">{m.stamp} </span>}

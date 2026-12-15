@@ -364,7 +364,7 @@ html.touch .pick.with-photo .photo-box img { max-width: 80vw; max-height: 34vh; 
 .tk-icmd { color: #8fc7d8; }
 .tk-iaddr { color: #8fc7d8; text-decoration: underline dotted rgba(143, 199, 216, 0.5); }
 .tk-ifile { color: #e9b872; }
-.irc-msg.mention { background: rgba(240, 168, 96, 0.07); box-shadow: inset 2px 0 0 rgba(240, 168, 96, 0.55); padding-left: 6px; margin-left: -8px; }
+.irc-msg.mention { background: rgba(240, 168, 96, 0.07); box-shadow: inset 2px 0 0 rgba(240, 168, 96, 0.55); padding-left: 8px; margin-left: -8px; } /* text stays in line with the others (was 2 px off) */
 
 /* ---- one guidance system (12-07): objective top-left, one "do this now" line bottom centre,
    one bar above the open Prismbook. GameUI Guide() decides which single line shows. */
