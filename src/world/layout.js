@@ -166,7 +166,8 @@ export function buildColliders(trees) {
   // the leaves on B21 / B22)
   const WALL = 0.25
   for (const b of footprints()) {
-    c.push({ minX: b.x - b.w / 2 - WALL, maxX: b.x + b.w / 2 + WALL, minZ: b.z - b.d / 2 - WALL, maxZ: b.z + b.d / 2 + WALL })
+    const W = WALL + (b.id === 'B25' ? 0.4 : 0) // B25's shed walls stand out past its footprint (EN re-check 12-15)
+    c.push({ minX: b.x - b.w / 2 - W, maxX: b.x + b.w / 2 + W, minZ: b.z - b.d / 2 - W, maxZ: b.z + b.d / 2 + W })
   }
   for (const t of trees) {
     // trunks are thicker than they look from a distance (redwoods flare at the base)

@@ -276,7 +276,10 @@ export default async function chapter1() {
     })()
     const walkWait = (async () => {
       // user 12-09: it boots at 5% (about 15 s on the panel), no fixed wait
-      while (G().battery < 5 && !waited) await waitFor('tick')
+      // 5% comes quickly now that it charges wherever the player is (EN re-check 12-15: the cut came
+      // while still on the roof): wait until they are down, not reading, and have had a while to walk
+      const t0 = Date.now()
+      while (!waited && (G().battery < 5 || G().where === 'roof' || G().popup || Date.now() - t0 < 25000)) await waitFor('tick')
       if (waited) return
       // the same few hours as sitting on the bed (EN retest 12-14c: a bare 07:48 → 16:40 with 11%)
       waited = true

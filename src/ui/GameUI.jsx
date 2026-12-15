@@ -50,7 +50,8 @@ export function setLid(open) {
       return
     }
     // a "new message" cue opens on the chat, whoever set it (EN retest 12-14d: it opened on the terminal)
-    s.set({ lid: true, ...(s.lidCue === 'msg' || s.pendingCue ? { tab: 'irc' } : {}) })
+    // and a story waiting on a tab opens on it (EN re-check 12-15: "switch back to IRC" opened the terminal)
+    s.set({ lid: true, ...(s.lidCue === 'msg' || s.pendingCue ? { tab: 'irc' } : s.needTab ? { tab: s.needTab } : {}) })
     document.exitPointerLock?.()
   } else {
     if (s.lidLocked) return

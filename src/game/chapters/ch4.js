@@ -182,7 +182,8 @@ export default async function chapter4() {
     // 4-9 the log
     await newDay({ date: '2046-08-02', label: '8 月 2 日 · 凌晨', clock: '01:40', time: 'night', where: 'basement', pos: BASEMENT_COT, yaw: 160 })
     objective('睡不着。看看 ~/ircd？')
-    await openLid()
+    G().set({ tab: 'term' })
+    await openLid(null, 'open') // the terminal, not a "new message" (EN re-check 12-15: it promised a message)
     G().set({ tab: 'term' })
     // reading it from anywhere counts, also if it was read before (playtest)
     if (!G().flags.readLog) await Promise.race([term('cat hce.log'), waitFor('tick', () => G().flags.readLog)])
