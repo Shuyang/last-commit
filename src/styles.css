@@ -327,11 +327,13 @@ html.touch .pick.with-photo .photo-box img { max-width: 80vw; max-height: 34vh; 
 .montage-date { position: fixed; right: 4vw; bottom: 6vh; z-index: 31; pointer-events: none; font-size: 15px; letter-spacing: 0.15em; opacity: 0.75; text-shadow: 0 1px 4px #000; }
 
 /* title screen: the Names page (names.md) */
-.names-page { text-align: left; max-height: 62vh; display: flex; flex-direction: column; gap: 10px; width: min(900px, 90vw); margin: 0 auto; } /* EN run 12-14: it sat against the screen edge */
-.names-page > .btn { align-self: center; min-width: 160px; }
+.names-page { text-align: left; max-height: min(62vh, calc(100vh - 230px)); display: flex; flex-direction: column; gap: 10px; width: min(900px, 90vw); margin: 0 auto; } /* EN run 12-14: it sat against the screen edge */
+.names-page > .btn { align-self: center; min-width: 160px; flex: none; }
+.title:has(.names-page) .sub, .title:has(.names-page) .eyebrow { display: none; }
+@media (max-height: 600px) { .title:has(.names-page) h1 { font-size: 32px; margin: 0 0 8px; } }
 .names-head { font-family: ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: 0.04em; opacity: 0.85; margin: 0; }
 .names-none { font-family: ui-monospace, Menlo, monospace; opacity: 0.6; }
-.names-list { list-style: none; margin: 0; padding: 12px 16px; background: #0b0b0d; border-radius: 4px; overflow-y: auto; font-family: 'LC Hand Latin', 'LC Hand CJK', cursive; font-size: 22px; line-height: 1.35; columns: 2; column-gap: 28px; }
+.names-list { list-style: none; margin: 0; padding: 12px 16px; background: #0b0b0d; border-radius: 4px; overflow-y: auto; min-height: 0; flex: 1; outline: none; font-family: 'LC Hand Latin', 'LC Hand CJK', cursive; font-size: 22px; line-height: 1.35; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; } /* grid, not columns: columns ran sideways out of the box, only 16 showed (zh run 12-15) */
 .names-list li { break-inside: avoid; }
 .names-list small { font-family: ui-monospace, Menlo, monospace; font-size: 11px; opacity: 0.55; }
 .names-list li.blank { opacity: 0.25; letter-spacing: 0.1em; }

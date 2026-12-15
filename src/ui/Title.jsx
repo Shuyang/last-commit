@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { G, langUrl, useGame } from '../game/store.js'
 import { t, useT } from '../game/i18n.js'
 import { loadSave, startGame } from '../game/run.js'
@@ -11,13 +11,29 @@ const cleared = () => { try { return localStorage.getItem('lastcommit.cleared') 
 function NamesPage({ back }) {
   const all = everFound()
   const n = CATALOG.filter((c) => all.includes(c[0])).length
+  // keyboard paging (zh blind run 12-15: only the mouse wheel moved it); Esc goes back
+  const list = useRef(null)
+  useEffect(() => {
+    const k = (e) => {
+      const el = list.current
+      if (e.code === 'Escape' || e.code === 'Backspace') return back()
+      if (!el) return
+      const page = el.clientHeight * 0.85
+      const d = { ArrowDown: 60, KeyS: 60, ArrowUp: -60, KeyW: -60, PageDown: page, Space: page, PageUp: -page }[e.code]
+      if (d) { e.preventDefault(); el.scrollBy({ top: d, behavior: 'smooth' }) }
+      if (e.code === 'Home') el.scrollTo({ top: 0 })
+      if (e.code === 'End') el.scrollTo({ top: el.scrollHeight })
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [back])
   return (
     <div className="names-page">
       <p className="names-head">names found: {n} / {TOTAL}{n === TOTAL ? ' · everyone you could find' : ''}</p>
       {n === 0 ? (
         <p className="names-none">{t('nobody')}</p>
       ) : (
-        <ol className="names-list">
+        <ol className="names-list" ref={list} tabIndex={-1}>
           {CATALOG.map(([name, place]) =>
             all.includes(name) ? (
               <li key={name}>{name === 'Lan Shen' ? (G().lang === 'en' ? 'Lan Shen (沈岚)' : 'Lan Shen（沈岚）') : name} <small>· {place}</small></li>
