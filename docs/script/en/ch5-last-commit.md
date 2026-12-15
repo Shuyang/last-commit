@@ -615,7 +615,7 @@ a7c04d6 today
 
 ---
 
-## 5-16 The big screen out front
+## 5-16 The big screen over B23's entrance
 
 【可交互：大屏背面 / 那格空位】
 > A panel's missing.
