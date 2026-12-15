@@ -301,7 +301,7 @@ function officeGeo2() {
   // 43: the hook the spare badge hangs on, and its lanyard
   p.push(at(box(0.03, 0.02, 0.02, '#4a4d4f'), 7.375, 1.56, 2.82))
   p.push(rod(V(7.378, 1.555, 2.82), V(7.38, 1.53, 2.82), 0.004, 0.004, '#2f5f9a', 4))
-  // 25: the slip is the flyleaf torn out of the swimming book; 35: a magnet for the fridge note
+  // 25: the slip is the flyleaf, lying tucked in the open swimming book across the right page (Shuyang 12-15: it lay on the desk); 35: a magnet for the fridge note
   p.push(at(box(0.012, 0.03, 0.03, '#c9503c'), -8.4, 0.615, 5.23))
   return fuse(p, { jitter: 0.05, seed: 92 })
 }
@@ -316,7 +316,7 @@ export function OfficeNames() {
       <Egg art="eggSnacks" p={[-8.93, 1.78, 1.83]} rot={[0, HALF, 0.01]} />
       <Egg art="eggTabs" p={[-8.868, 2.03, 0.8]} rot={[0, HALF, 0]} glow={0.3} />
       <Egg art="eggFridge" p={[-8.405, 0.56, 5.23]} rot={[0, HALF, 0.04]} />
-      <Egg art="eggSwim" p={[-0.8, 0.776, 2.55]} rot={[-HALF, 0, 0.05]} />
+      <Egg art="eggSwim" p={[-0.7, 0.8185, 2.385]} rot={[-HALF, 0, 0.3]} />
       <Egg art="eggPrinter" p={[6.8, 1.004, -5.1]} rot={[-HALF, 0, 0]} />
       <Egg art="eggWarden" p={[8.5, 1.95, -0.155]} />
       <Egg art="eggHeight" p={[8.985, 1.12, 4.75]} rot={[0, -HALF, 0]} glow={0.1} />

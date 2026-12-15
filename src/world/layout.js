@@ -374,7 +374,7 @@ export const EGG_SPOTS = {
   northbench: [9.9, 0.8, -51.8, 'outside'], // Abebe Girma, brass plate on the bench back (faces -z)
   wifinotice: [1.92, 1.14 - 3.4, -3.12, 'b23f1'], // Siobhan Kelly, note on the B23 lobby front desk
   techjar: [-8.9, 1.2, 1.6, 'office'], // Anjali Deshmukh, jar on the whiteboard tray + note on the wall
-  swimbook: [-0.8, 0.78, 2.55, 'office'], // Tatiana Petrova, flyleaf slip beside Olu's book
+  swimbook: [-0.7, 0.82, 2.385, 'office'], // Tatiana Petrova, flyleaf slip tucked in Olu's open book
   printer: [6.8, 1.0, -5.1, 'office'], // Dmitry Sokolov, sticker on the printer (printer moved to 6.95, -5.3)
   firewarden: [8.5, 1.95, -0.16, 'office'], // Yusuf Aydin, on the wall at the end of the stair opening
   heightmarks: [8.98, 1.12, 4.75, 'office'], // Anzhi, pencil marks on the east wall of the landing
