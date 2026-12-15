@@ -182,8 +182,8 @@ export default async function chapter4() {
   if (cp(4, { dark: true })) {
     // 4-9 the log
     await newDay({ date: '2046-08-02', label: '8 月 2 日 · 凌晨', clock: '01:40', time: 'night', where: 'basement', pos: BASEMENT_COT, yaw: 160 })
-    sitOnCot() // sitting at the machine since the evening, not lying down (script 12-15: Yao lives in the RV again from 7/28)
-    objective('又坐回这台机器前面了。看看 ~/ircd？')
+    sitOnCot() // sitting at the machine since the evening, not lying down (script 12-15, user: Yao stays in the basement through the silence, never moves back to the RV)
+    objective('睡不着。看看 ~/ircd？')
     G().set({ tab: 'term' })
     await openLid(null, 'open') // the terminal, not a "new message" (EN re-check 12-15: it promised a message)
     G().set({ tab: 'term' })

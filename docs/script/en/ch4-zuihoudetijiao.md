@@ -263,7 +263,7 @@ function scroll(names) {
 [07-27 21:00] <ranger-bot> Air quality today: AQI 150. Today's patrol complete. Good night.
 [07-27 21:01] <yaox> see you tomorrow
 [07-28 21:00] <ranger-bot> Air quality today: AQI 90. Today's patrol complete. Good night.
-[07-28 21:10] <yaox> smoke's gone. I moved back to the RV
+[07-28 21:10] <yaox> smoke's gone. I could see Old Dan's head today
 [07-29 21:00] <ranger-bot> Air quality today: AQI 60. Today's patrol complete. Good night.
 [07-29 21:02] <yaox> the AP by B22 went green on its own. like you said. wait a while and it's fine
 [07-30 21:00] <ranger-bot> Air quality today: AQI 40. Today's patrol complete. Good night.

@@ -232,7 +232,7 @@ export const EN = {
   "git log，然后 git show 3f9a1c2": "git log, then git show 3f9a1c2",
   "切回 IRC（Alt+1）": "Switch back to IRC (Alt+1)",
   "老季没有回。给他留一句话？（可以不留）": "Dimitri hasn't replied. Leave him a message? (You don't have to)",
-  "又坐回这台机器前面了。看看 ~/ircd？": "Back in front of this machine. Take a look at ~/ircd?",
+  "睡不着。看看 ~/ircd？": "Can't sleep. Take a look at ~/ircd?",
   "[许遥看着这句话，没有马上回。]": "[Yao looks at the line for a while before answering.]",
   "第四章 完": "End of Chapter 4",
   "老丹的台座": "Old Dan's plinth",
