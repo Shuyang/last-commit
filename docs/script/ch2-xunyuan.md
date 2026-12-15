@@ -221,6 +221,7 @@ one sticker = one vote. no agents.
 <yaox> 你的照片没了。只剩四个图钉孔
 <dimitri> 照片是她交的，八成也是她拿走的
 <dimitri> 她拿东西从来不拿远。八成还在这附近
+<dimitri> 你在附近找找看，说不定能找到
 <yaox> 最后一名那只乌龟也叫 Dimitri
 <dimitri> 那只是真的。我不会起名字
 <dimitri> 它会比我活得久
