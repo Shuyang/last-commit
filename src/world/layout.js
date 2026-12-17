@@ -321,12 +321,14 @@ export const onRoad = (x, z, pad = 0) => Math.abs(z - ROAD.z) < ROAD.w / 2 + pad
 // South of the road is not the site's: the verge there is a short, striped lawn that a groundskeeper
 // keeps (user 12-11). Nothing wild grows on the road or beyond it. LAWN.z1 is where the lawn gives
 // way to the woods' floor again, LAWN.band the width of one mown stripe.
-// The sightline from the south gate to the Clavija billboard that spans the road at x -84 (BillboardFable.jsx,
-// screen z 36..76, pylons to z 32..80): a wedge kept free of trees, so the whole picture shows from the gate (user 12-17).
+// The sightline from the south gate to the Clavija billboard (BillboardFable.jsx: on the lawn side of the
+// road's west end, its screen running from about (-117, 45) to (-103, 107)): a wedge kept free of trees,
+// so the whole picture shows from the gate (user 12-17). The site's own trees north of z 46 stay.
 export const inVista = (x, z) => {
-  if (x > -16 || x < -92) return false
-  const k = Math.min(1, -x / 84)
-  return z > 52 - 20 * k - 4.5 && z < 52 + 28 * k + 9
+  if (x > -14 || x < -112) return false
+  const zn = 52 + (44.7 - 52) * (x / -116.8)
+  const zs = 52 + (107.3 - 52) * (x / -103.2)
+  return z > Math.max(46, zn - 4) && z < zs + 9
 }
 export const LAWN = { z0: ROAD.z + ROAD.w / 2 + 0.14, z1: 86, band: 1.8 } // z0 = the far face of the edging
 export const kept = (x, z) => z > ROAD.z - ROAD.w / 2 - 0.15 && Math.abs(x) < ROAD.len / 2
