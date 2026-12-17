@@ -86,25 +86,25 @@ function billboardTexture() {
   }
   g.textBaseline = 'alphabetic'
   // brand: the piton and a plain wordmark
-  piton(g, 100, 190, 104, OCHRE, PINE)
+  piton(g, 100, 152, 76, OCHRE, PINE)
   g.fillStyle = CREAM
-  g.font = `800 168px ${SANS}`
-  g.fillText('clavija', 400, 246)
+  g.font = `800 128px ${SANS}`
+  g.fillText('clavija', 318, 196)
   // the loudest word on the board, fitted to its width
   let size = 300
   g.font = `800 ${size}px ${SANS}`
   size = Math.floor((size * 1856) / g.measureText('Personalization').width)
   g.font = `800 ${size}px ${SANS}`
   g.fillStyle = OCHRE
-  g.fillText('Personalization', 92, 700)
-  g.fillRect(100, 752, 1848, 10)
+  g.fillText('Personalization', 92, 748)
+  g.fillRect(100, 798, 1848, 10)
   // sub line and the tagline (user's words, 12-17)
   g.fillStyle = CREAM
   g.font = `600 70px ${SANS}`
-  g.fillText('Built by humans. Trusted by 40 billion agents.', 100, 872)
+  g.fillText('Built by humans. Trusted by 40 billion agents.', 100, 912)
   g.fillStyle = SAGE
   g.font = `600 62px ${SANS}`
-  g.fillText('Still personalizing (for agents) since 2026.', 100, 996)
+  g.fillText('Still personalizing (for agents) since 2026.', 100, 1030)
   // two tags sprayed straight on the screen, top right, side by side (user 12-17). Somebody climbed
   // up there. The game's own handwriting face, so it looks the same on every machine.
   const spray = (lines, x, y, size, col, edge, rot, lead = 1.02) => {
@@ -143,9 +143,9 @@ function billboardTexture() {
   const PINK = '#f3b6c4'
   const LIME = '#a8d4dc'
   const INK = '#0e1a17'
-  const KX = 985
-  const KY = 140
-  const KS = 118
+  const KX = 800
+  const KY = 190
+  const KS = 124
   spray(['KP was here.', '    thanks PA!'], KX, KY, KS, PINK, INK, -0.05)
   // the heart in front of the thanks
   g.save()
@@ -158,13 +158,13 @@ function billboardTexture() {
   g.strokeStyle = INK; g.lineWidth = 16; g.stroke()
   g.fillStyle = '#d8452e'; g.fill()
   g.restore()
-  drip(KX + 186, KY + 24, 60, 9, PINK)
-  drip(KX + 420, KY + 142, 84, 9, PINK)
+  drip(KX + 196, KY + 26, 60, 10, PINK)
+  drip(KX + 440, KY + 150, 80, 10, PINK)
   drip(KX + KS * 0.49, KY + KS * 0.745 + 40, 52, 8, '#d8452e')
   // (user: one more line break, and bigger)
-  spray(['Personalization', 'is the most', 'important', 'OKR - GY'], 1585, 96, 70, LIME, INK, 0.03, 1.08)
-  drip(1660, 340, 70, 8, LIME)
-  drip(1790, 340, 40, 7, LIME)
+  spray(['Personalization', 'is the most', 'important', 'OKR - GY'], 1440, 112, 104, LIME, INK, 0.025, 1.06)
+  drip(1530, 452, 46, 9, LIME)
+  drip(1700, 452, 30, 8, LIME)
   t.needsUpdate = true
   }
   paint()
