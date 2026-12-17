@@ -9,6 +9,7 @@ import { flightsSuspended } from '../game/supply.js'
 import { box, fuse, xform } from './fableGeo.js'
 import { droneGeometry } from './DroneFable.jsx'
 import { mulberry32 } from './random.js'
+import { Billboard } from './BillboardFable.jsx'
 
 // The world outside the fence, seen from the site (user 12-08): the campus was left behind,
 // everything else runs on. Courier drones keep to their lanes and never cross the historic
@@ -288,6 +289,7 @@ export function OutsideWorld() {
   return (
     <>
       <DataCenter />
+      <Billboard />
       <Drones />
     </>
   )
