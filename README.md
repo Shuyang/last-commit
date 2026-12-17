@@ -1,4 +1,4 @@
-# Last Commit · Playable Version 0.3
+# Last Commit · Playable Version 0.4
 
 Twenty years from now, AI does all productive work, and Earth has become a human reserve. Former workplaces are preserved as historic sites.
 In the summer of 2046, volunteer ranger Yao Xu arrives at the Logoog Bayside Campus Historic Site (site #A-0291, Mountain Park, CA),
@@ -24,14 +24,17 @@ The game is a first-person walk around an abandoned tech campus (buildings B21�
 
 ## Screenshots
 
-![The Last Commit title screen overlooking the campus plaza](docs/screenshots/title-screen.png)
+![The Last Commit title screen at the campus entrance gates](docs/screenshots/title-screen.png)
 *A summer at the human reserve begins.*
 
-![The Geek Square video wall and red skybridge beside the B23 entrance](docs/screenshots/commons-screen.png)
-*The Geek Square screen and red skybridge above the overgrown square.*
+![Geek Square at dusk: the dark screen box over the B23 entrance, the red skybridge and the paving letters](docs/screenshots/geek-square.png)
+*Geek Square at dusk, under the screen that hasn't shown anything in years.*
 
-![The ranger's RV among the trees in an old parking lot](docs/screenshots/rv.png)
+![The ranger's RV in an old parking lot among the redwoods](docs/screenshots/rv.png)
 *An old RV becomes home for the summer.*
+
+![The crape myrtle growing out of the dry fountain](docs/screenshots/fountain.png)
+*The crape myrtle in the fountain. Nobody cut it down.*
 
 ## Getting Started
 
