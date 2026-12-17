@@ -18,8 +18,10 @@ import { heightAt } from './terrain.js'
 // v3 (user: bigger, calmer colours, no plug mark, "Personalization" the loudest word): it stands
 // on the lawn side of the road's west end, turned to face the gate, so the compute campus still
 // shows to its right; layout.js inVista keeps trees out of the view.
-export const BILLBOARD = { x: -110, z: 76, w: 56, h: 30.8, foot: 14 }
-const YAW = Math.atan2(0 - BILLBOARD.x, 52 - BILLBOARD.z) // the screen (+z) faces the south gate
+// (user 12-16 later: it looked crooked turned towards the gate. It now stands square across the road,
+// a pylon either side, traffic under it; this hides the compute campus from the gate.)
+export const BILLBOARD = { x: -110, z: 55, w: 56, h: 30.8, foot: 14 }
+const YAW = Math.PI / 2 // the screen (+z) looks east, straight back up the road
 
 const SANS = '"Helvetica Neue", Arial, sans-serif'
 const HAND = '"LC Hand Latin", "Marker Felt", "Comic Sans MS", cursive' // LC Hand Latin ships with the game (styles.css)
@@ -222,7 +224,7 @@ function crownTexture() {
   c.width = 1024
   c.height = 256
   const g = c.getContext('2d')
-  g.fillStyle = OCHRE
+  g.fillStyle = '#ffffff' // tinted in the frame loop: pine green by day, lit ochre after dark
   g.font = `800 236px ${SANS}`
   g.textAlign = 'center'
   g.textBaseline = 'alphabetic'
@@ -231,6 +233,8 @@ function crownTexture() {
   t.colorSpace = THREE.SRGBColorSpace
   return t
 }
+
+const _ochre = new THREE.Color(OCHRE)
 
 export function Billboard() {
   const tex = useMemo(billboardTexture, [])
@@ -259,7 +263,8 @@ export function Billboard() {
     const smoke = Math.min(1, useGame.getState().smoke / 4)
     // by day the haze takes a little off it; after dark it is the brightest thing on the road
     if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.14 * (1 - night) + smoke * 0.45)
-    if (badge.current) badge.current.color.copy(screen.current.color)
+    // the letters on the lintel (user: dark green reads better against the day sky; lit ochre at night)
+    if (badge.current) badge.current.color.set(PINE).lerp(_ochre, night)
     if (strips.current) strips.current.opacity = (0.55 + 0.45 * night) * (1 - smoke * 0.6)
     if (glow.current) {
       glow.current.opacity = 0.38 * night * (1 - smoke * 0.6)
