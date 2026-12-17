@@ -1,4 +1,4 @@
-import { atriumOf, BUILDINGS, insideAnyBuilding, inVista, onPath, onRoad, PLAZA_SCREEN_BOX, WORLD_HALF } from './layout.js'
+import { atriumOf, BUILDINGS, insideAnyBuilding, onPath, onRoad, PLAZA_SCREEN_BOX, WORLD_HALF } from './layout.js'
 import { mulberry32 } from './random.js'
 import { groundAt as heightAt, PIT } from './terrain.js'
 
@@ -97,7 +97,7 @@ export const TREES = (() => {
     x: a.x + a.nx * (a.w / 2 + 4.5), z: a.z + a.nz * (a.d / 2 + 4.5), hw: a.nx ? 4.5 : 4.2, hd: a.nx ? 4.2 : 4.5,
   }))
   const S = PLAZA_SCREEN_BOX
-  const kept = out.filter((t) => t.kind === 'myrtle' || !inVista(t.x, t.z) && !(t.x > S.minX - 2.5 && t.x < S.maxX + 2.5 && t.z > S.minZ - 2.5 && t.z < S.maxZ + 2.5) && !aprons.some((a) => Math.abs(t.x - a.x) < a.hw && Math.abs(t.z - a.z) < a.hd))
+  const kept = out.filter((t) => t.kind === 'myrtle' || !(t.x > S.minX - 2.5 && t.x < S.maxX + 2.5 && t.z > S.minZ - 2.5 && t.z < S.maxZ + 2.5) && !aprons.some((a) => Math.abs(t.x - a.x) < a.hw && Math.abs(t.z - a.z) < a.hd))
   for (const t of kept) t.y = heightAt(t.x, t.z)
   return kept
 })()
@@ -112,7 +112,7 @@ export const FAR_TREES = (() => {
     const x = Math.cos(a) * r
     const z = Math.sin(a) * r
     const t = tree(rnd, rnd() < 0.2 ? 'redwood' : 'oak', x, z, 1.1)
-    if (!onRoad(x, z, 5) && !inVista(x, z)) out.push(t) // keep the shuttle road clear
+    if (!onRoad(x, z, 5)) out.push(t) // keep the shuttle road clear
   }
   for (const t of out) t.y = heightAt(t.x, t.z)
   return out
