@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { PALETTE } from '../palette.js'
 import { SKY_NOW } from '../Atmosphere.jsx'
 import { useGame } from '../game/store.js'
-import { box, fuse, xform } from './fableGeo.js'
+import { box, fuse, rod, V, xform } from './fableGeo.js'
 import { heightAt } from './terrain.js'
 
 // The billboard over the west end of the shuttle road (user 12-17), seen from the south gate.
@@ -13,16 +13,12 @@ import { heightAt } from './terrain.js'
 // plug) stands in for the user's own real-life team, so this is a fond in-joke, never a dig: in
 // this world it is the one company that still matters, and its sign is bigger than the compute
 // campus behind it. Own mark, no real logo. Nobody can walk there (the map ends at x -70).
-// v4 (user 12-17): "clavija" is a piton, the pin a climber drives into rock, so the mark is a piton
-// laid flat like a pennant (a nod to the real product's flag, not a copy). The sign is of the outside
-// world, so nothing holds it up: a thin slab of screen hangs over the road's west end on four lift
-// rings (the DroneFable family), high enough for anything to drive under. It is turned to face the
-// gate; layout.js inVista keeps trees out of the view.
-// (user, later: farther and bigger, part of the future world in the background, not of the site.)
-// The whole thing is built at half size and drawn at K, out past the first ridge, south of the road's line
-// so that the compute campus still shows beside it.
-export const BILLBOARD = { x: -180, z: 96, w: 56, h: 30.8, foot: 20 }
-const K = 2
+// (user 12-16, after trying a floating slab and an airship: back to this fixed one on stone pylons, with
+// the later copy: piton mark, no headline, bigger tags.)
+// v3 (user: bigger, calmer colours, no plug mark, "Personalization" the loudest word): it stands
+// on the lawn side of the road's west end, turned to face the gate, so the compute campus still
+// shows to its right; layout.js inVista keeps trees out of the view.
+export const BILLBOARD = { x: -110, z: 76, w: 56, h: 30.8, foot: 14 }
 const YAW = Math.atan2(0 - BILLBOARD.x, 52 - BILLBOARD.z) // the screen (+z) faces the south gate
 
 const SANS = '"Helvetica Neue", Arial, sans-serif'
@@ -176,31 +172,39 @@ function billboardTexture() {
 const hazeCol = new THREE.Color(PALETTE.fog)
 const hazed = (c, k) => '#' + new THREE.Color(c).lerp(hazeCol, k).getHexString()
 
-// the slab behind the screen and the four ring housings; all of it dark, thin and clean
-const RINGS = (() => {
+// (user 12-16: the frame slim and futuristic.) Two thin white blades stand well clear of the screen
+// and lean in to meet it; the screen is a thin dark slab held off them on short arms, with a hairline
+// of light round it. Nothing heavy, no lintel.
+const MAST = (() => {
   const { w, h, foot } = BILLBOARD
-  const out = []
-  for (const sx of [-1, 1]) for (const top of [0, 1]) out.push([sx * (w / 2 + 5.5), top ? foot + h - 3 : foot + 3, -1])
-  return out
+  return { x: w / 2 + 5, top: foot + h + 12, lean: 3.2 }
 })()
-const RING_R = 3.6
 
 function frameGeo() {
   const { w, h, foot } = BILLBOARD
   const p = []
-  const dark = hazed('#22302e', 0.25)
-  const mid = hazed('#3c4f4c', 0.3)
-  p.push(xform(box(w + 0.5, h + 0.5, 0.7, dark), { pos: [0, foot + h / 2, -0.45] }))
-  p.push(xform(box(w * 0.7, h * 0.5, 0.5, mid), { pos: [0, foot + h / 2, -1.0] }))
-  for (const [x, y, z] of RINGS) {
-    // a short arm out to each ring, and the ring's hub
-    p.push(xform(box(5.5, 0.35, 0.5, mid), { pos: [x - Math.sign(x) * 2.75, y, z + 0.4] }))
-    p.push(xform(box(0.9, 0.5, 0.9, dark), { pos: [x, y, z] }))
+  const white = hazed('#f1ece2', 0.08)
+  const grey = hazed('#b9c2c2', 0.12)
+  const dark = hazed('#22302e', 0.12)
+  const top = foot + h
+  for (const sx of [-1, 1]) {
+    const x0 = sx * (MAST.x + MAST.lean)
+    const x1 = sx * MAST.x
+    // the blade: wide at the foot, a needle at the tip (it runs on below the lawn, which climbs south)
+    p.push(rod(V(x0, -6, -1.2), V(x1, top * 0.55, -1.2), 1.1, 0.7, white, 6))
+    p.push(rod(V(x1, top * 0.55, -1.2), V(sx * (MAST.x - 1), MAST.top, -1.2), 0.7, 0.12, white, 6))
+    // three slim arms out to the slab
+    for (const k of [0.12, 0.5, 0.88]) {
+      const y = foot + h * k
+      p.push(rod(V(sx * (w / 2 + 0.2), y, -0.6), V(sx * (MAST.x + MAST.lean * (1 - y / (top * 0.55)) * (y < top * 0.55 ? 1 : 0)), y, -1.2), 0.16, 0.16, grey, 5))
+    }
   }
+  // the slab
+  p.push(xform(box(w + 0.5, h + 0.5, 0.7, dark), { pos: [0, foot + h / 2, -0.45] }))
   return fuse(p, { jitter: 0 })
 }
 
-// the lit parts besides the screen: a hairline of light round the slab
+// the lit parts besides the screen: a hairline round the slab, a line of light up each blade
 function lightGeo() {
   const { w, h, foot } = BILLBOARD
   const parts = []
@@ -213,11 +217,14 @@ function lightGeo() {
     const g = new THREE.PlaneGeometry(0.22, h + 0.9)
     g.translate(sx * (w / 2 + 0.34), foot + h / 2, 0.02)
     parts.push(g)
+    const tip = new THREE.PlaneGeometry(0.8, 0.8)
+    tip.translate(sx * (MAST.x - 1), MAST.top + 0.3, -1.2)
+    parts.push(tip)
   }
   return mergeGeometries(parts, false)
 }
 
-// the mark and the name again, in lit letters floating over the slab
+// the name again, in lit letters standing on the lintel
 function crownTexture() {
   const c = document.createElement('canvas')
   c.width = 1024
@@ -227,13 +234,7 @@ function crownTexture() {
   g.font = `800 236px ${SANS}`
   g.textAlign = 'center'
   g.textBaseline = 'alphabetic'
-  piton(g, 70, 128, 78, OCHRE, 'rgba(0,0,0,0)')
-  g.globalCompositeOperation = 'destination-out'
-  g.beginPath(); g.arc(70 + 78 * 0.46, 128, 78 * 0.2, 0, 6.3); g.fill()
-  g.globalCompositeOperation = 'source-over'
-  g.fillStyle = OCHRE
-  g.font = `800 216px ${SANS}`
-  g.fillText('clavija', 630, 196)
+  g.fillText('clavija', 512, 196)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -249,8 +250,6 @@ export function Billboard() {
   const screen = useRef()
   const glow = useRef()
   const y0 = useMemo(() => heightAt(BILLBOARD.x, BILLBOARD.z), [])
-  const body = useRef()
-  const halos = useRef()
   const glowTex = useMemo(() => {
     const c = document.createElement('canvas')
     c.width = c.height = 128
@@ -263,14 +262,11 @@ export function Billboard() {
     x.fillRect(0, 0, 128, 128)
     return new THREE.CanvasTexture(c)
   }, [])
-  useFrame(({ clock }) => {
-    // it hangs there, breathing a hand's width up and down
-    if (body.current) body.current.position.y = y0 + Math.sin(clock.elapsedTime * 0.4) * 0.6
-    if (halos.current) halos.current.opacity = 0.7 + 0.3 * Math.sin(clock.elapsedTime * 1.3)
+  useFrame(() => {
     const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.12, 0.6)
     const smoke = Math.min(1, useGame.getState().smoke / 4)
     // by day the haze takes a little off it; after dark it is the brightest thing on the road
-    if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.2 * (1 - night) + smoke * 0.45)
+    if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.14 * (1 - night) + smoke * 0.45)
     if (badge.current) badge.current.color.copy(screen.current.color)
     if (strips.current) strips.current.opacity = (0.55 + 0.45 * night) * (1 - smoke * 0.6)
     if (glow.current) {
@@ -280,7 +276,7 @@ export function Billboard() {
   })
   const { w, h, foot } = BILLBOARD
   return (
-    <group ref={body} position={[BILLBOARD.x, y0, BILLBOARD.z]} rotation={[0, YAW, 0]} scale={K}>
+    <group position={[BILLBOARD.x, y0, BILLBOARD.z]} rotation={[0, YAW, 0]}>
       <mesh geometry={geo}>
         <meshBasicMaterial vertexColors fog={false} />
       </mesh>
@@ -296,20 +292,7 @@ export function Billboard() {
       <mesh geometry={lit} renderOrder={7}>
         <meshBasicMaterial ref={strips} color="#dff6ff" fog={false} transparent opacity={0.6} depthWrite={false} />
       </mesh>
-      {/* lift rings: a dark hoop and the cool light inside it, like the couriers' */}
-      {RINGS.map(([x, y, z], i) => (
-        <group key={i} position={[x, y, z]} rotation={[Math.PI / 2, 0, 0]}>
-          <mesh>
-            <torusGeometry args={[RING_R, 0.3, 8, 40]} />
-            <meshBasicMaterial color="#22302e" fog={false} />
-          </mesh>
-          <mesh renderOrder={7}>
-            <torusGeometry args={[RING_R - 0.42, 0.1, 6, 40]} />
-            <meshBasicMaterial ref={i ? undefined : halos} color="#dff6ff" fog={false} transparent depthWrite={false} />
-          </mesh>
-        </group>
-      ))}
-      <mesh position={[0, foot + h + 5, 0]} renderOrder={7}>
+      <mesh position={[0, foot + h + 5, -0.5]} renderOrder={7}>
         <planeGeometry args={[28, 7]} />
         <meshBasicMaterial ref={badge} map={crown} fog={false} transparent />
       </mesh>
