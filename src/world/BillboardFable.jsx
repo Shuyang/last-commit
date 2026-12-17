@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { PALETTE } from '../palette.js'
 import { SKY_NOW } from '../Atmosphere.jsx'
 import { useGame } from '../game/store.js'
-import { box, fuse, rod, V, xform } from './fableGeo.js'
+import { box, fuse, xform } from './fableGeo.js'
 import { heightAt } from './terrain.js'
 
 // The billboard over the west end of the shuttle road (user 12-17), seen from the south gate.
@@ -172,55 +172,47 @@ function billboardTexture() {
 const hazeCol = new THREE.Color(PALETTE.fog)
 const hazed = (c, k) => '#' + new THREE.Color(c).lerp(hazeCol, k).getHexString()
 
-// (user 12-16: the frame slim and futuristic.) Two thin white blades stand well clear of the screen
-// and lean in to meet it; the screen is a thin dark slab held off them on short arms, with a hairline
-// of light round it. Nothing heavy, no lintel.
-const MAST = (() => {
-  const { w, h, foot } = BILLBOARD
-  return { x: w / 2 + 5, top: foot + h + 12, lean: 3.2 }
-})()
-
+// (user 12-16: slim white masts were tried and read as odd; the stone pylons stay.)
 function frameGeo() {
   const { w, h, foot } = BILLBOARD
   const p = []
-  const white = hazed('#f1ece2', 0.08)
-  const grey = hazed('#b9c2c2', 0.12)
-  const dark = hazed('#22302e', 0.12)
+  const stone = hazed('#d8cbb2', 0.1)
+  const shade = hazed('#b3a58c', 0.1)
+  const dark = hazed('#2a3632', 0.12)
+  const gold = hazed('#d9a441', 0.08)
   const top = foot + h
+  // two stone pylons that rise past the screen, stepped like a monument (they run on below the
+  // lawn, which climbs to the south)
   for (const sx of [-1, 1]) {
-    const x0 = sx * (MAST.x + MAST.lean)
-    const x1 = sx * MAST.x
-    // the blade: wide at the foot, a needle at the tip (it runs on below the lawn, which climbs south)
-    p.push(rod(V(x0, -6, -1.2), V(x1, top * 0.55, -1.2), 1.1, 0.7, white, 6))
-    p.push(rod(V(x1, top * 0.55, -1.2), V(sx * (MAST.x - 1), MAST.top, -1.2), 0.7, 0.12, white, 6))
-    // three slim arms out to the slab
-    for (const k of [0.12, 0.5, 0.88]) {
-      const y = foot + h * k
-      p.push(rod(V(sx * (w / 2 + 0.2), y, -0.6), V(sx * (MAST.x + MAST.lean * (1 - y / (top * 0.55)) * (y < top * 0.55 ? 1 : 0)), y, -1.2), 0.16, 0.16, grey, 5))
-    }
+    const x = sx * (w / 2 + 2.6)
+    p.push(xform(box(9, 8, 9, shade), { pos: [x, -2, -1.5] }))
+    p.push(xform(box(7, 2, 7, stone), { pos: [x, 3, -1.5] }))
+    p.push(xform(box(5, top + 2, 5, stone), { pos: [x, 4 + (top + 2) / 2, -1.5] }))
+    p.push(xform(box(3.8, 5, 3.8, shade), { pos: [x, top + 8.5, -1.5] }))
+    p.push(xform(box(2.4, 4, 2.4, gold), { pos: [x, top + 13, -1.5] }))
   }
-  // the slab
-  p.push(xform(box(w + 0.5, h + 0.5, 0.7, dark), { pos: [0, foot + h / 2, -0.45] }))
+  // the cabinet, a gold frame round the picture, the lintel and the plinth for the name
+  p.push(xform(box(w + 0.8, h + 0.8, 2.2, dark), { pos: [0, foot + h / 2, -1.2] }))
+  for (const sy of [-1, 1]) p.push(xform(box(w + 1.8, 0.9, 0.8, gold), { pos: [0, foot + h / 2 + sy * (h / 2 + 0.45), 0] }))
+  for (const sx of [-1, 1]) p.push(xform(box(0.9, h + 1.8, 0.8, gold), { pos: [sx * (w / 2 + 0.45), foot + h / 2, 0] }))
+  p.push(xform(box(w + 6, 2.4, 4, stone), { pos: [0, top + 2.1, -1.5] }))
+  p.push(xform(box(w * 0.5, 0.8, 3.4, shade), { pos: [0, top + 3.7, -1.5] }))
+  p.push(xform(box(w + 6, 1.6, 3.4, stone), { pos: [0, foot - 1.3, -1.5] }))
   return fuse(p, { jitter: 0 })
 }
 
-// the lit parts besides the screen: a hairline round the slab, a line of light up each blade
+// the lit parts besides the screen: a strip of light up each pylon, a line under the lintel
 function lightGeo() {
   const { w, h, foot } = BILLBOARD
   const parts = []
-  for (const sy of [-1, 1]) {
-    const g = new THREE.PlaneGeometry(w + 0.9, 0.22)
-    g.translate(0, foot + h / 2 + sy * (h / 2 + 0.34), 0.02)
-    parts.push(g)
-  }
   for (const sx of [-1, 1]) {
-    const g = new THREE.PlaneGeometry(0.22, h + 0.9)
-    g.translate(sx * (w / 2 + 0.34), foot + h / 2, 0.02)
+    const g = new THREE.PlaneGeometry(0.7, foot + h - 4)
+    g.translate(sx * (w / 2 + 2.6), (foot + h - 4) / 2 + 6, 1.02)
     parts.push(g)
-    const tip = new THREE.PlaneGeometry(0.8, 0.8)
-    tip.translate(sx * (MAST.x - 1), MAST.top + 0.3, -1.2)
-    parts.push(tip)
   }
+  const g = new THREE.PlaneGeometry(w + 5.6, 0.4)
+  g.translate(0, foot + h + 1.1, 0.52)
+  parts.push(g)
   return mergeGeometries(parts, false)
 }
 
@@ -290,9 +282,9 @@ export function Billboard() {
         <meshBasicMaterial ref={screen} map={tex} fog={false} transparent />
       </mesh>
       <mesh geometry={lit} renderOrder={7}>
-        <meshBasicMaterial ref={strips} color="#dff6ff" fog={false} transparent opacity={0.6} depthWrite={false} />
+        <meshBasicMaterial ref={strips} color="#fff1cf" fog={false} transparent opacity={0.6} depthWrite={false} />
       </mesh>
-      <mesh position={[0, foot + h + 5, -0.5]} renderOrder={7}>
+      <mesh position={[0, foot + h + 4.1 + 3.6, -1.5]} renderOrder={7}>
         <planeGeometry args={[28, 7]} />
         <meshBasicMaterial ref={badge} map={crown} fog={false} transparent />
       </mesh>
