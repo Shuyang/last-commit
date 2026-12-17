@@ -224,17 +224,20 @@ function crownTexture() {
   c.width = 1024
   c.height = 256
   const g = c.getContext('2d')
-  g.fillStyle = '#ffffff' // tinted in the frame loop: pine green by day, lit ochre after dark
-  g.font = `800 236px ${SANS}`
+  // (user 12-16: pine green letters with an ochre edge, so they read against the day sky and the night)
+  g.font = `800 212px ${SANS}`
   g.textAlign = 'center'
   g.textBaseline = 'alphabetic'
-  g.fillText('clavija', 512, 196)
+  g.lineJoin = 'round'
+  g.strokeStyle = OCHRE
+  g.lineWidth = 30
+  g.strokeText('clavija', 512, 190)
+  g.fillStyle = PINE
+  g.fillText('clavija', 512, 190)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
 }
-
-const _ochre = new THREE.Color(OCHRE)
 
 export function Billboard() {
   const tex = useMemo(billboardTexture, [])
@@ -242,6 +245,7 @@ export function Billboard() {
   const lit = useMemo(lightGeo, [])
   const crown = useMemo(crownTexture, [])
   const strips = useRef()
+  const frame = useRef()
   const badge = useRef()
   const screen = useRef()
   const glow = useRef()
@@ -263,8 +267,8 @@ export function Billboard() {
     const smoke = Math.min(1, useGame.getState().smoke / 4)
     // by day the haze takes a little off it; after dark it is the brightest thing on the road
     if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.14 * (1 - night) + smoke * 0.45)
-    // the letters on the lintel (user: dark green reads better against the day sky; lit ochre at night)
-    if (badge.current) badge.current.color.set(PINE).lerp(_ochre, night)
+    if (badge.current) badge.current.color.copy(screen.current.color)
+    if (frame.current) frame.current.color.setRGB(1 - 0.72 * night, 1 - 0.68 * night, 1 - 0.58 * night) // stone in the dark, lit a little by its own screen
     if (strips.current) strips.current.opacity = (0.55 + 0.45 * night) * (1 - smoke * 0.6)
     if (glow.current) {
       glow.current.opacity = 0.38 * night * (1 - smoke * 0.6)
@@ -274,8 +278,10 @@ export function Billboard() {
   const { w, h, foot } = BILLBOARD
   return (
     <group position={[BILLBOARD.x, y0, BILLBOARD.z]} rotation={[0, YAW, 0]}>
-      <mesh geometry={geo}>
-        <meshBasicMaterial vertexColors fog={false} />
+      {/* The night veil is a sphere round the camera: from the gate it cut the pylons in two, lit below and
+          dark above (user 12-16). The frame is drawn after it and dimmed by hand instead. */}
+      <mesh geometry={geo} renderOrder={6}>
+        <meshBasicMaterial ref={frame} vertexColors fog={false} transparent />
       </mesh>
       {/* drawn after the night veil, like the compute campus lights */}
       <mesh position={[0, foot + h / 2, -1]} renderOrder={6}>
