@@ -13,10 +13,16 @@ import { heightAt } from './terrain.js'
 // plug) stands in for the user's own real-life team, so this is a fond in-joke, never a dig: in
 // this world it is the one company that still matters, and its sign is bigger than the compute
 // campus behind it. Own mark, no real logo. Nobody can walk there (the map ends at x -70).
-// v3 (user: bigger, calmer colours, no plug mark, "Personalization" the loudest word): it stands
-// on the lawn side of the road's west end, turned to face the gate, so the compute campus still
-// shows to its right; layout.js inVista keeps trees out of the view.
-export const BILLBOARD = { x: -110, z: 76, w: 56, h: 30.8, foot: 14 }
+// v4 (user 12-17): "clavija" is a piton, the pin a climber drives into rock, so the mark is a piton
+// laid flat like a pennant (a nod to the real product's flag, not a copy). The sign is of the outside
+// world, so nothing holds it up: a thin slab of screen hangs over the road's west end on four lift
+// rings (the DroneFable family), high enough for anything to drive under. It is turned to face the
+// gate; layout.js inVista keeps trees out of the view.
+// (user, later: farther and bigger, part of the future world in the background, not of the site.)
+// The whole thing is built at half size and drawn at K, out past the first ridge, south of the road's line
+// so that the compute campus still shows beside it.
+export const BILLBOARD = { x: -180, z: 96, w: 56, h: 30.8, foot: 20 }
+const K = 2
 const YAW = Math.atan2(0 - BILLBOARD.x, 52 - BILLBOARD.z) // the screen (+z) faces the south gate
 
 const SANS = '"Helvetica Neue", Arial, sans-serif'
@@ -30,6 +36,22 @@ const CREAM = '#f2e6c8'
 const OCHRE = '#e8b04a'
 const RUST = '#d9683a'
 const SAGE = '#a9c4a8'
+
+// a piton seen from the side: a square head with its eye, a blade tapering to the point
+function piton(g, x, y, s, col, hole) {
+  g.fillStyle = col
+  g.beginPath()
+  g.moveTo(x, y - s * 0.42)
+  g.lineTo(x + s * 0.95, y - s * 0.42)
+  g.lineTo(x + s * 2.5, y - s * 0.07)
+  g.lineTo(x + s * 2.5, y + s * 0.07)
+  g.lineTo(x + s * 0.95, y + s * 0.42)
+  g.lineTo(x, y + s * 0.42)
+  g.closePath()
+  g.fill()
+  g.fillStyle = hole
+  g.beginPath(); g.arc(x + s * 0.46, y, s * 0.2, 0, 6.3); g.fill()
+}
 
 function billboardTexture() {
   const W = 2048
@@ -45,8 +67,8 @@ function billboardTexture() {
   g.fillStyle = PINE
   g.fillRect(0, 0, W, H)
   // a quiet sunburst in two near tones of the ground colour, and a small poster sun
-  const cx = 1720
-  const cy = 452
+  const cx = 1860
+  const cy = 1020
   for (let i = 0; i < 32; i++) {
     const a0 = (i / 32) * Math.PI * 2
     const a1 = ((i + 1) / 32) * Math.PI * 2
@@ -58,35 +80,31 @@ function billboardTexture() {
     g.closePath()
     g.fill()
   }
-  for (const [r, col] of [[136, RUST], [112, OCHRE], [88, CREAM]]) {
+  for (const [r, col] of [[128, RUST], [106, OCHRE], [84, CREAM]]) {
     g.fillStyle = col
     g.beginPath(); g.arc(cx, cy, r, 0, 6.3); g.fill()
   }
   g.textBaseline = 'alphabetic'
-  // brand: a plain wordmark
+  // brand: the piton and a plain wordmark
+  piton(g, 100, 190, 104, OCHRE, PINE)
   g.fillStyle = CREAM
-  g.font = `800 112px ${SANS}`
-  g.fillText('clavija', 96, 176)
-  // headline
-  g.font = `700 104px ${SANS}`
-  g.fillText('AI replaced everything.', 100, 372)
-  g.fillStyle = RUST
-  g.fillText('Except this.', 100, 494)
+  g.font = `800 168px ${SANS}`
+  g.fillText('clavija', 400, 246)
   // the loudest word on the board, fitted to its width
   let size = 300
   g.font = `800 ${size}px ${SANS}`
   size = Math.floor((size * 1856) / g.measureText('Personalization').width)
   g.font = `800 ${size}px ${SANS}`
   g.fillStyle = OCHRE
-  g.fillText('Personalization', 92, 800)
-  g.fillRect(100, 852, 1848, 10)
+  g.fillText('Personalization', 92, 700)
+  g.fillRect(100, 752, 1848, 10)
   // sub line and the tagline (user's words, 12-17)
   g.fillStyle = CREAM
-  g.font = `500 58px ${SANS}`
-  g.fillText('Built by humans. Trusted by 40 billion agents.', 100, 950)
+  g.font = `600 70px ${SANS}`
+  g.fillText('Built by humans. Trusted by 40 billion agents.', 100, 872)
   g.fillStyle = SAGE
-  g.font = `600 46px ${SANS}`
-  g.fillText('Still personalizing (for agents) since 2026.', 100, 1040)
+  g.font = `600 62px ${SANS}`
+  g.fillText('Still personalizing (for agents) since 2026.', 100, 996)
   // two tags sprayed straight on the screen, top right, side by side (user 12-17). Somebody climbed
   // up there. The game's own handwriting face, so it looks the same on every machine.
   const spray = (lines, x, y, size, col, edge, rot, lead = 1.02) => {
@@ -125,23 +143,28 @@ function billboardTexture() {
   const PINK = '#f3b6c4'
   const LIME = '#a8d4dc'
   const INK = '#0e1a17'
-  spray(['KP was here.', '    thanks PA!'], 925, 132, 102, PINK, INK, -0.05)
+  const KX = 985
+  const KY = 140
+  const KS = 118
+  spray(['KP was here.', '    thanks PA!'], KX, KY, KS, PINK, INK, -0.05)
   // the heart in front of the thanks
   g.save()
-  g.translate(975, 208)
+  g.translate(KX + KS * 0.49, KY + KS * 0.745)
   g.rotate(-0.18)
+  g.scale(KS / 102, KS / 102)
   g.lineJoin = 'round'
   g.beginPath()
   g.moveTo(0, 34); g.bezierCurveTo(-58, -10, -28, -52, 0, -18); g.bezierCurveTo(28, -52, 58, -10, 0, 34)
   g.strokeStyle = INK; g.lineWidth = 16; g.stroke()
   g.fillStyle = '#d8452e'; g.fill()
   g.restore()
-  drip(1085, 152, 46, 7, PINK)
-  drip(1287, 254, 64, 7, PINK)
-  drip(974, 240, 40, 6, '#d8452e')
-  spray(['Personalization', 'is the most important', 'OKR - GY'], 1470, 96, 62, LIME, INK, 0.03, 1.1)
-  drip(1540, 250, 58, 6, LIME)
-  drip(1668, 250, 34, 5, LIME)
+  drip(KX + 186, KY + 24, 60, 9, PINK)
+  drip(KX + 420, KY + 142, 84, 9, PINK)
+  drip(KX + KS * 0.49, KY + KS * 0.745 + 40, 52, 8, '#d8452e')
+  // (user: one more line break, and bigger)
+  spray(['Personalization', 'is the most', 'important', 'OKR - GY'], 1585, 96, 70, LIME, INK, 0.03, 1.08)
+  drip(1660, 340, 70, 8, LIME)
+  drip(1790, 340, 40, 7, LIME)
   t.needsUpdate = true
   }
   paint()
@@ -153,50 +176,48 @@ function billboardTexture() {
 const hazeCol = new THREE.Color(PALETTE.fog)
 const hazed = (c, k) => '#' + new THREE.Color(c).lerp(hazeCol, k).getHexString()
 
+// the slab behind the screen and the four ring housings; all of it dark, thin and clean
+const RINGS = (() => {
+  const { w, h, foot } = BILLBOARD
+  const out = []
+  for (const sx of [-1, 1]) for (const top of [0, 1]) out.push([sx * (w / 2 + 5.5), top ? foot + h - 3 : foot + 3, -1])
+  return out
+})()
+const RING_R = 3.6
+
 function frameGeo() {
   const { w, h, foot } = BILLBOARD
   const p = []
-  const stone = hazed('#d8cbb2', 0.1)
-  const shade = hazed('#b3a58c', 0.1)
-  const dark = hazed('#2a3632', 0.12)
-  const gold = hazed('#d9a441', 0.08)
-  const top = foot + h
-  // two stone pylons that rise past the screen, stepped like a monument (they run on below the
-  // lawn, which climbs to the south)
-  for (const sx of [-1, 1]) {
-    const x = sx * (w / 2 + 2.6)
-    p.push(xform(box(9, 8, 9, shade), { pos: [x, -2, -1.5] }))
-    p.push(xform(box(7, 2, 7, stone), { pos: [x, 3, -1.5] }))
-    p.push(xform(box(5, top + 2, 5, stone), { pos: [x, 4 + (top + 2) / 2, -1.5] }))
-    p.push(xform(box(3.8, 5, 3.8, shade), { pos: [x, top + 8.5, -1.5] }))
-    p.push(xform(box(2.4, 4, 2.4, gold), { pos: [x, top + 13, -1.5] }))
+  const dark = hazed('#22302e', 0.25)
+  const mid = hazed('#3c4f4c', 0.3)
+  p.push(xform(box(w + 0.5, h + 0.5, 0.7, dark), { pos: [0, foot + h / 2, -0.45] }))
+  p.push(xform(box(w * 0.7, h * 0.5, 0.5, mid), { pos: [0, foot + h / 2, -1.0] }))
+  for (const [x, y, z] of RINGS) {
+    // a short arm out to each ring, and the ring's hub
+    p.push(xform(box(5.5, 0.35, 0.5, mid), { pos: [x - Math.sign(x) * 2.75, y, z + 0.4] }))
+    p.push(xform(box(0.9, 0.5, 0.9, dark), { pos: [x, y, z] }))
   }
-  // the cabinet, a gold frame round the picture, the lintel and the plinth for the name
-  p.push(xform(box(w + 0.8, h + 0.8, 2.2, dark), { pos: [0, foot + h / 2, -1.2] }))
-  for (const sy of [-1, 1]) p.push(xform(box(w + 1.8, 0.9, 0.8, gold), { pos: [0, foot + h / 2 + sy * (h / 2 + 0.45), 0] }))
-  for (const sx of [-1, 1]) p.push(xform(box(0.9, h + 1.8, 0.8, gold), { pos: [sx * (w / 2 + 0.45), foot + h / 2, 0] }))
-  p.push(xform(box(w + 6, 2.4, 4, stone), { pos: [0, top + 2.1, -1.5] }))
-  p.push(xform(box(w * 0.5, 0.8, 3.4, shade), { pos: [0, top + 3.7, -1.5] }))
-  p.push(xform(box(w + 6, 1.6, 3.4, stone), { pos: [0, foot - 1.3, -1.5] }))
   return fuse(p, { jitter: 0 })
 }
 
-// the lit parts besides the screen: a strip of light up each pylon, a line under the lintel
+// the lit parts besides the screen: a hairline of light round the slab
 function lightGeo() {
   const { w, h, foot } = BILLBOARD
   const parts = []
-  for (const sx of [-1, 1]) {
-    const g = new THREE.PlaneGeometry(0.7, foot + h - 4)
-    g.translate(sx * (w / 2 + 2.6), (foot + h - 4) / 2 + 6, 1.02)
+  for (const sy of [-1, 1]) {
+    const g = new THREE.PlaneGeometry(w + 0.9, 0.22)
+    g.translate(0, foot + h / 2 + sy * (h / 2 + 0.34), 0.02)
     parts.push(g)
   }
-  const g = new THREE.PlaneGeometry(w + 5.6, 0.4)
-  g.translate(0, foot + h + 1.1, 0.52)
-  parts.push(g)
+  for (const sx of [-1, 1]) {
+    const g = new THREE.PlaneGeometry(0.22, h + 0.9)
+    g.translate(sx * (w / 2 + 0.34), foot + h / 2, 0.02)
+    parts.push(g)
+  }
   return mergeGeometries(parts, false)
 }
 
-// the name again, in lit letters standing on the lintel
+// the mark and the name again, in lit letters floating over the slab
 function crownTexture() {
   const c = document.createElement('canvas')
   c.width = 1024
@@ -206,7 +227,13 @@ function crownTexture() {
   g.font = `800 236px ${SANS}`
   g.textAlign = 'center'
   g.textBaseline = 'alphabetic'
-  g.fillText('clavija', 512, 196)
+  piton(g, 70, 128, 78, OCHRE, 'rgba(0,0,0,0)')
+  g.globalCompositeOperation = 'destination-out'
+  g.beginPath(); g.arc(70 + 78 * 0.46, 128, 78 * 0.2, 0, 6.3); g.fill()
+  g.globalCompositeOperation = 'source-over'
+  g.fillStyle = OCHRE
+  g.font = `800 216px ${SANS}`
+  g.fillText('clavija', 630, 196)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -222,6 +249,8 @@ export function Billboard() {
   const screen = useRef()
   const glow = useRef()
   const y0 = useMemo(() => heightAt(BILLBOARD.x, BILLBOARD.z), [])
+  const body = useRef()
+  const halos = useRef()
   const glowTex = useMemo(() => {
     const c = document.createElement('canvas')
     c.width = c.height = 128
@@ -234,11 +263,14 @@ export function Billboard() {
     x.fillRect(0, 0, 128, 128)
     return new THREE.CanvasTexture(c)
   }, [])
-  useFrame(() => {
+  useFrame(({ clock }) => {
+    // it hangs there, breathing a hand's width up and down
+    if (body.current) body.current.position.y = y0 + Math.sin(clock.elapsedTime * 0.4) * 0.6
+    if (halos.current) halos.current.opacity = 0.7 + 0.3 * Math.sin(clock.elapsedTime * 1.3)
     const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.12, 0.6)
     const smoke = Math.min(1, useGame.getState().smoke / 4)
     // by day the haze takes a little off it; after dark it is the brightest thing on the road
-    if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.14 * (1 - night) + smoke * 0.45)
+    if (screen.current) screen.current.color.setScalar(0.86 + 0.14 * night).lerp(hazeCol, 0.2 * (1 - night) + smoke * 0.45)
     if (badge.current) badge.current.color.copy(screen.current.color)
     if (strips.current) strips.current.opacity = (0.55 + 0.45 * night) * (1 - smoke * 0.6)
     if (glow.current) {
@@ -248,7 +280,7 @@ export function Billboard() {
   })
   const { w, h, foot } = BILLBOARD
   return (
-    <group position={[BILLBOARD.x, y0, BILLBOARD.z]} rotation={[0, YAW, 0]}>
+    <group ref={body} position={[BILLBOARD.x, y0, BILLBOARD.z]} rotation={[0, YAW, 0]} scale={K}>
       <mesh geometry={geo}>
         <meshBasicMaterial vertexColors fog={false} />
       </mesh>
@@ -262,9 +294,22 @@ export function Billboard() {
         <meshBasicMaterial ref={screen} map={tex} fog={false} transparent />
       </mesh>
       <mesh geometry={lit} renderOrder={7}>
-        <meshBasicMaterial ref={strips} color="#fff1cf" fog={false} transparent opacity={0.6} depthWrite={false} />
+        <meshBasicMaterial ref={strips} color="#dff6ff" fog={false} transparent opacity={0.6} depthWrite={false} />
       </mesh>
-      <mesh position={[0, foot + h + 4.1 + 3.6, -1.5]} renderOrder={7}>
+      {/* lift rings: a dark hoop and the cool light inside it, like the couriers' */}
+      {RINGS.map(([x, y, z], i) => (
+        <group key={i} position={[x, y, z]} rotation={[Math.PI / 2, 0, 0]}>
+          <mesh>
+            <torusGeometry args={[RING_R, 0.3, 8, 40]} />
+            <meshBasicMaterial color="#22302e" fog={false} />
+          </mesh>
+          <mesh renderOrder={7}>
+            <torusGeometry args={[RING_R - 0.42, 0.1, 6, 40]} />
+            <meshBasicMaterial ref={i ? undefined : halos} color="#dff6ff" fog={false} transparent depthWrite={false} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, foot + h + 5, 0]} renderOrder={7}>
         <planeGeometry args={[28, 7]} />
         <meshBasicMaterial ref={badge} map={crown} fog={false} transparent />
       </mesh>
