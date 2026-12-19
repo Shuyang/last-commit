@@ -210,7 +210,7 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> 对上了。壳上有一道白的
-<dimitri> 是它。Kenji 的。他一直以为它是自己走的
+<dimitri> 是它。可怜的 Latency。Kenji 一直以为它是自己爬走的
 <yaox> 第一名叫 D.，品种 dinosaur (infra)。这是谁
 <dimitri> ……
 <dimitri> 我
@@ -283,7 +283,7 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> 对上了。壳上有一道白的
-<dimitri> 是它。Kenji 的。他一直以为它是自己走的
+<dimitri> 是它。可怜的 Latency。Kenji 一直以为它是自己爬走的
 <yaox> 第一名叫 D.，品种 dinosaur (infra)。这是谁
 <dimitri> ……
 <dimitri> 我

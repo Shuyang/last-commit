@@ -141,7 +141,7 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> it's a match. white streak on the shell
-<dimitri> that's him. Kenji's. he always figured it just left
+<dimitri> that's him. poor Latency. Kenji always figured he just wandered off
 <yaox> first place is D. species: dinosaur (infra). who's that
 <dimitri> ...
 <dimitri> me
@@ -198,7 +198,7 @@ one sticker = one vote. no agents.
 
 ```
 <yaox> it's a match. white streak on the shell
-<dimitri> that's him. Kenji's. he always figured it just left
+<dimitri> that's him. poor Latency. Kenji always figured he just wandered off
 <yaox> first place is D. species: dinosaur (infra). who's that
 <dimitri> ...
 <dimitri> me
