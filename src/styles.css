@@ -103,11 +103,7 @@ kbd {
 .print-paper p { margin: 0; min-height: 1em; }
 .print-paper .note-narr { font-family: 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 13px; opacity: 0.6; }
 .print-paper h3 { margin: 0 0 10px; font-family: 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 13px; opacity: 0.7; }
-.screen-box { background: #0c1014; color: #bfe3ff; font-family: Menlo, Consolas, monospace; padding: 26px 34px 16px; border: 1px solid #2b3a48; min-width: 360px; line-height: 1.7; }
-.screen-box p { margin: 0; }
 /* a cork board seen through its glass case (ch2 2-2b pet of the year) */
-.board-box { background: #b48a5c; color: #2a2218; font-family: Menlo, Consolas, monospace; font-size: 13px; padding: 24px 30px 14px; border: 10px solid #5a4430; box-shadow: inset 0 0 40px rgba(60, 40, 20, 0.45); line-height: 1.55; white-space: pre; max-width: 92vw; overflow-x: auto; }
-.board-box p { margin: 0; }
 .photo-box { background: #f4efe4; padding: 14px 14px 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); max-width: 86vw; }
 .photo-box img { display: block; max-width: min(720px, 80vw); max-height: 70vh; }
 .photo-ph { width: min(560px, 78vw); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 30px; box-sizing: border-box; background: #c9c2b2; color: #4a443a; font-size: 15px; text-align: center; border: 1px dashed #8a8270; }

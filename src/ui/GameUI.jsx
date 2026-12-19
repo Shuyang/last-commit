@@ -351,7 +351,9 @@ function Popup() {
       </div>
     )
   }
-  const cls = p.style === 'print' ? 'print-paper' : p.style === 'note' ? 'note-paper' : p.style === 'screen' ? 'screen-box' : p.style === 'board' ? 'board-box' : 'line-box'
+  // four kinds only (user 12-19): dark line box (narration, things out of reach), close-up art (above),
+  // handwriting with no art ('note'), the printed page ('print'); photos above
+  const cls = p.style === 'print' ? 'print-paper' : p.style === 'note' ? 'note-paper' : 'line-box'
   return (
     <div className="popup-wrap">
       <div className={cls}>
