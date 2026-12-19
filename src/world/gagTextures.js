@@ -1507,11 +1507,11 @@ GAGS.eggParking = () => {
 // shared with feTextures.js
 // B23 2F meeting-room plates (OfficeHallFable MEETING): name, room number, and the booking panel
 // under it showing the last thing it knew
-;[['HALTING', 'PROBLEM', 'B23-2-01', 'Next: never (probably)'], ['REPLY', 'ALL', 'B23-2-02', 'Booked by 412 people'], ['404', 'ROOM NOT FOUND', 'B23-2-03', 'You are here anyway']].forEach(([a, b, no, note], i) => {
+;[['LAVA', 'TREE', 'B23-2-01', 'Next: never (probably)'], ["FISHERMAN'S", 'WHARF', 'B23-2-02', 'Booked by 412 people'], ['404', 'ROOM NOT FOUND', 'B23-2-03', 'You are here anyway']].forEach(([a, b, no, note], i) => {
   GAGS['roomPlate' + (i + 1)] = () => {
     const [c, g] = sheet(400, 600, '#f1ede2')
     g.fillStyle = ['#3d6f9e', '#b5533c', '#d2a03c'][i]; g.fillRect(0, 0, 400, 26)
-    T(g, a, 30, 110, a.length > 5 ? 58 : 70, '#2a2d2f', { align: 'left', weight: '900', maxW: 340 })
+    T(g, a, 30, 110, a.length > 8 ? 46 : a.length > 5 ? 58 : 70, '#2a2d2f', { align: 'left', weight: '900', maxW: 340 })
     T(g, b, 30, 172, b.length > 8 ? 34 : 58, '#2a2d2f', { align: 'left', weight: '900', maxW: 340 })
     T(g, no + ' · seats 8', 30, 226, 24, '#6a665c', { align: 'left', weight: '600' })
     g.fillStyle = '#17191a'; g.fillRect(24, 270, 352, 300)
@@ -1521,6 +1521,83 @@ GAGS.eggParking = () => {
     T(g, 'Tap to book. Humans welcome.', 44, 540, 18, '#6f7772', { align: 'left', maxW: 312 })
     return done(c, g, { seed: 230 + i, specks: 60, edge: 0.12, bleach: 0.1 })
   }
+})
+
+// What is still on the three meeting-room whiteboards (user 12-19: more gags). Marker straight on the
+// board: strokes only on a clear sheet, so the Decal lays them on the white panel (no backing patch).
+const BOARD_HAND = '"LC Hand Latin", ' + HAND
+const BLUE = '#2a4a8a'
+const REDM = '#b8402f'
+const GREENM = '#2f6a45'
+const BLACKM = '#2a2d2f'
+function board(draw) {
+  const [c, g] = sheet(1000, 460, '#000')
+  g.clearRect(0, 0, 1000, 460)
+  // drawn three times a hair apart: a pen face fattened into a marker
+  const w = (s, x, y, size, col, o = {}) => { for (const [dx, dy] of [[0, 0], [1.6, 0], [0.8, 1.4]]) T(g, s, x + dx, y + dy, size, col, { font: BOARD_HAND, weight: '400', align: 'left', ...o }) }
+  const line = (x0, y0, x1, y1, col, lw = 4) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke() }
+  const boxed = (x, y, bw, bh, col) => { g.strokeStyle = col; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeRect(x, y, bw, bh) }
+  draw(g, w, line, boxed)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+// 1 Lava Tree: the last retro
+GAGS.meetBoard1 = () => board((g, w, line, boxed) => {
+  w('RETRO', 40, 62, 50, BLACKM)
+  line(40, 76, 190, 78, BLACKM)
+  w('went well', 40, 128, 34, GREENM)
+  w('+ the agents shipped it', 50, 172, 30, GREENM)
+  w('+ nobody got paged', 50, 212, 30, GREENM)
+  w('+ snacks', 50, 252, 30, GREENM)
+  w('went badly', 400, 128, 34, REDM)
+  w('- nobody knows what shipped', 410, 172, 30, REDM)
+  w('- the agents wrote this retro', 410, 212, 30, REDM)
+  w('  (it was very positive)', 410, 252, 28, REDM)
+  w('ACTION ITEMS', 40, 330, 34, BLUE)
+  w('1. find an owner.  must be human.', 50, 374, 30, BLUE)
+  w('2. see 1', 50, 414, 30, BLUE)
+  boxed(690, 300, 280, 124, BLACKM)
+  w('DO NOT ERASE', 708, 348, 32, BLACKM)
+  w('(since 2031)', 742, 394, 28, BLACKM)
+})
+// 2 Fisherman's Wharf: the agenda
+GAGS.meetBoard2 = () => board((g, w, line, boxed) => {
+  w('AGENDA', 40, 62, 50, BLACKM)
+  line(40, 76, 215, 78, BLACKM)
+  w('1. could this meeting have been a prompt?', 50, 132, 32, BLUE)
+  w('2. yes', 50, 178, 32, BLUE)
+  w('3. adjourn', 50, 224, 32, BLUE)
+  w('ran 55 min over.', 300, 224, 28, REDM, { rot: -0.03 })
+  w('attendance', 40, 306, 34, BLACKM)
+  w('humans', 50, 350, 30, BLACKM)
+  for (let i = 0; i < 2; i++) line(190 + i * 16, 326, 190 + i * 16, 356, BLACKM)
+  w('agents', 50, 398, 30, BLACKM)
+  for (let i = 0; i < 23; i++) line(190 + i * 16 + Math.floor(i / 5) * 12, 374, 190 + i * 16 + Math.floor(i / 5) * 12, 404, BLACKM)
+  for (let k = 0; k < 4; k++) line(184 + k * 92, 400, 262 + k * 92, 378, BLACKM)
+  w('...', 652, 398, 30, BLACKM)
+  w('who ordered', 730, 318, 28, GREENM)
+  w('the crab?', 748, 354, 28, GREENM)
+  w('not us. we are in', 706, 396, 24, REDM)
+  w('Mountain Park.', 722, 426, 24, REDM)
+})
+// 3 404: the roadmap that isn't
+GAGS.meetBoard3 = () => board((g, w, line, boxed) => {
+  w('Q4 ROADMAP', 40, 62, 50, BLACKM)
+  line(40, 76, 300, 78, BLACKM)
+  boxed(50, 120, 170, 70, BLUE); w('idea', 100, 166, 32, BLUE)
+  line(226, 155, 290, 155, BLUE); line(290, 155, 276, 145, BLUE); line(290, 155, 276, 165, BLUE)
+  boxed(296, 120, 170, 70, BLUE); w('???', 350, 166, 34, BLUE)
+  line(472, 155, 536, 155, BLUE); line(536, 155, 522, 145, BLUE); line(536, 155, 522, 165, BLUE)
+  boxed(542, 120, 190, 70, BLUE); w('launch', 584, 166, 32, BLUE)
+  w('ask the agents what ??? is', 300, 232, 26, REDM, { rot: -0.02 })
+  w('they said "it depends"', 330, 266, 26, GREENM, { rot: -0.02 })
+  w('PARKING LOT', 40, 340, 34, BLACKM)
+  w('- why do we still have a parking lot', 50, 384, 30, BLACKM)
+  w('- who booked this room. it is not on the map', 50, 424, 30, BLACKM)
+  w('this meeting', 790, 100, 28, REDM)
+  w('was not found.', 780, 134, 28, REDM)
 })
 
 export { sheet, T, done, rng, SANS, SERIF, HAND, MONO }

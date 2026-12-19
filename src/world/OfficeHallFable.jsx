@@ -13,8 +13,8 @@ import { useMemo } from 'react'
 export const MEETING = {
   front: 8.4, // the glass fronts stand on this z line; the corridor is north of it
   rooms: [
-    { x0: -9, x1: -3, door: -8, name: 'HALTING PROBLEM', no: 'B23-2-01', seats: 8 },
-    { x0: -3, x1: 3, door: 1.7, name: 'REPLY ALL', no: 'B23-2-02', seats: 8 },
+    { x0: -9, x1: -3, door: -8, name: 'LAVA TREE', no: 'B23-2-01', seats: 8 },
+    { x0: -3, x1: 3, door: 1.7, name: "FISHERMAN'S WHARF", no: 'B23-2-02', seats: 8 },
     { x0: 3, x1: 9, door: 6, name: '404 · ROOM NOT FOUND', no: 'B23-2-03', seats: 8 },
   ],
 }
@@ -77,15 +77,12 @@ function buildHall(s, g) {
     s.push(bx(2.3, 1.35, 0.05, P.charcoal, cx, 1.75, Z1 - 0.06))
     s.push(bx(2.2, 1.25, 0.01, P.black, cx, 1.75, Z1 - 0.09))
     s.push(bx(0.5, 0.06, 0.07, P.greyDark, cx, 2.48, Z1 - 0.08))
-    // side wall: a whiteboard wiped a hundred times, the ghosts of boxes and arrows still in it
+    // side wall: a whiteboard nobody wiped after the last meeting
     const wx = r.x0 + 0.08
     s.push(bx(0.03, 1.25, 2.6, P.greyPale, wx, 1.6, cz))
     s.push(bx(0.02, 1.15, 2.5, '#eeeee8', wx + 0.012, 1.6, cz))
     s.push(bx(0.08, 0.03, 2.2, P.greyPale, wx + 0.06, 0.97, cz))
-    for (const [dz, dy, lw, lh, c] of [[-0.8, 0.25, 0.5, 0.3, '#d3d9e6'], [0.1, 0.25, 0.5, 0.3, '#d3d9e6'], [-0.35, 0.25, 0.3, 0.02, '#d3d9e6'], [0.7, -0.2, 0.6, 0.02, '#e6d3d3'], [0.7, -0.3, 0.45, 0.02, '#e6d3d3'], [-0.6, -0.25, 0.7, 0.02, '#d5e3d5']]) {
-      if (lh > 0.1) for (const e of [-1, 1]) s.push(bx(0.004, 0.012, lw, c, wx + 0.024, 1.6 + dy + e * lh / 2, cz + dz), bx(0.004, lh, 0.012, c, wx + 0.024, 1.6 + dy, cz + dz + e * lw / 2))
-      else s.push(bx(0.004, lh, lw, c, wx + 0.024, 1.6 + dy, cz + dz))
-    }
+    // (what is written on it is a Decal, OfficeHall: arts meetBoard1..3)
     s.push(bx(0.02, 0.02, 0.1, P.blue, wx + 0.07, 0.995, cz - 0.4), bx(0.03, 0.03, 0.12, P.greyDark, wx + 0.07, 1.0, cz + 0.5))
     // base boards
     s.push(bx(r.x1 - r.x0, 0.12, 0.05, P.greyDark, cx, 0.06, Z1 - 0.03))
@@ -142,6 +139,8 @@ export function OfficeHall() {
                 <meshStandardMaterial color="#c9c5b8" roughness={0.4} metalness={0.6} />
               </mesh>
             </group>
+            {/* what is still written on the room's whiteboard (art meetBoard1..3) */}
+            <Decal art={'meetBoard' + (i + 1)} p={[r.x0 + 0.108, 1.6, (F + ROOMS.office.d / 2 + OFFICE_HALL.depth) / 2 + 0.2]} s={[2.4, 1.1]} rot={[0, Math.PI / 2, 0]} transparent />
             <Decal art={'roomPlate' + (i + 1)} p={[r.door + DOOR_W / 2 + 0.33, 1.45, F - 0.072]} s={[0.32, 0.48]} rot={[0, Math.PI, 0]} glow={0.2} />
           </group>
         )
