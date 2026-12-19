@@ -34,6 +34,8 @@ export const CATALOG = [
   ['Haruka Nishimura', 'the fridge'], ['Karthik Subramanian', 'the snack rota'], ['Wenjing Zhao', 'the snack rota'], ['Linh Pham', 'the snack rota'],
   ['Jiho Seo', 'a dead plant'], ['Sneha Kulkarni', 'the whiteboard'], ['Yu-ting Hsieh', 'the whiteboard'], ['Haoran Sun', 'a trophy', 2031],
   ['Quang Huynh', 'a sticky note'], ['Divya Menon', 'a meeting room'], ['Jiayi Tang', 'a mahjong box'], ['Minseo Kwon', 'a spare badge'],
+  // user 12-19: sprayed on the Clavija billboard over the west road (outside the site, never staff: Names page only)
+  ['KP', 'the Clavija billboard'], ['GY', 'the Clavija billboard'],
   // user 12-14: found on the credits roll itself, so only after the first clear (they're rows in humans.txt already)
   ['Shuyang Lin', 'the credits'], ['Claude', 'the credits'],
 ]
@@ -41,7 +43,7 @@ export const CREDITS_NAMES = ['Shuyang Lin', 'Claude']
 export const TOTAL = CATALOG.length // 68
 export const HUNT_TOTAL = TOTAL - CREDITS_NAMES.length // 66: what can be found before the ending (5-14n)
 // found but never on staff, so not typed into humans.txt (user 12-14: Anzhi was a kid on bring-your-kid-to-work day)
-export const NOT_STAFF = new Set(['Anzhi'])
+export const NOT_STAFF = new Set(['Anzhi', 'KP', 'GY']) // KP, GY (user 12-19): on the Names page, never in humans.txt or the credits
 export const MANY = 30 // 5-14n: "有几个连我都不知道写在哪儿" from here
 
 // years for hand-found names (blank: they go after Yiming)
@@ -121,6 +123,8 @@ export const EGGS = {
   bookedplate: { lines: ['小会议室门口的预订牌：', 'BOOKED: Divya Menon', 'recurring · forever'], names: ['Divya Menon'] },
   mahjong: { lines: ['桌子底下一个麻将盒：', 'Friday 5 pm. bring cash.', '— Jiayi Tang'], names: ['Jiayi Tang'] },
   sparebadge: { lines: ['挂钩上一张备用工牌：', 'SPARE BADGE · Minseo Kwon', '(lost: 4 times)'], names: ['Minseo Kwon'] },
+  // user 12-19: the two scribbles on the billboard's screen (BillboardFable spray()); Yao's thought approved by the user
+  billboard: { lines: ['广告牌上，有人在角落里用喷漆补了两句：', 'KP was here. thanks PA!', 'Personalization is the most important OKR - GY', '四百亿个 agent 盯着这块牌子，只有这两个人在上面乱涂。这才叫 personalized。'], names: ['KP', 'GY'] },
 }
 // the egg's own art (gagTextures EGG_ARTS / name*): the close-up shows it (user 12-13: the real
 // thing, not re-typed). Eggs without one show their text as print.
@@ -143,7 +147,7 @@ export const EGG_PROMPTS = {
   rvposter: '看海报', shuttlebench: '看长椅', wifinotice: '看告示', techjar: '看罐子', launchposter: '看海报',
   firewarden: '看责任牌', heightmarks: '看墙上的铅笔线', cabletag: '看网线标签', parkingspot: '看车位', pineribbon: '看布条',
   fridgenote: '看冰箱', snackrota: '看轮值表', planttag: '看那盆植物', tabsspaces: '看白板角落', trophy: '看奖杯', hotpotnote: '看便签',
-  bookedplate: '看预订牌', mahjong: '看麻将盒', sparebadge: '看工牌',
+  bookedplate: '看预订牌', mahjong: '看麻将盒', sparebadge: '看工牌', billboard: '看广告牌',
 }
 
 // copy an egg's names (once); returns the popup lines to add, or null

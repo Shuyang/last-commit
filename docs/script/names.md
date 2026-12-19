@@ -99,6 +99,12 @@
 
 （9 处，12 个名字。）
 
+## 彩蛋 · 园外，1 处（user 12-19）
+
+| # | 在哪 | 实物上的字（英文原样） | 名字 | 年份 |
+| --- | --- | --- | --- | --- |
+| 43 | 西边路尽头园外的 Clavija 广告牌，屏幕角落的两处喷漆（从路的西半段看它，按 E） | `KP was here. thanks PA!` / `Personalization is the most important OKR - GY` | KP、GY | — | 不是 Logoog 的人：只记在 Names 页，不写进 humans.txt，不上大屏，5-14 "其中 M 个不在名单上" 也不算。看完许遥的念头：`四百亿个 agent 盯着这块牌子，只有这两个人在上面乱涂。这才叫 personalized。`（en: `Forty billion agents watching this board, and two humans scribbled on it. Now that's personalized.`） |
+
 ## 结尾
 
 抄到的彩蛋名字和别的名字一样在大屏上慢慢走过去。其中七个老季会说话（见 `ch5-last-commit.md`【名单间隙】，只在那一行存在时出现）：Bea Lindholm、Felicidad Santos、Mehmet Yilmaz、Stan Nowicki、Dmitry Sokolov、Marguerite Dubois、Jiayi Tang。
@@ -149,6 +155,7 @@
 | Giulia Romano | `a cable tag` |
 | Lorenzo Ricci | `a parking space` |
 | Nomvula Dlamini | `a ribbon on a pine` |
+| KP、GY | `the Clavija billboard` |
 | Haruka Nishimura | `the fridge` |
 | Karthik Subramanian、Wenjing Zhao、Linh Pham | `the snack rota` |
 | Jiho Seo | `a dead plant` |

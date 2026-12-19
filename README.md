@@ -20,7 +20,7 @@ Desktop keyboard and mouse recommended. Each link opens the game in that languag
 | 4 | Silence | 沉默 | July 24 – August 2 |
 | 5 | Last Commit | Last Commit | August 2 |
 
-The game is a first-person walk around an abandoned tech campus (buildings B21–B25, the central Geek Square, a dinosaur skeleton called Old Dan). There is no combat and no fail state: you explore, repair a few things, read what people left behind, and talk to Dimitri. Names you find around the campus are collected in the Prismbook (66 in total, most of them optional); the **Names** page on the title screen keeps the ones you have found across playthroughs.
+The game is a first-person walk around an abandoned tech campus (buildings B21–B25, the central Geek Square, a dinosaur skeleton called Old Dan). There is no combat and no fail state: you explore, repair a few things, read what people left behind, and talk to Dimitri. Names you find around the campus are collected in the Prismbook (68 in total, most of them optional); the **Names** page on the title screen keeps the ones you have found across playthroughs.
 
 ## Screenshots
 

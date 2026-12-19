@@ -88,6 +88,7 @@
 | 遗址牌 | `LOGOOG BAYSIDE CAMPUS HISTORIC SITE · A-0291`，`Preserved as its people left it. Please do the same.`；写着 last workday August 28（比食堂订位卡早一天，见 B22） |
 | 访客告示 | `VISITORS must be escorted by a badged employee at all times. Agents do not count as escorts.` |
 | 树木导览牌 | `CAMPUS TREE WALK`，七块小牌。Stop 1 紫薇（落叶盖着，第四章拨开，是登录密码）；Coast Live Oak `Please do not park under it.`；Coast Redwood `Planted in 1999 at knee height. Still growing. It is in no hurry.`；London Plane `A sycamore, more or less. Sheds its bark in plates. This is normal.`；Chinese Pistache `Turns red every November, whether or not anyone is looking.`；Olive `Facilities has stopped fighting it.`；Canary Island Pine `Drops its cones without warning.` |
+| Clavija 广告牌 | 园外西边路尽头的大广告牌（`Personalization` / `Built by humans. Trusted by 40 billion agents.`）。屏幕角落有两处喷漆：`KP was here. thanks PA!` 和 `Personalization is the most important OKR - GY`。从路的西半段看它（按 E）得到 KP、GY 两个名字。他们不是 Logoog 的人：只记在标题页的 Names 页，不进 humans.txt，也不上 credits。许遥的念头：`四百亿个 agent 盯着这块牌子，只有这两个人在上面乱涂。这才叫 personalized。` / `Forty billion agents watching this board, and two humans scribbled on it. Now that's personalized.` |
 | 名字物件的位置 | 班车站牌、B24 奠基石等在 `src/world/layout.js` 的 `EGG_SPOTS`；`Ravi + Noor` 刻在东边天桥楼梯的南侧扶手上，靠近楼梯脚 |
 
 ### RV

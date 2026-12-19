@@ -14,6 +14,7 @@ import { B23_STAIRS, FALLEN_LAMP, PLANT_SIGN } from '../world/StoryProps.jsx'
 import { HISTORIC_SIGN } from '../world/HistoricSignFable.jsx'
 import { MARTIAN } from '../world/OfficeHallFable.jsx'
 import { EGG_SPOTS } from '../world/layout.js'
+const BILLBOARD = { x: -110, z: 55, w: 56, h: 30.8, foot: 14 } // = BillboardFable.jsx BILLBOARD (not imported: that file pulls in the renderer)
 import { EGGS, EGG_PROMPTS, gain, gotLine } from './names.js'
 import { PLAZA_SCREEN } from '../world/PlazaScreenFable.jsx'
 import { SUPPLY_BOX } from '../world/SupplyDrone.jsx'
@@ -550,6 +551,10 @@ export function registerThings() {
   // ---- the name hunt: small things with a name on them (NameSpotsFable.jsx, names.md) ----
   // no hints, no compass; the first E copies the names (director.use → names.js EGGS)
   // runs last: a spot that is an existing thing (rvvest, northbench, swimbook, printer) keeps it
+  // the Clavija billboard (user 12-19): far off the map over the west road, so it is aimed at from a
+  // distance, from the west half of the road (map edge x -70, the screen 40 m past it). KP and GY sprayed on it
+  thing({ id: 'billboard', pos: [BILLBOARD.x, BILLBOARD.foot + BILLBOARD.h / 2, BILLBOARD.z], normal: [1, 0], size: [BILLBOARD.w, BILLBOARD.h, 1], range: 72, door: true, prompt: EGG_PROMPTS.billboard,
+    text: (s) => (s.flags.egg_billboard ? EGGS.billboard.lines : null) })
   for (const [id, [x, y, z, where]] of Object.entries(EGG_SPOTS)) {
     const eid = id === 'mug' ? 'officemug' : id // things.js already has the basement mug
     if (things.has(eid)) continue

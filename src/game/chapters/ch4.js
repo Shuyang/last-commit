@@ -7,7 +7,7 @@ import { emit } from '../events.js'
 import { block, examine, ircNodes } from '../../story/script.js'
 import { DINO, ROOMS } from '../../world/layout.js'
 import { inList, SSH_NOTE } from '../shell.js'
-import { foundCount } from '../names.js'
+import { NOT_STAFF, foundCount } from '../names.js'
 import { closeLid, endChapter, newDay, openLid, sitOnCot, termStep, toTab } from './common.js'
 
 export const BASEMENT_COT = [ROOMS.basement.x + 4.4, ROOMS.basement.z - 2.6]
@@ -136,7 +136,7 @@ export default async function chapter4() {
     G().note('终端：ls · cd · cat · git log · git show <commit>')
     await term('cat humans.txt')
     await sleep(3200) // EN run 12-14: the popup came up over the end of the file before it could be read
-    const missing = G().names.filter((n) => !inList(n.name))
+    const missing = G().names.filter((n) => !inList(n.name) && !NOT_STAFF.has(n.name)) // not staff: never meant for the list
     // the same count as the vim option and Yao's answer in ch5 (EN playtest: 20 / 22 / 28)
     await popup([`你在园区里捡到 ${foundCount()} 个名字，其中 ${missing.length} 个不在这份名单里。`], '笔记本自动比对')
     G().note(`humans.txt：约 2,000 人。捡到的名字里有 ${missing.length} 个不在名单上。`)
