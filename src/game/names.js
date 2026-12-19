@@ -119,7 +119,7 @@ export const EGGS = {
   planttag: { lines: ['枯掉的绿植上插着一张牌：', 'please water. Jiho Seo is on leave until', '(never mind)'], names: ['Jiho Seo'] },
   tabsspaces: { lines: ['白板角落，三种笔迹：', 'tabs. — Sneha Kulkarni', 'spaces. — Yu-ting Hsieh', "the agents don't care. — the agents"], names: ['Sneha Kulkarni', 'Yu-ting Hsieh'] },
   trophy: { lines: ['架子上一个小奖杯：', 'MOST LGTMs 2031', 'Haoran Sun'], names: ['Haoran Sun'] },
-  hotpotnote: { lines: ['显示器边框上的便签：', 'Quang Huynh owes this team hotpot.', '— everyone'], names: ['Quang Huynh'] },
+  hotpotnote: { lines: ['隔板上的便签：', 'Quang Huynh owes this team hotpot.', '— everyone'], names: ['Quang Huynh'] },
   bookedplate: { lines: ['小会议室门口的预订牌：', 'BOOKED: Divya Menon', 'recurring · forever'], names: ['Divya Menon'] },
   mahjong: { lines: ['桌子底下一个麻将盒：', 'Friday 5 pm. bring cash.', '— Jiayi Tang'], names: ['Jiayi Tang'] },
   sparebadge: { lines: ['挂钩上一张备用工牌：', 'SPARE BADGE · Minseo Kwon', '(lost: 4 times)'], names: ['Minseo Kwon'] },
