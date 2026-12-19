@@ -348,6 +348,7 @@ export const EN = {
   "白板角落，三种笔迹：": "In the corner of the whiteboard, three handwritings:",
   "架子上一个小奖杯：": "A small trophy on the shelf:",
   "隔板上的便签：": "A sticky note on the desk partition:",
+  "（humans.txt 还开着，先把它写完。）": "(humans.txt is still open. Finish it first.)",
   "小会议室门口的预订牌：": "The booking sign outside the small meeting room:",
   "桌子底下一个麻将盒：": "A mahjong case under the desk:",
   "挂钩上一张备用工牌：": "A spare badge on a hook:",

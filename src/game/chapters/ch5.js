@@ -39,6 +39,9 @@ export default async function chapter5() {
   // vim in the basement machine; set up before the sections so Continue keeps it
   let didNames = !!G().repo?.edited
   let didScroll = !!G().repo?.scroll
+  // humans.txt is mid-edit (the names are in, the three questions not yet answered): scroll.js waits
+  // (user 12-19: the Dimitri / Yao questions turned up after scroll.js, the count chat had sat on a tab switch)
+  let namesBusy = false
   const n3b = () => section('5-14b').nodes.filter((n) => n.type === 'choice')
   const opt = (n) => n.options.map((o) => o.text)
   G().set({
@@ -52,6 +55,7 @@ export default async function chapter5() {
         const names = G().names.filter((n) => !inList(n.name) && !/Dimitri/.test(n.name) && !NOT_STAFF.has(n.name)).map((n) => n.name)
         const k = await termChoose(null, [`插入笔记本里的名字（找到 ${foundCount()} 个，其中 ${names.length} 个不在名单上；Dimitri 另外说）`, ':q'])
         if (k !== 0) return
+        namesBusy = true
         G().set({ repo: { ...(G().repo || {}), added: [...names] } })
         for (const n of names) out(`+${handRow(n)}`)
         // the afternoon goes by in here (no sky in the basement)
@@ -68,10 +72,12 @@ export default async function chapter5() {
           if (pickN) {
             const num = G().lang === 'en' ? `${n}` : `${zhNum(n)}个`
             const node = { ...pickN, lines: pickN.lines.map((l) => ({ ...l, text: l.text.replace(/（N 个）/, num) })) }
-            await toTab('irc') // the player switches over (Alt+1) when Dimitri asks (EN retest: no auto-switch)
+            // user 12-19: waiting for the player to switch tabs left vim hanging (the questions came after
+            // scroll.js): the chat comes up by itself, and the editor comes back once it's read
+            G().set({ tab: 'irc' })
             await play([node])
-            await sleep(1200)
-            await toTab('term') // back on Alt+2, after reading
+            await sleep(2800)
+            G().set({ tab: 'term' })
           }
         }
         // 5-3b: the cursor stops on Asha's last line
@@ -109,11 +115,13 @@ export default async function chapter5() {
         out(':wq')
         out(`"humans.txt" written`)
         didNames = true
+        namesBusy = false
         G().set({ repo: { ...G().repo, edited: true } })
         G().emitVim?.('names')
         return
       }
       if (file === 'scroll.js') {
+        if (namesBusy) return out('（humans.txt 还开着，先把它写完。）')
         out('"scroll.js"')
         out('  // TODO: what happens after the last name?')
         out('  //       loop back to the first? or stay on black?')

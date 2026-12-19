@@ -96,12 +96,16 @@ await page.evaluate(() => window.__lc.G().flag('vimReady'))
 await check('vim humans.txt opens a menu', 'vim humans.txt', /1\)/, { state: (s) => /^choose/.test(s.prompt) })
 await check('nonsense at the menu', 'hello', /please enter/, { state: (s) => /^choose/.test(s.prompt) })
 await check(':wq picks the edit', ':wq', /choose \[1-\d\]: 1/, { wait: 1500 })
+// Dimitri's count chat (5-14n) plays in between: send Yao's line when it waits for Enter
+const sender = setInterval(() => page.evaluate(() => { const { G, emit } = window.__lc; if (G().suggest) emit('sent') }).catch(() => {}), 400)
 // whatever menus follow (the TODO line, Dimitri, Yao Xu): answer with vim-ish / digit inputs
 for (const a of ['ZZ', '１', '1', '1', '1']) {
-  const p = await page.evaluate(() => window.__lc.G().term.prompt)
+  let p = ''
+  for (let i = 0; i < 240 && !/^choose/.test(p) && !/humans\.txt" written/.test(await page.evaluate(() => window.__lc.G().term.lines.slice(-3).join(' '))); i++) { await page.waitForTimeout(500); p = await page.evaluate(() => window.__lc.G().term.prompt) }
   if (!/^choose/.test(p)) break
   await type(a, 1500)
 }
+clearInterval(sender)
 await page.waitForTimeout(1500)
 await check('humans.txt saved', [], null, { state: (s) => remote(s) && Array.isArray(s.repo.added) })
 await check('vim scroll.js', 'vim scroll.js', /scroll\.js/, { state: (s) => /^choose/.test(s.prompt) })
