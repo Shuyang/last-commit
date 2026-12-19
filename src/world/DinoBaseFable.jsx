@@ -16,7 +16,7 @@ const GRASS = ['#8a8f3c', '#a39440', '#6f8038', '#b39a44', '#7d8a3a']
 const DRY = ['#b0822e', '#8a5a26', '#c79a3c']
 const FACE = 3.2
 const PAVE = 0.12
-export const DINO_DIG = { z0: -0.25, z1: 1.45 } // the stretch that gets scraped away, along the face
+export const DINO_DIG = { z0: -1.42, z1: 1.42 } // scraped away along the whole face (user 12-19: only half was dug; was z -0.25..1.45)
 
 function rng(seed) {
   let s = seed
