@@ -58,11 +58,9 @@ export default async function chapter5() {
         out('')
         out('（许遥一个一个敲进去，对了三遍。）')
         // the afternoon goes by: a short fade over the open Prismbook (EN retest 12-14c: 13:13 → 18:05 in under a second)
+        // user 12-19: no black over it; the clock runs on to 18:05 while she types
         await sleep(1500)
-        await fade(1, 700)
-        G().set({ clock: '18:05' })
-        await sleep(600)
-        await fade(0, 900)
+        await passClock('18:05', 5000)
         // 5-14n: how many names she copied, one of three lines from Dimitri (names.md)
         {
           const n = foundCount()
