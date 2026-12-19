@@ -92,7 +92,7 @@
 | 36 | 一盆枯掉的绿植上的插牌 | `please water. Jiho Seo is on leave until` / `(never mind)` | Jiho Seo | 无 |
 | 37 | 白板角落的三行字，三种笔迹 | `tabs. — Sneha Kulkarni` / `spaces. — Yu-ting Hsieh` / `the agents don't care. — the agents` | Sneha Kulkarni；Yu-ting Hsieh | 无 |
 | 38 | 架子上的小奖杯 | `MOST LGTMs 2031` / `Haoran Sun` | Haoran Sun | 2031 |
-| 39 | 一台显示器边框上的便签 | `Quang Huynh owes this team hotpot.` / `— everyone` | Quang Huynh | 无 |
+| 39 | 一张空桌隔板上的便签 | `Quang Huynh owes this team hotpot.` / `— everyone` | Quang Huynh | 无 |
 | 40 | 小会议室门口的预订牌 | `BOOKED: Divya Menon` / `recurring · forever` | Divya Menon | 无 |
 | 41 | 一张桌子底下的麻将盒 | `Friday 5 pm. bring cash.` / `— Jiayi Tang` | Jiayi Tang | 无 |
 | 42 | 挂钩上的一张备用工牌 | `SPARE BADGE · Minseo Kwon` / `(lost: 4 times)` | Minseo Kwon | 无 |
