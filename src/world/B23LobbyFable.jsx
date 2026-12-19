@@ -1,9 +1,12 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { B23_F1, B23_SLIDE, ROOMS } from './layout.js'
 import { fuse, paint, pipe, rod, V, xform } from './fableGeo.js'
 import { bl, bx, ceil, cy, Decor, leaves, plant, quad, receptionDesk, ROOM_P as P } from './RoomsFable.jsx'
 import { Decal } from './PosterArt.jsx'
+import { SKY_NOW } from '../Atmosphere.jsx'
+import { useGame } from '../game/store.js'
 
 // B23's ground floor (12-14, Shuyang: "把 lobby 改成到 23 一楼，走楼梯上去，还可以加一个下来的滑梯").
 // The lobby sits right under the 2F office: you come in by the front door on the south side, the front
@@ -57,8 +60,7 @@ function buildLobby(s, g, sun) {
       z = z1
     }
   }
-  // the sun through the glass, in bars between the mullions (hidden at night)
-  for (let x = -6.1; x <= 6.2; x += 1.75) sun.push(xform(paint(new THREE.PlaneGeometry(1.35, 3.3), '#f2c98c'), { rot: [-Math.PI / 2, 0, 0.16], pos: [x + 0.45, 0.012, F - 2.0] }))
+  // (the sun on the floor is LobbySun below: the real window shapes, thrown along the real sun direction)
   // the round green rug the desk stands on, worn pale where people stood
   s.push(xform(paint(new THREE.CircleGeometry(2.7, 36), '#4f8a45'), { rot: [-Math.PI / 2, 0, 0], scale: [1.25, 1, 1], pos: [B23_DESK.x, 0.014, B23_DESK.z + 0.9] }))
   s.push(xform(paint(new THREE.CircleGeometry(0.8, 20), '#6c9c5a'), { rot: [-Math.PI / 2, 0, 0], scale: [1.9, 0.6, 1], pos: [B23_DESK.x, 0.016, B23_DESK.z + 1.75] }))
@@ -144,7 +146,145 @@ function buildLobby(s, g, sun) {
   leaves(s, -2.4, F - 3.2, 9, 3, 32)
 }
 
-export const B23LobbyDecor = () => <Decor build={buildLobby} seed={23} />
+// Sunlight on the lobby floor (user 12-19: the flat cream slabs "looked fake, make it real light").
+// Every pane of the glass front is thrown onto the floor along the sun's real direction (the eased one
+// the sky uses, so the patches swing and lengthen with the day): mullions, transom and door frame leave
+// their shadows, the edges soften with the height they fall from, and the pots, chairs and the cone table
+// by the glass cut their own shadows out. It is light added to the floor, so boards, rug, mat and leaves
+// show through it. No sun in the south, at night or in thick smoke: no patches.
+const SUN_PX = 48 // texture pixels per metre
+const SUN_BLOCKS = [[-6.3, 2.85, 0.3, 0.6], [-5.3, 3.0, 0.24, 0.5], [3.6, 2.9, 0.29, 0.55], [5.2, 2.3, 0.4, 0.85], [6.5, 2.2, 0.4, 0.85], [5.9, 1.25, 0.34, 0.54], [1.9, 2.6, 0.15, 0.04]]
+
+function paintSun(g, W, H, dir) {
+  const { w, h } = ROOMS.b23f1
+  const N = -ROOMS.b23f1.d / 2
+  const F = B23_F1.front
+  g.globalCompositeOperation = 'source-over'
+  g.clearRect(0, 0, W, H)
+  if (dir.z < 0.04 || dir.y < 0.06) return false
+  const X = (x) => (x + w / 2) * SUN_PX
+  const Z = (z) => (z - N) * SUN_PX
+  // where a point at height y on the glass line lands
+  const kx = -dir.x / dir.y
+  const kz = -dir.z / dir.y
+  const cols = []
+  for (let x = -7; x < 6.99; x += 1.75) {
+    if (x < 0 && x + 1.75 > 0) cols.push([x + 0.05, -1.02], [-0.88, -0.025], [0.025, 0.88], [1.02, x + 1.7]) // the bay with the doors
+    else cols.push([x + 0.05, x + 1.7])
+  }
+  const rows = [[0.13, 2.3], [2.4, h - 0.13]]
+  // the sun is a disc: eight samples across it give the penumbra, sharp at the sill, soft from the transom
+  const S = 8
+  g.fillStyle = `rgba(255,255,255,${1 / S})`
+  g.globalCompositeOperation = 'lighter'
+  for (let i = 0; i < S; i++) {
+    const a = (i / S) * Math.PI * 2
+    const jx = kx + Math.cos(a) * 0.035
+    const jz = kz + Math.sin(a) * 0.035
+    for (const [x0, x1] of cols) for (const [y0, y1] of rows) {
+      const door = x0 > -1 && x1 < 1
+      const ya = door && y0 < 1 ? [[y0, 1.02], [1.08, y1]] : [[y0, y1]] // the push bars
+      for (const [a0, a1] of ya) {
+        if (door && a0 > 2.35) continue
+        g.beginPath()
+        g.moveTo(X(x0 + a0 * jx), Z(F + a0 * jz))
+        g.lineTo(X(x1 + a0 * jx), Z(F + a0 * jz))
+        g.lineTo(X(x1 + a1 * jx), Z(F + a1 * jz))
+        g.lineTo(X(x0 + a1 * jx), Z(F + a1 * jz))
+        g.closePath()
+        g.fill()
+      }
+    }
+    if (i === 0) {
+      // the door's transom light, one pane across the bay
+      g.beginPath()
+      g.moveTo(X(-0.88 + 2.4 * jx), Z(F + 2.4 * jz)); g.lineTo(X(0.88 + 2.4 * jx), Z(F + 2.4 * jz))
+      g.lineTo(X(0.88 + (h - 0.13) * jx), Z(F + (h - 0.13) * jz)); g.lineTo(X(-0.88 + (h - 0.13) * jx), Z(F + (h - 0.13) * jz))
+      g.closePath()
+      g.fillStyle = 'rgba(255,255,255,1)'
+      g.globalAlpha = 1
+      g.fill()
+      g.fillStyle = `rgba(255,255,255,${1 / S})`
+    }
+  }
+  // what stands in the light throws its shadow: the footprint swept from the floor to its top
+  g.globalCompositeOperation = 'destination-out'
+  for (const [bx0, bz0, r, top] of SUN_BLOCKS) {
+    for (let k = 0; k <= 6; k++) {
+      const y = (top * k) / 6
+      g.globalAlpha = k === 0 ? 1 : 0.55
+      g.beginPath()
+      g.ellipse(X(bx0 + y * kx), Z(bz0 + y * kz), r * SUN_PX * (1 - 0.12 * (k / 6)), r * SUN_PX * (1 - 0.12 * (k / 6)), 0, 0, 6.3)
+      g.fill()
+    }
+  }
+  g.globalAlpha = 1
+  // light dies away into the room a little (haze, and the eye)
+  const fade = g.createLinearGradient(0, Z(F), 0, Z(F - 9))
+  fade.addColorStop(0, 'rgba(0,0,0,0)')
+  fade.addColorStop(1, 'rgba(0,0,0,0.6)')
+  g.fillStyle = fade
+  g.fillRect(0, 0, W, H)
+  g.globalCompositeOperation = 'source-over'
+  return true
+}
+
+function LobbySun() {
+  const { w } = ROOMS.b23f1
+  const N = -ROOMS.b23f1.d / 2
+  const F = B23_F1.front
+  const d = F - N
+  const mat = useRef()
+  const last = useRef(new THREE.Vector3())
+  const { tex, g, W, H } = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = Math.round(w * SUN_PX)
+    c.height = Math.round(d * SUN_PX)
+    const t = new THREE.CanvasTexture(c)
+    t.flipY = false
+    return { tex: t, g: c.getContext('2d'), W: c.width, H: c.height }
+  }, [])
+  const geo = useMemo(() => {
+    // u runs with x, v with z (v 0 at the back wall)
+    const gm = new THREE.PlaneGeometry(w, d)
+    gm.rotateX(-Math.PI / 2)
+    const uv = gm.attributes.uv
+    const pos = gm.attributes.position
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getZ(i) / d + 0.5)
+    gm.translate(0, 0.06, (N + F) / 2)
+    return gm
+  }, [])
+  useFrame(() => {
+    const m = mat.current
+    if (!m) return
+    const dir = SKY_NOW.dir
+    if (last.current.distanceToSquared(dir) > 1e-5) {
+      last.current.copy(dir)
+      m.userData.lit = paintSun(g, W, H, dir)
+      tex.needsUpdate = true
+    }
+    const smoke = Math.min(1, (useGame.getState().smoke || 0) / 4)
+    const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.3, 0.7)
+    // warm white at noon, amber when the sun is low
+    const low = 1 - THREE.MathUtils.smoothstep(dir.y, 0.2, 0.7)
+    m.color.set('#fff0cf').lerp(_amber, low)
+    m.opacity = m.userData.lit ? (0.36 + 0.06 * low) * (1 - night) * (1 - smoke * 0.75) : 0
+    m.visible = m.opacity > 0.005
+  })
+  return (
+    <mesh geometry={geo} renderOrder={2}>
+      <meshBasicMaterial ref={mat} map={tex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+    </mesh>
+  )
+}
+const _amber = new THREE.Color('#ffb060')
+
+export const B23LobbyDecor = () => (
+  <>
+    <Decor build={buildLobby} seed={23} />
+    <LobbySun />
+  </>
+)
 
 // ---------------------------------------------------------------------------- the slide
 // An open stainless trough (Shuyang's reference photo 12-14: open top, rolled lip, slim posts, a tight
