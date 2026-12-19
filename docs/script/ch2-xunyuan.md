@@ -220,6 +220,9 @@ one sticker = one vote. no agents.
 <dimitri> ……
 <dimitri> 我
 <dimitri> Asha 拿我的照片交上去，说是组里养的恐龙
+<yaox> 哈哈哈
+<yaox> 214 票。看来是只好宠物
+<dimitri> 会定点上厕所。大多数时候
 <yaox> D. 也是外号？
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了
@@ -298,6 +301,9 @@ one sticker = one vote. no agents.
 <dimitri> ……
 <dimitri> 我
 <dimitri> Asha 拿我的照片交上去，说是组里养的恐龙
+<yaox> 哈哈哈
+<yaox> 214 票。看来是只好宠物
+<dimitri> 会定点上厕所。大多数时候
 <yaox> D. 也是外号？
 <dimitri> 只有她这么叫我
 <dimitri> 现在没人这么叫了

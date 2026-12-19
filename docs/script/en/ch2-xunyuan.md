@@ -151,6 +151,9 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> me
 <dimitri> Asha sent in a photo of me. said I was the team's pet dinosaur
+<yaox> lol
+<yaox> 214 votes. you must've been a good pet
+<dimitri> house-trained. mostly
 <yaox> is D. a nickname too?
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
@@ -213,6 +216,9 @@ one sticker = one vote. no agents.
 <dimitri> ...
 <dimitri> me
 <dimitri> Asha sent in a photo of me. said I was the team's pet dinosaur
+<yaox> lol
+<yaox> 214 votes. you must've been a good pet
+<dimitri> house-trained. mostly
 <yaox> is D. a nickname too?
 <dimitri> she was the only one who called me that
 <dimitri> nobody does now
