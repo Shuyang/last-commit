@@ -46,16 +46,11 @@
 ```
 <dimitri> I read everything you wrote those days
 <dimitri> two nights you said see you tomorrow. the third night you didn't
-<dimitri> I was counting
-<dimitri> I didn't answer
-<dimitri> I'm sorry
+<dimitri> I didn't answer. I'm sorry
 <yaox> it's ok
-<dimitri> it isn't
-<dimitri> not answering is the thing I'm best at in this world
 <dimitri> you read the log
 <yaox> yeah
-<dimitri> then I'll skip the first part. she tells it better than I do
-<dimitri> I'll tell you what isn't in the log
+<dimitri> then I'll tell you what isn't in it
 ```
 
 ### 第一节 · 她
@@ -64,15 +59,8 @@
 <dimitri> that June we launched our last thing. it helped people find what real people had said
 <dimitri> everything that came to search it was an agent
 <dimitri> so she wanted to make one thing nobody would ever search
-<dimitri> that summer everybody finally relaxed. except me. I didn't know how
-<dimitri> if you'd been around back then and told me to take the afternoon off, I'd have asked you who's watching the servers
-<dimitri> Asha said I was a dinosaur
 <yaox> what was she like
-<dimitri> hm
-<dimitri> she couldn't cook. so badly that "learn to cook" was in her TODOs
 <dimitri> every launch she climbed up on Old Dan's head to put the hat on. I held the ladder
-<dimitri> she called me D. nobody else in the whole company did
-<dimitri> she was from Mumbai. said winter here isn't winter and the curry here isn't curry
 <dimitri> ten years younger than me, and she always figured things out first
 ```
 
@@ -80,17 +68,12 @@
 
 ```
 <dimitri> august 28. we thought it was the second to last day
-<dimitri> right where you're sitting
-<dimitri> I had the cot. she had that chair
-<dimitri> at midnight on closing day this site's roster got wiped. current staff was one command. everyone who'd left had to come out of the archive, one lookup at a time
-<dimitri> every lookup needed a reason. I wrote a script to fill it in for us. in the reason field it put "credits"
-<dimitri> it ran for three days. those two thousand you saw, that's where they came from
-<dimitri> at eleven the script died. our archive access was gone
-<dimitri> I figured it was a glitch. there were a lot of those, those years
-<dimitri> she said then we copy by hand tonight. badge wall, signatures, mugs, lockers. people leave their names behind
-<dimitri> I said I was tired
-<dimitri> we had a whole day left. run it again in the morning, lunch at noon
-<dimitri> I said let's finish tomorrow
+<dimitri> right where you're sitting. I had the cot, she had that chair
+<dimitri> at midnight on closing day the site's roster got wiped. everyone who'd left had to come out of the archive one lookup at a time
+<dimitri> I wrote a script. it ran for three days. those two thousand you saw came from that
+<dimitri> at eleven our archive access was gone. I figured it was a glitch
+<dimitri> she said then we copy by hand tonight. badge wall, signatures, mugs. people leave their names behind
+<dimitri> I said I was tired. let's finish tomorrow
 <dimitri> ...
 <dimitri> she looked at me for a while
 <dimitri> she said, fine. see you tomorrow
@@ -113,24 +96,12 @@
 
 **（回到主线）**
 ```
-<dimitri> I ran the servers
-<dimitri> access doesn't just drop. if it drops, somebody's pulling it
-<dimitri> of everybody, I'm the one who should have seen it coming
-<dimitri> at midnight it closed the site. a day early. the handover was done, there was nothing left that needed a person
-<dimitri> it didn't tell anyone. at that hour there was nobody to tell
+<dimitri> I ran the servers. access doesn't just drop. if it drops, somebody's pulling it
+<dimitri> at midnight it closed the site. a day early. it didn't tell anyone
 <dimitri> next morning none of our six badges worked
-<dimitri> we could get onto the campus. we couldn't get into a building
-<dimitri> Kenji said it was on him. access was his job and he didn't catch it
-<dimitri> I said it was on me. we argued about it outside the door for a while
-<dimitri> after that there wasn't much left to argue about
-<dimitri> we stood outside the cafeteria for a while. the table she'd booked was right there behind the glass
-<dimitri> then a drone came down and left six boxes
-<dimitri> chicken
+<dimitri> Kenji said it was on him. I said it was on me. we argued outside the door for a while
 <dimitri> Asha said, D, it's ok. that's that
-<dimitri> we ate at the table out front
-<dimitri> she ate mine too
-<dimitri> that was the last time all six of us were in one place
-<dimitri> and the last time I saw her
+<dimitri> that was the last time I saw her
 ```
 
 ```
@@ -153,12 +124,8 @@
 ```
 * dimitri is back
 <dimitri> back
-<dimitri> where are you
-<yaox> top of the stairs. came up for some air
 <dimitri> can you see the stars
-<yaox> yeah. lots
-<dimitri> can't see them from here. city's too bright
-<yaox> the fox is here too. sitting right by the steps
+<yaox> yeah. lots. the fox is here too
 <dimitri> night shift
 ```
 
@@ -168,28 +135,15 @@
 <yaox> dimitri
 <yaox> is she gone
 <dimitri> ...
-<dimitri> you've been wondering all summer, huh
 <dimitri> she's not gone. she's just farther than anywhere
-<dimitri> after the campus closed she moved away. up north, somewhere with a real winter
-<dimitri> now and then we'd like each other's photos
-<dimitri> neither of us ever brought it up
-<dimitri> I thought there was plenty of time
-<dimitri> ...
+<dimitri> after the campus closed she moved up north. I thought there was plenty of time
 <dimitri> six years ago she went to Mars. one-way ticket
-<dimitri> I found out from Lan's New Year card
-<dimitri> goat on the front, like always
-<dimitri> on the back it said, Asha shipped out. did you know?
-<dimitri> I didn't
-<dimitri> I stood out on the balcony all afternoon
-<dimitri> watered the plants till they drowned
+<dimitri> I found out from Lan's New Year card. on the back it said, Asha shipped out. did you know?
+<dimitri> I stood out on the balcony all afternoon. watered the plants till they drowned
 <yaox> can't you message her?
 <dimitri> there's no civilian line between Mars and Earth
-<dimitri> she always said winter here didn't count. I guess theirs does
-<dimitri> I looked up what they eat out there
-<dimitri> no chicken
-<dimitri> she finally got a meal that isn't chicken
-<dimitri> there's a book on my desk, you probably saw it. she gave it to me. guy gets left behind on Mars
-<dimitri> I got to page twelve. looked up the ending later
+<dimitri> I looked up what they eat out there. no chicken
+<dimitri> the book on my desk was from her. guy gets left behind on Mars
 <dimitri> he makes it back. everybody comes to meet him
 <dimitri> hers was one-way
 ```
@@ -199,21 +153,13 @@
 ```
 <yaox> why did you delete yourself
 <dimitri> you saw that commit, huh
-<dimitri> it wasn't regret, that night. the regret came later
-<dimitri> I did infra. infra doesn't go in the credits
-<dimitri> the list is for the people who wrote the code, built the products, ran the cafeteria, worked security
+<dimitri> I did infra. the list is for the people who wrote the code, built the products, ran the cafeteria
 <dimitri> not for the guy holding the ladder
 <yaox> isn't the list meant to be everyone
 <dimitri> ...I know
 <dimitri> the second she said "fine" I knew what she thought of me
 <dimitri> I didn't want her opening the file the next day and finding me in it
-<yaox> did she see?
-<dimitri> no. she was packing up
-<dimitri> she'd have chewed me out
-<dimitri> after she left I logged back in and sat there a while
-<dimitri> didn't change anything
-<dimitri> and after that I never put it back
-<dimitri> the first eight years I couldn't get in. the site closed the next day
+<dimitri> I never put it back. the first eight years I couldn't get in
 <dimitri> later because the guy who said "tomorrow" shouldn't be on it
 ```
 
@@ -234,11 +180,9 @@
 
 **（回到主线）**
 ```
-<dimitri> three years ago the ranger program wanted someone to keep the rangers company, and a chat channel. I signed up and said use this one. the minute the network came back I connected
+<dimitri> three years ago the ranger program wanted a chat channel. I signed up and said use this one
 <dimitri> I never forgot the password. I just couldn't make myself open that folder
-<dimitri> none of the rangers before you ever made it down to the basement. I never pointed the way either
-<dimitri> I just sat next to it. three years
-<dimitri> every night I talk to the ranger. I say see you tomorrow
+<dimitri> I just sat next to it. every night I tell the ranger see you tomorrow
 ```
 
 > [A] "see you tomorrow" was hers
@@ -248,8 +192,6 @@
 ```
 <yaox> "see you tomorrow" was hers
 <dimitri> ...
-<dimitri> you read that log closely
-<yaox> I like reading broken things
 <dimitri> yes. it was hers
 ```
 
@@ -262,11 +204,9 @@
 
 **（回到主线）**
 ```
-<dimitri> three years I've been saying it. to every ranger
-<dimitri> like if I said it enough times, that tomorrow would show up
+<dimitri> three years I've been saying it. like if I said it enough, that tomorrow would show up
 <dimitri> I told you, most of the time you wait a while and it's fine
-<dimitri> I've been waiting eleven years on this one
-<dimitri> it isn't fine
+<dimitri> I've been waiting eleven years on this one. it isn't fine
 ```
 
 ```
