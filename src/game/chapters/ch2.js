@@ -9,7 +9,7 @@ import { player } from '../events.js'
 
 // 2-6f: sitting in the middle of the north walk, back to the player, facing B23
 const WALK_FOX = { pos: [0.2, -19.5], yaw: Math.PI, pose: 'sit', y: 0.05 }
-import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, pick, RV_IN } from './common.js'
+import { check, checklist, closeLid, cutToRv, endChapter, goToBed, newDay, openLid, passClock, pick, RV_IN } from './common.js'
 
 // 2-2b Fe's Kitchen (script d70bcd6): three short lid talks, any order, none required. Each plays
 // once its spot has been looked at: the board (pets; leaves the question where D.'s photo went),
@@ -190,8 +190,10 @@ export default async function chapter2() {
     check(G().checklist.length > 1 ? 1 : 0)
     // "太阳偏西了" in 2-3: mid-afternoon, not noon (EN blind run: 12:10 on the clock)
     // EN run 12-14: the clock jumped 11:28 → 16:31 with no transition; a short fade covers the afternoon
-    if (G().clock < '16:30') { await fade(1, 600); G().set({ clock: '16:30', time: 'day' }); await sleep(500); await fade(0, 700) }
-    else G().set({ time: 'day' })
+    // user 12-19: the short black over it read as a glitch; the clock runs on instead (like ch5 noon, ch3 basement)
+    G().set({ time: 'day', timeEase: 0.3 })
+    if (G().clock < '16:30') await passClock('16:30', 5000)
+    G().set({ timeEase: null })
     objective('跟老季说说那具恐龙骨架')
     await openLid()
     objective('')
