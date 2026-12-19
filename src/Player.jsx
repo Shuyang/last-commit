@@ -229,6 +229,10 @@ export function Player() {
         // keyed camera move [[t, x, y, z], ...], Catmull-Rom through the keys; key 0 = where the camera was
         shotRef.t += dt
         const K = [[0, ...shotRef.from], ...path]
+        // keys may carry a look-at point too [t, x, y, z, lx, ly, lz] (key 0 borrows key 1's); filled in
+        // before the spline picks its four keys (user 12-19: the look went NaN on the first leg, ~2 s of fog)
+        const looks = K[K.length - 1].length >= 7
+        if (looks && K[0].length < 7) K[0] = [...K[0], ...K[1].slice(4, 7)]
         const t = Math.min(shotRef.t, K[K.length - 1][0])
         let i = 0
         while (i < K.length - 2 && t > K[i + 1][0]) i++
@@ -237,11 +241,7 @@ export function Player() {
         const [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)]
         const cr = (n) => 0.5 * (2 * b[n] + (-a[n] + c[n]) * k + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * k * k + (-a[n] + 3 * b[n] - 3 * c[n] + d[n]) * k * k * k)
         camera.position.set(cr(1), cr(2), cr(3))
-        if (K[K.length - 1].length >= 7) {
-          // keys may carry a look-at point too [t, x, y, z, lx, ly, lz] (key 0 borrows key 1's)
-          K[0] = K[0].length >= 7 ? K[0] : [...K[0], ...K[1].slice(4, 7)]
-          camera.lookAt(cr(4), cr(5), cr(6))
-        }
+        if (looks) camera.lookAt(cr(4), cr(5), cr(6))
       } else {
         camera.position.x += drift[0] * dt
         camera.position.y += drift[1] * dt
