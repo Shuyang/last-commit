@@ -139,7 +139,9 @@ export const EGG_ART = {
 }
 // handwritten with no art of their own: these keep the handwriting
 const EGG_HAND = new Set(['flamingo', 'guestbook'])
-export const eggStyle = (id) => (EGG_HAND.has(id) ? 'note' : 'print')
+// seen from afar (the billboard, user 12-19): no thing in hand, so the ordinary dark popup
+const EGG_PLAIN = new Set(['billboard'])
+export const eggStyle = (id) => (EGG_PLAIN.has(id) ? null : EGG_HAND.has(id) ? 'note' : 'print')
 
 export const EGG_PROMPTS = {
   shuttlesign: '看站牌', boothboard: '看值班板', myrtleplaque: '看小铜牌', frontdesk: '看桌牌', bikebell: '看车铃',
