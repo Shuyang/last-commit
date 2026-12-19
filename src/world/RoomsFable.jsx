@@ -858,7 +858,7 @@ function buildOffice(s, g, sun) {
     s.push(bx(0.26, 0.06, 0.34, P.greyDark, x, 0.795, z))
     s.push(bx(0.22, 0.02, 0.3, P.paper, x, 0.83, z, [0, 0.1, 0]))
   }
-  deskPlant(s, -5.72, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag); was on Asha's desk until 12-11
+  deskPlant(s, 1.45, -2.22, true) // the one with Jiho Seo's tag in it (names.js planttag): on a cleared desk (user 12-19; x 1.35..3.65 is not shifted)
   deskPlant(s, -0.78, 1.93, true)
   // sticky notes on the screens
   for (const [x, z, c] of [[-5.5, -2.435, P.ochre], [-5.2, -2.435, P.orange], [0.6, -2.435, P.ochre], [4.5, 1.765, P.tealPale], [0.5, 1.765, P.orange], [-0.2, 1.765, P.ochre]]) s.push(bx(0.09, 0.09, 0.005, c, x, 1.12 + ((x * 10) % 3) * 0.04, z))

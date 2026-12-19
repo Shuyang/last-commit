@@ -392,13 +392,13 @@ export const EGG_SPOTS = {
   // batch 3 (office)
   fridgenote: [-8.4, 0.56, 5.23, 'office'], // Haruka Nishimura, on the coffee counter's fridge door
   snackrota: [-8.93, 1.78, 1.83, 'office'], // Karthik / Wenjing / Linh
-  planttag: [-6.3, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on the desk by the west end (moved off Asha's desk 12-11)
+  planttag: [1.47, 0.96, -2.13, 'office'], // Jiho Seo, dead plant on a cleared desk (user 12-19: not on the team's desks)
   tabsspaces: [-8.87, 2.03, 0.8, 'office'], // Sneha / Yu-ting, whiteboard corner
   trophy: [-2.6, 1.95, 7.9, 'office'], // Haoran Sun, on top of the bookshelf
   hrbinder: [-3.93, 1.06, 7.87, 'office'], // Gwen Achebe, a binder spine in the east bookcase's binder row (RoomsFable bookcase seed 29, bay 2)
-  hotpotnote: [-5.12, 1.05, 1.83, 'office'], // Quang Huynh, on a monitor
+  hotpotnote: [4.55, 1.05, 1.77, 'office'], // Quang Huynh, on a cleared desk's screen panel (user 12-19)
   bookedplate: [7.39, 1.33, 2.25, 'office'], // Divya Menon, under the meeting-room sign
-  mahjong: [-2.45, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor by the middle desk
+  mahjong: [3.75, 0.12, -1.22, 'office'], // Jiayi Tang, box on the floor under a cleared desk (user 12-19)
   sparebadge: [7.38, 1.45, 2.82, 'office'], // Minseo Kwon, on a hook by the door frame
   // on textures only: launchposter (Kalani Akana, bottom right of the HV launch poster, office (5.35, 0.82, 5.98));
   // plantguide (Soo-ah Han, last line of the myrtle plaque, PLANT_SIGN)
