@@ -157,8 +157,9 @@
 <dimitri> not for the guy holding the ladder
 <yaox> isn't the list meant to be everyone
 <dimitri> ...I know
-<dimitri> the second she said "fine" I knew what she thought of me
-<dimitri> I didn't want her opening the file the next day and finding me in it
+<dimitri> when she said "fine" she looked at me. I knew I'd let her down
+<dimitri> then she went to pack up
+<dimitri> and I took myself out
 <dimitri> I never put it back. the first eight years I couldn't get in
 <dimitri> later because the guy who said "tomorrow" shouldn't be on it
 ```
