@@ -29,7 +29,7 @@ export const deskAt = (x, y, z) => [B23_DESK.x - z, y, B23_DESK.z + x + 1]
 const onDesk = (parts) => parts.map((p) => xform(xform(p, { pos: [1, 0, 0] }), { rot: [0, -Math.PI / 2, 0], pos: [B23_DESK.x, 0, B23_DESK.z] }))
 
 // lounge chairs: [x, z, yaw, colour]; little cone tables: [x, z]
-export const B23_CHAIRS = [[-8.25, -1.5, Math.PI / 2, '#b8402f'], [-8.25, -0.45, Math.PI / 2, '#2f5f9a'], [-8.25, 0.6, Math.PI / 2, '#5f9a3c'], [5.2, 2.3, Math.PI * 0.86, '#b8402f'], [6.5, 2.2, Math.PI * 1.12, '#b8402f']]
+export const B23_CHAIRS = [[-8.25, -1.5, Math.PI / 2, '#8f5a50'], [-8.25, -0.45, Math.PI / 2, '#52657c'], [-8.25, 0.6, Math.PI / 2, '#6f8062'], [5.2, 2.3, Math.PI * 0.86, '#8f5a50'], [6.5, 2.2, Math.PI * 1.12, '#8f5a50']]
 export const B23_TABLES = [[-7.45, 1.55], [5.9, 1.25]]
 
 function clubChair(c) {
@@ -62,8 +62,8 @@ function buildLobby(s, g, sun) {
   }
   // (the sun on the floor is LobbySun below: the real window shapes, thrown along the real sun direction)
   // the round green rug the desk stands on, worn pale where people stood
-  s.push(xform(paint(new THREE.CircleGeometry(2.7, 36), '#4f8a45'), { rot: [-Math.PI / 2, 0, 0], scale: [1.25, 1, 1], pos: [B23_DESK.x, 0.014, B23_DESK.z + 0.9] }))
-  s.push(xform(paint(new THREE.CircleGeometry(0.8, 20), '#6c9c5a'), { rot: [-Math.PI / 2, 0, 0], scale: [1.9, 0.6, 1], pos: [B23_DESK.x, 0.016, B23_DESK.z + 1.75] }))
+  s.push(xform(paint(new THREE.CircleGeometry(2.7, 36), '#66785f'), { rot: [-Math.PI / 2, 0, 0], scale: [1.25, 1, 1], pos: [B23_DESK.x, 0.014, B23_DESK.z + 0.9] }))
+  s.push(xform(paint(new THREE.CircleGeometry(0.8, 20), '#7d8c74'), { rot: [-Math.PI / 2, 0, 0], scale: [1.9, 0.6, 1], pos: [B23_DESK.x, 0.016, B23_DESK.z + 1.75] }))
   s.push(quad(2.2, 1.2, P.tealDeep, 0, 0.014, F - 0.85)) // door mat
 
   // the glass front: slim white steel, a transom, the doors in the middle, a short solid return at each end
@@ -76,7 +76,7 @@ function buildLobby(s, g, sun) {
 
   // back wall: brick from the slide's corner to the stair (the painted name is a Decal, Rooms.jsx), a
   // timber plinth along its foot with planting that has mostly died
-  s.push(bx(11.2, h, 0.06, '#8a4a36', 1.6, h / 2, N + 0.03))
+  s.push(bx(11.2, h, 0.06, '#6f574c', 1.6, h / 2, N + 0.03))
   s.push(bx(9.5, 0.4, 0.45, P.steel, 0.6, 0.2, N + 0.3))
   for (let i = 0; i < 12; i++) plant(s, -3.7 + i * 0.78, N + 0.3, { h: 0.5 + (i % 3) * 0.16, r: 0.14, pot: P.steel, dry: i % 4 !== 1, y: 0.3 })
   // base boards on the plain walls
@@ -267,7 +267,7 @@ function LobbySun() {
     const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.3, 0.7)
     // warm white at noon, amber when the sun is low
     const low = 1 - THREE.MathUtils.smoothstep(dir.y, 0.2, 0.7)
-    m.color.set('#fff2d8').lerp(_amber, low)
+    m.color.set('#fff0cf').lerp(_amber, low)
     m.opacity = m.userData.lit ? (0.36 + 0.06 * low) * (1 - night) * (1 - smoke * 0.75) : 0
     m.visible = m.opacity > 0.005
   })
@@ -277,32 +277,11 @@ function LobbySun() {
     </mesh>
   )
 }
-const _amber = new THREE.Color('#f2b683')
-
-// User 12-19: the lobby was "too vivid for the rest of the game". Every painted part is pulled
-// towards its own grey and a little towards dust (eleven shut years: sun-bleached cloth, dry timber),
-// so the layout and which-thing-is-which-colour stay, only the chroma drops. Lamps (g) are left alone.
-const MUTE = 0.5
-const DUST = [0.62, 0.58, 0.52]
-function buildMuted(s, g, sun) {
-  buildLobby(s, g, sun)
-  for (const geo of s) {
-    const c = geo.attributes.color
-    if (!c) continue
-    const a = c.array
-    for (let i = 0; i < a.length; i += 3) {
-      const y = a[i] * 0.3 + a[i + 1] * 0.55 + a[i + 2] * 0.15
-      for (let k = 0; k < 3; k++) {
-        const v = a[i + k] + (y - a[i + k]) * MUTE
-        a[i + k] = v + (DUST[k] * (0.35 + y * 0.9) - v) * 0.14
-      }
-    }
-  }
-}
+const _amber = new THREE.Color('#ffb060')
 
 export const B23LobbyDecor = () => (
   <>
-    <Decor build={buildMuted} seed={23} />
+    <Decor build={buildLobby} seed={23} />
     <LobbySun />
   </>
 )

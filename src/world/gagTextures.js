@@ -213,7 +213,7 @@ export const GAGS = {
     for (let r = 0; r * bh < H; r++) {
       for (let x = (r % 2 ? -bw / 2 : 0); x < W; x += bw) {
         const k = rnd()
-        g.fillStyle = k < 0.12 ? '#6f463b' : k < 0.3 ? '#8f6453' : k < 0.55 ? '#835b4c' : k < 0.8 ? '#7b5548' : k < 0.93 ? '#987261' : '#58413a'
+        g.fillStyle = k < 0.12 ? '#63483f' : k < 0.3 ? '#806558' : k < 0.55 ? '#765c50' : k < 0.8 ? '#6f574c' : k < 0.93 ? '#8a7265' : '#50403a'
         g.fillRect(x + 2, r * bh + 2, bw - 4, bh - 4)
       }
     }
