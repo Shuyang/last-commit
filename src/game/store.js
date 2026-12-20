@@ -87,7 +87,7 @@ export const useGame = (globalThis.__lcStore ||= create((set, get) => ({
   montage: false,
   // choices made, for the final diff
   flags: {},
-  lang: urlLang() || localStorage.getItem('lastcommit.lang') || 'zh',
+  lang: urlLang() || localStorage.getItem('lastcommit.lang') || 'en', // user 12-20: English by default (bare /last-commit/ and itch.io)
   // engine plumbing
   teleport: null, // { pos:[x,z] or [x,y,z], yaw } consumed by the Player
   floorY: 0, // ground height for the player (RV roof is higher)

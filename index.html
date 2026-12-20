@@ -21,7 +21,7 @@
           var bar = document.getElementById('boot-bar'), txt = document.getElementById('boot-loading-text'), cnt = document.getElementById('boot-count')
           // one language, from the URL (/en/, /zh/) or the last pick, like the game (src/game/store.js)
           var m = location.pathname.match(/\/(en|zh)\/?(?:index\.html)?$/), en
-          try { en = (m ? m[1] : localStorage.getItem('lastcommit.lang') || 'zh') === 'en' } catch (e) { en = !!(m && m[1] === 'en') }
+          try { en = (m ? m[1] : localStorage.getItem('lastcommit.lang') || 'en') === 'en' } catch (e) { en = !(m && m[1] === 'zh') }
           document.documentElement.lang = en ? 'en' : 'zh-CN'
           // labels are 'zh / en'
           var pick = function (l) { var p = l.split(' / '); return p.length > 1 ? (en ? p[1] : p[0]) : l }
