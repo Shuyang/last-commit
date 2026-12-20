@@ -110,6 +110,10 @@ export function TitleScreen() {
           {t('langNote') && <><br />{t('langNote')}</>}
         </p>
       </div>
+      {/* user 12-20: a visible date for search (fresh result); same date as the page's dateModified */}
+      <time dateTime={__BUILD_DATE__} style={{ position: 'absolute', right: 14, bottom: 10, fontSize: 11, letterSpacing: '.06em', opacity: 0.45, pointerEvents: 'none' }}>
+        {t('updated', __BUILD_DATE__)}
+      </time>
     </div>
   )
 }

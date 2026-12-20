@@ -21,7 +21,7 @@ const SEO = {
     ],
     noscript: 'Last Commit is a 3D browser game and needs JavaScript and WebGL.',
     alt_img: 'The T-rex skeleton and the red sky bridge at the abandoned Logoog campus at dusk',
-    dates: (p, b) => `Released <time datetime="${p}">${fmtEn(p)}</time> · Updated <time datetime="${b}">${fmtEn(b)}</time>`,
+    dates: (p, b) => `Released <time datetime="${p}">${fmtEn(p)}</time> · Last updated <time datetime="${b}">${fmtEn(b)}</time>`,
     locale: 'en_US', alt: 'zh_CN', inLang: 'en',
   },
   zh: {
@@ -34,7 +34,7 @@ const SEO = {
     ],
     noscript: 'Last Commit 是一个 3D 浏览器游戏，需要开启 JavaScript 和 WebGL。',
     alt_img: '黄昏时废弃的 Logoog 园区：霸王龙骨架和红色天桥',
-    dates: (p, b) => `发布于 <time datetime="${p}">${fmtZh(p)}</time> · 更新于 <time datetime="${b}">${fmtZh(b)}</time>`,
+    dates: (p, b) => `发布于 <time datetime="${p}">${fmtZh(p)}</time> · 最后更新：<time datetime="${b}">${fmtZh(b)}</time>`,
     locale: 'zh_CN', alt: 'en_US', inLang: 'zh-CN',
   },
 }
@@ -130,5 +130,7 @@ function langPages() {
 
 export default defineConfig({
   base: '/last-commit/',
+  // the title screen's corner "Updated <date>" (user 12-20) = the dateModified above
+  define: { __BUILD_DATE__: JSON.stringify(BUILT) },
   plugins: [react(), langPages()],
 })
