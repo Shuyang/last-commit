@@ -8,6 +8,8 @@ import path from 'path'
 // from the path (src/game/store.js). Asset paths are absolute (base), so the copies just work.
 // Search / share text per language (user 12-20: Google saw an empty page and ranked game portals above it)
 const SITE = 'https://shuyangl.com/last-commit/'
+const fmtEn = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+const fmtZh = (d) => { const [y, mo, da] = d.split('-').map(Number); return `${y} 年 ${mo} 月 ${da} 日` }
 const SEO = {
   en: {
     title: 'Last Commit: a story game about an abandoned tech campus in 2046',
@@ -18,6 +20,8 @@ const SEO = {
       'Five chapters, about 80 minutes. First-person exploration, IRC chat, a real terminal. Free, in English and Chinese. Desktop keyboard and mouse recommended.',
     ],
     noscript: 'Last Commit is a 3D browser game and needs JavaScript and WebGL.',
+    alt_img: 'The T-rex skeleton and the red sky bridge at the abandoned Logoog campus at dusk',
+    dates: (p, b) => `Released <time datetime="${p}">${fmtEn(p)}</time> · Updated <time datetime="${b}">${fmtEn(b)}</time>`,
     locale: 'en_US', alt: 'zh_CN', inLang: 'en',
   },
   zh: {
@@ -29,20 +33,45 @@ const SEO = {
       '五章，约 80 分钟。第一人称探索、IRC 聊天、真正能用的终端。免费，中文和英文。建议用电脑的键盘和鼠标玩。',
     ],
     noscript: 'Last Commit 是一个 3D 浏览器游戏，需要开启 JavaScript 和 WebGL。',
+    alt_img: '黄昏时废弃的 Logoog 园区：霸王龙骨架和红色天桥',
+    dates: (p, b) => `发布于 <time datetime="${p}">${fmtZh(p)}</time> · 更新于 <time datetime="${b}">${fmtZh(b)}</time>`,
     locale: 'zh_CN', alt: 'en_US', inLang: 'zh-CN',
   },
 }
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// user 12-20: Google showed no thumbnail and no date. Google picks the thumbnail from WebPage.primaryImageOfPage,
+// the main entity's image and og:image, and prefers a scene without text (og.jpg has the title menu on it), so
+// cover-*.jpg are a clean in-game still (dino + red bridge at dusk) in 16:9, 4:3 and 1:1. Dates: published = first
+// public build (12-07), modified = this build; both in JSON-LD, meta tags, the page's <time> and the sitemap.
+const PUBLISHED = '2026-12-07'
+const BUILT = new Date().toISOString().slice(0, 10)
+const COVER = SITE + 'cover-16x9.jpg'
+const COVERS = ['cover-16x9.jpg', 'cover-4x3.jpg', 'cover-1x1.jpg'].map((f) => SITE + f)
 function seoHead(l) {
   const m = SEO[l], url = SITE + l + '/'
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'VideoGame', name: 'Last Commit', url, description: m.desc,
-    image: SITE + 'og.jpg', inLanguage: ['en', 'zh-CN'], genre: ['Adventure', 'Narrative', 'Walking simulator'],
+  const img = { '@type': 'ImageObject', url: COVER, contentUrl: COVER, width: 1920, height: 1080 }
+  const game = {
+    '@type': 'VideoGame', '@id': url + '#game', name: 'Last Commit', url, description: m.desc,
+    image: COVERS, inLanguage: ['en', 'zh-CN'], genre: ['Adventure', 'Narrative', 'Walking simulator'],
     gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any (WebGL browser)',
     playMode: 'SinglePlayer', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    datePublished: PUBLISHED, dateModified: BUILT,
+  }
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url, url, name: m.title, description: m.desc, inLanguage: m.inLang,
+        primaryImageOfPage: img, image: COVERS, thumbnailUrl: COVER,
+        datePublished: PUBLISHED, dateModified: BUILT, mainEntity: { '@id': url + '#game' } },
+      game,
+    ],
   }
   return [
     `<meta name="description" content="${esc(m.desc)}" />`,
+    `<meta name="robots" content="max-image-preview:large" />`,
+    `<meta name="thumbnail" content="${COVER}" />`,
+    `<meta property="article:published_time" content="${PUBLISHED}" />`,
+    `<meta property="article:modified_time" content="${BUILT}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="en" href="${SITE}en/" />`,
     `<link rel="alternate" hreflang="zh" href="${SITE}zh/" />`,
@@ -52,15 +81,17 @@ function seoHead(l) {
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.desc)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${SITE}og.jpg" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image" content="${COVER}" />`,
+    `<meta property="og:image:width" content="1920" />`,
+    `<meta property="og:image:height" content="1080" />`,
+    `<meta property="og:image:alt" content="${esc(m.alt_img)}" />`,
+    `<meta property="og:updated_time" content="${BUILT}" />`,
     `<meta property="og:locale" content="${m.locale}" />`,
     `<meta property="og:locale:alternate" content="${m.alt}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.desc)}" />`,
-    `<meta name="twitter:image" content="${SITE}og.jpg" />`,
+    `<meta name="twitter:image" content="${COVER}" />`,
     `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
   ].join('\n    ')
 }
@@ -72,7 +103,7 @@ function seoPage(html, l) {
     .replace(/<!--SEO:[^>]*-->/, seoHead(l))
     // user 12-20: not on the loading screen; kept in the page, visually hidden (sr-only), for crawlers and screen readers
     .replace(/<!--INTRO:[^>]*-->\n?\s*/, '')
-    .replace('<!--NOSCRIPT-->', `<div id="about" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0"><h1>${esc(m.title)}</h1>${m.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>\n    <noscript><p style="color:#e9dcc0;font:14px system-ui;padding:24px;position:relative;z-index:101">${esc(m.noscript)}</p></noscript>`)
+    .replace('<!--NOSCRIPT-->', `<div id="about" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0"><h1>${esc(m.title)}</h1><img src="${COVER}" loading="lazy" fetchpriority="low" width="1920" height="1080" alt="${esc(m.alt_img)}" /><p>${m.dates(PUBLISHED, BUILT)}</p>${m.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>\n    <noscript><p style="color:#e9dcc0;font:14px system-ui;padding:24px;position:relative;z-index:101">${esc(m.noscript)}</p></noscript>`)
 }
 
 function langPages() {
@@ -89,6 +120,10 @@ function langPages() {
       }
       // the bare /last-commit/ page picks its language at run time: English meta, canonical on /en/
       fs.writeFileSync(path.join(outDir, 'index.html'), seoPage(html, 'en'))
+      // own sitemap (listed in shuyangl.com/robots.txt): lastmod = this build, plus the cover images
+      const alts = ['en', 'zh'].map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${a}/"/>`).join('')
+      const urls = ['en', 'zh'].map((l) => `  <url><loc>${SITE}${l}/</loc><lastmod>${BUILT}</lastmod>${alts}${COVERS.map((c) => `<image:image><image:loc>${c}</image:loc></image:image>`).join('')}</url>`)
+      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
     },
   }
 }
