@@ -122,6 +122,20 @@ export const B23_F1 = {
   door: [0, 3.2], // just inside the front door, looking north (-z) as you come in
   stair: { x0: 8.05, x1: 8.95, top: [8.5, 0, 3.5], foot: [8.5, -3.4, -1.72], steps: 18 },
   well: { x0: -8.97, x1: -6.0, z0: -5.7, z1: -2.7 }, // the opening in the 2F floor the slide drops through
+  // The lobby is built in its own frame (lobby-local: +z = the real south, the glass front at z = front),
+  // the office above in a frame turned half round (office -z = the real south: OfficeLightFable). User 12-20
+  // ("楼梯的方向是反的"): the lobby is drawn turned half round under the office, and moved so its glass
+  // front stands right under the office's window wall. office = (-x, flip - z), the same both ways.
+  // stair and well above are office-local; B23_F1L has them lobby-local.
+  flip: -2.4,
+}
+export const f1Office = (x, z) => [-x, B23_F1.flip - z]
+const flipBox = ({ x0, x1, z0, z1 }) => ({ x0: -x1, x1: -x0, z0: B23_F1.flip - z1, z1: B23_F1.flip - z0 })
+export const B23_F1L = {
+  well: flipBox(B23_F1.well),
+  // the flight runs north from its foot near the glass to the top against the back wall
+  stair: { x0: -B23_F1.stair.x1, x1: -B23_F1.stair.x0, top: B23_F1.flip - B23_F1.stair.top[2], foot: B23_F1.flip - B23_F1.stair.foot[2] },
+  flipBox,
 }
 // B23 2F desks (12-14, Shuyang: the team's six desks stand butted together in one block, a second block of
 // cleared desks beside it). The room was first built with the team at x -5 / 0 / 5; the block is now

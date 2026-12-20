@@ -1,19 +1,21 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { B23_F1, B23_SLIDE, ROOMS } from './layout.js'
+import { B23_F1, B23_F1L, B23_SLIDE, f1Office, ROOMS } from './layout.js'
 import { fuse, paint, pipe, rod, V, xform } from './fableGeo.js'
-import { bl, bx, ceil, cy, Decor, leaves, plant, quad, receptionDesk, ROOM_P as P } from './RoomsFable.jsx'
+import { bl, bx, ceil, cy, Decor, leaves, plant, quad, OFFICE_STAIR as OFFICE_HOLE, receptionDesk, ROOM_P as P } from './RoomsFable.jsx'
 import { Decal } from './PosterArt.jsx'
 import { SKY_NOW } from '../Atmosphere.jsx'
 import { useGame } from '../game/store.js'
 
 // B23's ground floor (12-14, Shuyang: "把 lobby 改成到 23 一楼，走楼梯上去，还可以加一个下来的滑梯").
 // The lobby sits right under the 2F office: you come in by the front door on the south side, the front
-// desk is on your left, the stair up runs along the east wall on your right, and at the back the slide
-// comes down out of the ceiling.
+// desk ahead against the brick, the stair up runs north along the west wall on your left (user 12-20: it
+// used to climb south, towards the glass, and came out on 2F the wrong way round), and the slide comes
+// down out of the ceiling in the east corner by the glass.
 //
-// Coordinates: B23LobbyDecor is lobby-local (y 0 = the lobby floor, x/z shared with the office above);
+// Coordinates: B23LobbyDecor is lobby-local (y 0 = the lobby floor, +z the real south, drawn turned half
+// round under the office: layout.js f1Office; B23_F1L = the stair and the well in these numbers);
 // B23Slide and its well are office-local (y 0 = the 2F floor, the lobby floor is B23_F1.y below).
 
 // Second look (12-14, Shuyang: "大厅有点丑和空，可以让它小一点。可以让玻璃窗的光线透进来", two reference
@@ -29,8 +31,9 @@ export const deskAt = (x, y, z) => [B23_DESK.x - z, y, B23_DESK.z + x + 1]
 const onDesk = (parts) => parts.map((p) => xform(xform(p, { pos: [1, 0, 0] }), { rot: [0, -Math.PI / 2, 0], pos: [B23_DESK.x, 0, B23_DESK.z] }))
 
 // lounge chairs: [x, z, yaw, colour]; little cone tables: [x, z]
-export const B23_CHAIRS = [[-8.25, -1.5, Math.PI / 2, '#8f5a50'], [-8.25, -0.45, Math.PI / 2, '#52657c'], [-8.25, 0.6, Math.PI / 2, '#6f8062'], [5.2, 2.3, Math.PI * 0.86, '#8f5a50'], [6.5, 2.2, Math.PI * 1.12, '#8f5a50']]
-export const B23_TABLES = [[-7.45, 1.55], [5.9, 1.25]]
+// three in a row beside the stair, backs to it; two on the east side facing the glass and the slide
+export const B23_CHAIRS = [[-6.9, -1.9, Math.PI / 2, '#8f5a50'], [-6.9, -0.85, Math.PI / 2, '#52657c'], [-6.9, 0.2, Math.PI / 2, '#6f8062'], [6.2, -1.7, -Math.PI * 0.14, '#8f5a50'], [7.5, -1.8, Math.PI * 0.12, '#8f5a50']]
+export const B23_TABLES = [[-6.9, 1.25], [6.85, -0.75]]
 
 function clubChair(c) {
   const dark = new THREE.Color(c).multiplyScalar(0.72).getStyle()
@@ -86,12 +89,14 @@ function buildLobby(s, g, sun) {
   // ceiling: timber slats over a dark void, one fat duct with its hangers, a spray of globe lamps over the desk
   for (let z = N + 0.16; z < F; z += 0.32) {
     // (the slats stop short of the slide's well and the stair's opening)
-    const xa = z < B23_F1.well.z1 + 0.1 ? B23_F1.well.x1 + 0.1 : -X
-    const xb = z > -0.2 && z < 3.6 ? 7.95 : X
+    const W = B23_F1L.well
+    const S = B23_F1L.flipBox(OFFICE_HOLE)
+    const xa = z > S.z0 - 0.1 && z < S.z1 + 0.1 ? S.x1 + 0.1 : -X
+    const xb = z > W.z0 - 0.1 && z < W.z1 + 0.1 ? W.x0 - 0.1 : X
     s.push(bx(xb - xa, 0.05, 0.2, '#a9794f', (xa + xb) / 2, h - 0.06, z))
   }
-  s.push(cy(0.24, 12.6, '#c9cdc8', 0.9, h - 0.52, 1.8, 12, 0.24, [0, 0, Math.PI / 2]))
-  for (let x = -5.4; x <= 7.2; x += 1.4) {
+  s.push(cy(0.24, 11.0, '#c9cdc8', 0.1, h - 0.52, 1.8, 12, 0.24, [0, 0, Math.PI / 2])) // stops short of the slide's well
+  for (let x = -5.4; x <= 5.0; x += 1.4) {
     s.push(cy(0.25, 0.05, '#a9aeaa', x, h - 0.52, 1.8, 12, 0.25, [0, 0, Math.PI / 2]))
     for (const dz of [-0.2, 0.2]) s.push(rod(V(x, h - 0.3, 1.8 + dz), V(x, h - 0.04, 1.8 + dz), 0.008, 0.008, P.greyDark, 4))
   }
@@ -118,28 +123,29 @@ function buildLobby(s, g, sun) {
     s.push(cy(0.36, 0.04, P.paper, x, 0.52, z, 18))
     s.push(bx(0.2, 0.012, 0.27, P.rust, x + 0.05, 0.546, z - 0.04, [0, 0.5, 0]))
   }
-  s.push(xform(paint(new THREE.CircleGeometry(1.5, 24), '#b9ad8f'), { rot: [-Math.PI / 2, 0, 0], pos: [5.85, 0.013, 1.9] }))
+  s.push(xform(paint(new THREE.CircleGeometry(1.5, 24), '#b9ad8f'), { rot: [-Math.PI / 2, 0, 0], pos: [6.85, 0.013, -1.2] }))
   plant(s, -6.3, F - 0.75, { h: 1.9, r: 0.34, pot: '#d8b02c' })
   plant(s, -5.3, F - 0.6, { h: 1.2, r: 0.26, pot: '#2f5f9a', dry: true })
   plant(s, 3.6, F - 0.7, { h: 1.6, r: 0.32, pot: '#b8402f', dry: true })
   plant(s, -8.4, 2.6, { h: 2.1, r: 0.36, pot: '#d8b02c', dry: true })
 
   // under the stair, where the head room runs out: Julian's mop bucket and a stack of moving totes
-  for (const [x, z, n, c] of [[8.5, 1.5, 3, P.blue], [8.45, 2.35, 2, P.blue], [8.5, 0.5, 1, P.greyPale]]) {
+  // (the flight climbs north from its foot near the glass: the tall end is at the back)
+  for (const [x, z, n, c] of [[-8.5, -3.2, 3, P.blue], [-8.45, -4.05, 2, P.blue], [-8.5, -2.2, 1, P.greyPale]]) {
     for (let i = 0; i < n; i++) {
       s.push(bx(0.62, 0.3, 0.44, c, x, 0.16 + i * 0.33, z, [0, i * 0.07, 0]))
       s.push(bx(0.66, 0.035, 0.48, P.ochre, x, 0.325 + i * 0.33, z, [0, i * 0.07, 0]))
     }
   }
-  s.push(cy(0.17, 0.3, P.ochre, 7.55, 0.15, 0.2, 10, 0.2))
-  s.push(rod(V(7.55, 0.05, 0.2), V(7.95, 1.35, 0.05), 0.014, 0.014, P.wood, 5))
-  s.push(bx(0.26, 0.05, 0.1, P.greyPale, 7.54, 0.06, 0.2, [0, 0.3, 0]))
+  s.push(cy(0.17, 0.3, P.ochre, -7.55, 0.15, -2.6, 10, 0.2))
+  s.push(rod(V(-7.55, 0.05, -2.6), V(-7.95, 1.35, -2.45), 0.014, 0.014, P.wood, 5))
+  s.push(bx(0.26, 0.05, 0.1, P.greyPale, -7.54, 0.06, -2.6, [0, 0.3, 0]))
 
   // the mat the slide lands on: faded, scuffed thin in the middle
-  const [mx, mz] = B23_SLIDE.mat
+  const [mx, mz] = f1Office(...B23_SLIDE.mat) // (office-local → lobby-local: the same map both ways)
   s.push(bx(1.7, 0.05, 1.3, P.tealDeep, mx, 0.03, mz))
   s.push(bx(1.5, 0.052, 1.1, P.tealPale, mx, 0.032, mz))
-  s.push(bx(0.7, 0.054, 0.55, '#a9c0b6', mx - 0.25, 0.033, mz, [0, 0.1, 0]))
+  s.push(bx(0.7, 0.054, 0.55, '#a9c0b6', mx + 0.25, 0.033, mz, [0, 0.1, 0]))
 
   // leaves blown in under the door over eleven autumns
   leaves(s, 0.4, F - 1.6, 24, 3.2, 31)
@@ -153,7 +159,7 @@ function buildLobby(s, g, sun) {
 // by the glass cut their own shadows out. It is light added to the floor, so boards, rug, mat and leaves
 // show through it. No sun in the south, at night or in thick smoke: no patches.
 const SUN_PX = 48 // texture pixels per metre
-const SUN_BLOCKS = [[-6.3, 2.85, 0.3, 0.6], [-5.3, 3.0, 0.24, 0.5], [3.6, 2.9, 0.29, 0.55], [5.2, 2.3, 0.4, 0.85], [6.5, 2.2, 0.4, 0.85], [5.9, 1.25, 0.34, 0.54], [1.9, 2.6, 0.15, 0.04]]
+const SUN_BLOCKS = [[-6.3, 2.85, 0.3, 0.6], [-5.3, 3.0, 0.24, 0.5], [3.6, 2.9, 0.29, 0.55], [6.2, -1.7, 0.4, 0.85], [7.5, -1.8, 0.4, 0.85], [6.85, -0.75, 0.34, 0.54], [1.9, 2.6, 0.15, 0.04], [-6.9, 0.2, 0.4, 0.85], [-6.9, 1.25, 0.34, 0.54], [7.5, 1.8, 1.3, 3.0]]
 
 function paintSun(g, W, H, dir) {
   const { w, h } = ROOMS.b23f1
@@ -260,6 +266,7 @@ function LobbySun() {
     const dir = SKY_NOW.dir
     if (last.current.distanceToSquared(dir) > 1e-5) {
       last.current.copy(dir)
+      // (lobby-local +z is the real south whichever way the room is drawn: the sun's world direction as it is)
       m.userData.lit = paintSun(g, W, H, dir)
       tex.needsUpdate = true
     }

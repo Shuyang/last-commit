@@ -12,22 +12,26 @@ import { BirthdayCard, BookcaseTitles, CakeBox, OfficeAging, ShelfTitles } from 
 import { bookcaseSpines, OFFICE_BOOKCASES } from './RoomsFable.jsx'
 import { RVWindows } from './RVWindowsFable.jsx'
 import { B23_CHAIRS, B23_DESK, B23_TABLES, B23LobbyDecor, B23Slide } from './B23LobbyFable.jsx'
-import { B23_F1, OFFICE_DESKS, OFFICE_EMPTY, OFFICE_HALL } from './layout.js'
+import { B23_F1, B23_F1L, f1Office, OFFICE_DESKS, OFFICE_EMPTY, OFFICE_HALL } from './layout.js'
 import { MartianBook, MEETING, OfficeHall } from './OfficeHallFable.jsx'
 import { BreakerBox, PrismbookClosed, RVHooks } from './RoomPropsFable.jsx'
 import { BasementNames, BasementRackLabel, LobbyNameplate, LobbyNames, OfficeCoffee, OfficeNames, RVNames } from './NameSpotsFable.jsx'
 
 // Interiors: small rooms far outside the campus. Coordinates inside are relative to
 // the room centre; rp() converts them to world space for interactables.
+// (the B23 lobby's own numbers are lobby-local, drawn turned half round under the office: layout.js f1Office)
 export function rp(where, x, y, z) {
   const r = ROOMS[where]
+  if (where === 'b23f1') [x, z] = f1Office(x, z)
   return [r.x + x, y, r.z + z]
 }
 
-const box = (where, x, z, w, d) => {
+const boxAt = (where, x, z, w, d) => {
   const r = ROOMS[where]
   return { minX: r.x + x - w / 2, maxX: r.x + x + w / 2, minZ: r.z + z - d / 2, maxZ: r.z + z + d / 2 }
 }
+// lobby boxes are lobby-local (half a turn changes no sizes); boxAt for the office-local stair and slide
+const box = (where, x, z, w, d) => (where === 'b23f1' ? boxAt(where, ...f1Office(x, z), w, d) : boxAt(where, x, z, w, d))
 
 export const ROOM_COLLIDERS = {
   rv: [box('rv', -0.65, -2.3, 0.9, 2.6), box('rv', -0.55, 0.1, 0.9, 0.7), box('rv', 0.8, -2.35, 0.6, 2.1), box('rv', 0, 3.35, 2.2, 0.7)],
@@ -53,14 +57,15 @@ export const ROOM_COLLIDERS = {
     box('office', -7.5, -4.2, 3.0, 3.0), // the slide well and its rail (B23LobbyFable.jsx, layout.js B23_F1.well)
   ],
   // the lobby under it (B23LobbyFable.jsx). The stair itself (x 8.05–8.95, z -1.72–3.5) is left open.
+  // box() = lobby-local, boxAt() = office-local (the slide and the flight)
   b23f1: [
-    box('b23f1', 0, (B23_F1.front + 6) / 2, 18, 6 - B23_F1.front), // nothing south of the glass front
+    boxAt('b23f1', 0, (B23_F1.flip + 6 + 6) / 2, 18, 6 - (B23_F1.flip + 6)), // past the lobby's back wall (the room rect is the office's)
     box('b23f1', B23_DESK.x, B23_DESK.z, 4.2, 1.4), // front desk
     box('b23f1', 0.6, -5.7, 9.6, 0.6), // planter along the brick wall
-    box('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
-    box('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
-    box('b23f1', 8.0, 1.25, 0.1, 4.5), // the flight's west side (walked from its foot, game/b23.js); stops short of the foot
-    box('b23f1', 8.5, 3.55, 0.95, 0.1), // under the top of the flight
+    boxAt('b23f1', -7.5, -4.2, 2.9, 2.9), // the slide's spiral
+    boxAt('b23f1', -6.3, -5.3, 1.6, 1.0), // its run-out (the mat beyond it is walkable)
+    boxAt('b23f1', 8.0, 1.25, 0.1, 4.5), // the flight's west side (walked from its foot, game/b23.js); stops short of the foot
+    boxAt('b23f1', 8.5, 3.55, 0.95, 0.1), // under the top of the flight
     ...B23_CHAIRS.map(([x, z]) => box('b23f1', x, z, 0.8, 0.8)), ...B23_TABLES.map(([x, z]) => box('b23f1', x, z, 0.6, 0.6)),
     box('b23f1', 8.3, -5.85, 0.7, 0.3), // breaker box
   ],
@@ -335,13 +340,17 @@ function B23Lobby() {
   const full = ROOMS.b23f1
   const cut = full.d / 2 - B23_F1.front
   const room = useMemo(() => ({ ...full, d: full.d - cut, z: full.z - cut / 2 }), [])
-  const holes = useMemo(() => [OFFICE_STAIR, B23_F1.well].map((o) => ({ ...o, z0: o.z0 + cut / 2, z1: o.z1 + cut / 2 })), [])
+  // the stair's opening and the slide's well are office-local: lobby-local here (the lobby is drawn turned)
+  const holes = useMemo(() => [OFFICE_STAIR, B23_F1.well].map(B23_F1L.flipBox).map((o) => ({ ...o, z0: o.z0 + cut / 2, z1: o.z1 + cut / 2 })), [])
   const N = -full.d / 2
   const F = B23_F1.front
   const W = full.w / 2
   const night = useGame((s) => s.time === 'night')
   if (OLD) return null
+  // drawn half a turn round under the office (layout.js f1Office): lobby (x, z) → office (-x, flip - z)
   return (
+    <group position={[full.x, 0, full.z + B23_F1.flip]} rotation={[0, Math.PI, 0]}>
+    <group position={[-full.x, 0, -full.z]}>
     <Shell room={room} wall="#e4ddcd" floor="#94643f" ceil="#3a2e25" light="#ffe2b4" li={night ? 2.5 : 7} lightAt={[0.5, room.h - 0.9, 1.4]} ceilHoles={holes}>
       <group position={[0, 0, cut / 2]}>
         {/* the glass front, Geek Square's light behind it */}
@@ -380,6 +389,8 @@ function B23Lobby() {
         <Decal art="tailgate" p={[0.48, 1.5, F - 0.05]} s={[0.3, 0.3]} rot={[0, Math.PI, 0]} glow={0.2} />
       </group>
     </Shell>
+    </group>
+    </group>
   )
 }
 

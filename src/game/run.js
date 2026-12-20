@@ -1,7 +1,7 @@
 import { G, INITIAL, useGame } from './store.js'
 import { ABORT, abortRun } from './events.js'
 import { stopCreditsMusic } from './music.js'
-import { B23_F1, DEFAULT_APS, ROOMS, RV_AP } from '../world/layout.js'
+import { B23_F1, DEFAULT_APS, f1Office, ROOMS, RV_AP } from '../world/layout.js'
 import { registerThings } from './things.js'
 import { card, clearAllTargets, fade, sleep } from './director.js'
 import { t } from './i18n.js'
@@ -33,7 +33,7 @@ export function loadSave() {
     if (s?.snap?.where === 'lobby') {
       s.snap.where = 'b23f1'
       s.snap.floorY = ROOMS.b23f1.y
-      if (s.pos) s.pos = [ROOMS.b23f1.x + B23_F1.door[0], ROOMS.b23f1.z + B23_F1.door[1], 0]
+      if (s.pos) s.pos = [ROOMS.b23f1.x + f1Office(...B23_F1.door)[0], ROOMS.b23f1.z + f1Office(...B23_F1.door)[1], 180]
     }
     // v2 saves from before the five-chapter merge (12-06): chapter 5 gained sections
     // (old 0 that night, 1 decision, 2 names, 3 vim, 4 commit → new 0, 2, 3, 4, 5)
