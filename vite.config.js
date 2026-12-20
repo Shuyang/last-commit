@@ -70,9 +70,9 @@ function seoPage(html, l) {
     .replace(/<html lang="[^"]*">/, `<html lang="${m.inLang}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`)
     .replace(/<!--SEO:[^>]*-->/, seoHead(l))
-    // visible under the loading bar (small), and what a crawler reads before the canvas is up
-    .replace(/<!--INTRO:[^>]*-->/, `<div id="boot-about" style="max-width:min(560px,86vw);margin-top:18px;font-size:12px;line-height:1.7;letter-spacing:.04em;opacity:.55;text-align:left"><h1 style="font-size:12px;font-weight:600;margin:0 0 6px;letter-spacing:.08em">${esc(m.title)}</h1>${m.intro.map((t) => `<p style="margin:0 0 6px">${esc(t)}</p>`).join('')}</div>`)
-    .replace('<!--NOSCRIPT-->', `<noscript><p style="color:#e9dcc0;font:14px system-ui;padding:24px;position:relative;z-index:101">${esc(m.noscript)}</p></noscript>`)
+    // user 12-20: not on the loading screen; kept in the page, visually hidden (sr-only), for crawlers and screen readers
+    .replace(/<!--INTRO:[^>]*-->\n?\s*/, '')
+    .replace('<!--NOSCRIPT-->', `<div id="about" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0"><h1>${esc(m.title)}</h1>${m.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>\n    <noscript><p style="color:#e9dcc0;font:14px system-ui;padding:24px;position:relative;z-index:101">${esc(m.noscript)}</p></noscript>`)
 }
 
 function langPages() {
