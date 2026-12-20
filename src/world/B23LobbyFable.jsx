@@ -31,9 +31,10 @@ export const deskAt = (x, y, z) => [B23_DESK.x - z, y, B23_DESK.z + x + 1]
 const onDesk = (parts) => parts.map((p) => xform(xform(p, { pos: [1, 0, 0] }), { rot: [0, -Math.PI / 2, 0], pos: [B23_DESK.x, 0, B23_DESK.z] }))
 
 // lounge chairs: [x, z, yaw, colour]; little cone tables: [x, z]
-// three in a row beside the stair, backs to it; two on the east side facing the glass and the slide
-export const B23_CHAIRS = [[-6.9, -1.9, Math.PI / 2, '#8f5a50'], [-6.9, -0.85, Math.PI / 2, '#52657c'], [-6.9, 0.2, Math.PI / 2, '#6f8062'], [6.2, -1.7, -Math.PI * 0.14, '#8f5a50'], [7.5, -1.8, Math.PI * 0.12, '#8f5a50']]
-export const B23_TABLES = [[-6.9, 1.25], [6.85, -0.75]]
+// all on the slide's side (user 12-20: beside the stair they were in the way): three in a row under the
+// east wall facing in, two facing the glass and the slide
+export const B23_CHAIRS = [[8.25, -3.1, -Math.PI / 2, '#8f5a50'], [8.25, -4.1, -Math.PI / 2, '#52657c'], [8.25, -5.1, -Math.PI / 2, '#6f8062'], [5.9, -1.7, -Math.PI * 0.14, '#8f5a50'], [7.2, -1.8, Math.PI * 0.12, '#8f5a50']]
+export const B23_TABLES = [[7.3, -4.1], [6.55, -0.75]]
 
 function clubChair(c) {
   const dark = new THREE.Color(c).multiplyScalar(0.72).getStyle()
@@ -116,14 +117,14 @@ function buildLobby(s, g, sun) {
     s.push(...onDesk(parts))
   }
 
-  // lounge chairs: three in a row under the west wall, two by the glass; cone tables; bright pots
+  // lounge chairs: three in a row under the east wall, two facing the glass; cone tables; bright pots
   for (const [x, z, ry, c] of B23_CHAIRS) for (const p of clubChair(c)) s.push(xform(p, { rot: [0, ry, 0], pos: [x, 0, z] }))
   for (const [x, z] of B23_TABLES) {
     s.push(cy(0.2, 0.5, P.paper, x, 0.25, z, 14, 0.11))
     s.push(cy(0.36, 0.04, P.paper, x, 0.52, z, 18))
     s.push(bx(0.2, 0.012, 0.27, P.rust, x + 0.05, 0.546, z - 0.04, [0, 0.5, 0]))
   }
-  s.push(xform(paint(new THREE.CircleGeometry(1.5, 24), '#b9ad8f'), { rot: [-Math.PI / 2, 0, 0], pos: [6.85, 0.013, -1.2] }))
+  s.push(xform(paint(new THREE.CircleGeometry(1.5, 24), '#b9ad8f'), { rot: [-Math.PI / 2, 0, 0], pos: [6.55, 0.013, -1.2] }))
   plant(s, -6.3, F - 0.75, { h: 1.9, r: 0.34, pot: '#d8b02c' })
   plant(s, -5.3, F - 0.6, { h: 1.2, r: 0.26, pot: '#2f5f9a', dry: true })
   plant(s, 3.6, F - 0.7, { h: 1.6, r: 0.32, pot: '#b8402f', dry: true })
@@ -159,7 +160,7 @@ function buildLobby(s, g, sun) {
 // by the glass cut their own shadows out. It is light added to the floor, so boards, rug, mat and leaves
 // show through it. No sun in the south, at night or in thick smoke: no patches.
 const SUN_PX = 48 // texture pixels per metre
-const SUN_BLOCKS = [[-6.3, 2.85, 0.3, 0.6], [-5.3, 3.0, 0.24, 0.5], [3.6, 2.9, 0.29, 0.55], [6.2, -1.7, 0.4, 0.85], [7.5, -1.8, 0.4, 0.85], [6.85, -0.75, 0.34, 0.54], [1.9, 2.6, 0.15, 0.04], [-6.9, 0.2, 0.4, 0.85], [-6.9, 1.25, 0.34, 0.54], [7.5, 1.8, 1.3, 3.0]]
+const SUN_BLOCKS = [[-6.3, 2.85, 0.3, 0.6], [-5.3, 3.0, 0.24, 0.5], [3.6, 2.9, 0.29, 0.55], [5.9, -1.7, 0.4, 0.85], [7.2, -1.8, 0.4, 0.85], [6.55, -0.75, 0.34, 0.54], [1.9, 2.6, 0.15, 0.04], [7.5, 1.8, 1.3, 3.0]]
 
 function paintSun(g, W, H, dir) {
   const { w, h } = ROOMS.b23f1
