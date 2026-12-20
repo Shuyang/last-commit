@@ -342,7 +342,7 @@ function B23Lobby() {
   const night = useGame((s) => s.time === 'night')
   if (OLD) return null
   return (
-    <Shell room={room} wall="#e4ddcd" floor="#94643f" ceil="#3a2e25" light="#ffe2b4" li={night ? 2.5 : 7} lightAt={[0.5, room.h - 0.9, 1.4]} ceilHoles={holes}>
+    <Shell room={room} wall="#e4ddcd" floor="#8b6e58" ceil="#38302a" light="#f3e6d0" li={night ? 2.5 : 6.2} lightAt={[0.5, room.h - 0.9, 1.4]} ceilHoles={holes}>
       <group position={[0, 0, cut / 2]}>
         {/* the glass front, Geek Square's light behind it */}
         <Window p={[0, room.h / 2, F - 0.02]} s={[14.1, room.h]} rot={[0, Math.PI, 0]} />

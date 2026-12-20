@@ -267,7 +267,7 @@ function LobbySun() {
     const night = THREE.MathUtils.smoothstep(SKY_NOW.veilA, 0.3, 0.7)
     // warm white at noon, amber when the sun is low
     const low = 1 - THREE.MathUtils.smoothstep(dir.y, 0.2, 0.7)
-    m.color.set('#fff0cf').lerp(_amber, low)
+    m.color.set('#fff2d8').lerp(_amber, low)
     m.opacity = m.userData.lit ? (0.36 + 0.06 * low) * (1 - night) * (1 - smoke * 0.75) : 0
     m.visible = m.opacity > 0.005
   })
@@ -277,11 +277,32 @@ function LobbySun() {
     </mesh>
   )
 }
-const _amber = new THREE.Color('#ffb060')
+const _amber = new THREE.Color('#f2b683')
+
+// User 12-19: the lobby was "too vivid for the rest of the game". Every painted part is pulled
+// towards its own grey and a little towards dust (eleven shut years: sun-bleached cloth, dry timber),
+// so the layout and which-thing-is-which-colour stay, only the chroma drops. Lamps (g) are left alone.
+const MUTE = 0.5
+const DUST = [0.62, 0.58, 0.52]
+function buildMuted(s, g, sun) {
+  buildLobby(s, g, sun)
+  for (const geo of s) {
+    const c = geo.attributes.color
+    if (!c) continue
+    const a = c.array
+    for (let i = 0; i < a.length; i += 3) {
+      const y = a[i] * 0.3 + a[i + 1] * 0.55 + a[i + 2] * 0.15
+      for (let k = 0; k < 3; k++) {
+        const v = a[i + k] + (y - a[i + k]) * MUTE
+        a[i + k] = v + (DUST[k] * (0.35 + y * 0.9) - v) * 0.14
+      }
+    }
+  }
+}
 
 export const B23LobbyDecor = () => (
   <>
-    <Decor build={buildLobby} seed={23} />
+    <Decor build={buildMuted} seed={23} />
     <LobbySun />
   </>
 )
