@@ -56,7 +56,7 @@
 ### 第一节 · 她
 
 ```
-<dimitri> that June we launched our last thing. it helped people find what real people had said
+<dimitri> that June we launched our last thing. Human Voices. it helped people find what real people had said
 <dimitri> everything that came to search it was an agent
 <dimitri> so she wanted to make one thing nobody would ever search
 <yaox> what was she like
