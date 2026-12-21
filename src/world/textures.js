@@ -35,43 +35,104 @@ export function groundTexture() {
   return finish(c, 50)
 }
 
+// Path slabs (one repeat = 6 m, four slabs a side). User 12-21: the first cracks were zigzag scribbles with
+// square green patches and hard round stains, "too abstract". Now: hairline cracks that wander and fork the
+// way slabs really break (mostly from a joint or a corner), moss as soft clumps sitting in the cracks and
+// joints, damp stains as soft irregular clouds. Everything is drawn wrapped so the texture still tiles.
 export function concreteTexture() {
-  const [c, g] = canvas(512)
+  const S = 1024
+  const [c, g] = canvas(S)
   const rnd = mulberry32(11)
   g.fillStyle = '#b3a48e'
-  g.fillRect(0, 0, 512, 512)
-  for (let i = 0; i < 6000; i++) {
+  g.fillRect(0, 0, S, S)
+  for (let i = 0; i < 16000; i++) {
     const v = 120 + rnd() * 60
-    g.fillStyle = `rgba(${v},${v - 3},${v - 8},0.25)`
-    g.fillRect(rnd() * 512, rnd() * 512, 1 + rnd() * 3, 1 + rnd() * 3)
+    g.fillStyle = `rgba(${v},${v - 3},${v - 8},0.22)`
+    g.fillRect(rnd() * S, rnd() * S, 1 + rnd() * 3, 1 + rnd() * 3)
   }
-  // slab joints
-  g.strokeStyle = 'rgba(60,58,50,0.5)'
-  g.lineWidth = 2
-  for (let i = 0; i <= 512; i += 128) {
-    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke()
-    g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke()
-  }
-  // cracks with moss
-  for (let k = 0; k < 14; k++) {
-    let x = rnd() * 512, y = rnd() * 512
-    g.strokeStyle = 'rgba(40,38,30,0.7)'
-    g.lineWidth = 1.2
-    g.beginPath(); g.moveTo(x, y)
-    for (let s = 0; s < 12; s++) {
-      x += (rnd() - 0.5) * 30; y += (rnd() - 0.5) * 30
-      g.lineTo(x, y)
-      if (rnd() < 0.5) {
-        g.fillStyle = `rgba(70,95,40,${0.3 + rnd() * 0.4})`
-        g.fillRect(x - 3, y - 3, 4 + rnd() * 6, 4 + rnd() * 6)
+  // run a drawing at every wrap offset it could reach
+  const wrapped = (fn) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { g.save(); g.translate(ox, oy); fn(); g.restore() } }
+  // damp stains: a few overlapping soft blobs each, no outline
+  for (let i = 0; i < 16; i++) {
+    const x = rnd() * S, y = rnd() * S, n = 3 + Math.floor(rnd() * 4), a = 0.05 + rnd() * 0.05
+    const blobs = Array.from({ length: n }, () => [x + (rnd() - 0.5) * 110, y + (rnd() - 0.5) * 110, 35 + rnd() * 70])
+    wrapped(() => {
+      for (const [bx, by, r] of blobs) {
+        const gr = g.createRadialGradient(bx, by, r * 0.15, bx, by, r)
+        gr.addColorStop(0, `rgba(84,72,52,${a})`)
+        gr.addColorStop(1, 'rgba(84,72,52,0)')
+        g.fillStyle = gr
+        g.fillRect(bx - r, by - r, r * 2, r * 2)
       }
-    }
-    g.stroke()
+    })
   }
-  // dirt stains
-  for (let i = 0; i < 25; i++) {
-    g.fillStyle = `rgba(80,70,50,${0.05 + rnd() * 0.08})`
-    g.beginPath(); g.arc(rnd() * 512, rnd() * 512, 20 + rnd() * 50, 0, Math.PI * 2); g.fill()
+  // slab joints, with a little dirt settled along them
+  for (let i = 0; i <= S; i += S / 4) {
+    g.strokeStyle = 'rgba(84,72,52,0.12)'
+    g.lineWidth = 9
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke()
+    g.strokeStyle = 'rgba(60,58,50,0.55)'
+    g.lineWidth = 3
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke()
+  }
+  // a moss clump: a handful of small soft ovals, darker at the heart
+  // (its own seeded stream, so every wrapped copy of a clump is the same clump)
+  const moss = (x, y, size, seed) => {
+    const rnd = mulberry32(seed)
+    const n = 5 + Math.floor(rnd() * 6)
+    for (let k = 0; k < n; k++) {
+      const r = size * (0.35 + rnd() * 0.65)
+      const mx = x + (rnd() - 0.5) * size * 1.6, my = y + (rnd() - 0.5) * size * 1.6
+      g.fillStyle = `hsla(${78 + rnd() * 24}, ${32 + rnd() * 16}%, ${26 + rnd() * 14}%, ${0.35 + rnd() * 0.3})`
+      g.beginPath()
+      g.ellipse(mx, my, r, r * (0.55 + rnd() * 0.4), rnd() * Math.PI, 0, Math.PI * 2)
+      g.fill()
+    }
+  }
+  // cracks: start on a joint, wander with a slowly turning heading, thin towards the end, sometimes fork
+  const crack = (x, y, dir, len, w, depth) => {
+    const pts = [[x, y]]
+    let turn = 0
+    const steps = Math.max(4, Math.round(len / 9))
+    for (let s = 0; s < steps; s++) {
+      turn = turn * 0.6 + (rnd() - 0.5) * 0.5
+      dir += turn
+      if (rnd() < 0.12) dir += (rnd() - 0.5) * 1.1 // the odd sharp kink
+      x += Math.cos(dir) * 9; y += Math.sin(dir) * 9
+      pts.push([x, y])
+    }
+    const forks = []
+    wrapped(() => {
+      for (let s = 1; s < pts.length; s++) {
+        const k = 1 - s / pts.length
+        g.strokeStyle = `rgba(42,38,30,${0.35 + k * 0.4})`
+        g.lineWidth = Math.max(0.7, w * (0.35 + k * 0.65))
+        g.beginPath(); g.moveTo(pts[s - 1][0], pts[s - 1][1]); g.lineTo(pts[s][0], pts[s][1]); g.stroke()
+      }
+    })
+    const mossAt = pts.filter(() => rnd() < 0.16).map(([mx, my]) => [mx, my, 3 + rnd() * 5, Math.floor(rnd() * 1e6)])
+    wrapped(() => { for (const [mx, my, ms, sd] of mossAt) moss(mx, my, ms, sd) })
+    if (depth < 2) for (let s = 2; s < pts.length - 2; s++) if (rnd() < 0.09) forks.push([pts[s][0], pts[s][1], Math.atan2(pts[s][1] - pts[s - 1][1], pts[s][0] - pts[s - 1][0]) + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), len * (0.25 + rnd() * 0.3)])
+    for (const [fx, fy, fd, fl] of forks) crack(fx, fy, fd, fl, w * 0.7, depth + 1)
+  }
+  const Q = S / 4
+  for (let k = 0; k < 11; k++) {
+    // from a point on a joint, heading into the slab
+    const onX = rnd() < 0.5
+    const j = Math.floor(rnd() * 4) * Q
+    const u = rnd() * S
+    const side = rnd() < 0.5 ? 1 : -1
+    const dir = (onX ? (side > 0 ? 0 : Math.PI) : (side > 0 ? Math.PI / 2 : -Math.PI / 2)) + (rnd() - 0.5) * 1.2
+    crack(onX ? j : u, onX ? u : j, dir, 70 + rnd() * 170, 1.6 + rnd() * 1.2, 0)
+  }
+  // moss gathered in stretches of the joints
+  for (let k = 0; k < 26; k++) {
+    const onX = rnd() < 0.5
+    const j = Math.floor(rnd() * 4) * Q
+    let u = rnd() * S
+    const n = 3 + Math.floor(rnd() * 8)
+    const spots = Array.from({ length: n }, () => { u += 5 + rnd() * 9; return [onX ? j + (rnd() - 0.5) * 3 : u, onX ? u : j + (rnd() - 0.5) * 3, 2.5 + rnd() * 4, Math.floor(rnd() * 1e6)] })
+    wrapped(() => { for (const [mx, my, ms, sd] of spots) moss(mx, my, ms, sd) })
   }
   return finish(c, 1)
 }
