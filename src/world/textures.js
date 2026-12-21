@@ -37,8 +37,8 @@ export function groundTexture() {
 
 // Path slabs (one repeat = 6 m, four slabs a side). User 12-21: the first cracks were zigzag scribbles with
 // square green patches and hard round stains, "too abstract". Now: hairline cracks that wander and fork the
-// way slabs really break (mostly from a joint or a corner), moss as soft clumps sitting in the cracks and
-// joints, damp stains as soft irregular clouds. Everything is drawn wrapped so the texture still tiles.
+// way slabs really break (mostly from a joint or a corner), dry dirt gathered in the cracks and
+// joints (no moss: California), damp stains as soft irregular clouds. Everything is drawn wrapped so the texture still tiles.
 export function concreteTexture() {
   const S = 1024
   const [c, g] = canvas(S)
@@ -75,7 +75,7 @@ export function concreteTexture() {
     g.lineWidth = 3
     g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke()
   }
-  // a moss clump: a handful of small soft ovals, darker at the heart
+  // a pocket of dirt (the helper keeps its first name): a handful of small soft ovals
   // (its own seeded stream, so every wrapped copy of a clump is the same clump)
   const moss = (x, y, size, seed) => {
     const rnd = mulberry32(seed)
@@ -83,7 +83,8 @@ export function concreteTexture() {
     for (let k = 0; k < n; k++) {
       const r = size * (0.35 + rnd() * 0.65)
       const mx = x + (rnd() - 0.5) * size * 1.6, my = y + (rnd() - 0.5) * size * 1.6
-      g.fillStyle = `hsla(${78 + rnd() * 24}, ${32 + rnd() * 16}%, ${26 + rnd() * 14}%, ${0.35 + rnd() * 0.3})`
+      // dry dirt and straw dust, not moss: nothing stays green on paving through a California summer (user 12-21)
+      g.fillStyle = `hsla(${30 + rnd() * 14}, ${22 + rnd() * 14}%, ${30 + rnd() * 16}%, ${0.16 + rnd() * 0.18})`
       g.beginPath()
       g.ellipse(mx, my, r, r * (0.55 + rnd() * 0.4), rnd() * Math.PI, 0, Math.PI * 2)
       g.fill()
@@ -92,13 +93,13 @@ export function concreteTexture() {
   // cracks: start on a joint, wander with a slowly turning heading, thin towards the end, sometimes fork
   const crack = (x, y, dir, len, w, depth) => {
     const pts = [[x, y]]
-    let turn = 0
+    // (user 12-21: the first redraw curved like a vine; concrete breaks in straight runs with sharp kinks)
     const steps = Math.max(4, Math.round(len / 9))
+    let run = 0
     for (let s = 0; s < steps; s++) {
-      turn = turn * 0.6 + (rnd() - 0.5) * 0.5
-      dir += turn
-      if (rnd() < 0.12) dir += (rnd() - 0.5) * 1.1 // the odd sharp kink
-      x += Math.cos(dir) * 9; y += Math.sin(dir) * 9
+      if (run-- <= 0) { dir += (rnd() - 0.5) * (s ? 1.0 : 0); run = 3 + Math.floor(rnd() * 7) }
+      const wob = (rnd() - 0.5) * 0.12
+      x += Math.cos(dir + wob) * 9; y += Math.sin(dir + wob) * 9
       pts.push([x, y])
     }
     const forks = []
@@ -110,7 +111,7 @@ export function concreteTexture() {
         g.beginPath(); g.moveTo(pts[s - 1][0], pts[s - 1][1]); g.lineTo(pts[s][0], pts[s][1]); g.stroke()
       }
     })
-    const mossAt = pts.filter(() => rnd() < 0.16).map(([mx, my]) => [mx, my, 3 + rnd() * 5, Math.floor(rnd() * 1e6)])
+    const mossAt = pts.filter(() => rnd() < 0.1).map(([mx, my]) => [mx, my, 3 + rnd() * 5, Math.floor(rnd() * 1e6)])
     wrapped(() => { for (const [mx, my, ms, sd] of mossAt) moss(mx, my, ms, sd) })
     if (depth < 2) for (let s = 2; s < pts.length - 2; s++) if (rnd() < 0.09) forks.push([pts[s][0], pts[s][1], Math.atan2(pts[s][1] - pts[s - 1][1], pts[s][0] - pts[s - 1][0]) + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), len * (0.25 + rnd() * 0.3)])
     for (const [fx, fy, fd, fl] of forks) crack(fx, fy, fd, fl, w * 0.7, depth + 1)
@@ -125,8 +126,8 @@ export function concreteTexture() {
     const dir = (onX ? (side > 0 ? 0 : Math.PI) : (side > 0 ? Math.PI / 2 : -Math.PI / 2)) + (rnd() - 0.5) * 1.2
     crack(onX ? j : u, onX ? u : j, dir, 70 + rnd() * 170, 1.6 + rnd() * 1.2, 0)
   }
-  // moss gathered in stretches of the joints
-  for (let k = 0; k < 26; k++) {
+  // dirt gathered in stretches of the joints
+  for (let k = 0; k < 18; k++) {
     const onX = rnd() < 0.5
     const j = Math.floor(rnd() * 4) * Q
     let u = rnd() * S
