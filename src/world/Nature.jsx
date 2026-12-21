@@ -7,6 +7,8 @@ import { mulberry32 } from './random.js'
 import { concreteTexture, groundTexture } from './textures.js'
 import { FAR_TREES, scatter, TREES } from './vegetation.js'
 import { groundAt as heightAt, PIT } from './terrain.js'
+import { crackTuftGeometry, crackWeeds, fineTuftGeometry } from './GrassFable.jsx'
+import { IS_TOUCH } from '../game/touch.js'
 
 const wind = { value: 0 }
 
@@ -18,29 +20,32 @@ export function Wind() {
 
 // Adds gentle wind sway to an instanced material. `stiff` is the height (in
 // local units) below which nothing moves.
-function addWind(mat, amount = 0.25, stiff = 0, upNormal = false) {
+// `fine` (GrassFable blades): how many times wider a blade is drawn far away than at your feet.
+function addWind(mat, amount = 0.25, stiff = 0, upNormal = false, fine = 0) {
   // each variant bakes different constants, so give it its own shader program
-  mat.customProgramCacheKey = () => `wind-${amount}-${stiff}-${upNormal}`
+  mat.customProgramCacheKey = () => `wind-${amount}-${stiff}-${upNormal}-${fine}`
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = wind
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying float vH;')
+      .replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying float vH;' + (fine ? '\nattribute vec3 aOff;\nattribute float aTone;\nvarying float vTone;' : ''))
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vH = position.y;
         vec4 wp = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        ${fine ? `vTone = aTone;
+        transformed += aOff * smoothstep(3.0, 46.0, distance(cameraPosition, wp.xyz)) * ${fine.toFixed(2)};` : ''}
         float bend = max(position.y - ${stiff.toFixed(2)}, 0.0);
         float w = sin(uTime * 1.6 + wp.x * 0.3 + wp.z * 0.2) * 0.6 + sin(uTime * 3.7 + wp.x * 1.3) * 0.2;
         transformed.x += w * bend * bend * ${amount.toFixed(3)};
         transformed.z += w * bend * bend * ${(amount * 0.5).toFixed(3)};`,
       )
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vH;')
+      .replace('#include <common>', '#include <common>\nvarying float vH;' + (fine ? '\nvarying float vTone;' : ''))
       .replace('#include <normal_fragment_begin>', upNormal ? '#include <normal_fragment_begin>\n normal = normalize(vNormal);' : '#include <normal_fragment_begin>')
       .replace(
         '#include <color_fragment>',
-        '#include <color_fragment>\n diffuseColor.rgb *= mix(0.55, 1.15, clamp(vH, 0.0, 1.0));',
+        '#include <color_fragment>\n diffuseColor.rgb *= mix(0.55, 1.15, clamp(vH, 0.0, 1.0))' + (fine ? ' * vTone;' : ';'),
       )
   }
   return mat
@@ -665,12 +670,22 @@ const DOORS = BUILDINGS.map(atriumOf).filter(Boolean).map((a) => ({ x: a.x + (a.
 const nearDoor = (x, z, r) => DOORS.some((d) => Math.hypot(x - d.x, z - d.z) < r)
 
 const GRASS_COLORS = ['#c9a24c', '#bb8f3f', '#a9a24e', '#d8b35e', '#9a9a45', '#cf9142', '#b7ad5a']
+// joint weeds: the lawn's dry gold, and the greyer greens of what still finds water under a slab
+const WEED_COLORS = ['#c9a24c', '#a9a24e', '#9a9a45', '#8c9650', '#7f8c4c', '#b7ad5a', '#93904a']
+const OLD_GRASS = typeof window !== 'undefined' && /[?&]old(models|grass)\b/.test(window.location.search)
 
 export function Grass() {
   // nothing wild on the road or on the kept lawn across it (user 12-11); filtered after the scatter so
   // every tuft inside the site stays where it was
   const wild = (t) => !kept(t.x, t.z)
-  const blades = useMemo(() => [...scatter(16000, 99, { pathKeep: 0.06, radius: 40 }), ...scatter(9000, 98, { pathKeep: 0.06 })].filter(wild), [])
+  // 12-21 (user: finer grass, thin weeds in the paving joints): GrassFable clumps on the lawn, and what
+  // used to be the same broad blades scattered over the slabs is now joint weeds. ?oldmodels = before.
+  const blades = useMemo(() => [...scatter(16000, 99, { pathKeep: 0.06, radius: 40 }), ...scatter(9000, 98, { pathKeep: 0.06 })].filter((b, i) => wild(b) && (OLD_GRASS || (!b.path && (!IS_TOUCH || i % 5 < 3)))), [])
+  const weeds = useMemo(() => (OLD_GRASS ? [] : crackWeeds()), [])
+  if (typeof window !== 'undefined') window.__grassStats = { tufts: blades.length, weeds: weeds.length }
+  const weedRef = useRef()
+  const weedGeo = useMemo(crackTuftGeometry, [])
+  const weedMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.035, 0, true, 3), [])
   const flowers = useMemo(() => scatter(1500, 123, { pathKeep: 0.02, radius: 50 }).filter(wild), [])
   if (typeof window !== 'undefined') window.__flowers = flowers
   const leaves = useMemo(() => scatter(3000, 321, { pathKeep: 1, radius: 40 }).filter((l) => (l.path || l.k < 0.3) && wild(l)), [])
@@ -681,10 +696,10 @@ export function Grass() {
   const stemRef = useRef()
   const leafRef = useRef()
   const rockRef = useRef()
-  const geo = useMemo(tuftGeometry, [])
+  const geo = useMemo(OLD_GRASS ? tuftGeometry : fineTuftGeometry, [])
   const stemGeo = useMemo(() => new THREE.CylinderGeometry(0.008, 0.008, 1, 3).translate(0, 0.5, 0), [])
   const bladeMat = useMemo(
-    () => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.12, 0, true),
+    () => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.12, 0, true, OLD_GRASS ? 0 : 3.2),
     [],
   )
   const stemMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, color: '#6d7a35' }), 0.12), [])
@@ -696,8 +711,15 @@ export function Grass() {
     const h = b.path ? 0.25 + b.s * 0.2 : 0.4 + b.s * 0.5
     m.position.set(b.x, b.y + (b.path ? 0.1 : 0), b.z)
     m.rotation.set(0, b.r, 0)
-    m.scale.set(1.5, h, 1.5)
+    const w = OLD_GRASS ? 1.5 : 1.25 + b.k * 0.5
+    m.scale.set(w, OLD_GRASS ? h : h * 1.12, w)
     c.set(GRASS_COLORS[Math.floor(b.h * GRASS_COLORS.length)]).offsetHSL(0, 0, (b.k - 0.5) * 0.08)
+  })
+  useInstanced(weedRef, weeds, (m, c, w) => {
+    m.position.set(w.x, w.y, w.z)
+    m.rotation.set(0, w.r, 0)
+    m.scale.set(w.len, w.h, 1)
+    c.set(WEED_COLORS[Math.floor(w.c * WEED_COLORS.length)]).offsetHSL(0, 0, (w.k - 0.5) * 0.08)
   })
   const FLOWER = ['#f2efe4', '#e8823a', '#b58ad1', '#f2c94c']
   useInstanced(flowerRef, flowers, (m, c, f) => {
@@ -728,6 +750,7 @@ export function Grass() {
     <group>
       <Wind />
       <instancedMesh ref={bladeRef} args={[geo, bladeMat, blades.length]} receiveShadow />
+      {weeds.length > 0 && <instancedMesh ref={weedRef} args={[weedGeo, weedMat, weeds.length]} receiveShadow />}
       <instancedMesh ref={stemRef} args={[undefined, stemMat, flowers.length]}>
         <primitive object={stemGeo} attach="geometry" />
       </instancedMesh>
