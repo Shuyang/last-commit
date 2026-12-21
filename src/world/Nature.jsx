@@ -7,7 +7,7 @@ import { mulberry32 } from './random.js'
 import { concreteTexture, groundTexture } from './textures.js'
 import { FAR_TREES, scatter, TREES } from './vegetation.js'
 import { groundAt as heightAt, PIT } from './terrain.js'
-import { crackTuftGeometry, crackWeeds, fineTuftGeometry } from './GrassFable.jsx'
+import { crackTuftGeometry, crackWeeds, fineTuftGeometry, flowerHeadGeometry, flowerStemGeometry } from './GrassFable.jsx'
 import { IS_TOUCH } from '../game/touch.js'
 
 const wind = { value: 0 }
@@ -685,7 +685,7 @@ export function Grass() {
   if (typeof window !== 'undefined') window.__grassStats = { tufts: blades.length, weeds: weeds.length }
   const weedRef = useRef()
   const weedGeo = useMemo(crackTuftGeometry, [])
-  const weedMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.035, 0, true, 3), [])
+  const weedMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.05, 0, true, 1.2), [])
   const flowers = useMemo(() => scatter(1500, 123, { pathKeep: 0.02, radius: 50 }).filter(wild), [])
   if (typeof window !== 'undefined') window.__flowers = flowers
   const leaves = useMemo(() => scatter(3000, 321, { pathKeep: 1, radius: 40 }).filter((l) => (l.path || l.k < 0.3) && wild(l)), [])
@@ -697,13 +697,14 @@ export function Grass() {
   const leafRef = useRef()
   const rockRef = useRef()
   const geo = useMemo(OLD_GRASS ? tuftGeometry : fineTuftGeometry, [])
-  const stemGeo = useMemo(() => new THREE.CylinderGeometry(0.008, 0.008, 1, 3).translate(0, 0.5, 0), [])
+  const stemGeo = useMemo(() => (OLD_GRASS ? new THREE.CylinderGeometry(0.008, 0.008, 1, 3).translate(0, 0.5, 0) : flowerStemGeometry()), [])
+  const headGeo = useMemo(() => (OLD_GRASS ? new THREE.IcosahedronGeometry(1, 0) : flowerHeadGeometry()), [])
   const bladeMat = useMemo(
-    () => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.12, 0, true, OLD_GRASS ? 0 : 3.2),
+    () => addWind(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), 0.12, 0, true, OLD_GRASS ? 0 : 1.5),
     [],
   )
-  const stemMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, color: '#6d7a35' }), 0.12), [])
-  const headMat = useMemo(() => addHeadWind(new THREE.MeshStandardMaterial({ roughness: 0.9 }), 0.12), [])
+  const stemMat = useMemo(() => addWind(new THREE.MeshStandardMaterial({ roughness: 1, color: '#6d7a35', side: THREE.DoubleSide }), 0.12), [])
+  const headMat = useMemo(() => addHeadWind(new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide, vertexColors: !OLD_GRASS }), 0.12), [])
   const litterGeo = useMemo(litterLeafGeometry, [])
 
   useInstanced(bladeRef, blades, (m, c, b) => {
@@ -718,13 +719,13 @@ export function Grass() {
   useInstanced(weedRef, weeds, (m, c, w) => {
     m.position.set(w.x, w.y, w.z)
     m.rotation.set(0, w.r, 0)
-    m.scale.set(w.len, w.h, 1)
+    m.scale.set(w.len, w.h, w.len)
     c.set(WEED_COLORS[Math.floor(w.c * WEED_COLORS.length)]).offsetHSL(0, 0, (w.k - 0.5) * 0.08)
   })
   const FLOWER = ['#f2efe4', '#e8823a', '#b58ad1', '#f2c94c']
   useInstanced(flowerRef, flowers, (m, c, f) => {
     m.position.set(f.x, f.y + 0.45 + f.s * 0.25, f.z)
-    m.scale.setScalar(0.05 + f.s * 0.03)
+    m.scale.setScalar(OLD_GRASS ? 0.05 + f.s * 0.03 : 0.085 + f.s * 0.045)
     c.set(FLOWER[Math.floor(f.h * FLOWER.length)])
   })
   useInstanced(stemRef, flowers, (m, c, f) => {
@@ -755,7 +756,7 @@ export function Grass() {
         <primitive object={stemGeo} attach="geometry" />
       </instancedMesh>
       <instancedMesh ref={flowerRef} args={[undefined, headMat, flowers.length]}>
-        <icosahedronGeometry args={[1, 0]} />
+        <primitive object={headGeo} attach="geometry" />
       </instancedMesh>
       <instancedMesh ref={leafRef} args={[undefined, undefined, leaves.length]} receiveShadow>
         <primitive object={litterGeo} attach="geometry" />
